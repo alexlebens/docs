@@ -39,7 +39,7 @@ Copyright &copy; 2026 Alex Lebens
 # Read more:
 # - https://zensical.org/docs/setup/logo-and-icons/#favicon
 # - https://developer.mozilla.org/en-US/docs/Glossary/Favicon
-favicon = "images/favicon.png"
+favicon = "images/favicon.svg"
 
 # Read more: https://zensical.org/docs/setup/language/
 language = "en"
@@ -124,7 +124,7 @@ features = [
   #"toc.integrate",
 ]
 
-#logo = "assets/logo.png"
+logo = "images/favicon.svg"
 
 #[project.theme.font]
 #text = "Inter"
