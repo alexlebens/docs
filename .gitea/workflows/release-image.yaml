@@ -18,6 +18,15 @@ jobs:
         with:
           ref: release
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: '.python-version'
+          cache: 'pip'
+
+      - name: Install Zensical
+        run: pip install zensical
+
       - name: Test Build
         run: zensical build
 
