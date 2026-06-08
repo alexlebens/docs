@@ -1,0 +1,23 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+.env
+
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS specific
+.DS_Store
+
+# Editors and IDEs
+.vscode/
+.idea/
+.cache/
+*.swp
+*.swo
+
+# Build output
+site/

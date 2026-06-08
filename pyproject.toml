@@ -1,0 +1,21 @@
+[project]
+name = "docs"
+version = "0.1.0"
+description = "Zensical based personal documentation site"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["zensical>=0.0.44"]
+
+[tool.semantic_release]
+version_toml = [
+    "pyproject.toml:project.version"
+]
+commit_parser = "angular"
+
+[tool.semantic_release.remote]
+type = "gitea"
+token = { env = "GITEA_TOKEN" }
+url = "https://gitea.alexlebens.dev"
