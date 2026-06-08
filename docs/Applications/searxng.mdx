@@ -1,0 +1,52 @@
+---
+title: Searxng
+description: >-
+  SearXNG is a free internet metasearch engine which aggregates results from
+  various search services and databases.
+hero:
+  layout: split-left
+  tagline: >-
+    SearXNG is a free internet metasearch engine which aggregates results from
+    various search services and databases.
+  image:
+    file: '@assets/logos/searxng.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/searxng/searxng'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/searxng
+      icon: right-arrow
+---
+# Purpose
+
+Web search with privacy features.
+
+# Notes
+
+Connected to Firefox as my default search engine.
+
+Also connected to Ollama for AI to conduct web search.
+
+Updates based on latest digest.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://searxng.alexlebens.net`](https://searxng.alexlebens.net)
+- [`https://searxng.alexlebens.net/search?q=`](https://searxng.alexlebens.net/search?q=)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `api-data` | 5Gi | ceph-block |
+| `browser-data` | 5Gi | ceph-block |
+| `valkey-data` | 5Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

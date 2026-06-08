@@ -1,0 +1,38 @@
+---
+title: Eraser
+description: >-
+  Eraser helps Kubernetes admins remove a list of non-running images from all
+  Kubernetes nodes in a cluster.
+hero:
+  layout: split-left
+  tagline: >-
+    Eraser helps Kubernetes admins remove a list of non-running images from all
+    Kubernetes nodes in a cluster.
+  image:
+    file: '@assets/logos/eraser.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/eraser-dev/eraser'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/eraser
+      icon: right-arrow
+---
+# Purpose
+
+Automatic service that cleans up local caches of images.
+
+# Notes
+
+Removes all non-running images. This does cause a startup delay, but [Harbor](https://docs.alexlebens.dev/applications/harbor/) is configured as a generic pull through cache, so pulls for new images should be quick.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | - | - |
+
+{/* AUTO-GENERATED-CONFIG-END */}

@@ -1,0 +1,46 @@
+---
+title: Komodo
+description: Komodo is a tool to build and deploy software across many servers.
+hero:
+  layout: split-left
+  tagline: Komodo is a tool to build and deploy software across many servers.
+  image:
+    file: '@assets/logos/komodo.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/moghtech/komodo'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo
+      icon: right-arrow
+---
+# Purpose
+
+Manages deployments of single nodes hosts with docker compose stacks.
+
+# Notes
+
+Manual setup, but follows Git ops with webhook triggered updates from Gitea.
+
+Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/hosts) under the hosts dir.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://komodo.alexlebens.net`](https://komodo.alexlebens.net)
+- [`https://authentik.alexlebens.net`](https://authentik.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `keys` | 1Gi | ceph-block |
+| `cache` | 5Gi | ceph-block |
+| `syncs` | 5Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

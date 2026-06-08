@@ -1,0 +1,47 @@
+---
+title: Harbor
+description: >-
+  Harbor is an open source trusted cloud native registry project that stores,
+  signs, and scans content.
+hero:
+  layout: split-left
+  tagline: >-
+    Harbor is an open source trusted cloud native registry project that stores,
+    signs, and scans content.
+  image:
+    file: '@assets/logos/harbor.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/goharbor'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/harbor
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/afit9ofndecjkd?orgId=1).</Aside>
+
+# Purpose
+
+Pull through cache and registry for personal images built in Gitea.
+
+# Notes
+
+Talos is configured to direct pulls to Docker, GitHub, and others to Harbor first. Stores these images as a cache to avoid rate limiting, primarily by Docker hub.
+
+Any of my own images also get stored here to deploy.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `persistence` | - | - |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

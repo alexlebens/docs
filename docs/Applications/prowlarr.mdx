@@ -1,0 +1,47 @@
+---
+title: Prowlarr
+description: >-
+  Prowlarr is an indexer manager/proxy built on the popular *arr .net/reactjs
+  base stack to integrate with your various PVR apps, supporting management of
+  both Torrent Trackers and Usenet Indexers.
+hero:
+  layout: split-left
+  tagline: >-
+    Prowlarr is an indexer manager/proxy built on the popular *arr .net/reactjs
+    base stack to integrate with your various PVR apps, supporting management of
+    both Torrent Trackers and Usenet Indexers.
+  image:
+    file: '@assets/logos/prowlarr.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/Prowlarr/Prowlarr'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/prowlarr
+      icon: right-arrow
+---
+# Purpose
+
+Manages and automates configuration of trackers for the Servarr instances.
+
+# Notes
+
+Setup once here and all the others work.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://prowlarr.alexlebens.net`](https://prowlarr.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | 5Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

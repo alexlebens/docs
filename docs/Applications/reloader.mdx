@@ -1,0 +1,35 @@
+---
+title: Reloader
+description: >-
+  Reloader is a Kubernetes controller that automatically triggers rollouts of
+  workloads (like Deployments, StatefulSets, and more) whenever referenced
+  Secrets, ConfigMaps or optionally CSI-mounted secrets are updated.
+hero:
+  layout: split-left
+  tagline: >-
+    Reloader is a Kubernetes controller that automatically triggers rollouts of
+    workloads (like Deployments, StatefulSets, and more) whenever referenced
+    Secrets, ConfigMaps or optionally CSI-mounted secrets are updated.
+  image:
+    file: '@assets/logos/reloader.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/stakater/Reloader'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reloader
+      icon: right-arrow
+---
+# Purpose
+
+Simple service that will ensure a restart of services if their mounted ConfigMaps change.
+
+# Notes
+
+Used by a few apps, such as homepage where it's entirely configured by ConfigMap.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+{/* AUTO-GENERATED-CONFIG-END */}

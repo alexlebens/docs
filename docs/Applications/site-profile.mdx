@@ -1,0 +1,37 @@
+---
+title: Site Profile
+description: Personal site made with Astro for blogging and information about myself.
+hero:
+  layout: split-left
+  tagline: Personal site made with Astro for blogging and information about myself.
+  image:
+    file: '@public/favicon.svg'
+  actions:
+    - text: Source
+      link: 'https://gitea.alexlebens.dev/alexlebens/site-profile'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/site-profile
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside>This app has public facing endpoint, at [www.alexlebens.dev](https://www.alexlebens.dev)</Aside>
+
+<Aside>This collects analytics and sent to Rybbit at [rybbit.alexlebens.dev](https://rybbit.alexlebens.dev/)</Aside>
+
+# Purpose
+
+Profile and blog website
+
+# Notes
+
+Built with Astro.
+
+Connects to [Directus](https://docs.alexlebens.dev/applications/directus) during build for content.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+{/* AUTO-GENERATED-CONFIG-END */}

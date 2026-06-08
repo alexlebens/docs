@@ -1,0 +1,54 @@
+---
+title: Ollama
+description: >-
+  Get up and running with Kimi-K2.5, GLM-5, MiniMax, DeepSeek, gpt-oss, Qwen,
+  Gemma and other models.
+hero:
+  layout: split-left
+  tagline: >-
+    Get up and running with Kimi-K2.5, GLM-5, MiniMax, DeepSeek, gpt-oss, Qwen,
+    Gemma and other models.
+  image:
+    file: '@assets/logos/ollama.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/ollama/ollama'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama
+      icon: right-arrow
+---
+# Purpose
+
+Local AI servers.
+
+# Notes
+
+[Open WebUI](https://github.com/open-webui/open-webui) frontend.
+
+Configured mostly to run the Gemma models.
+
+Tailscale connection to the desktop GPU for larger model processing.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`http://ollama.alexlebens.net`](http://ollama.alexlebens.net)
+- [`https://ollama.alexlebens.net`](https://ollama.alexlebens.net)
+- [`https://authentik.alexlebens.net/application/o/ollama/.well-known/openid-configuration`](https://authentik.alexlebens.net/application/o/ollama/.well-known/openid-configuration)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `server-1` | 40Gi | ceph-block |
+| `server-2` | 40Gi | ceph-block |
+| `server-3` | 40Gi | ceph-block |
+| `web-data` | 5Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

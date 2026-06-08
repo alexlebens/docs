@@ -1,0 +1,44 @@
+---
+title: Plex
+description: >-
+  Plex organizes video, music and photos from personal media libraries and
+  streams them to smart TVs, streaming boxes and mobile devices.
+hero:
+  layout: split-left
+  tagline: >-
+    Plex organizes video, music and photos from personal media libraries and
+    streams them to smart TVs, streaming boxes and mobile devices.
+  image:
+    file: '@assets/logos/plex.webp'
+  actions:
+    - text: Source
+      link: 'https://www.plex.tv/'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/plex
+      icon: right-arrow
+---
+# Purpose
+
+Closed source media provider.
+
+# Notes
+
+Very easy to use, so kept running in case of sharing to others.
+
+Primarily migrated over to [Jellyfin](https://docs.alexlebens.dev/applications/jellyfin).
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://plex.alexlebens.net`](https://plex.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | 200Gi | ceph-block |
+
+{/* AUTO-GENERATED-CONFIG-END */}

@@ -1,0 +1,41 @@
+---
+title: Jellystat
+description: Jellystat is a free and open source Statistics App for Jellyfin!
+hero:
+  layout: split-left
+  tagline: Jellystat is a free and open source Statistics App for Jellyfin!
+  image:
+    file: '@assets/logos/jellystat.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/CyferShepard/Jellystat'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellystat
+      icon: right-arrow
+---
+# Purpose
+
+Monitors and provides stats for Jellyfin.
+
+# Notes
+
+Mostly just runs in the background. Stats for size of library and most recently added are the most useful. Jellyfin's 'recently added' doesn't work that well.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://jellystat.alexlebens.net`](https://jellystat.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `data` | 5Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

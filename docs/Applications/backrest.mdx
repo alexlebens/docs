@@ -1,0 +1,41 @@
+---
+title: Backrest
+description: Backrest is a web-accessible backup solution built on top of restic.
+hero:
+  layout: split-left
+  tagline: Backrest is a web-accessible backup solution built on top of restic.
+  image:
+    file: '@assets/logos/backrest.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/garethgeorge/backrest'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/backrest
+      icon: right-arrow
+---
+# Purpose
+
+Backup system for files on the NAS. For size constraint reasons, does not backup most video content.
+
+# Notes
+
+Must be manually configured in the app. Has been set up for targets at the remote - PiBox - or the Digital Ocean S3 buckets.
+
+Mainly just for irreplaceable files.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://backrest.alexlebens.net`](https://backrest.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `data` | 10Gi | ceph-block |
+| `config` | 1Gi | ceph-block |
+
+{/* AUTO-GENERATED-CONFIG-END */}

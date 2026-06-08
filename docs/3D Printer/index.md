@@ -1,0 +1,52 @@
+---
+title: 3D Printer
+description: Specifications and basic information about the 3D printer
+hero:
+  layout: split-left
+  tagline: Specifications and basic information about the 3D printer
+  image:
+    file: '@assets/images/reference/K1C.png'
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Quickly connect to its web page [here](http://printer.lebens-home.net/).</Aside>
+
+## Creality K1C
+
+The 3D printer is a [Creality K1C](https://www.creality.com/products/k1c-carbon-3d-printer) which has several features that make it somewhat more user-friendly, such as auto leveling. Notably this model does not include automatic multi filament switching that newer versions have. It does use open source software and [Mainsail](https://docs.mainsail.xyz/) is installed as its web interface.
+
+In order to print objects you first need a model, usually a stl file, then the model needs to be 'sliced' into instructions for the printer, then print. These guides document the process for this 3D printer.
+
+### Specifications
+
+| Atttribute| Size|
+|---|----|
+|  Filament Diameter |  1.75mm |
+|  Nozzle Diameter |  0.4mm |
+|  Layer Height |  0.1-0.35mm |
+|  Printing Accuracy |  100±0.1mm |
+|  Build Volume |  220\*220\*250mm |
+
+### Supported filament types
+
+ - ABS
+ - PLA
+ - PLA-CF
+ - PETG
+ - PET
+ - PET-CF
+ - TPU
+ - PA
+ - ASA
+ - PC
+
+### Slicing file formats
+
+- STL
+- OBJ
+- 3MF
+
+### Printable file formats
+
+- G-Code

@@ -1,0 +1,129 @@
+---
+title: Prometheus
+description: >-
+  Prometheus, a Cloud Native Computing Foundation project, is a systems and
+  service monitoring system.
+hero:
+  layout: split-left
+  tagline: >-
+    Prometheus, a Cloud Native Computing Foundation project, is a systems and
+    service monitoring system.
+  image:
+    file: '@assets/logos/prometheus.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/prometheus/prometheus'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/dfit8q7ooq7eod?orgId=1).</Aside>
+
+<Aside type="tip">AirGradient has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/ffit86ggcrxtse?orgId=1).</Aside>
+
+# Purpose
+
+Community managed and combined stack for Prometheus metrics. Also includes alerting.
+
+# Notes
+
+Metrics are stored on iSCSI, retention is 45 days.
+
+Sends alert notifications through [ntfy](https://docs.alexlebens.dev/applications/ntfy/).
+
+Scrapping for targets outside of cluster has their ServiceMonitors placed in this chart, such as for IoT devices.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://alertmanager.alexlebens.net`](https://alertmanager.alexlebens.net)
+- [`https://prometheus.alexlebens.net`](https://prometheus.alexlebens.net)
+- [`http://plex.alexlebens.net`](http://plex.alexlebens.net)
+- [`https://plex.alexlebens.net`](https://plex.alexlebens.net)
+- [`https://seerr.alexlebens.net`](https://seerr.alexlebens.net)
+- [`https://yamtrack.alexlebens.net`](https://yamtrack.alexlebens.net)
+- [`https://jellyfin.alexlebens.net`](https://jellyfin.alexlebens.net)
+- [`https://tubearchivist.alexlebens.net`](https://tubearchivist.alexlebens.net)
+- [`https://navidrome.alexlebens.net`](https://navidrome.alexlebens.net)
+- [`https://feishin.alexlebens.net`](https://feishin.alexlebens.net)
+- [`https://audiobookshelf.alexlebens.net`](https://audiobookshelf.alexlebens.net)
+- [`https://immich.alexlebens.net`](https://immich.alexlebens.net)
+- [`https://foldergram.alexlebens.net`](https://foldergram.alexlebens.net)
+- [`https://grimmory.alexlebens.net`](https://grimmory.alexlebens.net)
+- [`https://directus.alexlebens.net`](https://directus.alexlebens.net)
+- [`https://home-assistant.alexlebens.net`](https://home-assistant.alexlebens.net)
+- [`https://dawarich.alexlebens.net`](https://dawarich.alexlebens.net)
+- [`https://actual.alexlebens.net`](https://actual.alexlebens.net)
+- [`https://ollama.alexlebens.net`](https://ollama.alexlebens.net)
+- [`https://searxng.alexlebens.net`](https://searxng.alexlebens.net)
+- [`https://sparkyfitness.alexlebens.net`](https://sparkyfitness.alexlebens.net)
+- [`https://paperless-ngx.alexlebens.net`](https://paperless-ngx.alexlebens.net)
+- [`https://kiwix.alexlebens.net`](https://kiwix.alexlebens.net)
+- [`https://excalidraw.alexlebens.net`](https://excalidraw.alexlebens.net)
+- [`https://gitea.alexlebens.net`](https://gitea.alexlebens.net)
+- [`https://home-assistant-code-server.alexlebens.net`](https://home-assistant-code-server.alexlebens.net)
+- [`https://postiz-spotlight.alexlebens.net`](https://postiz-spotlight.alexlebens.net)
+- [`https://postiz-temporal.alexlebens.net`](https://postiz-temporal.alexlebens.net)
+- [`https://argocd.alexlebens.net`](https://argocd.alexlebens.net)
+- [`https://komodo.alexlebens.net`](https://komodo.alexlebens.net)
+- [`https://omni-tools.alexlebens.net`](https://omni-tools.alexlebens.net)
+- [`https://headlamp.alexlebens.net`](https://headlamp.alexlebens.net)
+- [`https://hubble.alexlebens.net`](https://hubble.alexlebens.net)
+- [`https://grafana.alexlebens.net`](https://grafana.alexlebens.net)
+- [`https://jellystat.alexlebens.net`](https://jellystat.alexlebens.net)
+- [`https://medialyze.alexlebens.net`](https://medialyze.alexlebens.net)
+- [`https://authentik.alexlebens.net`](https://authentik.alexlebens.net)
+- [`https://ntfy.alexlebens.net`](https://ntfy.alexlebens.net)
+- [`https://traefik-cl01tl.alexlebens.net/dashboard/#`](https://traefik-cl01tl.alexlebens.net/dashboard/#)
+- [`https://traefik-cl01tl.alexlebens.net`](https://traefik-cl01tl.alexlebens.net)
+- [`https://unifi.alexlebens.net`](https://unifi.alexlebens.net)
+- [`https://synology.alexlebens.net`](https://synology.alexlebens.net)
+- [`http://hdhr.alexlebens.net`](http://hdhr.alexlebens.net)
+- [`https://hdhr.alexlebens.net`](https://hdhr.alexlebens.net)
+- [`https://pikvm.alexlebens.net/login`](https://pikvm.alexlebens.net/login)
+- [`https://pikvm.alexlebens.net`](https://pikvm.alexlebens.net)
+- [`http://it05sp.alexlebens.net`](http://it05sp.alexlebens.net)
+- [`https://it05sp.alexlebens.net`](https://it05sp.alexlebens.net)
+- [`https://ceph.alexlebens.net`](https://ceph.alexlebens.net)
+- [`https://garage-webui.alexlebens.net`](https://garage-webui.alexlebens.net)
+- [`https://whodb.alexlebens.net`](https://whodb.alexlebens.net)
+- [`https://bao.alexlebens.net`](https://bao.alexlebens.net)
+- [`https://backrest.alexlebens.net`](https://backrest.alexlebens.net)
+- [`https://qui.alexlebens.net`](https://qui.alexlebens.net)
+- [`https://qbittorrent.alexlebens.net`](https://qbittorrent.alexlebens.net)
+- [`https://prowlarr.alexlebens.net`](https://prowlarr.alexlebens.net)
+- [`https://bazarr.alexlebens.net`](https://bazarr.alexlebens.net)
+- [`https://tdarr.alexlebens.net`](https://tdarr.alexlebens.net)
+- [`https://houndarr.alexlebens.net`](https://houndarr.alexlebens.net)
+- [`https://yubal.alexlebens.net`](https://yubal.alexlebens.net)
+- [`https://music-grabber.alexlebens.net`](https://music-grabber.alexlebens.net)
+- [`https://slskd.alexlebens.net`](https://slskd.alexlebens.net)
+- [`https://shelfmark.alexlebens.net`](https://shelfmark.alexlebens.net)
+- [`https://www.alexlebens.dev`](https://www.alexlebens.dev)
+- [`https://docs.alexlebens.dev`](https://docs.alexlebens.dev)
+- [`https://rybbit.alexlebens.dev`](https://rybbit.alexlebens.dev)
+- [`https://postiz.alexlebens.dev`](https://postiz.alexlebens.dev)
+- [`https://chat.alexlebens.dev`](https://chat.alexlebens.dev)
+- [`https://outline.alexlebens.dev`](https://outline.alexlebens.dev)
+- [`https://passwords.alexlebens.dev`](https://passwords.alexlebens.dev)
+- [`https://karakeep.alexlebens.dev`](https://karakeep.alexlebens.dev)
+- [`https://rss.alexlebens.dev/i`](https://rss.alexlebens.dev/i)
+- [`https://rss.alexlebens.dev`](https://rss.alexlebens.dev)
+- [`https://gitea.alexlebens.dev`](https://gitea.alexlebens.dev)
+- [`https://auth.alexlebens.dev`](https://auth.alexlebens.dev)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `persistence` | 10Gi | - |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

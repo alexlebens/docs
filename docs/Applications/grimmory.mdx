@@ -1,0 +1,49 @@
+---
+title: Grimmory
+description: >-
+  Grimmory is a self-hosted application for managing your entire book collection
+  in one place.
+hero:
+  layout: split-left
+  tagline: >-
+    Grimmory is a self-hosted application for managing your entire book
+    collection in one place.
+  image:
+    file: '@assets/logos/grimmory.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/grimmory-tools/grimmory'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grimmory
+      icon: right-arrow
+---
+# Purpose
+
+Store and provide books.
+
+# Notes
+
+Used to be called 'Booklore'.
+
+Only app that uses [MariaDB](https://docs.alexlebens.dev/applications/mariadb-operator/).
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://grimmory.alexlebens.net`](https://grimmory.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | 5Gi | ceph-block |
+| `storage` | 5Gi | - |
+| `tls` | - | - |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

@@ -1,0 +1,32 @@
+---
+title: Tailscale Operator
+description: 'The easiest, most secure way to use WireGuard and 2FA.'
+hero:
+  layout: split-left
+  tagline: 'The easiest, most secure way to use WireGuard and 2FA.'
+  image:
+    file: '@assets/logos/tailscale-dark.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/tailscale/tailscale'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tailscale-operator
+      icon: right-arrow
+---
+# Purpose
+
+Operator to manage [Tailscale](https://tailscale.com/) inside the cluster.
+
+# Notes
+
+Manages the main subnet router, provides inter workload connections, allows access to the tailnet from inside the cluster, among other features.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

@@ -1,0 +1,58 @@
+---
+title: Postiz
+description: >-
+  Postiz offers everything you need to manage your social media posts, build an
+  audience, capture leads, and grow your business.
+hero:
+  layout: split-left
+  tagline: >-
+    Postiz offers everything you need to manage your social media posts, build
+    an audience, capture leads, and grow your business.
+  image:
+    file: '@assets/logos/postiz.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/gitroomhq/postiz-app'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postiz
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside>This app has public facing endpoint, at [postiz.alexlebens.dev](https://postiz.alexlebens.dev)</Aside>
+
+# Purpose
+
+Automates social media posting.
+
+# Notes
+
+So dumb and complex to set up, has hard dependency on [Temporal](https://github.com/temporalio).
+
+Haven't begun to use, but want to connect to automate posting of my blog.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://postiz.alexlebens.dev`](https://postiz.alexlebens.dev)
+- [`https://postiz.alexlebens.dev/api`](https://postiz.alexlebens.dev/api)
+- [`https://auth.alexlebens.dev`](https://auth.alexlebens.dev)
+- [`https://auth.alexlebens.dev/application/o/authorize`](https://auth.alexlebens.dev/application/o/authorize)
+- [`https://auth.alexlebens.dev/application/o/token`](https://auth.alexlebens.dev/application/o/token)
+- [`https://auth.alexlebens.dev/application/o/userinfo`](https://auth.alexlebens.dev/application/o/userinfo)
+- [`https://postiz-spotlight.alexlebens.net`](https://postiz-spotlight.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | 2Gi | ceph-block |
+| `uploads` | 10Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

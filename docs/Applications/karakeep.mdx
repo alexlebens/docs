@@ -1,0 +1,53 @@
+---
+title: Karakeep
+description: >-
+  Karakeep is a self-hostable bookmark-everything app with a touch of AI for the
+  data hoarders out there.
+hero:
+  layout: split-left
+  tagline: >-
+    Karakeep is a self-hostable bookmark-everything app with a touch of AI for
+    the data hoarders out there.
+  image:
+    file: '@assets/logos/karakeep.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/karakeep-app/karakeep'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside>This app has public facing endpoint, at [karakeep.alexlebens.dev](https://karakeep.alexlebens.dev)</Aside>
+
+# Purpose
+
+Organizes and tags bookmarks.
+
+# Notes
+
+Used to be called 'Hoarder', new name is better.
+
+Connect to [Ollama](https://docs.alexlebens.dev/applications/ollama/) for using AI to generate the tags.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://karakeep.alexlebens.dev`](https://karakeep.alexlebens.dev)
+- [`https://auth.alexlebens.dev/application/o/karakeep/.well-known/openid-configuration`](https://auth.alexlebens.dev/application/o/karakeep/.well-known/openid-configuration)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `data` | 10Gi | ceph-block |
+| `persistence` | 10Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

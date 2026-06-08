@@ -1,0 +1,47 @@
+---
+title: Stack
+description: >-
+  SparkyFitness - Built for Families. Powered by AI. Track food, fitness, water,
+  and health — together.
+hero:
+  layout: split-left
+  tagline: >-
+    SparkyFitness - Built for Families. Powered by AI. Track food, fitness,
+    water, and health — together.
+  image:
+    file: '@assets/logos/sparkyfitness.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/CodeWithCJ/SparkyFitness'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness
+      icon: right-arrow
+---
+# Purpose
+
+Fitness and health tracker.
+
+# Notes
+
+Android app with Google Fit integration.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://sparkyfitness.alexlebens.net`](https://sparkyfitness.alexlebens.net)
+- [`https://authentik.alexlebens.net/application/o/sparky-fitness`](https://authentik.alexlebens.net/application/o/sparky-fitness)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `backup` | 5Gi | ceph-block |
+| `uploads` | 10Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

@@ -1,0 +1,52 @@
+---
+title: Vaultwarden
+description: >-
+  Unofficial Bitwarden compatible server written in Rust, formerly known as
+  bitwarden_rs.
+hero:
+  layout: split-left
+  tagline: >-
+    Unofficial Bitwarden compatible server written in Rust, formerly known as
+    bitwarden_rs.
+  image:
+    file: '@assets/logos/vaultwarden.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/dani-garcia/vaultwarden'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/vaultwarden
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside>This app has public facing endpoint, at [passwords.alexlebens.dev](https://passwords.alexlebens.dev)</Aside>
+
+# Purpose
+
+Passwords manager.
+
+# Notes
+
+Sync to browser and Android app. Can also store passkeys, but that defeats their purpose.
+
+Very critical to keep backups of.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://passwords.alexlebens.dev`](https://passwords.alexlebens.dev)
+- [`https://auth.alexlebens.dev/application/o/vaultwarden`](https://auth.alexlebens.dev/application/o/vaultwarden)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | 5Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

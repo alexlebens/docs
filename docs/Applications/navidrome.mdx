@@ -1,0 +1,51 @@
+---
+title: Navidrome
+description: >-
+  Navidrome is an open source web-based music collection server and streamer. It
+  gives you freedom to listen to your music collection from any browser or
+  mobile device.
+hero:
+  layout: split-left
+  tagline: >-
+    Navidrome is an open source web-based music collection server and streamer.
+    It gives you freedom to listen to your music collection from any browser or
+    mobile device.
+  image:
+    file: '@assets/logos/navidrome.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/navidrome/navidrome'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/navidrome
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/bfit82l8b0gsgf?orgId=1).</Aside>
+
+# Purpose
+
+Music server that uses the subsonic protocol.
+
+# Notes
+
+Chart also deploys a web client of [Feishin](https://github.com/jeffvli/feishin), but I mostly use the desktop app. On Android I use [Symfonium](https://symfonium.app/).
+
+While I can use [Jellyfin](https://docs.alexlebens.dev/applications/jellyfin) for music, I prefer separation for dedicated media types.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://navidrome.alexlebens.net`](https://navidrome.alexlebens.net)
+- [`https://feishin.alexlebens.net`](https://feishin.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `data` | 10Gi | ceph-block |
+
+{/* AUTO-GENERATED-CONFIG-END */}

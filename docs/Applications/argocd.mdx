@@ -1,0 +1,48 @@
+---
+title: Argo CD
+description: 'Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes.'
+hero:
+  layout: split-left
+  tagline: 'Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes.'
+  image:
+    file: '@assets/logos/argo-cd.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/argoproj/argo-cd'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/argocd
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/ffiq2at9b8p34d?orgId=1).</Aside>
+
+# Purpose
+
+Deploying and managing resources within Kubernetes clusters.
+
+# Notes
+
+Syncs from templates defined in the [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/manifests/) repo, manifests branch. Deeply integrated with Gitea and the rendered manifests system.
+
+Also used as a dashboard for resources, mostly for logs and restarting deployments. This is also done in [Headlamp](https://docs.alexlebens.dev/applications/headlamp/), which is the full-featured dashboard.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://argocd.alexlebens.net`](https://argocd.alexlebens.net)
+- [`https://authentik.alexlebens.net/application/o/argocd`](https://authentik.alexlebens.net/application/o/argocd)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `persistentVolume` | - | - |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

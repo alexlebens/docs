@@ -1,0 +1,44 @@
+---
+title: Talos
+description: 'Jobs to automate the maintainance of the underlying OS, Talos Linux.'
+hero:
+  layout: split-left
+  tagline: 'Jobs to automate the maintainance of the underlying OS, Talos Linux.'
+  image:
+    file: '@assets/logos/talos.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/siderolabs/talos'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/talos
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">etcd has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/efit8ig3fljb4c?orgId=1).</Aside>
+
+# Purpose
+
+Automated tooling for managing the host OS.
+
+# Notes
+
+Runs backups of the etcd database for disaster recovery.
+
+Runs regular defragmentation of etcd.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `secret` | - | - |
+| `prune-script` | - | - |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

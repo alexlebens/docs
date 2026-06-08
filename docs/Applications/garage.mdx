@@ -1,0 +1,64 @@
+---
+title: Garage
+description: >-
+  Garage is an S3-compatible distributed object storage service designed for
+  self-hosting at a small-to-medium scale.
+hero:
+  layout: split-left
+  tagline: >-
+    Garage is an S3-compatible distributed object storage service designed for
+    self-hosting at a small-to-medium scale.
+  image:
+    file: '@assets/logos/garage.webp'
+  actions:
+    - text: Source
+      link: 'https://git.deuxfleurs.fr/Deuxfleurs/garage'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/cfit8jm3mwk5cd?orgId=1).</Aside>
+
+# Purpose
+
+Clustered S3 storage provider.
+
+# Notes
+
+Considering moving to the [operator](https://github.com/rajsinghtech/garage-operator), but currently deploys as chart.
+
+Backing storage comes from [iSCSI](https://docs.alexlebens.dev/applications/democratic-csi-synology-iscsi/).
+
+Primary endpoint for most S3 targets, alongside PiBox and Digital Ocean.
+
+[Rclone](https://docs.alexlebens.dev/applications/rclone/) handles any kind of syncing to the other endpoints as needed.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://.garage-s3.alexlebens.net`](https://.garage-s3.alexlebens.net)
+- [`https://garage-webui.alexlebens.net`](https://garage-webui.alexlebens.net)
+- [`https://garage-s3.alexlebens.net`](https://garage-s3.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | - | - |
+| `db-1` | 50Gi | ceph-block |
+| `db-2` | 50Gi | ceph-block |
+| `db-3` | 50Gi | ceph-block |
+| `data-1` | 800Gi | synology-iscsi-delete |
+| `data-2` | 800Gi | synology-iscsi-delete |
+| `data-3` | 800Gi | synology-iscsi-delete |
+| `snapshots` | 50Gi | synology-iscsi-delete |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

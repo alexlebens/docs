@@ -1,0 +1,49 @@
+---
+title: Shelfmark
+description: >-
+  Shelfmark is a self-hosted web interface for searching and downloading books
+  and audiobooks from multiple sources.
+hero:
+  layout: split-left
+  tagline: >-
+    Shelfmark is a self-hosted web interface for searching and downloading books
+    and audiobooks from multiple sources.
+  image:
+    file: '@assets/logos/shelfmark.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/calibrain/shelfmark'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/shelfmark
+      icon: right-arrow
+---
+# Purpose
+
+Collection of books.
+
+# Notes
+
+Uploads to [Grimmory](https://docs.alexlebens.dev/applications/grimmory/) and [Audiobookshelf](https://docs.alexlebens.dev/applications/audiobookshelf/)
+
+Gets help from [qBittorrent](https://docs.alexlebens.dev/applications/qbittorrent/)
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://grimmory.alexlebens.net`](https://grimmory.alexlebens.net)
+- [`https://audiobookshelf.alexlebens.net`](https://audiobookshelf.alexlebens.net)
+- [`https://shelfmark.alexlebens.net`](https://shelfmark.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | 1Gi | ceph-block |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

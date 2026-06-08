@@ -1,0 +1,50 @@
+---
+title: Tdarr
+description: >-
+  Tdarr - Distributed transcode automation using FFmpeg/HandBrake + Audio/Video
+  library analytics + video health checking.
+hero:
+  layout: split-left
+  tagline: >-
+    Tdarr - Distributed transcode automation using FFmpeg/HandBrake +
+    Audio/Video library analytics + video health checking.
+  image:
+    file: '@assets/logos/tdarr.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/HaveAGitGat/Tdarr'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tdarr
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/ffit9qzig6w3ke?orgId=1).</Aside>
+
+# Purpose
+
+Runs health checks on media files.
+
+# Notes
+
+Need to check the error queue, sometimes there are false errors.
+
+Runs the files through ffmpeg on either CPU or GPU, but GPU generates more false errors.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://tdarr.alexlebens.net`](https://tdarr.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `volumeClaimTemplates` | 20Gi | local-path |
+| `config` | 50Gi | ceph-block |
+| `server` | 50Gi | ceph-block |
+
+{/* AUTO-GENERATED-CONFIG-END */}

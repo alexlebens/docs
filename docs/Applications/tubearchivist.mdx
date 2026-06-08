@@ -1,0 +1,42 @@
+---
+title: Tube Archivist
+description: Your self hosted YouTube media server.
+hero:
+  layout: split-left
+  tagline: Your self hosted YouTube media server.
+  image:
+    file: '@assets/logos/tube-archivist.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/tubearchivist/tubearchivist'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tubearchivist
+      icon: right-arrow
+---
+# Purpose
+
+Archives YouTube videos.
+
+# Notes
+
+Mostly to ensure I get to keep videos that may be deleted or removed from YouTube. Also for videos I want to save to watch locally.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://tubearchivist.alexlebens.net`](https://tubearchivist.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `data` | 40Gi | ceph-block |
+| `persistence` | 10Gi | - |
+
+## External Secrets:
+- Yes
+
+{/* AUTO-GENERATED-CONFIG-END */}

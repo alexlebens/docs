@@ -1,0 +1,42 @@
+---
+title: Immich
+description: High performance self-hosted photo and video management solution.
+hero:
+  layout: split-left
+  tagline: High performance self-hosted photo and video management solution.
+  image:
+    file: '@assets/logos/immich.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/immich-app/immich'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/immich
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/bfit80bb45csgb?orgId=1).</Aside>
+
+# Purpose
+
+Alternative to Google Photos, stores all my photos.
+
+# Notes
+
+Photos are stored internally, though a full copy is also kept on the NAS.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://immich.alexlebens.net`](https://immich.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `data` | 50Gi | ceph-block |
+
+{/* AUTO-GENERATED-CONFIG-END */}

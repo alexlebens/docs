@@ -1,0 +1,46 @@
+---
+title: Sonarr
+description: Sonarr is a PVR for Usenet and BitTorrent users.
+hero:
+  layout: split-left
+  tagline: Sonarr is a PVR for Usenet and BitTorrent users.
+  image:
+    file: '@assets/logos/sonarr.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/Sonarr/Sonarr'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/cfit84mdyfldsd?orgId=1).</Aside>
+
+# Purpose
+
+Manages metadata for TV shows.
+
+# Notes
+
+Should rarely be access, manage through [Seerr](https://docs.alexlebens.dev/applications/seerr/)
+
+Connects to [qbittorrent](https://docs.alexlebens.dev/applications/qbittorrent) with support from [prowlarr](https://docs.alexlebens.dev/applications/prowlarr) and [unpackerr](https://docs.alexlebens.dev/applications/unpackerr).
+
+3 separate instances for different media types.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://sonarr.alexlebens.net`](https://sonarr.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | 20Gi | ceph-block |
+
+{/* AUTO-GENERATED-CONFIG-END */}

@@ -1,0 +1,33 @@
+---
+title: Node Feature Discovery
+description: >-
+  Node Feature Discovery is a Kubernetes add-on for detecting hardware features
+  and system configuration.
+hero:
+  layout: split-left
+  tagline: >-
+    Node Feature Discovery is a Kubernetes add-on for detecting hardware
+    features and system configuration.
+  image:
+    file: '@assets/logos/kubernetes.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/kubernetes-sigs/node-feature-discovery'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/node-feature-discovery
+      icon: right-arrow
+---
+# Purpose
+
+Background service that adds labels to nodes based on detected hardware features.
+
+# Notes
+
+Used in conjunction with nodeAffinity and other scheduling configuration to assign pods to the capable nodes.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+{/* AUTO-GENERATED-CONFIG-END */}

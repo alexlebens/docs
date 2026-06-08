@@ -1,0 +1,50 @@
+---
+title: Loki
+description: >-
+  Loki is a horizontally-scalable, highly-available, multi-tenant log
+  aggregation system inspired by Prometheus.
+hero:
+  layout: split-left
+  tagline: >-
+    Loki is a horizontally-scalable, highly-available, multi-tenant log
+    aggregation system inspired by Prometheus.
+  image:
+    file: '@assets/logos/loki.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/grafana/loki'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/loki
+      icon: right-arrow
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">Has an internal [Grafana Dashboard](https://grafana.alexlebens.net/goto/afit8khiifnr4b?orgId=1).</Aside>
+
+# Purpose
+
+Collects logs from pods and makes them available in Grafana.
+
+# Notes
+
+Uses iSCSI for log storage.
+
+Generally unused as I inspect most logs in [ArgoCD](https://docs.alexlebens.dev/applications/argo-cd/) or [Headlamp](https://docs.alexlebens.dev/applications/headlamp/). But this does keep them for longer retention
+
+Maybe someday will integrate AI from [Ollama](https://docs.alexlebens.dev/applications/ollama/) to monitor and report on logs.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## URLs:
+- [`https://loki.alexlebens.net`](https://loki.alexlebens.net)
+
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `persistence` | 150Gi | synology-iscsi-delete |
+
+{/* AUTO-GENERATED-CONFIG-END */}

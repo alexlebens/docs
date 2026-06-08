@@ -1,0 +1,40 @@
+---
+title: Libation
+description: >-
+  Libation is a free, open-source application for downloading and managing your
+  Audible audiobooks. It decrypts your library, removes DRM, and lets you own
+  your audiobooks forever.
+hero:
+  layout: split-left
+  tagline: >-
+    Libation is a free, open-source application for downloading and managing
+    your Audible audiobooks. It decrypts your library, removes DRM, and lets you
+    own your audiobooks forever.
+  image:
+    file: '@assets/logos/libation.webp'
+  actions:
+    - text: Source
+      link: 'https://github.com/rmcrackan/Libation'
+      icon: right-arrow
+    - text: Deployment Chart
+      link: >-
+        https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/libation
+      icon: right-arrow
+---
+# Purpose
+
+Monitors and downloads copies of audiobooks from Audible.
+
+# Notes
+
+Downloads into the NAS directory that [Audiobookshelf](https://docs.alexlebens.dev/applications/audiobookshelf) reads from.
+
+{/* AUTO-GENERATED-CONFIG-START */}
+# Extracted Configuration
+
+## Persistence / Storage:
+| Volume | Size | Storage Class |
+| --- | --- | --- |
+| `config` | 500Mi | ceph-block |
+
+{/* AUTO-GENERATED-CONFIG-END */}
