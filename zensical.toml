@@ -126,9 +126,9 @@ features = [
 
 logo = "images/favicon.svg"
 
-#[project.theme.font]
-#text = "Inter"
-#code = "Jetbrains Mono"
+[project.theme.font]
+text = "Rubik"
+code = "Roboto Mono"
 
 # ----------------------------------------------------------------------------
 # In the "palette" subsection you can configure options for the color scheme.
