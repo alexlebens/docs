@@ -17,6 +17,10 @@ copyright = """
 Copyright &copy; 2026 Alex Lebens
 """
 
+# Read more: https://zensical.org/docs/setup/repository/#repository
+repo_name = "alexlebens/docs"
+repo_url = "https://gitea.alexlebens.dev/alexlebens/docs"
+
 # Read more: https://zensical.org/docs/setup/navigation/
 # nav = [
 #   { "Get started" = "index.md" },
@@ -126,6 +130,9 @@ features = [
 
 logo = "images/favicon.svg"
 
+[project.theme.icon]
+repo = "simple/gitea"
+
 [project.theme.font]
 text = "Rubik"
 code = "Roboto Mono"
@@ -149,8 +156,8 @@ primary = "teal"
 accent = "light blue"
 
 [[project.extra.social]]
-icon = "simpleicons/gitea"
-link = "https://gitea.alexlebens.dev/"
+icon = "simple/gitea"
+link = "https://gitea.alexlebens.dev/alexlebens"
 
 # Read more: https://zensical.org/docs/setup/validation/#configuration
 [project.validation]
