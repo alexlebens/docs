@@ -132,15 +132,6 @@ code = "Roboto Mono"
 
 # Read more:
 # - https://zensical.org/docs/setup/colors/
-# Palette toggle for automatic mode
-[[project.theme.palette]]
-media = "(prefers-color-scheme)"
-toggle.icon = "lucide/sun-moon"
-toggle.name = "Switch to light mode"
-primary = "teal"
-accent = "light blue"
-
-# Palette toggle for light mode
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
@@ -149,7 +140,6 @@ toggle.name = "Switch to dark mode"
 primary = "teal"
 accent = "light blue"
 
-# Palette toggle for dark mode
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
@@ -162,6 +152,18 @@ accent = "light blue"
 icon = "simpleicons/gitea"
 link = "https://gitea.alexlebens.dev/"
 
+# Read more: https://zensical.org/docs/setup/validation/#configuration
+[project.validation]
+unresolved_references = true
+unresolved_footnotes = true
+unused_definitions = true
+unused_footnotes = true
+shadowed_definitions = true
+shadowed_footnotes = true
+invalid_links = true
+invalid_link_anchors = true
+
+# Misc
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.attr_list]
