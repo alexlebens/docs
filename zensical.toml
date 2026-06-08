@@ -35,7 +35,7 @@ repo_url = "https://gitea.alexlebens.dev/alexlebens/docs"
 #variant = "classic"
 
 # Read more: https://zensical.org/docs/customization/#extending-the-theme
-#custom_dir = "overrides"
+custom_dir = "overrides"
 
 # Read more:
 # - https://zensical.org/docs/setup/logo-and-icons/#favicon
@@ -164,6 +164,9 @@ link = "https://github.com/alexlebens"
 [[project.extra.social]]
 icon = "fontawesome/brands/linkedin"
 link = "https://www.linkedin.com/in/alexanderlebens/"
+
+[project.extra.analytics]
+provider = "custom"
 
 # Read more: https://zensical.org/docs/setup/validation/#configuration
 [project.validation]
