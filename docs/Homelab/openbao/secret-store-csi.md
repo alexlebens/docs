@@ -23,13 +23,13 @@ apiVersion: secrets-store.csi.x-k8s.io/v1
 kind: SecretProviderClass
 metadata:
   name: web-config-secret
-  namespace: {{ .Release.Namespace }}
+  namespace: { { .Release.Namespace } }
   labels:
     app.kubernetes.io/name: web-config-secret
-    app.kubernetes.io/instance: {{ .Release.Name }}
-    app.kubernetes.io/part-of: {{ .Release.Name }}
+    app.kubernetes.io/instance: { { .Release.Name } }
+    app.kubernetes.io/part-of: { { .Release.Name } }
 spec:
-  provider: openbao 
+  provider: openbao
   parameters:
     baoAddress: "http://openbao-internal.openbao:8200" # (1)!
     roleName: web # (2)!
@@ -39,13 +39,14 @@ spec:
         secretKey: config.yaml
 ```
 
-1.  __baoAddress__ should point to the internal service
-2. __roleName__ is created in the next step
-3. __secret path__ should include the name of the secret store and _data_ if it's a v2 kv engine.
+1.  **baoAddress** should point to the internal service
+2.  **roleName** is created in the next step
+3.  **secret path** should include the name of the secret store and _data_ if it's a v2 kv engine.
 
 ## Role
 
 The Pod where this secret is getting mounted should have a ServiceAccount that will use the role to retrieve the secret. It only needs read access to the secret path. I created a policy called 'reader' for this.
+
 ```bash
 bao write auth/kubernetes/role/web \ # (1)!
     bound_service_account_names=web \
@@ -54,12 +55,13 @@ bao write auth/kubernetes/role/web \ # (1)!
     ttl=20m
 ```
 
-1. This is the __roleName__ referenced above
-2. A __Read Only__ policy
+1. This is the **roleName** referenced above
+2. A **Read Only** policy
 
 ## Mount
 
 I frequently use the [app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template) common chart and the following is how to mount the secret using that. This needs to use the custom type to define the spec.
+
 ```yaml
 persistence:
   web-config:
@@ -79,4 +81,4 @@ persistence:
             subPath: config.yaml
 ```
 
-1. This is the __SecretProviderClass__ from the begining
+1. This is the **SecretProviderClass** from the begining

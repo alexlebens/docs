@@ -15,9 +15,11 @@ For setup on the first time, and since I use [Cloudflare](https://www.cloudflare
 PiKVM also uses a read only file system by default for security reasons.
 
 Enable writes to the file system then install the package.
+
 ```bash
 rw
 ```
+
 ```bash
 pacman -S certbot-dns-cloudflare
 ```
@@ -31,30 +33,34 @@ Next is to create the configuration file that certbot will use.
     [Here's a link to the Cloudflare dashboard](https://dash.cloudflare.com/) to get the API token. Reference the [certbot docs here](https://certbot-dns-cloudflare.readthedocs.io/en/stable/#credentials). The API token from Cloudflare only needs `Zone:DNS:Edit` permissions. Store it in [OpenBao](/applications/openbao/).
 
 1. First make the directory for the configuration files.
-    ```bash
-    kvmd-pstrun -- mkdir -p /var/lib/kvmd/pst/data/certbot/runroot
-    ```
+
+   ```bash
+   kvmd-pstrun -- mkdir -p /var/lib/kvmd/pst/data/certbot/runroot
+   ```
 
 2. Use the [nano](https://wiki.archlinux.org/title/Nano) file editor to create and edit the file. First open nano at the path.
-    ```bash
-    kvmd-pstrun -- nano /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
-    ```
-    
+
+   ```bash
+   kvmd-pstrun -- nano /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
+   ```
+
 3. Then add the Cloudflare API token to the file. Control+X to save and exit nano.
-    ```
-    # Cloudflare API token used by Certbot
-    dns_cloudflare_api_token = <token secret>
-    ```
+
+   ```
+   # Cloudflare API token used by Certbot
+   dns_cloudflare_api_token = <token secret>
+   ```
 
 4. Change the file permissions so that only the owner of the file has access.
-    ```bash
-     kvmd-pstrun -- chmod 600 /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
-    ```
+
+   ```bash
+    kvmd-pstrun -- chmod 600 /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
+   ```
 
 5. Change the owner to the `kvmd-certbot` user.
-    ```bash
-    kvmd-pstrun -- chown kvmd-certbot: /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
-    ```
+   ```bash
+   kvmd-pstrun -- chown kvmd-certbot: /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
+   ```
 
 ### Generate Certificate
 
@@ -62,7 +68,8 @@ Next is to create the configuration file that certbot will use.
 
     The PiKVM device needs to have port 80 forwarded to it for the generation to work.
 
-Using the configuration made above, generate the certificate with the following command. 
+Using the configuration made above, generate the certificate with the following command.
+
 ```bash
 kvmd-certbot certonly \
    --dns-cloudflare \
@@ -81,16 +88,19 @@ kvmd-certbot certonly \
 ### Install Certificate
 
 Run the following two commands to install the certificate into the web severs. This also restarts the servers to start using the certs right away.
+
 ```bash
 kvmd-certbot install_nginx pikvm.alexlebens.net
 ```
+
 ```bash
 kvmd-certbot install_vnc pikvm.alexlebens.net
 ```
 
 With all edits complete, the file system can be set back to read only.
-```bash 
-ro   
+
+```bash
+ro
 ```
 
 ## Renew Certificate
@@ -100,6 +110,7 @@ When the cert expires it has to be renewed, but this is a fairly simple command 
 !!! note
 
     Leave the port forwarding off when not needed for security reasons. Before running this command ensure the port forwarding to the device is then re-enabled.
+
 ```bash
 kvmd-certbot renew --force-renewal
 ```
@@ -109,16 +120,18 @@ kvmd-certbot renew --force-renewal
 Otherwise if port forwarding is kept on a service can be activated that will renew when the cert gets close to expiration so no need to keep track or do it manually.
 
 1. Enable read write mode to make changes.
-    ```bash
-    rw
-    ```
-  
+
+   ```bash
+   rw
+   ```
+
 2. Then enable the [Systemd](https://wiki.archlinux.org/title/Systemd) service
-    ```bash
-    systemctl enable --now kvmd-certbot.timer
-    ```
-  
+
+   ```bash
+   systemctl enable --now kvmd-certbot.timer
+   ```
+
 3. Return to read-only mode.
-    ```bash
-    ro
-    ```
+   ```bash
+   ro
+   ```
