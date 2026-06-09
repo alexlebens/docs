@@ -32,7 +32,7 @@ jobs:
         run: zensical build
 
       - name: ntfy Failed
-        uses: niniyas/ntfy-action@master
+        uses: niniyas/ntfy-action@fcbd1469d91ef0f1a13fa1f9eee8a59baddc2c19 # master
         if: failure()
         with:
           url: '${{ secrets.NTFY_URL }}'
