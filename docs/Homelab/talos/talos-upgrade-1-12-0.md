@@ -1,11 +1,7 @@
 ---
 title: Talos Upgrade 1.12.0
 description: Steps followed for the v1.12.0 upgrade process
-hero:
-  layout: split-left
-  tagline: Steps followed for the v1.12.0 upgrade process
-  image:
-    file: '@assets/logos/talos.webp'
+icon: simple/talos
 ---
 
 The upgrade to this version was more extension as there have been migrations to using configuration documents. This required rewriting the configuration document to a series of patches and provide a deterministic generation command for the different host types. In addition there was also a change to storage layout to separate ceph, local-path, and ephemeral storage on the NUC hosts.

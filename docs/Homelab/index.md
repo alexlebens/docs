@@ -1,16 +1,8 @@
 ---
 title: Homelab
 description: Overiew of the homelab
-hero:
-  layout: split-left
-  tagline: Overiew of the homelab
-  image:
-    file: '@assets/logos/docs-collaboration.webp'
-sidebar:
-  order: 1     
+icon: lucide/house
 ---
-
-Overview of the homelab.
 
 ## Hardware
 

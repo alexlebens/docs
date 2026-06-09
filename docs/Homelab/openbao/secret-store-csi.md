@@ -1,25 +1,23 @@
 ---
 title: Using Secret Store CSI with OpenBao
 description: Mounting secrets inside pods using Secret Store CSI driver and OpenBao
-hero:
-  layout: split-left
-  tagline: Mounting secrets inside pods using Secret Store CSI driver and OpenBao
-  image:
-    file: '@assets/logos/openbao.webp'
+icon: simple/openbao
 ---
 
-This guide assumes both Secrets Store CSI and OpenBao are installed and working. Also, the Kubernetes auth method is enabled. I wrote a post [here](https://www.alexlebens.dev/blog/openbao-migration/) that detailed my steps to set these up.
+[OpenBao's Documentation ](https://openbao.org/docs/secrets/kubernetes/){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Application Docs](/applications/openbao/){ .md-button }
 
-NOTE: A catch I found is that the mount directory should be empty. There are issues when mounting a specific file into a directory that is already populated. For common uses, such as config files, use an env variable to change that path.
+!!! note
 
-The following will be needed per namespace, with the SecretProviderClass per secret to mount.
+    This guide assumes both Secrets Store CSI and OpenBao are installed and working. Also, the Kubernetes auth method is enabled. I wrote a post [here](https://www.alexlebens.dev/blog/openbao-migration/) that detailed my steps to set these up.
+
+!!! warning
+
+    I found is that the mount directory should be empty. There are issues when mounting a specific file into a directory that is already populated. For common uses, such as config files, use an env variable to change that path.
 
 ## Secret Provider Class
 
-This template is used to create the volume and retrieve the secret from OpenBao. Some notes:
-- The provider is 'openbao' and the address should point to the internal service.
-- The roleName referenced here is created in the next step.
-- secretPath should include the secret store and data if its a v2 kv engine.
+This template is used to create the volume and retrieve the secret from OpenBao. It should be added alongside the application. In my case in the Helm Chart for the application.
+
 ```yaml
 apiVersion: secrets-store.csi.x-k8s.io/v1
 kind: SecretProviderClass
@@ -31,32 +29,37 @@ metadata:
     app.kubernetes.io/instance: {{ .Release.Name }}
     app.kubernetes.io/part-of: {{ .Release.Name }}
 spec:
-  provider: openbao
+  provider: openbao 
   parameters:
-    baoAddress: "http://openbao-internal.openbao:8200"
-    roleName: web
-    objects: |
+    baoAddress: "http://openbao-internal.openbao:8200" # (1)!
+    roleName: web # (2)!
+    objects: | # (3)!
       - objectName: config.yaml
         secretPath: secret/data/web/config
         secretKey: config.yaml
 ```
 
+1.  __baoAddress__ should point to the internal service
+2. __roleName__ is created in the next step
+3. __secret path__ should include the name of the secret store and _data_ if it's a v2 kv engine.
+
 ## Role
 
-In the namespace where this secret is getting mounted there should be a ServiceAccount that will be use the role to retrieve the secret. This should also be the one used by the pod. It only needs read access to the secret path and I have created a policy called 'reader' for this.
-
-Each ServiceAccount will need a role created.
+The Pod where this secret is getting mounted should have a ServiceAccount that will use the role to retrieve the secret. It only needs read access to the secret path. I created a policy called 'reader' for this.
 ```bash
-bao write auth/kubernetes/role/web \
+bao write auth/kubernetes/role/web \ # (1)!
     bound_service_account_names=web \
     bound_service_account_namespaces=web \
-    policies=reader \
+    policies=reader \ # (2)!
     ttl=20m
 ```
 
+1. This is the __roleName__ referenced above
+2. A __Read Only__ policy
+
 ## Mount
 
-When using the [app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template) common chart the following is how to mount the secret. This needs to use the custom type to define the spec. secretProviderClass references the above template. Use the advancedMounts to specify the path for the file.
+I frequently use the [app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template) common chart and the following is how to mount the secret using that. This needs to use the custom type to define the spec.
 ```yaml
 persistence:
   web-config:
@@ -66,7 +69,7 @@ persistence:
         driver: secrets-store.csi.k8s.io
         readOnly: true
         volumeAttributes:
-          secretProviderClass: web-config-secret
+          secretProviderClass: web-config-secret # (1)!
     advancedMounts:
       main:
         main:
@@ -75,3 +78,5 @@ persistence:
             mountPropagation: None
             subPath: config.yaml
 ```
+
+1. This is the __SecretProviderClass__ from the begining

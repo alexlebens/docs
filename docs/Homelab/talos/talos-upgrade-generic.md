@@ -1,31 +1,27 @@
 ---
 title: Talos Upgrade Generic
 description: Steps followed for the standard upgrade process
-hero:
-  layout: split-left
-  tagline: Steps followed for the v1.12.0 upgrade process
-  image:
-    file: '@assets/logos/talos.webp'
+icon: simple/talos
 ---
 
 This is the standard upgrade process for Talos. Relatively simple, just verify, run commands, and verify.
 
 ## Health Check
 
+First and most important step is to ensure everything is healthy before proceeding. This should be done before the upgrade of each host, not just the whole cluster.
+
 ### Etcd
 
-Check status of etcd, ensure there is a leader and there are no errors.
-
+Check status of etcd, ensure there is a leader and there are no errors. This check only needs to be done on upgrading control nodes.
 ```bash
 talosctl -n 10.232.1.11,10.232.1.12,10.232.1.13 etcd status
 ```
 
 ### Ceph
 
-Check if ceph is healthy:
+Check if ceph is healthy and no placement groups are balancing.
 
 Either browse to the [webpage](https://ceph.alexlebens.net/#/dashboard), or run the following commands on the tools container
-
 ```bash
 kubectl -n rook-ceph exec -it $(kubectl -n rook-ceph get pod -l "app=rook-ceph-tools" -o jsonpath='{.items\[\*].metadata.name}') -- bash
 ```
@@ -43,7 +39,7 @@ Check the status of the Cloudnative-PG clusters to ensure they are all healthy. 
 
 ### Garage
 
-Check the status of the Garage cluster to ensure there is no data loss of the local S3 store. This will result in data loss of short term WALs if this cluster fails
+Check the status of the Garage cluster to ensure there is no data loss of the local S3 store. This will result in data loss of short term WALs if this cluster fails.
 
 [Dashboard](https://garage-webui.alexlebens.net/)
 
