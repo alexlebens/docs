@@ -1,7 +1,7 @@
 ARG APP_VERSION=latest
 ARG REGISTRY=docker.io
 
-FROM ${REGISTRY}/zensical/zensical:0.0.44 as build
+FROM ${REGISTRY}/zensical/zensical:0.0.44@sha256:f39bba3d7e30b0143877e4701870b09b13d398eb7ecf811d58cb3070754b36bc as build
 
 WORKDIR /docs
 
