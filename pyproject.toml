@@ -10,12 +10,13 @@ dependencies = []
 dev = ["zensical>=0.0.44"]
 
 [tool.semantic_release]
-version_toml = [
-    "pyproject.toml:project.version"
-]
-commit_parser = "angular"
+version_toml = ["pyproject.toml:project.version"]
+commit_parser = "conventional"
+
+[tool.semantic_release.branches.main]
+match = "release"
 
 [tool.semantic_release.remote]
 type = "gitea"
 token = { env = "GITEA_TOKEN" }
-url = "https://gitea.alexlebens.dev"
+url = "https://gitea.alexlebens.net"
