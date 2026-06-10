@@ -1,16 +1,14 @@
 ---
 title: 3D Printer
 description: Specifications and basic information about the 3D printer
-hero:
-  layout: split-left
-  tagline: Specifications and basic information about the 3D printer
-  image:
-    file: '@assets/images/reference/K1C.png'
+icon: material/printer-3d-nozzle
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+[Printer Webpage](http://printer.lebens-home.net/){ .md-button .md-button--primary }
 
-<Aside type="tip">Quickly connect to its web page [here](http://printer.lebens-home.net/).</Aside>
+!!! note
+
+    Must be connected to the Lebens's network to access its web interface.
 
 ## Creality K1C
 
@@ -20,26 +18,26 @@ In order to print objects you first need a model, usually a stl file, then the m
 
 ### Specifications
 
-| Atttribute| Size|
-|---|----|
-|  Filament Diameter |  1.75mm |
-|  Nozzle Diameter |  0.4mm |
-|  Layer Height |  0.1-0.35mm |
-|  Printing Accuracy |  100±0.1mm |
-|  Build Volume |  220\*220\*250mm |
+| Atttribute        | Size            |
+| ----------------- | --------------- |
+| Filament Diameter | 1.75mm          |
+| Nozzle Diameter   | 0.4mm           |
+| Layer Height      | 0.1-0.35mm      |
+| Printing Accuracy | 100±0.1mm       |
+| Build Volume      | 220\*220\*250mm |
 
 ### Supported filament types
 
- - ABS
- - PLA
- - PLA-CF
- - PETG
- - PET
- - PET-CF
- - TPU
- - PA
- - ASA
- - PC
+- ABS
+- PLA
+- PLA-CF
+- PETG
+- PET
+- PET-CF
+- TPU
+- PA
+- ASA
+- PC
 
 ### Slicing file formats
 
