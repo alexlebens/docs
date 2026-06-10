@@ -1,16 +1,8 @@
 ---
 title: Mainsail
 description: Web interface for the 3D Printer
-hero:
-  layout: split-left
-  tagline: Web interface for the 3D Printer
-  image:
-    file: '@assets/logos/mainsail.webp'
+icon: material/server-network
 ---
-
-import { Aside } from '@astrojs/starlight/components';
-
-<Aside type="tip">Quickly connect to its web page [here](http://printer.lebens-home.net/).</Aside>
 
 # Overview
 
