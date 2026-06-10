@@ -19,4 +19,4 @@ match = "release"
 [tool.semantic_release.remote]
 type = "gitea"
 token = { env = "GITEA_TOKEN" }
-url = "https://gitea.alexlebens.dev"
+domain = "gitea-http.gitea:3000"
