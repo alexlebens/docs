@@ -13,6 +13,21 @@
     "baseBranchPatterns": [
         "main"
     ],
+    "customManagers": [
+        {
+        "description": "Update Sematic version in GitHub Actions env",
+        "customType": "regex",
+        "managerFilePatterns": [
+            "/^\\.gitea/workflows/.*\\.ya?ml$/"
+        ],
+        "matchStrings": [
+            "SEMANTIC_VERSION: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+        ],
+        "depNameTemplate": "python-semantic-release",
+        "datasourceTemplate": "pypi",
+        "versioningTemplate": "semver"
+        }
+    ],
     "packageRules": [
         {
         "description": "Automerge minor, specific packages, without release age",
@@ -21,7 +36,8 @@
             "minor"
         ],
         "matchPackageNames": [
-            "/(^|/|-)(renovate)/"
+            "/(^|/|-)(renovate)/",
+            "/(^|/|-)(python-semantic-release)/"
         ],
         "addLabels": [
             "{{{datasource}}}",

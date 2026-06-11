@@ -5,6 +5,9 @@ on:
     branches:
       - release
 
+env:
+  SEMANTIC_VERSION: "10.5.3"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -56,19 +59,29 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.BOT_TOKEN }}
 
-      - name: Set Release Branch at Workflow SHA
+      - name: Configure Git
         run: |
+          git config --global user.name "${{ github.actor }}"
+          git config --global user.email "${{ github.actor }}@alexlebens.net"
           git reset --hard ${{ github.sha }}
+
+      - name: Setup Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
+        with:
+          python-version-file: ".python-version"
+          cache: "pip"
+
+      - name: Install Semantic Release
+        run: |
+          pip install python-semantic-release==${{ env.SEMANTIC_VERSION }}
 
       - name: Semantic Version Release
         id: semver
-        uses: python-semantic-release/python-semantic-release@350c48fcb3ffcdfd2e0a235206bc2ecea6b69df0 # v10.5.3
-        with:
-          github_token: ${{ secrets.BOT_TOKEN }}
-          git_committer_name: "gitea-bot"
-          git_committer_email: "gitea-bot@alexlebens.net"
         env:
           GITEA_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: |
+          semantic-release version
 
   release-harbor:
     runs-on: ubuntu-latest
