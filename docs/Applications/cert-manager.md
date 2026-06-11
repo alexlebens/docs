@@ -1,0 +1,27 @@
+---
+title: Cert Manager
+description: >-
+  Cert Manager adds certificates and certificate issuers as resource types in
+  Kubernetes clusters, and simplifies the process of obtaining, renewing and
+  using those certificates.
+icon: material/certificate
+---
+
+<h1 align="center">Cert Manager</h1>
+
+<figure markdown="span">
+  ![Cert Manager](../images/logos/cert-manager.webp){ width="300" .no-image-shadow }
+  <figcaption>Adds certificates and certificate issuers as resource types in Kubernetes clusters, and simplifies the process of obtaining, renewing and using those certificates.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/ffiq2il12bwn4b?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+# Notes
+
+Manages certificates inside the Kubernetes cluster.
+
+Commonly used automatic background service used by other services.
