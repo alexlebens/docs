@@ -32,35 +32,36 @@ Next is to create the configuration file that certbot will use.
 
     [Here's a link to the Cloudflare dashboard](https://dash.cloudflare.com/) to get the API token. Reference the [certbot docs here](https://certbot-dns-cloudflare.readthedocs.io/en/stable/#credentials). The API token from Cloudflare only needs `Zone:DNS:Edit` permissions. Store it in [OpenBao](/applications/openbao/).
 
-1. First make the directory for the configuration files.
+1.  First make the directory for the configuration files.
 
-   ```bash
-   kvmd-pstrun -- mkdir -p /var/lib/kvmd/pst/data/certbot/runroot
-   ```
+    ```bash
+    kvmd-pstrun -- mkdir -p /var/lib/kvmd/pst/data/certbot/runroot
+    ```
 
-2. Use the [nano](https://wiki.archlinux.org/title/Nano) file editor to create and edit the file. First open nano at the path.
+2.  Use the [nano](https://wiki.archlinux.org/title/Nano) file editor to create and edit the file. First open nano at the path.
 
-   ```bash
-   kvmd-pstrun -- nano /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
-   ```
+    ```bash
+    kvmd-pstrun -- nano /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
+    ```
 
-3. Then add the Cloudflare API token to the file. Control+X to save and exit nano.
+3.  Then add the Cloudflare API token to the file. ++ctrl++ + X to save and exit nano.
 
-   ```
-   # Cloudflare API token used by Certbot
-   dns_cloudflare_api_token = <token secret>
-   ```
+    ```
+    # Cloudflare API token used by Certbot
+    dns_cloudflare_api_token = <token secret>
+    ```
 
-4. Change the file permissions so that only the owner of the file has access.
+4.  Change the file permissions so that only the owner of the file has access.
 
-   ```bash
+    ```bash
     kvmd-pstrun -- chmod 600 /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
-   ```
+    ```
 
-5. Change the owner to the `kvmd-certbot` user.
-   ```bash
-   kvmd-pstrun -- chown kvmd-certbot: /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
-   ```
+5.  Change the owner to the `kvmd-certbot` user.
+
+    ```bash
+    kvmd-pstrun -- chown kvmd-certbot: /var/lib/kvmd/pst/data/certbot/runroot/.cloudflare.auth
+    ```
 
 ### Generate Certificate
 
@@ -119,19 +120,20 @@ kvmd-certbot renew --force-renewal
 
 Otherwise if port forwarding is kept on a service can be activated that will renew when the cert gets close to expiration so no need to keep track or do it manually.
 
-1. Enable read write mode to make changes.
+1.  Enable read write mode to make changes.
 
-   ```bash
-   rw
-   ```
+    ```bash
+    rw
+    ```
 
-2. Then enable the [Systemd](https://wiki.archlinux.org/title/Systemd) service
+2.  Then enable the [Systemd](https://wiki.archlinux.org/title/Systemd) service
 
-   ```bash
-   systemctl enable --now kvmd-certbot.timer
-   ```
+    ```bash
+    systemctl enable --now kvmd-certbot.timer
+    ```
 
-3. Return to read-only mode.
-   ```bash
-   ro
-   ```
+3.  Return to read-only mode.
+
+    ```bash
+    ro
+    ```

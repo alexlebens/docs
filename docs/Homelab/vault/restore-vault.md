@@ -12,100 +12,100 @@ Along with the snapshot file the **unseal keys** and **root token** must also be
 
 ## Steps
 
-1. Create a temp folder to use. Then add a `snapshot` and `data` folder inside.
+1.  Create a temp folder to use. Then add a `snapshot` and `data` folder inside.
 
-   ```bash
-   mkdir tmp && cd tmp && mkdir snapshot && mkdir data
-   ```
+    ```bash
+    mkdir tmp && cd tmp && mkdir snapshot && mkdir data
+    ```
 
-2. Place the `<name>.snap` file of the snapshot into a 'snapshot' folder.
+2.  Place the `<name>.snap` file of the snapshot into a 'snapshot' folder.
 
-   ```bash
-   cp ~/Downloads/<name>.snap tmp/snapshot/
-   ```
+    ```bash
+    cp ~/Downloads/<name>.snap tmp/snapshot/
+    ```
 
-3. Create a docker compose for running Vault locally using the following example. Place this in the root of the temp folder.
+3.  Create a docker compose for running Vault locally using the following example. Place this in the root of the temp folder.
 
-   ```yaml
-   services:
-     vault:
-       image: hashicorp/vault:latest
-       container_name: vault
-       restart: unless-stopped
-       environment:
-         VAULT_ADDR: "http://127.0.0.1:8200"
-         VAULT_API_ADDR: "http://127.0.0.1:8200"
-         VAULT_CLUSTER_ADDR: "http://127.0.0.1:8201"
-         VAULT_LOCAL_CONFIG: |
-           {
-               "listener": [{
-                   "tcp": {
-                       "address": "0.0.0.0:8200",
-                       "cluster_address": "0.0.0.0:8201",
-                       "tls_disable": 1,
-                   }
-               }],
-               "storage": {
-                   "raft": {
-                       "path": "/vault/data"
-                   }
-               },
-               "disable_mlock": true,
-               "default_lease_ttl": "168h",
-               "max_lease_ttl": "720h",
-               "ui": true
-           }
-       ports:
-         - "8200:8200"
-       volumes:
-         - ./data:/vault/data
-         - ./snapshot:/vault/snapshot
-       cap_add:
-         - IPC_LOCK
-       command: "vault server -config vault/config/local.json"
-   ```
+    ```yaml
+    services:
+      vault:
+        image: hashicorp/vault:latest
+        container_name: vault
+        restart: unless-stopped
+        environment:
+          VAULT_ADDR: "http://127.0.0.1:8200"
+          VAULT_API_ADDR: "http://127.0.0.1:8200"
+          VAULT_CLUSTER_ADDR: "http://127.0.0.1:8201"
+          VAULT_LOCAL_CONFIG: |
+            {
+              "listener": [{
+                "tcp": {
+                  "address": "0.0.0.0:8200",
+                  "cluster_address": "0.0.0.0:8201",
+                  "tls_disable": 1,
+                }
+              }],
+              "storage": {
+                "raft": {
+                  "path": "/vault/data"
+                }
+              },
+              "disable_mlock": true,
+              "default_lease_ttl": "168h",
+              "max_lease_ttl": "720h",
+              "ui": true
+            }
+        ports:
+          - "8200:8200"
+        volumes:
+          - ./data:/vault/data
+          - ./snapshot:/vault/snapshot
+        cap_add:
+          - IPC_LOCK
+        command: "vault server -config vault/config/local.json"
+    ```
 
-4. The temp folder should now look like the following.
+4.  The temp folder should now look like the following.
 
-   ```
-   /temp
-       /snapshot
-           <name>.snap
-       /data
-       compose.yaml
-   ```
+    ```
+    /temp
+        /snapshot
+            <name>.snap
+        /data
+        compose.yaml
+    ```
 
-5. Start the docker container.
+5.  Start the docker container.
 
-   ```bash
-   docker compose up -d
-   ```
+    ```bash
+    docker compose up -d
+    ```
 
-6. Open a shell inside the container.
+6.  Open a shell inside the container.
 
-   ```bash
-   docker exec -it vault /bin/sh
-   ```
+    ```bash
+    docker exec -it vault /bin/sh
+    ```
 
-7. This Vault instance must first be initialized, unsealed, and authenticated to restore the snapshot. Init the instance now.
+7.  This Vault instance must first be initialized, unsealed, and authenticated to restore the snapshot. Init the instance now.
 
-   ```bash
-   vault operator init
-   ```
+    ```bash
+    vault operator init
+    ```
 
-   The output above will give the **unseal keys** and the **root token** of this _temporary_ instance. Keep these nearby, but are not necessary to save.
+    The output above will give the **unseal keys** and the **root token** of this _temporary_ instance. Keep these nearby, but are not necessary to save.
 
-8. Unseal with 3 of the keys by running the following and entering a different key at the prompt each time.
+8.  Unseal with 3 of the keys by running the following and entering a different key at the prompt each time.
 
-   ```bash
-   vault operator unseal
-   ```
+    ```bash
+    vault operator unseal
+    ```
 
-9. With Vault unsealed now login with the root token.
+9.  With Vault unsealed now login with the root token.
 
-   ```bash
-   vault login
-   ```
+    ```bash
+    vault login
+    ```
 
 10. Now with an operational Vault instance it can accept the restore command.
 
