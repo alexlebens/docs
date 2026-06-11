@@ -2,6 +2,27 @@
 
 <!-- version list -->
 
+## v1.1.0 (2026-06-11)
+
+### Bug Fixes
+
+- Markdown indentation
+  ([`eecbea7`](http://gitea-http.gitea:3000/alexlebens/docs/commit/eecbea7fb077ab9c8b9a0ce7f15e64fa1676f0f5))
+
+### Continuous Integration
+
+- Update outputs
+  ([`9c01b44`](http://gitea-http.gitea:3000/alexlebens/docs/commit/9c01b442412a58dd8611dc56afefc9751a26ffc6))
+
+### Features
+
+- Update 3D printer docs
+  ([`628fd7a`](http://gitea-http.gitea:3000/alexlebens/docs/commit/628fd7a8ad99366b6b27638a35148cf245797d47))
+
+- Update image style to create option for no shadow
+  ([`9acf964`](http://gitea-http.gitea:3000/alexlebens/docs/commit/9acf96463a6de47ae37e8c4e40086f73eaa4e160))
+
+
 ## v1.0.0 (2026-06-11)
 
 - Initial Release
