@@ -17,16 +17,19 @@ icon: lucide/server
         ````bash
         ssh <hostname>
         ````
+
     2. Switch user to root.
         ````bash
         sudo su
         ````
+
     3. Run the followoing command. It is repeatable and non-destructive and will update to the latest version.
         ````bash
         curl -sSL https://raw.githubusercontent.com/moghtech/komodo/main/scripts/setup-periphery.py \
           | python3 - --core-address="https://komodo.alexlebens.net"
         ````
-    5. Verify updates on the [Komodo servers page.](https://komodo.alexlebens.net/servers)
+
+    4. Verify updates on the [Komodo servers page.](https://komodo.alexlebens.net/servers)
 
 === "Docker Managed Hosts"
 
