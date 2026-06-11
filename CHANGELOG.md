@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.10.0 (2026-06-11)
+
+### Features
+
+- Add cert manager
+  ([`f396169`](https://gitea.alexlebens.net/alexlebens/docs/commit/f396169f5aa4c57e939192b3fea8f54b742145c6))
+
+
 ## v1.9.0 (2026-06-11)
 
 ### Continuous Integration
