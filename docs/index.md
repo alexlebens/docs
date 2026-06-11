@@ -3,17 +3,17 @@ title: Documentation
 description: Guides and reference for my homelab
 icon: lucide/book-text
 hide:
-    - navigation
-    - toc
+  - navigation
+  - toc
 ---
 
 <figure markdown="span">
-  ![Image title](https://dummyimage.com/600x400/){ width="300" }
+  ![Image title](images/documentation.svg){ width="300" .no-image-shadow }
 </figure>
 
 <div class="grid cards" markdown>
 
-  -   :lucide-box:{ .lg .middle } __Setup OrcaSlicer__
+-   :lucide-box:{ .lg .middle } __Setup OrcaSlicer__
 
     Install the software and get started printing 3D models
 
