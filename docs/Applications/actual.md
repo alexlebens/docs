@@ -11,6 +11,8 @@ icon: material/cash-multiple
   <figcaption>Budgeting and managing finances.</figcaption>
 </figure>
 
+</br>
+
 # Notes
 
 Currently unused, need to setup bank integration or some other for of automation.
