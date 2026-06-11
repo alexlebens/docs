@@ -65,8 +65,8 @@ jobs:
         uses: python-semantic-release/python-semantic-release@350c48fcb3ffcdfd2e0a235206bc2ecea6b69df0 # v10.5.3
         with:
           github_token: ${{ secrets.BOT_TOKEN }}
-          git_committer_name: "github-actions"
-          git_committer_email: "actions@users.noreply.github.com"
+          git_committer_name: "gitea-bot"
+          git_committer_email: "gitea-bot@alexlebens.net"
         env:
           GITEA_TOKEN: ${{ secrets.BOT_TOKEN }}
 
