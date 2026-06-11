@@ -8,7 +8,7 @@ icon: simple/audiobookshelf
 
 <figure markdown="span">
   ![Audiobookshelf](../images/logos/audiobookshelf.webp){ width="300" .no-image-shadow }
-  <figcaption>Podcasts, Audiobooks, and Books.</figcaption>
+  <figcaption>A self-hosted audiobook, podcast, and book server.</figcaption>
 </figure>
 
 </br>
