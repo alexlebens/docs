@@ -2,6 +2,25 @@
 
 <!-- version list -->
 
+## v1.9.0 (2026-06-11)
+
+### Continuous Integration
+
+- Only run on pr merge
+  ([`64367b8`](https://gitea.alexlebens.net/alexlebens/docs/commit/64367b84c2db40f47c3cf4df4dcf5e1f293a97ad))
+
+- Reconfigure
+  ([`0a0b0a0`](https://gitea.alexlebens.net/alexlebens/docs/commit/0a0b0a017bc2809946f83cfcff42f56d53537f33))
+
+### Features
+
+- Add bazarr
+  ([`4535112`](https://gitea.alexlebens.net/alexlebens/docs/commit/4535112b225a2a40b6e0b429269b6712a4982f67))
+
+- Add blocky
+  ([`71ab3ac`](https://gitea.alexlebens.net/alexlebens/docs/commit/71ab3acb11c2bf2cb7182e97f63559675f52ae79))
+
+
 ## v1.8.0 (2026-06-11)
 
 ### Continuous Integration
