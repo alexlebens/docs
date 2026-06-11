@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.5.0 (2026-06-11)
+
+### Continuous Integration
+
+- Reconfigure
+  ([`b8906b3`](http://gitea-http.gitea:3000/alexlebens/docs/commit/b8906b326e3baff328095703cdd95315a952e73f))
+
+### Features
+
+- Add argocd
+  ([`644f4fd`](http://gitea-http.gitea:3000/alexlebens/docs/commit/644f4fd00c8aa623e680617235b875e662bf4de9))
+
+
 ## v1.4.0 (2026-06-11)
 
 ### Continuous Integration
