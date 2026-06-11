@@ -17,7 +17,5 @@ commit_parser = "conventional"
 match = "release"
 
 [tool.semantic_release.remote]
+domain = "gitea.alexlebens.net"
 type = "gitea"
-token = { env = "GITEA_TOKEN" }
-domain = "gitea-http.gitea:3000"
-insecure = true

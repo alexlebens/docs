@@ -45,9 +45,9 @@ jobs:
     needs: [build]
     runs-on: ubuntu-latest
     outputs:
-      released: ${{ steps.release.outputs.released || 'false' }}
-      version: ${{ steps.release.outputs.version }}
-      tag: ${{ steps.release.outputs.tag }}
+      released: ${{ steps.semver.outputs.released }}
+      version: ${{ steps.semver.outputs.version }}
+      tag: ${{ steps.semver.outputs.tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -61,7 +61,7 @@ jobs:
           git reset --hard ${{ github.sha }}
 
       - name: Semantic Version Release
-        id: release
+        id: semver
         uses: python-semantic-release/python-semantic-release@350c48fcb3ffcdfd2e0a235206bc2ecea6b69df0 # v10.5.3
         with:
           github_token: ${{ secrets.BOT_TOKEN }}
@@ -72,7 +72,7 @@ jobs:
 
   release-harbor:
     runs-on: ubuntu-latest
-    needs: release
+    needs: [release]
     if: ${{ needs.release.outputs.released == 'true' }}
     steps:
       - name: Checkout
@@ -174,10 +174,8 @@ jobs:
 
   release-gitea:
     runs-on: ubuntu-latest
-    needs: [release, release-harbor]
-    if: |
-      always() &&
-      needs.release.outputs.released == 'true'
+    needs: [release]
+    if: ${{ needs.release.outputs.released == 'true' }}
     steps:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3

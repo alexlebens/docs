@@ -1,7 +1,7 @@
 ---
 title: Actual
 description: Actual Budget is a super fast and privacy-focused app for managing finances.
-icon: material/cash-multiple
+icon: simple/actualbudget
 ---
 
 <h1 align="center">Actual Budget</h1>
