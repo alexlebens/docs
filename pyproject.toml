@@ -20,3 +20,4 @@ match = "release"
 type = "gitea"
 token = { env = "GITEA_TOKEN" }
 domain = "gitea-http.gitea:3000"
+insecure = true
