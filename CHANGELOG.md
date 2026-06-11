@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.7.0 (2026-06-11)
+
+### Continuous Integration
+
+- Reconfigure
+  ([`0b3faf8`](https://gitea.alexlebens.net/alexlebens/docs/commit/0b3faf894c42062e0742b4fcb2e94e2b6617d628))
+
+### Features
+
+- Add authentik
+  ([`3afbad0`](https://gitea.alexlebens.net/alexlebens/docs/commit/3afbad0ccfa2820711c6f4f7467e53cffe4c7f3c))
+
+
 ## v1.6.0 (2026-06-11)
 
 ### Continuous Integration
