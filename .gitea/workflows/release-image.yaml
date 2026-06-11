@@ -82,6 +82,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
           semantic-release version
+          
+          NEW_TAG=$(git tag --points-at HEAD)
+          if [ -n "$NEW_TAG" ]; then
+            echo "A new release was created: $NEW_TAG"
+            echo "released=true" >> $GITHUB_OUTPUT
+            VERSION=${NEW_TAG#v}
+            echo "version=$VERSION" >> $GITHUB_OUTPUT
+            echo "tag=$NEW_TAG" >> $GITHUB_OUTPUT
+          else
+            echo "No new release was created."
+            echo "released=false" >> $GITHUB_OUTPUT
+          fi
 
   release-harbor:
     runs-on: ubuntu-latest
