@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.3.0 (2026-06-11)
+
+### Continuous Integration
+
+- Reconfigure
+  ([`c4e6e3a`](http://gitea-http.gitea:3000/alexlebens/docs/commit/c4e6e3a4952210d22bb1a0f084d47c1a0e69976c))
+
+### Features
+
+- Remove examples
+  ([`80fe5ee`](http://gitea-http.gitea:3000/alexlebens/docs/commit/80fe5ee635bf620fad8dd664099365a85cc42e6b))
+
+
 ## v1.2.0 (2026-06-11)
 
 ### Continuous Integration
