@@ -1,0 +1,24 @@
+---
+title: Argo CD
+description: "Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes."
+icon: simple/argo
+---
+
+<h1 align="center">ArgoCD</h1>
+
+<figure markdown="span">
+  ![ArgoCD](../images/logos/argo-cd.webp){ width="300" .no-image-shadow }
+  <figcaption>Deploying and managing resources within Kubernetes clusters.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/ffiq2at9b8p34d?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+# Notes
+
+Syncs from templates defined in the [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/manifests/) repo, manifests branch. Deeply integrated with Gitea and the rendered manifests system.
+
+Also used as a dashboard for resources, mostly for logs and restarting deployments. This is also done in [Headlamp](https://docs.alexlebens.dev/applications/headlamp/), which is the full-featured dashboard.
