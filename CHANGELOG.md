@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.8.0 (2026-06-11)
+
+### Continuous Integration
+
+- Reconfigure
+  ([`667304d`](https://gitea.alexlebens.net/alexlebens/docs/commit/667304d2b6d01125a5bef16c252887029b98a503))
+
+### Features
+
+- Add backrest
+  ([`983d6e2`](https://gitea.alexlebens.net/alexlebens/docs/commit/983d6e239e1001d3a1dc583a46f94b3f87df11b6))
+
+
 ## v1.7.0 (2026-06-11)
 
 ### Continuous Integration
