@@ -45,7 +45,7 @@ jobs:
     needs: [build]
     runs-on: ubuntu-latest
     outputs:
-      released: ${{ steps.semver.outputs.released || 'false' }}
+      released: ${{ steps.semver.outputs.released }}
       version: ${{ steps.semver.outputs.version }}
       tag: ${{ steps.semver.outputs.tag }}
     steps:
