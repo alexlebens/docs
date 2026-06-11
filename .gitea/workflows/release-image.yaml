@@ -4,10 +4,6 @@ on:
   push:
     branches:
       - release
-    paths-ignore:
-      - ".gitea/**"
-      - "*.md"
-      - "renovate.json"
 
 jobs:
   build:
@@ -58,6 +54,11 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ secrets.BOT_TOKEN }}
+
+      - name: Configure Git User
+        run: |
+          git config --global user.name "gitea-bot"
+          git config --global user.email "gitea-bot@your-domain.com"
 
       - name: Run Semantic Release
         id: semantic
