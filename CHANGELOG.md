@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.2.0 (2026-06-11)
+
+### Continuous Integration
+
+- Setup git user
+  ([`fa23227`](http://gitea-http.gitea:3000/alexlebens/docs/commit/fa23227a63b8e868019a9a9a29d0f634996b7746))
+
+### Features
+
+- Use image
+  ([`75ae9dd`](http://gitea-http.gitea:3000/alexlebens/docs/commit/75ae9ddd6866a10253d4bc58742b6185dbeb6563))
+
+
 ## v1.1.0 (2026-06-11)
 
 ### Bug Fixes
