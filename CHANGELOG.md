@@ -2,6 +2,25 @@
 
 <!-- version list -->
 
+## v1.6.0 (2026-06-11)
+
+### Continuous Integration
+
+- Reconfigure
+  ([`a91a7ab`](https://gitea.alexlebens.net/alexlebens/docs/commit/a91a7ab1f072a66a31680b8657e971b83b83bd75))
+
+- Reconfigure
+  ([`27b452f`](https://gitea.alexlebens.net/alexlebens/docs/commit/27b452f9738fdc15685335d990c07c4f4e7b8252))
+
+- Reconfigure
+  ([`ca72b8d`](https://gitea.alexlebens.net/alexlebens/docs/commit/ca72b8dc6b482fd9511b46bb5ff6ff67b870233f))
+
+### Features
+
+- Add audiobookshelf
+  ([`d7c8eb4`](https://gitea.alexlebens.net/alexlebens/docs/commit/d7c8eb441c0be34f252b953b969774f90f64eda1))
+
+
 ## v1.5.0 (2026-06-11)
 
 ### Continuous Integration
