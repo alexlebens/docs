@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.11.0 (2026-06-11)
+
+### Continuous Integration
+
+- Reconfigure
+  ([`df49832`](https://gitea.alexlebens.net/alexlebens/docs/commit/df4983212cc08260449ad61406a56e5a0e19c616))
+
+### Features
+
+- Add index for applications
+  ([`4d260c3`](https://gitea.alexlebens.net/alexlebens/docs/commit/4d260c342ff8a6f5af8db20baad8928cc7f50c3a))
+
+
 ## v1.10.0 (2026-06-11)
 
 ### Features
