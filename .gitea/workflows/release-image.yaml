@@ -1,7 +1,9 @@
 name: release-image
 
 on:
-  push:
+  pull_request:
+    types:
+      - closed
     branches:
       - release
 
@@ -10,6 +12,7 @@ env:
 
 jobs:
   build:
+    if: ${{ github.event.pull_request.merged == true }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -82,7 +85,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
           semantic-release version
-          
+
           NEW_TAG=$(git tag --points-at HEAD)
           if [ -n "$NEW_TAG" ]; then
             echo "A new release was created: $NEW_TAG"
