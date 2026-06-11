@@ -1,0 +1,25 @@
+---
+title: Authentik
+description: >-
+  Authentik is an open-source Identity Provider (IdP) for modern SSO. It
+  supports SAML, OAuth2/OIDC, LDAP, RADIUS, and more, designed for self-hosting
+  from small labs to large production clusters.
+icon: simple/authentik
+---
+
+<h1 align="center">Authentik</h1>
+
+<figure markdown="span">
+  ![Authentik](../images/logos/authentik.webp){ width="300" .no-image-shadow }
+  <figcaption>Authentik is an open-source Identity Provider (IdP) for modern SSO. It supports SAML, OAuth2/OIDC, LDAP, RADIUS, and more, designed for self-hosting from small labs to large production clusters.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/efiq29z9u4dmob?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>&nbsp;&nbsp;&nbsp;<a href="https://auth.alexlebens.dev" class="md-button md-button--primary">Public Endpoint</a>
+</div>
+
+</br>
+
+# Notes
+
+Available at public, local, and Tailscale endpoints. Apps are configured for their like endpoints.

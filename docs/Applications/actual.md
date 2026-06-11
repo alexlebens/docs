@@ -8,7 +8,7 @@ icon: simple/actualbudget
 
 <figure markdown="span">
   ![Actual](../images/logos/actual-budget.webp){ width="300" .no-image-shadow }
-  <figcaption>Budgeting and managing finances.</figcaption>
+  <figcaption>A super fast and privacy-focused app for managing finances.</figcaption>
 </figure>
 
 </br>

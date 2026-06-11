@@ -1,6 +1,6 @@
 ---
 title: Argo CD
-description: "Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes."
+description: Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes.
 icon: simple/argo
 ---
 
@@ -8,7 +8,7 @@ icon: simple/argo
 
 <figure markdown="span">
   ![ArgoCD](../images/logos/argo-cd.webp){ width="300" .no-image-shadow }
-  <figcaption>Deploying and managing resources within Kubernetes clusters.</figcaption>
+  <figcaption>A declarative, GitOps continuous delivery tool for Kubernetes.</figcaption>
 </figure>
 
 <div align="center">
