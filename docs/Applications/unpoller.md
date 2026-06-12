@@ -13,7 +13,7 @@ icon: simple/ubiquiti
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/dfit7x7j3g2kgd?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/efoyfxwc8dkaoc?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
 </div>
 
 </br>

@@ -13,7 +13,7 @@ icon: simple/sonarr
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/cfit84mdyfldsd?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/afoyfl0kkjn5sc?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
   <a href="https://sonarr.alexlebens.net" class="md-button md-button--primary">Open App</a>
 </div>
 

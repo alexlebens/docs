@@ -13,7 +13,7 @@ icon: simple/postgresql
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/cfiq33g3brj0gc?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/dfoyc4xrqm03ke?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
 </div>
 
 </br>

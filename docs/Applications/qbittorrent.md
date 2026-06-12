@@ -13,7 +13,7 @@ icon: simple/qbittorrent
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/ffit8c6tqrxfkc?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/dfoyf6ipd6eiob?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
   <a href="https://qbittorrent.alexlebens.net" class="md-button md-button--primary">Open App 1</a>
   <a href="https://qui.alexlebens.net" class="md-button md-button--primary">Open App 2</a>
 </div>

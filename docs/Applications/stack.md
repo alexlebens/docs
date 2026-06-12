@@ -12,10 +12,6 @@ icon: simple/argo
   <figcaption>App of Apps Chart to deploy infrastructure by ArgoCD.</figcaption>
 </figure>
 
-<div align="center">
-  <a href="https://grafana.alexlebens.net/goto/ffiq2at9b8p34d?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
-</div>
-
 </br>
 
 ## Notes

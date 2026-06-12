@@ -12,6 +12,10 @@ icon: material/weight-lifter
   <figcaption>Built for Families. Powered by AI. Track food, fitness, water, and health — together.</figcaption>
 </figure>
 
+<div align="center">
+  <a href="https://sparkyfitness.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
 </br>
 
 ## Notes

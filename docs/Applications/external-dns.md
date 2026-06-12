@@ -13,7 +13,7 @@ icon: material/dns
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/afit9l1ay5qm8c?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/ffoyep9zbnksga?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
 </div>
 
 </br>

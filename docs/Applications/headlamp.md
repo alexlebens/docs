@@ -13,7 +13,6 @@ icon: material/remote-desktop
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/dfiq3jh1ez0n4a?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
   <a href="https://headlamp.alexlebens.net" class="md-button md-button--primary">Open App</a>
 </div>
 

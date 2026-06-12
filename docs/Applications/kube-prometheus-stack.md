@@ -13,9 +13,9 @@ icon: simple/prometheus
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/dfit8q7ooq7eod?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
-  <a href="https://grafana.alexlebens.net/goto/ffit86ggcrxtse?orgId=1" class="md-button md-button--primary">AirGradient Dashboard</a>
-  <a href="https://grafana.alexlebens.net/goto/cfoxvpcddrwu8d?orgId=1" class="md-button md-button--primary">Blackbox Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/afoye2rh0qhogd?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/cfoye6enmn2tcf?orgId=1" class="md-button md-button--primary">AirGradient Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/ffoye7lvie8e8a?orgId=1" class="md-button md-button--primary">Blackbox Dashboard</a>
   <a href="https://alertmanager.alexlebens.net" class="md-button md-button--primary">Open App 1</a>
   <a href="https://prometheus.alexlebens.net" class="md-button md-button--primary">Open App 2</a>
 </div>
