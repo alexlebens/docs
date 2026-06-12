@@ -1,0 +1,203 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "pyyaml",
+#     "zensical",
+# ]
+# ///
+
+import os
+import re
+import yaml
+import subprocess
+from pathlib import Path
+
+import zensical
+
+INFRA_DIR = Path(os.environ.get("INFRA_DIR", "../infrastructure"))
+DOCS_DIR = Path(os.environ.get("DOCS_DIR", "../docs"))
+HELM_DIR = INFRA_DIR / "clusters" / "cl01tl" / "helm"
+APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
+
+
+def parse_yaml(file_path):
+    if not file_path.exists():
+        return {}
+    with open(file_path, "r") as f:
+        try:
+            return yaml.safe_load(f) or {}
+        except Exception:
+            return {}
+
+
+def extract_info(app_name, app_dir):
+    chart_yaml = app_dir / "Chart.yaml"
+    values_yaml = app_dir / "values.yaml"
+
+    chart_data = parse_yaml(chart_yaml)
+    values_data = parse_yaml(values_yaml)
+
+    info = {
+        "appVersion": chart_data.get("appVersion", "Unknown"),
+        "sources": chart_data.get("sources", []),
+        "chart_link": f"https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/{app_name}",
+        "endpoints": [],
+    }
+
+    def find_endpoints(data):
+        endpoints = []
+        if isinstance(data, dict):
+            for k, v in data.items():
+                if k == "hostnames" and isinstance(v, list):
+                    for item in v:
+                        if isinstance(item, str) and "." in item:
+                            endpoints.append(item)
+                elif k == "hosts" and isinstance(v, list):
+                    for item in v:
+                        if isinstance(item, str) and "." in item:
+                            endpoints.append(item)
+                        elif isinstance(item, dict) and "host" in item:
+                            if isinstance(item["host"], str) and "." in item["host"]:
+                                endpoints.append(item["host"])
+                else:
+                    endpoints.extend(find_endpoints(v))
+        elif isinstance(data, list):
+            for item in data:
+                endpoints.extend(find_endpoints(item))
+        return endpoints
+
+    info["endpoints"] = list(set(find_endpoints(values_data)))
+
+    return info
+
+
+def update_docs():
+    if not HELM_DIR.exists():
+        print(f"Error: Helm directory {HELM_DIR} not found.")
+        return
+
+    for app_dir in HELM_DIR.iterdir():
+        if not app_dir.is_dir() or app_dir.name.startswith("."):
+            continue
+        app_name = app_dir.name
+
+        info = extract_info(app_name, app_dir)
+
+        md_file = APPS_DOCS_DIR / f"{app_name}.md"
+        mdx_file = APPS_DOCS_DIR / f"{app_name}.mdx"
+
+        if mdx_file.exists() and not md_file.exists():
+            mdx_file.rename(md_file)
+            print(f"Renamed {mdx_file.name} to {md_file.name}")
+
+        if not md_file.exists():
+            template_file = DOCS_DIR / "scripts" / "_template.md"
+            if template_file.exists():
+                app_title = app_name.replace("-", " ").title()
+
+                app_icon = "material/application"
+                try:
+                    zensical_path = Path(zensical.__file__).parent
+                    icon_path = (
+                        zensical_path
+                        / "templates"
+                        / ".icons"
+                        / "simple"
+                        / f"{app_name}.svg"
+                    )
+                    if icon_path.exists():
+                        app_icon = f"simple/{app_name}"
+                except Exception:
+                    pass
+
+                content = template_file.read_text()
+                content = content.replace("{{APP_NAME_TITLE}}", app_title)
+                content = content.replace("{{APP_NAME}}", app_name)
+                content = content.replace("{{APP_ICON}}", app_icon)
+                md_file.write_text(content)
+                print(f"Created new doc {md_file.name} from template")
+            else:
+                continue
+
+        target_file = md_file
+
+        print(f"Updating {target_file.name}...")
+
+        with open(target_file, "r") as f:
+            content = f.read()
+
+        lines = []
+        lines.append("## Sources")
+        lines.append("")
+        lines.append(f"- **Version:** `{info['appVersion']}`")
+        lines.append(f"- **Chart Source:** [Link]({info['chart_link']})")
+
+        if info["sources"]:
+            lines.append("- **App Sources:**")
+            for s in info["sources"]:
+                visible_text = re.sub(r"^https?://", "", s)
+                lines.append(f"    - [{visible_text}]({s})")
+
+        generated_block = "\n".join(lines)
+
+        pattern = re.compile(r"## Sources.*?(?=\n#|\Z)", re.DOTALL)
+        replacement = generated_block
+
+        if pattern.search(content):
+            content = pattern.sub(replacement, content)
+        else:
+            content += f"\n\n{replacement}\n"
+
+        endpoints_html = []
+        if info["endpoints"]:
+            for i, e in enumerate(info["endpoints"]):
+                label = "Open App" if len(info["endpoints"]) == 1 else f"Open App {i+1}"
+                url = e if e.startswith("http") else f"https://{e}"
+                endpoints_html.append(
+                    f'  <a href="{url}" class="md-button md-button--primary">{label}</a>'
+                )
+
+        endpoints_block = "\n".join(endpoints_html)
+
+        content = re.sub(
+            r'\n?\s*<a href="[^"]*" class="md-button md-button--primary">Open App.*?</a>',
+            "",
+            content,
+        )
+
+        if endpoints_block:
+            if '<div align="center">' in content:
+                content = re.sub(
+                    r'(<div align="center">.*?)(</div>)',
+                    lambda m: f"{m.group(1).rstrip()}\n{endpoints_block}\n{m.group(2)}",
+                    content,
+                    count=1,
+                    flags=re.DOTALL,
+                )
+            elif "</figure>" in content:
+                div_block = f'<div align="center">\n{endpoints_block}\n</div>'
+                content = content.replace("</figure>", f"</figure>\n\n{div_block}", 1)
+            else:
+                content = re.sub(
+                    r"(<h1.*?>.*?</h1>)",
+                    lambda m: f'{m.group(1)}\n\n<div align="center">\n{endpoints_block}\n</div>',
+                    content,
+                    count=1,
+                    flags=re.DOTALL,
+                )
+
+        content = content.rstrip() + "\n"
+        with open(target_file, "w") as f:
+            f.write(content)
+
+    print("\nRunning prettier on updated files...")
+    try:
+        subprocess.run(
+            ["npx", "--yes", "prettier", "--write", str(APPS_DOCS_DIR)], check=True
+        )
+    except Exception as e:
+        print(f"Failed to run prettier: {e}")
+
+
+if __name__ == "__main__":
+    update_docs()
