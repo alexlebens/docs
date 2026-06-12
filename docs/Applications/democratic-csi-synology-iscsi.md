@@ -18,24 +18,6 @@ icon: material/harddisk
 
 Used for applications that need to store a lot of data, but not over the NFS connection. Examples include metrics and logging storage.
 
-## Issues
-
-### Resizing the Prometheus disk
-
-There is an issue resizing iSCSI disks. The following GitHub issue has instructions on how to manually resize if a permissions error is thrown.
-
-[github.com/democratic-csi/democratic-csi/issues/491#issuecomment-3778463893](https://github.com/democratic-csi/democratic-csi/issues/491#issuecomment-3778463893)
-
-1. Exec into the iSCSI node pod for the node where the volume is being attached.
-2. Find the path where the volume is mounted, this should be in the error, and the disk name
-3. `umount <path>`
-4. `resize2fs /dev/<disk name>`
-5. Receive the error that the filesystem isn't clean, press y to optimize
-6. `fsck -f /dev/<disk name>`
-    - Ensure the above comes back clean
-    - `resize2fs /dev/sdb`
-    - Restart pod that is mounting the disk
-
 ## Sources
 
 - **Version:** `v1.9.4`
