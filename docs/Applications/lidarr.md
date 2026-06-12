@@ -1,0 +1,39 @@
+---
+title: Lidarr
+description: >-
+    Lidarr is a music collection manager for Usenet and BitTorrent users.
+icon: material/music
+---
+
+<h1 align="center">Lidarr</h1>
+
+<figure markdown="span">
+  ![Lidarr](../images/logos/lidarr.webp){ width="300" .no-image-shadow }
+  <figcaption>A music collection manager for Usenet and BitTorrent users.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://lidarr.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Connects to [qbittorrent](./qbittorrent), [slskd](./slskd) with support from [Prowlarr](./prowlarr) and [Unpackerr](./unpackerr).
+
+Runs on nightly branch to integrate plugins.
+
+## Sources
+
+- **Version:** `3.1.2-nightly`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/lidarr)
+- **App Sources:**
+    - [github.com/Lidarr/Lidarr](https://github.com/Lidarr/Lidarr)
+    - [github.com/linuxserver/docker-lidarr](https://github.com/linuxserver/docker-lidarr)
+    - [github.com/onedr0p/exportarr](https://github.com/onedr0p/exportarr)
+    - [github.com/linuxserver/docker-lidarr/pkgs/container/lidarr](https://github.com/linuxserver/docker-lidarr/pkgs/container/lidarr)
+    - [github.com/onedr0p/exportarr/pkgs/container/exportarr](https://github.com/onedr0p/exportarr/pkgs/container/exportarr)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

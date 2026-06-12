@@ -1,0 +1,32 @@
+---
+title: UnPoller
+description: >-
+    Collect your UniFi controller data and report it to an InfluxDB instance, or export it for Prometheus collection.
+icon: simple/ubiquiti
+---
+
+<h1 align="center">UnPoller</h1>
+
+<figure markdown="span">
+  ![UnPoller](../images/logos/ubiquiti-unifi.webp){ width="300" .no-image-shadow }
+  <figcaption>Generates metrics from the Ubiquity network devices.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/dfit7x7j3g2kgd?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+## Notes
+
+I usually just go to the UniFi page, but this is useful for historical analysis.
+
+## Sources
+
+- **Version:** `v3.3.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpoller)
+- **App Sources:**
+    - [github.com/unpoller/unpoller](https://github.com/unpoller/unpoller)
+    - [github.com/unpoller/unpoller/pkgs/container/unpoller](https://github.com/unpoller/unpoller/pkgs/container/unpoller)
+    - [github.com/bjw-s/helm-charts/blob/main/charts/other/app-template/values.yaml](https://github.com/bjw-s/helm-charts/blob/main/charts/other/app-template/values.yaml)

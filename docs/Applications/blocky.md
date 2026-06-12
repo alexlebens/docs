@@ -1,8 +1,7 @@
 ---
 title: Blocky
 description: >-
-  Blocky is a DNS proxy and ad-blocker for the local network written in Go with
-  following features.
+    Blocky is a DNS proxy and ad-blocker for the local network written in Go with following features.
 icon: simple/adblock
 ---
 
@@ -19,10 +18,20 @@ icon: simple/adblock
 
 </br>
 
-# Notes
+## Notes
 
 Very fast and declarative config DNS with built-in ad blocking. Used for local domain name configuration as well.
 
 Deployments in cluster, on RaspberryPis, and the PiBox. Cluster and Tailscale use the cluster endpoint, clients use the RaspberyPis, and home network used the PiBox.
 
 DNS over TLS to Cloudflare servers and somewhat aggressive blocking.
+
+## Sources
+
+- **Version:** `v0.31.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blocky)
+- **App Sources:**
+    - [github.com/0xERR0R/blocky](https://github.com/0xERR0R/blocky)
+    - [github.com/0xERR0R/blocky/pkgs/container/blocky](https://github.com/0xERR0R/blocky/pkgs/container/blocky)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)

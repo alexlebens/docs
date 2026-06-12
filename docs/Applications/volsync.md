@@ -1,0 +1,34 @@
+---
+title: VolSync
+description: >-
+    VolSync asynchronously replicates Kubernetes persistent volumes between clusters using either rsync or rclone. It also supports creating backups of persistent volumes via restic.
+icon: material/folder-sync
+---
+
+<h1 align="center">VolSync</h1>
+
+<figure markdown="span">
+  ![VolSync](../images/logos/volsync.webp){ width="300" .no-image-shadow }
+  <figcaption>Asynchronously replicates Kubernetes persistent volumes between clusters using either rsync or rclone. It also supports creating backups of persistent volumes via restic.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/afit97jgz4740b?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+## Notes
+
+Backups Persistent Volumes to S3.
+
+Used in conjunction with [this chart](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target) as an easy way to add backups to any PVC.
+
+## Sources
+
+- **Version:** `0.16.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/volsync)
+- **App Sources:**
+    - [github.com/backube/volsync](https://github.com/backube/volsync)
+    - [quay.io/repository/backube/volsync?tab=tags](https://quay.io/repository/backube/volsync?tab=tags)
+    - [github.com/backube/volsync/tree/main/helm/volsync](https://github.com/backube/volsync/tree/main/helm/volsync)

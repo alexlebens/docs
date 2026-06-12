@@ -1,0 +1,28 @@
+---
+title: Intel Device Plugins Operator
+description: >-
+    Intel Device Plugins Operator manages plugins, then the GPU device plugin provides access to discrete and integrated Intel GPU device files.
+icon: simple/intel
+---
+
+<h1 align="center">Intel Device Plugins Operator</h1>
+
+<figure markdown="span">
+  ![Intel Device Plugins Operator](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  <figcaption>Manages plugins, then the GPU device plugin provides access to discrete and integrated Intel GPU device files.</figcaption>
+</figure>
+
+</br>
+
+## Notes
+
+Used to give pods access to host GPUs. Primarily for video and the QuickSync feature.
+
+## Sources
+
+- **Version:** `0.36.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/intel-device-plugin)
+- **App Sources:**
+    - [github.com/intel/intel-device-plugins-for-kubernetes](https://github.com/intel/intel-device-plugins-for-kubernetes)
+    - [github.com/intel/helm-charts/tree/main/charts/device-plugin-operator](https://github.com/intel/helm-charts/tree/main/charts/device-plugin-operator)
+    - [github.com/intel/helm-charts/tree/main/charts/gpu-device-plugin](https://github.com/intel/helm-charts/tree/main/charts/gpu-device-plugin)

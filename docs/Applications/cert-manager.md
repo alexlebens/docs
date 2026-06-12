@@ -1,9 +1,7 @@
 ---
 title: Cert Manager
 description: >-
-  Cert Manager adds certificates and certificate issuers as resource types in
-  Kubernetes clusters, and simplifies the process of obtaining, renewing and
-  using those certificates.
+    Cert Manager adds certificates and certificate issuers as resource types in Kubernetes clusters, and simplifies the process of obtaining, renewing and using those certificates.
 icon: material/certificate
 ---
 
@@ -20,8 +18,16 @@ icon: material/certificate
 
 </br>
 
-# Notes
+## Notes
 
 Manages certificates inside the Kubernetes cluster.
 
 Commonly used automatic background service used by other services.
+
+## Sources
+
+- **Version:** `v1.20.2`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cert-manager)
+- **App Sources:**
+    - [github.com/cert-manager/cert-manager](https://github.com/cert-manager/cert-manager)
+    - [github.com/cert-manager/cert-manager/tree/master/deploy/charts/cert-manager](https://github.com/cert-manager/cert-manager/tree/master/deploy/charts/cert-manager)

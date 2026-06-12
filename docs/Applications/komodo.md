@@ -1,0 +1,40 @@
+---
+title: Komodo
+description: >-
+    Komodo is a tool to build and deploy software across many servers.
+icon: simple/docker
+---
+
+<h1 align="center">Komodo</h1>
+
+<figure markdown="span">
+  ![Komodo](../images/logos/komodo.webp){ width="300" .no-image-shadow }
+  <figcaption>A tool to build and deploy software across many servers.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://komodo.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Manages deployments of single nodes hosts with docker compose stacks.
+
+Manual setup, but follows Git ops with webhook triggered updates from Gitea.
+
+Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/hosts) under the hosts dir.
+
+## Sources
+
+- **Version:** `v2.2.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo)
+- **App Sources:**
+    - [github.com/moghtech/komodo](https://github.com/moghtech/komodo)
+    - [github.com/FerretDB/FerretDB](https://github.com/FerretDB/FerretDB)
+    - [github.com/moghtech/komodo/pkgs/container/komodo-core](https://github.com/moghtech/komodo/pkgs/container/komodo-core)
+    - [github.com/ferretdb/FerretDB/pkgs/container/ferretdb](https://github.com/ferretdb/FerretDB/pkgs/container/ferretdb)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

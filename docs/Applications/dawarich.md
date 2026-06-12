@@ -1,0 +1,37 @@
+---
+title: Dawarich
+description: >-
+    Dawarich is a self-hostable web app designed to replace Google Timeline (aka Google Location History).
+icon: material/earth
+---
+
+<h1 align="center">Dawarich</h1>
+
+<figure markdown="span">
+  ![Dawarich](../images/logos/dawarich.webp){ width="300" .no-image-shadow }
+  <figcaption>A self-hostable web app designed to replace Google Timeline (aka Google Location History).</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://dawarich.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Requires the provided Android app for tracking.
+
+Need to import Google Location history
+
+## Sources
+
+- **Version:** `1.8.1`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/dawarich)
+- **App Sources:**
+    - [github.com/Freika/dawarich](https://github.com/Freika/dawarich)
+    - [hub.docker.com/r/freikin/dawarich](https://hub.docker.com/r/freikin/dawarich)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

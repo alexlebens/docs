@@ -1,0 +1,35 @@
+---
+title: Cilium
+description: >-
+    Cilium is a networking, observability, and security solution with an eBPF-based dataplane.
+icon: simple/cilium
+---
+
+<h1 align="center">Cilium</h1>
+
+<figure markdown="span">
+  ![Cilium](../images/logos/cilium.webp){ width="300" .no-image-shadow }
+  <figcaption>A networking, observability, and security solution with an eBPF-based dataplane.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://hubble.alexlebens.net/" class="md-button md-button--primary">Hubble Dashboard</a>
+</div>
+
+</br>
+
+## Notes
+
+Core networking service connecting nodes and pods together. Provides a metal LoadBalancer service.
+
+One of the most important apps in cluster. Any updates need special care to ensure success.
+
+Long term goals include migrating the Ingress/Gateway from [Traefik](./traefik/) to Cilium and using BGP for connecting to the network devices.
+
+## Sources
+
+- **Version:** `1.18.9`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cilium)
+- **App Sources:**
+    - [github.com/cilium/cilium](https://github.com/cilium/cilium)
+    - [github.com/cilium/cilium/tree/main/install/kubernetes/cilium](https://github.com/cilium/cilium/tree/main/install/kubernetes/cilium)

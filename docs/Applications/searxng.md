@@ -1,0 +1,38 @@
+---
+title: Searxng
+description: >-
+    SearXNG is a free internet metasearch engine which aggregates results from various search services and databases.
+icon: simple/searxng
+---
+
+<h1 align="center">Searxng</h1>
+
+<figure markdown="span">
+  ![Searxng](../images/logos/searxng.webp){ width="300" .no-image-shadow }
+  <figcaption>A free internet metasearch engine which aggregates results from various search services and databases.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://searxng.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Connected to Firefox as my default search engine.
+
+Also connected to Ollama for AI to conduct web search.
+
+Updates based on latest digest.
+
+## Sources
+
+- **Version:** `1.0.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/searxng)
+- **App Sources:**
+    - [github.com/searxng/searxng](https://github.com/searxng/searxng)
+    - [hub.docker.com/r/searxng/searxng](https://hub.docker.com/r/searxng/searxng)
+    - [hub.docker.com/r/valkey/valkey](https://hub.docker.com/r/valkey/valkey)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

@@ -1,6 +1,7 @@
 ---
 title: Applications
-description: Notes on applications running on my Kubernetes cluster.
+description: >-
+    Notes on applications running on my Kubernetes cluster.
 icon: material/application
 ---
 

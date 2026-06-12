@@ -1,0 +1,34 @@
+---
+title: ntfy
+description: >-
+    ntfy (pronounced "notify") is a simple HTTP-based pub-sub notification service.
+icon: simple/ntfy
+---
+
+<h1 align="center">ntfy</h1>
+
+<figure markdown="span">
+  ![ntfy](../images/logos/ntfy.webp){ width="300" .no-image-shadow }
+  <figcaption>A simple HTTP-based pub-sub notification service.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/cfit8bbhovsw0d?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://ntfy.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Very useful service that sends notifications to my phone and is widely adopted by a lot of other apps or has bridging support such as through [apprise](https://github.com/caronc/apprise).
+
+## Sources
+
+- **Version:** `2.24.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ntfy)
+- **App Sources:**
+    - [github.com/binwiederhier/ntfy](https://github.com/binwiederhier/ntfy)
+    - [hub.docker.com/r/binwiederhier/ntfy](https://hub.docker.com/r/binwiederhier/ntfy)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket)

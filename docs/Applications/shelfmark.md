@@ -1,0 +1,35 @@
+---
+title: Shelfmark
+description: >-
+    Shelfmark is a self-hosted web interface for searching and downloading books and audiobooks from multiple sources.
+icon: material/book-open-page-variant-outline
+---
+
+<h1 align="center">Shelfmark</h1>
+
+<figure markdown="span">
+  ![Shelfmark](../images/logos/shelfmark.webp){ width="300" .no-image-shadow }
+  <figcaption>Self-hosted web interface for searching and downloading books and audiobooks from multiple sources.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://shelfmark.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Uploads to [Grimmory](./grimmory/) and [Audiobookshelf](./audiobookshelf/)
+
+Gets help from [qBittorrent](./qbittorrent/)
+
+## Sources
+
+- **Version:** `v1.3.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/shelfmark)
+- **App Sources:**
+    - [github.com/calibrain/shelfmark](https://github.com/calibrain/shelfmark)
+    - [github.com/calibrain/shelfmark/pkgs/container/shelfmark](https://github.com/calibrain/shelfmark/pkgs/container/shelfmark)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

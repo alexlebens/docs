@@ -1,0 +1,41 @@
+---
+title: Paperless-ngx
+description: >-
+    A community-supported supercharged document management system; scan, index and archive all your documents.
+icon: simple/paperlessngx
+---
+
+<h1 align="center">Paperless-ngx</h1>
+
+<figure markdown="span">
+  ![Paperless-ngx](../images/logos/paperless-ngx.webp){ width="300" .no-image-shadow }
+  <figcaption>A community-supported supercharged document management system; scan, index and archive all your documents.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://paperless-ngx.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Designed to scan in and run OCR on files, as well as upload digital documents.
+
+Based around tagging instead of folders.
+
+Need to ensure backups are good and proper first.
+
+## Sources
+
+- **Version:** `2.20.15`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
+- **App Sources:**
+    - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
+    - [github.com/gotenberg/gotenberg](https://github.com/gotenberg/gotenberg)
+    - [github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx)
+    - [hub.docker.com/r/gotenberg/gotenberg](https://hub.docker.com/r/gotenberg/gotenberg)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

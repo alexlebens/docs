@@ -1,0 +1,40 @@
+---
+title: Tdarr
+description: >-
+    Tdarr - Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking.
+icon: material/play-network
+---
+
+<h1 align="center">Tdarr</h1>
+
+<figure markdown="span">
+  ![Tdarr](../images/logos/tdarr.webp){ width="300" .no-image-shadow }
+  <figcaption>Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/ffit9qzig6w3ke?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://tdarr.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Runs health checks on media files through ffmpeg on either CPU or GPU, but GPU generates more false errors.
+
+Need to check the error queue, sometimes there are false errors.
+
+## Sources
+
+- **Version:** `2.58.02`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tdarr)
+- **App Sources:**
+    - [github.com/HaveAGitGat/Tdarr](https://github.com/HaveAGitGat/Tdarr)
+    - [github.com/homeylab/tdarr-exporter](https://github.com/homeylab/tdarr-exporter)
+    - [github.com/haveagitgat/Tdarr/pkgs/container/tdarr](https://github.com/haveagitgat/Tdarr/pkgs/container/tdarr)
+    - [github.com/users/haveagitgat/packages/container/package/tdarr_node](https://github.com/users/haveagitgat/packages/container/package/tdarr_node)
+    - [hub.docker.com/r/homeylab/tdarr-exporter](https://hub.docker.com/r/homeylab/tdarr-exporter)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [github.com/homeylab/helm-charts/tree/main/charts/tdarr-exporter](https://github.com/homeylab/helm-charts/tree/main/charts/tdarr-exporter)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

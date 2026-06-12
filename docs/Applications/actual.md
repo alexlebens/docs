@@ -1,6 +1,7 @@
 ---
 title: Actual
-description: Actual Budget is a super fast and privacy-focused app for managing finances.
+description: >-
+    Actual Budget is a super fast and privacy-focused app for managing finances.
 icon: simple/actualbudget
 ---
 
@@ -11,8 +12,22 @@ icon: simple/actualbudget
   <figcaption>A super fast and privacy-focused app for managing finances.</figcaption>
 </figure>
 
+<div align="center">
+  <a href="https://actual.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
 </br>
 
-# Notes
+## Notes
 
 Currently unused, need to setup bank integration or some other for of automation.
+
+## Sources
+
+- **Version:** `26.6.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/actual)
+- **App Sources:**
+    - [github.com/actualbudget/actual](https://github.com/actualbudget/actual)
+    - [github.com/actualbudget/actual/pkgs/container/actual](https://github.com/actualbudget/actual/pkgs/container/actual)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

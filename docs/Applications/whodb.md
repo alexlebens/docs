@@ -1,0 +1,34 @@
+---
+title: WhoDB
+description: >-
+    A lightweight next-gen data explorer - Postgres, MySQL, SQLite, MongoDB, Redis, MariaDB, Elastic Search, and Clickhouse with Chat interface.
+icon: material/database-eye
+---
+
+<h1 align="center">WhoDB</h1>
+
+<figure markdown="span">
+  ![WhoDB](../images/logos/whodb.webp){ width="300" .no-image-shadow }
+  <figcaption>A lightweight next-gen data explorer - Postgres, MySQL, SQLite, MongoDB, Redis, MariaDB, Elastic Search, and Clickhouse with Chat interface.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://whodb.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Used if I need to see specific data or manipulate the database content.
+
+Has AI features, but I don't know why.
+
+## Sources
+
+- **Version:** `0.113.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/whodb)
+- **App Sources:**
+    - [github.com/clidey/whodb](https://github.com/clidey/whodb)
+    - [hub.docker.com/r/clidey/whodb](https://hub.docker.com/r/clidey/whodb)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

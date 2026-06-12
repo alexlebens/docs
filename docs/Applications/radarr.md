@@ -1,0 +1,42 @@
+---
+title: Radarr
+description: >-
+    Radarr is a movie collection manager for Usenet and BitTorrent users.
+icon: simple/radarr
+---
+
+<h1 align="center">Radarr</h1>
+
+<figure markdown="span">
+  ![Radarr](../images/logos/radarr.webp){ width="300" .no-image-shadow }
+  <figcaption>Radarr</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/cfit83kzzx6v4a?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://radarr.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Should rarely be access, manage through [Seerr](./seerr/)
+
+Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr) and [unpackerr](./unpackerr).
+
+4 separate instances for different media types.
+
+## Sources
+
+- **Version:** `6.2.1.10461-ls305`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr)
+- **App Sources:**
+    - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)
+    - [github.com/linuxserver/docker-radarr](https://github.com/linuxserver/docker-radarr)
+    - [github.com/onedr0p/exportarr](https://github.com/onedr0p/exportarr)
+    - [github.com/linuxserver/docker-radarr/pkgs/container/radarr](https://github.com/linuxserver/docker-radarr/pkgs/container/radarr)
+    - [github.com/onedr0p/exportarr/pkgs/container/exportarr](https://github.com/onedr0p/exportarr/pkgs/container/exportarr)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

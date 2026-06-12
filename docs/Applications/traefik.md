@@ -1,0 +1,34 @@
+---
+title: Traefik
+description: >-
+    Traefik (pronounced traffic) is a modern HTTP reverse proxy and load balancer that makes deploying microservices easy.
+icon: simple/traefikproxy
+---
+
+<h1 align="center">Traefik</h1>
+
+<figure markdown="span">
+  ![Traefik](../images/logos/traefik.webp){ width="300" .no-image-shadow }
+  <figcaption>A modern HTTP reverse proxy and load balancer that makes deploying microservices easy.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/cfit9rqyd179cb?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+## Notes
+
+Gateway for the cluster, enables external access of the webpages for both host routing and TLS.
+
+Really want to swap it out for Cillium's built-in Gateway implementation.
+
+## Sources
+
+- **Version:** `v3.7.5`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/traefik)
+- **App Sources:**
+    - [github.com/traefik/traefik](https://github.com/traefik/traefik)
+    - [github.com/traefik/traefik-helm-chart/tree/master/traefik](https://github.com/traefik/traefik-helm-chart/tree/master/traefik)
+    - [github.com/traefik/traefik-helm-chart/tree/master/traefik-crds](https://github.com/traefik/traefik-helm-chart/tree/master/traefik-crds)

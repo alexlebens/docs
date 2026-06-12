@@ -1,0 +1,34 @@
+---
+title: External Secrets Operator
+description: >-
+    External Secrets Operator is a Kubernetes operator that integrates external secret management systems.
+icon: material/key-chain
+---
+
+<h1 align="center">External Secrets Operator</h1>
+
+<figure markdown="span">
+  ![External Secrets Operator](../images/logos/external-secrets.webp){ width="300" .no-image-shadow }
+  <figcaption>A Kubernetes operator that integrates external secret management systems.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/cfit9lr0c2e4ga?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+## Notes
+
+Very useful, declarative way to make Kubernetes Secrets from an external provider.
+
+Secrets come from [OpenBao](./openbao).
+
+## Sources
+
+- **Version:** `vv2.6.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-secrets)
+- **App Sources:**
+    - [github.com/external-secrets/external-secrets](https://github.com/external-secrets/external-secrets)
+    - [github.com/external-secrets/external-secrets/pkgs/container/external-secrets](https://github.com/external-secrets/external-secrets/pkgs/container/external-secrets)
+    - [github.com/external-secrets/external-secrets/tree/main/deploy/charts/external-secrets](https://github.com/external-secrets/external-secrets/tree/main/deploy/charts/external-secrets)

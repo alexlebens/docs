@@ -1,0 +1,34 @@
+---
+title: LanguageTool
+description: >-
+    LanguageTool is open-source proofreading software for English, Spanish, French, German, Portuguese, Polish, Dutch, and more than 20 other languages. It finds many errors that a simple spell checker cannot detect.
+icon: simple/languagetool
+---
+
+<h1 align="center">LanguageTool</h1>
+
+<figure markdown="span">
+  ![LanguageTool](../images/logos/languagetool.webp){ width="300" .no-image-shadow }
+  <figcaption>An open-source proofreading software for English, Spanish, French, German, Portuguese, Polish, Dutch, and more than 20 other languages. It finds many errors that a simple spell checker cannot detect.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://languagetool.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Provides higher level grammar and spell checking service. Used by Zettlr and a web browser extension.
+
+## Sources
+
+- **Version:** `6.7`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/languagetool)
+- **App Sources:**
+    - [github.com/languagetool-org/languagetool](https://github.com/languagetool-org/languagetool)
+    - [github.com/Erikvl87/docker-languagetool](https://github.com/Erikvl87/docker-languagetool)
+    - [hub.docker.com/r/erikvl87/languagetool](https://hub.docker.com/r/erikvl87/languagetool)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

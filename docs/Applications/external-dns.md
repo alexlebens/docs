@@ -1,0 +1,35 @@
+---
+title: ExternalDNS
+description: >-
+    ExternalDNS synchronizes exposed Kubernetes Services and Ingresses with DNS providers.
+icon: material/dns
+---
+
+<h1 align="center">ExternalDNS</h1>
+
+<figure markdown="span">
+  ![ExternalDNS](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  <figcaption>Synchronizes exposed Kubernetes Services and Ingresses with DNS providers.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/afit9l1ay5qm8c?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+## Notes
+
+Makes DNS entries of Kubernetes resources into an external DNS provider.
+
+Blocky can't be configured this way, so I am exploring other options to use this automation. But it is currently setup to configure the Ubiquity devices.
+
+## Sources
+
+- **Version:** `v0.21.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-dns)
+- **App Sources:**
+    - [github.com/kubernetes-sigs/external-dns](https://github.com/kubernetes-sigs/external-dns)
+    - [explore.ggcr.dev/?repo=registry.k8s.io%2Fexternal-dns%2Fexternal-dns](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fexternal-dns%2Fexternal-dns)
+    - [github.com/kashalls/external-dns-unifi-webhook](https://github.com/kashalls/external-dns-unifi-webhook)
+    - [github.com/kubernetes-sigs/external-dns/tree/master/charts/external-dns](https://github.com/kubernetes-sigs/external-dns/tree/master/charts/external-dns)

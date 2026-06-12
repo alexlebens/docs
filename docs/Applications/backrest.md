@@ -1,6 +1,7 @@
 ---
 title: Backrest
-description: Backrest is a web-accessible backup solution built on top of restic.
+description: >-
+    Backrest is a web-accessible backup solution built on top of restic.
 icon: material/cloud-upload
 ---
 
@@ -11,12 +12,26 @@ icon: material/cloud-upload
   <figcaption>A web-accessible backup solution built on top of restic.</figcaption>
 </figure>
 
+<div align="center">
+  <a href="https://backrest.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
 </br>
 
-# Notes
+## Notes
 
 Must be manually configured in the app. Has been set up for targets at the remote - PiBox - or the Digital Ocean S3 buckets.
 
 Mainly just for irreplaceable files.
 
 For size constraint reasons, does not backup most video content.
+
+## Sources
+
+- **Version:** `v1.13.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/backrest)
+- **App Sources:**
+    - [github.com/garethgeorge/backrest](https://github.com/garethgeorge/backrest)
+    - [github.com/garethgeorge/backrest/pkgs/container/backrest](https://github.com/garethgeorge/backrest/pkgs/container/backrest)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

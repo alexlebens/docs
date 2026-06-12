@@ -1,0 +1,35 @@
+---
+title: Foldergram
+description: >-
+    Local-only photo and video gallery for folders, with an Instagram-inspired browsing pattern.
+icon: material/image-multiple
+---
+
+<h1 align="center">Foldergram</h1>
+
+<figure markdown="span">
+  ![Foldergram](../images/logos/foldergram.webp){ width="300" .no-image-shadow }
+  <figcaption>Photo and video gallery for folders, with an Instagram-inspired browsing pattern.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://art.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://foldergram.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Setup to provide all the collections of public domain images I have. Mostly from various art museums.
+
+## Sources
+
+- **Version:** `v1.2.2`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/foldergram)
+- **App Sources:**
+    - [github.com/foldergram/foldergram](https://github.com/foldergram/foldergram)
+    - [github.com/foldergram/foldergram/pkgs/container/foldergram](https://github.com/foldergram/foldergram/pkgs/container/foldergram)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

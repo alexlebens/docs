@@ -1,0 +1,35 @@
+---
+title: Plex
+description: >-
+    Plex organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices.
+icon: simple/plex
+---
+
+<h1 align="center">Plex</h1>
+
+<figure markdown="span">
+  ![Plex](../images/logos/plex.webp){ width="300" .no-image-shadow }
+  <figcaption>Organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://plex.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Very easy to use, so kept running in case of sharing to others.
+
+Primarily migrated over to [Jellyfin](./jellyfin).
+
+## Sources
+
+- **Version:** `1.43.2.10687-563d026ea-ls308`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/plex)
+- **App Sources:**
+    - [www.plex.tv/](https://www.plex.tv/)
+    - [github.com/linuxserver/docker-plex](https://github.com/linuxserver/docker-plex)
+    - [github.com/linuxserver/docker-plex/pkgs/container/plex](https://github.com/linuxserver/docker-plex/pkgs/container/plex)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

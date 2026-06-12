@@ -1,6 +1,7 @@
 ---
 title: Argo CD
-description: Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes.
+description: >-
+    Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes.
 icon: simple/argo
 ---
 
@@ -13,12 +14,21 @@ icon: simple/argo
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/ffiq2at9b8p34d?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://argocd.alexlebens.net" class="md-button md-button--primary">Open App</a>
 </div>
 
 </br>
 
-# Notes
+## Notes
 
 Syncs from templates defined in the [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/manifests/) repo, manifests branch. Deeply integrated with Gitea and the rendered manifests system.
 
-Also used as a dashboard for resources, mostly for logs and restarting deployments. This is also done in [Headlamp](https://docs.alexlebens.dev/applications/headlamp/), which is the full-featured dashboard.
+Also used as a dashboard for resources, mostly for logs and restarting deployments. This is also done in [Headlamp](./headlamp/), which is the full-featured dashboard.
+
+## Sources
+
+- **Version:** `v3.4.3`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/argocd)
+- **App Sources:**
+    - [github.com/argoproj/argo-cd](https://github.com/argoproj/argo-cd)
+    - [github.com/argoproj/argo-helm/tree/main/charts/argo-cd](https://github.com/argoproj/argo-helm/tree/main/charts/argo-cd)

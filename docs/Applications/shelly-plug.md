@@ -1,0 +1,33 @@
+---
+title: Shelly Plug
+description: >-
+    Shelly Plug Prometheus exporter.
+icon: simple/shelly
+---
+
+<h1 align="center">Shelly Plug</h1>
+
+<figure markdown="span">
+  ![Shelly Plug](../images/logos/shelly.webp){ width="300" .no-image-shadow }
+  <figcaption>Monitors the homelab's electricity usage by collecting metrics of smart plugs.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/cfoy95f05ibk0d?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+## Notes
+
+Can provide historical wattage use of the Shelly plug which the entire homelab's electricity passes through.
+
+## Sources
+
+- **Version:** `1.0.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/shelly-plug)
+- **App Sources:**
+    - [github.com/geerlingguy/shelly-plug-prometheus](https://github.com/geerlingguy/shelly-plug-prometheus)
+    - [hub.docker.com/r/alpine/git](https://hub.docker.com/r/alpine/git)
+    - [hub.docker.com/\_/php](https://hub.docker.com/_/php)
+    - [github.com/bjw-s/helm-charts/blob/main/charts/other/app-template/values.yaml](https://github.com/bjw-s/helm-charts/blob/main/charts/other/app-template/values.yaml)

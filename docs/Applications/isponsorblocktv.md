@@ -1,0 +1,30 @@
+---
+title: Isponsorblocktv
+description: >-
+    A jailbreak tweak that implements the sponsorblock api to skip sponsorships in youtube videos.
+icon: simple/adblock
+---
+
+<h1 align="center">iSponsorBlockTV</h1>
+
+<figure markdown="span">
+  ![iSponsorBlockTV](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  <figcaption>A jailbreak tweak that implements the sponsorblock api to skip sponsorships in youtube videos.</figcaption>
+</figure>
+
+</br>
+
+## Notes
+
+Blocks and mutes YouTube ads.
+
+Connected to living room TV.
+
+## Sources
+
+- **Version:** `v2.9.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/isponsorblocktv)
+- **App Sources:**
+    - [github.com/dmunozv04/iSponsorBlockTV](https://github.com/dmunozv04/iSponsorBlockTV)
+    - [github.com/dmunozv04/iSponsorBlockTV/pkgs/container/isponsorblocktv](https://github.com/dmunozv04/iSponsorBlockTV/pkgs/container/isponsorblocktv)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

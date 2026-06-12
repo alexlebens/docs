@@ -1,0 +1,34 @@
+---
+title: Kiwix
+description: >-
+    Kiwix is an open-source software that allows you to have the whole Wikipedia at your fingertips.
+icon: simple/kiwix
+---
+
+<h1 align="center">Kiwix</h1>
+
+<figure markdown="span">
+  ![Kiwix](../images/logos/kiwix.webp){ width="300" .no-image-shadow }
+  <figcaption>A open source software that allows you to have the whole Wikipedia at your fingertips.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://kiwix.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Full collections, including images, of Wikipedia and other wiki type sites.
+
+[qBittorrent](./qbittorrent/) has a category that will download the Kiwix files into the directory it reads from.
+
+## Sources
+
+- **Version:** `3.8.2`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kiwix)
+- **App Sources:**
+    - [github.com/kiwix](https://github.com/kiwix)
+    - [github.com/kiwix/kiwix-tools/pkgs/container/kiwix-serve](https://github.com/kiwix/kiwix-tools/pkgs/container/kiwix-serve)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

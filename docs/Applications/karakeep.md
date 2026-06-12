@@ -1,0 +1,40 @@
+---
+title: Karakeep
+description: >-
+    Karakeep is a self-hostable bookmark-everything app with a touch of AI for the data hoarders out there.
+icon: simple/karakeep
+---
+
+<h1 align="center">Karakeep</h1>
+
+<figure markdown="span">
+  ![Karakeep](../images/logos/karakeep.webp){ width="300" .no-image-shadow }
+  <figcaption>A self-hostable bookmark-everything app with a touch of AI for the data hoarders out there.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://karakeep.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+</div>
+
+</br>
+
+## Notes
+
+Used to be called 'Hoarder', new name is better.
+
+Connect to [Ollama](./ollama/) for using AI to generate the tags.
+
+## Sources
+
+- **Version:** `0.32.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
+- **App Sources:**
+    - [github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep)
+    - [github.com/jlandure/alpine-chrome](https://github.com/jlandure/alpine-chrome)
+    - [github.com/karakeep-app/karakeep/pkgs/container/karakeep](https://github.com/karakeep-app/karakeep/pkgs/container/karakeep)
+    - [console.cloud.google.com/artifacts/docker/zenika-hub/us/gcr.io/alpine-chrome](https://console.cloud.google.com/artifacts/docker/zenika-hub/us/gcr.io/alpine-chrome)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket)

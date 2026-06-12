@@ -1,0 +1,38 @@
+---
+title: Speedtest Exporter
+description: >-
+    Simple Speedtest exporter for Prometheus written in Python using the official CLI from Ookla.
+icon: simple/speedtest
+---
+
+<h1 align="center">Speedtest Exporter</h1>
+
+<figure markdown="span">
+  ![Speedtest Exporter](../images/logos/speedtest.webp){ width="300" .no-image-shadow }
+  <figcaption>Metrics exporter for Prometheus written in Python using the official CLI from Ookla.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/afit9pt05wa2of?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+</div>
+
+</br>
+
+!!! warning
+
+    Do not run this too frequently as it consumes large amounts of data to run the test.
+
+## Notes
+
+Tests internet speed and generates metrics.
+
+Exports metrics to Prometheus.
+
+## Sources
+
+- **Version:** `v3.5.4`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/speedtest-exporter)
+- **App Sources:**
+    - [github.com/MiguelNdeCarvalho/speedtest-exporter](https://github.com/MiguelNdeCarvalho/speedtest-exporter)
+    - [github.com/miguelndecarvalho/speedtest-exporter/pkgs/container/speedtest-exporter](https://github.com/miguelndecarvalho/speedtest-exporter/pkgs/container/speedtest-exporter)
+    - [gitlab.com/alexander-chernov/helm/speedtest-exporter](https://gitlab.com/alexander-chernov/helm/speedtest-exporter)

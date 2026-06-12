@@ -1,0 +1,37 @@
+---
+title: Sonarr 4K
+description: >-
+    Sonarr 4K
+icon: simple/sonarr
+---
+
+<h1 align="center">Sonarr 4K</h1>
+
+<figure markdown="span">
+  ![Sonarr 4K](../images/logos/sonarr.webp){ width="300" .no-image-shadow }
+  <figcaption>Sonarr 4K</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://sonarr-4k.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+4K instance of [Sonarr](./sonarr).
+
+## Sources
+
+- **Version:** `4.0.17.2952-ls313`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr-4k)
+- **App Sources:**
+    - [github.com/Sonarr/Sonarr](https://github.com/Sonarr/Sonarr)
+    - [github.com/linuxserver/docker-sonarr](https://github.com/linuxserver/docker-sonarr)
+    - [github.com/onedr0p/exportarr](https://github.com/onedr0p/exportarr)
+    - [github.com/linuxserver/docker-sonarr/pkgs/container/sonarr](https://github.com/linuxserver/docker-sonarr/pkgs/container/sonarr)
+    - [github.com/onedr0p/exportarr/pkgs/container/exportarr](https://github.com/onedr0p/exportarr/pkgs/container/exportarr)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

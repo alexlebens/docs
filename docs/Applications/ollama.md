@@ -1,0 +1,40 @@
+---
+title: Ollama
+description: >-
+    Get up and running with Kimi-K2.5, GLM-5, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.
+icon: simple/ollama
+---
+
+<h1 align="center">Ollama</h1>
+
+<figure markdown="span">
+  ![Ollama](../images/logos/ollama.webp){ width="300" .no-image-shadow }
+  <figcaption>Local AI servers.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://ollama.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+[Open WebUI](https://github.com/open-webui/open-webui) frontend.
+
+Configured mostly to run the Gemma models, latest being v4.
+
+Tailscale connection to the desktop GPU for larger model processing.
+
+## Sources
+
+- **Version:** `0.30.7`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
+- **App Sources:**
+    - [github.com/ollama/ollama](https://github.com/ollama/ollama)
+    - [github.com/open-webui/open-webui](https://github.com/open-webui/open-webui)
+    - [hub.docker.com/r/ollama/ollama](https://hub.docker.com/r/ollama/ollama)
+    - [github.com/open-webui/open-webui/pkgs/container/open-webui](https://github.com/open-webui/open-webui/pkgs/container/open-webui)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

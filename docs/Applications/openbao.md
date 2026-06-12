@@ -1,0 +1,43 @@
+---
+title: OpenBao
+description: >-
+    A tool for secrets management, encryption as a service, and privileged access management.
+icon: simple/openbao
+---
+
+<h1 align="center">OpenBao</h1>
+
+<figure markdown="span">
+  ![OpenBao](../images/logos/openbao.webp){ width="300" .no-image-shadow }
+  <figcaption>A tool for secrets management, encryption as a service, and privileged access management.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/bfit8f62ducjkd?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://bao.alexlebens.net" class="md-button md-button--primary">Open App</a>
+</div>
+
+</br>
+
+## Notes
+
+Retrieved by [External Secrets](./external-secrets/) for making them available in cluster.
+
+Can store other secrets, but primarily used for cluster secrets.
+
+And by 'secrets' this means passwords, keys, etc, that are confidential and non-public.
+
+## Sources
+
+- **Version:** `v2.5.4`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
+- **App Sources:**
+    - [github.com/openbao/openbao](https://github.com/openbao/openbao)
+    - [github.com/lrstanley/vault-unseal](https://github.com/lrstanley/vault-unseal)
+    - [quay.io/repository/openbao/openbao?tab=tags](https://quay.io/repository/openbao/openbao?tab=tags)
+    - [quay.io/repository/openbao/openbao-csi-provider?tab=tags](https://quay.io/repository/openbao/openbao-csi-provider?tab=tags)
+    - [github.com/openbao/openbao-snapshot-agent/pkgs/container/openbao-snapshot-agent](https://github.com/openbao/openbao-snapshot-agent/pkgs/container/openbao-snapshot-agent)
+    - [github.com/lrstanley/vault-unseal/pkgs/container/vault-unseal](https://github.com/lrstanley/vault-unseal/pkgs/container/vault-unseal)
+    - [github.com/openbao/openbao-helm/tree/main/charts/openbao](https://github.com/openbao/openbao-helm/tree/main/charts/openbao)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket)

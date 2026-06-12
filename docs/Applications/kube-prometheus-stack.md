@@ -1,0 +1,53 @@
+---
+title: Kube Prometheus Stack
+description: >-
+    Prometheus, a Cloud Native Computing Foundation project, is a systems and service monitoring system.
+icon: simple/prometheus
+---
+
+<h1 align="center">Prometheus</h1>
+
+<figure markdown="span">
+  ![Prometheus](../images/logos/prometheus.webp){ width="300" .no-image-shadow }
+  <figcaption>A Cloud Native Computing Foundation project, is a systems and service monitoring system.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.net/goto/dfit8q7ooq7eod?orgId=1" class="md-button md-button--primary">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/ffit86ggcrxtse?orgId=1" class="md-button md-button--primary">AirGradient Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/cfoxvpcddrwu8d?orgId=1" class="md-button md-button--primary">Blackbox Dashboard</a>
+  <a href="https://alertmanager.alexlebens.net" class="md-button md-button--primary">Open App 1</a>
+  <a href="https://prometheus.alexlebens.net" class="md-button md-button--primary">Open App 2</a>
+</div>
+
+</br>
+
+## Notes
+
+Community managed and combined stack for Prometheus metrics, also includes alerting. Metrics are stored on iSCSI, retention is 45 days. Sends alert notifications through [ntfy](./ntfy).
+
+Blackbox Exporter for monitoring endpoints for uptime.
+
+Scrapping for targets outside of cluster has their ServiceMonitors placed in this chart, such as for IoT devices.
+
+External Scraping:
+
+- Node metrics
+- Tailscale Garage
+- AirGradient
+- PiKVM
+
+## Sources
+
+- **Version:** `v0.91.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack)
+- **App Sources:**
+    - [github.com/prometheus/prometheus](https://github.com/prometheus/prometheus)
+    - [github.com/prometheus-operator/kube-prometheus](https://github.com/prometheus-operator/kube-prometheus)
+    - [git.xenrox.net/~xenrox/ntfy-alertmanager/](https://git.xenrox.net/~xenrox/ntfy-alertmanager/)
+    - [hub.docker.com/r/xenrox/ntfy-alertmanager](https://hub.docker.com/r/xenrox/ntfy-alertmanager)
+    - [github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)
+    - [github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-operator-crds](https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-operator-crds)
+    - [github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-blackbox-exporter](https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-blackbox-exporter)
+    - [github.com/bjw-s/helm-charts/blob/main/charts/other/app-template](https://github.com/bjw-s/helm-charts/blob/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
