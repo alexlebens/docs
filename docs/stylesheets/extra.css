@@ -1,3 +1,11 @@
+/* Override colors */
+[data-md-color-scheme="slate"] {
+  --md-hue: 224;
+  --md-default-bg-color: oklch(21.8% 0.008 223.9);
+  --md-default-bg-color--light: oklch(26.8% 0.01 223.9);
+  --md-default-bg-color--lighter: oklch(31.8% 0.012 223.9);
+}
+
 /* Customization for images in markdown */
 .md-typeset img {
   margin: 15px;
@@ -53,4 +61,18 @@
 .md-button.md-button--app:focus {
   filter: brightness(1.1);
   color: white;
+}
+
+/* Change sizing of content area */
+.md-grid {
+  max-width: 67rem !important;
+}
+
+.md-content {
+  margin-left: 1rem !important;
+  margin-right: 1rem !important;
+}
+
+.md-sidebar {
+  width: 13rem !important;
 }
