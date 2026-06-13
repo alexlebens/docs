@@ -27,6 +27,11 @@ Can store other secrets, but primarily used for cluster secrets.
 
 And by 'secrets' this means passwords, keys, etc, that are confidential and non-public.
 
+## Guides
+
+- [OpenBao SSH Certificate Authority](../Homelab/OpenBao/bao-ssh-ca.md)
+- [Using Secret Store CSI with OpenBao](../Homelab/OpenBao/secret-store-csi.md)
+
 ## Sources
 
 - **Version:** `v2.5.4`

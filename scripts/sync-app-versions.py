@@ -138,7 +138,57 @@ def update_docs():
                 visible_text = re.sub(r"^https?://", "", s)
                 lines.append(f"    - [{visible_text}]({s})")
 
+        homelab_dir = DOCS_DIR / "docs" / "Homelab"
+        app_words = [w for w in app_name.lower().replace("-", " ").split() if w]
+
+        if homelab_dir.exists():
+            target_folder = None
+            folders = [
+                f
+                for f in homelab_dir.iterdir()
+                if f.is_dir() and not f.name.startswith(".")
+            ]
+            folders.sort(key=lambda x: len(x.name), reverse=True)
+            for folder in folders:
+                folder_words = [w for w in folder.name.lower().replace("-", " ").split() if w]
+                
+                if not app_words or not folder_words:
+                    continue
+                
+                min_len = min(len(app_words), len(folder_words))
+                if app_words[:min_len] == folder_words[:min_len]:
+                    target_folder = folder
+                    break
+
+            if target_folder:
+                homelab_docs = []
+                for md_file in sorted(target_folder.rglob("*.md")):
+                    if md_file.name == "index.md":
+                        continue
+
+                    title = md_file.stem.replace("-", " ").title()
+                    try:
+                        content_head = md_file.read_text()[:1000]
+                        match = re.search(
+                            r"^title:\s*['\"]?(.+?)['\"]?$", content_head, re.MULTILINE
+                        )
+                        if match:
+                            title = match.group(1).strip()
+                    except Exception:
+                        pass
+
+                    rel_path_str = os.path.relpath(md_file, APPS_DOCS_DIR)
+                    homelab_docs.append(f"- [{title}]({rel_path_str})")
+
+                if homelab_docs:
+                    guides_lines = ["## Guides", ""]
+                    guides_lines.extend(homelab_docs)
+                    guides_lines.append("")
+                    lines = guides_lines + lines
+
         generated_block = "\n".join(lines)
+
+        content = re.sub(r"\n*## Guides.*?(?=\n#|\Z)", "", content, flags=re.DOTALL)
 
         pattern = re.compile(r"## Sources.*?(?=\n#|\Z)", re.DOTALL)
         replacement = generated_block
@@ -149,32 +199,27 @@ def update_docs():
             content += f"\n\n{replacement}\n"
 
         endpoints_html = []
-        labels_to_strip = ["Open App.*?"]
+        seen_urls = set()
         if info["endpoints"]:
             for i, e in enumerate(info["endpoints"]):
+                url = e if e.startswith("http") else f"https://{e}"
+                if url in seen_urls:
+                    continue
+                seen_urls.add(url)
+
                 hostname = e.split(".")[0]
                 label = hostname.replace("-", " ").title()
 
-                escaped_label = re.escape(label)
-                if escaped_label not in labels_to_strip:
-                    labels_to_strip.append(escaped_label)
-
-                url = e if e.startswith("http") else f"https://{e}"
                 endpoints_html.append(
                     f'  <a href="{url}" class="md-button md-button--app">{label}</a>'
                 )
 
         endpoints_block = "\n".join(endpoints_html)
 
-        if endpoints_block:
-            # Strip old generated buttons (both "Open App" and the new dynamic labels)
-            strip_pattern = (
-                r'\n?\s*<a href="[^"]*" class="md-button md-button--(?:primary|app)">(?:'
-                + "|".join(labels_to_strip)
-                + r")</a>"
-            )
-            content = re.sub(strip_pattern, "", content)
+        strip_pattern = r'\n?\s*<a href="[^"]*" class="md-button md-button--(?:primary">Open App.*?|app">.*?)</a>'
+        content = re.sub(strip_pattern, "", content)
 
+        if endpoints_block:
             if '<div align="center">' in content:
                 content = re.sub(
                     r'(<div align="center">.*?)(</div>)',

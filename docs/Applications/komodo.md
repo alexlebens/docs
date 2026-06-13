@@ -26,6 +26,10 @@ Manual setup, but follows Git ops with webhook triggered updates from Gitea.
 
 Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/hosts) under the hosts dir.
 
+## Guides
+
+- [Update Komodo Hosts](../Homelab/Komodo/update-hosts.md)
+
 ## Sources
 
 - **Version:** `v2.2.0`

@@ -25,6 +25,11 @@ Automated tooling for managing the host OS:
 - Runs backups of the etcd database for disaster recovery.
 - Runs regular defragmentation of etcd.
 
+## Guides
+
+- [Talos Upgrade 1.12.0](../Homelab/Talos/talos-upgrade-1-12-0.md)
+- [Talos Upgrade Generic](../Homelab/Talos/talos-upgrade-generic.md)
+
 ## Sources
 
 - **Version:** `v0.1.0-beta.3-7-ge8e193c`

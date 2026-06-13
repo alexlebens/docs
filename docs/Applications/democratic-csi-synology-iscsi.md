@@ -18,6 +18,10 @@ icon: material/harddisk
 
 Used for applications that need to store a lot of data, but not over the NFS connection. Examples include metrics and logging storage.
 
+## Guides
+
+- [Resizing An Erroring iSCSI Disk](../Homelab/Democratic CSI/resize-disk.md)
+
 ## Sources
 
 - **Version:** `v1.9.4`
