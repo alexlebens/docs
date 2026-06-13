@@ -186,12 +186,11 @@ def update_docs():
                     flags=re.DOTALL,
                 )
 
-        # Apply special class to Grafana buttons
         content = re.sub(
             r'(<a[^>]+class="md-button md-button--)primary("[^>]*>.*?Grafana.*?</a>)',
-            r'\g<1>grafana\g<2>',
+            r"\g<1>grafana\g<2>",
             content,
-            flags=re.IGNORECASE
+            flags=re.IGNORECASE,
         )
 
         content = content.rstrip() + "\n"
