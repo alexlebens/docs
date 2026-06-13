@@ -2,6 +2,105 @@
 
 <!-- version list -->
 
+## v1.12.0 (2026-06-13)
+
+### Chores
+
+- Auto-sync application versions from infrastructure
+  ([`db4a8c1`](https://gitea.alexlebens.net/alexlebens/docs/commit/db4a8c1f75b11fd167602d02a8760adcedf0ac6d))
+
+- Auto-sync application versions from infrastructure
+  ([`b6c813f`](https://gitea.alexlebens.net/alexlebens/docs/commit/b6c813f8524b94b4c0c56e969343ef22ada865da))
+
+- Auto-sync application versions from infrastructure
+  ([`0f44b57`](https://gitea.alexlebens.net/alexlebens/docs/commit/0f44b5783c8ce4f96680cdb3477c680f75e3a4b3))
+
+- **deps**: Pin dependencies
+  ([`cd2d633`](https://gitea.alexlebens.net/alexlebens/docs/commit/cd2d633af44c377c113a06bf62b1a931561cebd8))
+
+- **deps**: Update astral-sh/setup-uv action to v8
+  ([`f48eda6`](https://gitea.alexlebens.net/alexlebens/docs/commit/f48eda65cc69221fc1f9cb24d659b7064f79aba7))
+
+### Continuous Integration
+
+- Fix ref to release
+  ([`b0ebd92`](https://gitea.alexlebens.net/alexlebens/docs/commit/b0ebd9299fdf5f94728f0c9eb239bddba609b54b))
+
+- Reconfigure
+  ([`3d795be`](https://gitea.alexlebens.net/alexlebens/docs/commit/3d795be1d2ed14290db5adc4a94aec68478872c9))
+
+- Remove schedule
+  ([`5fbb415`](https://gitea.alexlebens.net/alexlebens/docs/commit/5fbb4159628323e8aaf7b7f25e76b806fb0bd1a9))
+
+- Rename workflow
+  ([`a9ec912`](https://gitea.alexlebens.net/alexlebens/docs/commit/a9ec912fc738fff054fc793ed5a0300cfe32ed0a))
+
+### Features
+
+- Add classes for grafana and app buttons
+  ([`4a1731b`](https://gitea.alexlebens.net/alexlebens/docs/commit/4a1731bb69d157518f12c9846fdd4cc24b916b69))
+
+- Add grafana class to buttons linking to grafana
+  ([`3c55ec9`](https://gitea.alexlebens.net/alexlebens/docs/commit/3c55ec9b4da1c0636a2ac51af3fe1bfde9fc4a4a))
+
+- Add links to app docs
+  ([`b0d2060`](https://gitea.alexlebens.net/alexlebens/docs/commit/b0d20607ea7199fc5b1108c8907447c4467b828d))
+
+- Add prettier config
+  ([`d88ffd3`](https://gitea.alexlebens.net/alexlebens/docs/commit/d88ffd32946ff8064f7188035836719b1a434793))
+
+- Add script to parse helm charts and add to the app's documentation
+  ([`9261c3b`](https://gitea.alexlebens.net/alexlebens/docs/commit/9261c3bf4263856f7137eb1ed95cdc35507670af))
+
+- Add shadow and space to buttons
+  ([`603e2f7`](https://gitea.alexlebens.net/alexlebens/docs/commit/603e2f7d7ec92c6ea06753ccfd7e31db7cc41589))
+
+- Add sync docs to release
+  ([`02e6d89`](https://gitea.alexlebens.net/alexlebens/docs/commit/02e6d89a61419d70c4b0a431899740bdd9cc240d))
+
+- Change accent colors
+  ([`63407a1`](https://gitea.alexlebens.net/alexlebens/docs/commit/63407a1b7379f12e64c1368fb97a3611a9ad9ce0))
+
+- Change dark mode to dark green
+  ([`23a33fe`](https://gitea.alexlebens.net/alexlebens/docs/commit/23a33feb0bb42eb63c5f4baf1614c2362b4868c8))
+
+- Change home page
+  ([`4590927`](https://gitea.alexlebens.net/alexlebens/docs/commit/4590927b64fcbb62216bd2d2f57aa32c55db0bb8))
+
+- Generate links to guides
+  ([`3befe36`](https://gitea.alexlebens.net/alexlebens/docs/commit/3befe3687fd51ec49beb98138fc4e76fdced9a12))
+
+- Make hover more sublte
+  ([`5612d63`](https://gitea.alexlebens.net/alexlebens/docs/commit/5612d6323ef0c6d967681fbae52866e8b71542c6))
+
+- Move issue to its own doc
+  ([`d8b3547`](https://gitea.alexlebens.net/alexlebens/docs/commit/d8b354750ea0b1cbe87eee2f3ea95fb1e99a7d26))
+
+- Name the link buttons after the hostname
+  ([`409ff52`](https://gitea.alexlebens.net/alexlebens/docs/commit/409ff52292e189c95985fc4d6c0eeee8a826e042))
+
+- Open external links in a new tab
+  ([`6820503`](https://gitea.alexlebens.net/alexlebens/docs/commit/6820503217a44d010f78ca03f494d22e626c60d2))
+
+- Organize 3d printer docs
+  ([`d437d9b`](https://gitea.alexlebens.net/alexlebens/docs/commit/d437d9b288ff1d5480fe29efeda87bd82215a51a))
+
+- Set workspace tabs
+  ([`17455fb`](https://gitea.alexlebens.net/alexlebens/docs/commit/17455fb6e707dbd951604a494a5f4b7d5d0c5c6c))
+
+- Sort endpoint buttons
+  ([`022b469`](https://gitea.alexlebens.net/alexlebens/docs/commit/022b469c9b679b07f0a7d431d0c1cb66b737c79b))
+
+- Sync docs
+  ([`21d1d6b`](https://gitea.alexlebens.net/alexlebens/docs/commit/21d1d6b0db222fdde43cccd7e1041e1fffb587aa))
+
+- Update grafana links
+  ([`1b65350`](https://gitea.alexlebens.net/alexlebens/docs/commit/1b65350875271d0ee97c4a3a7564dbc67de09adb))
+
+- Update remaining docs
+  ([`e899cec`](https://gitea.alexlebens.net/alexlebens/docs/commit/e899cec476b50128d477d23e7c02751c4615fedb))
+
+
 ## v1.11.0 (2026-06-11)
 
 ### Continuous Integration
