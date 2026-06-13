@@ -1,8 +1,6 @@
 name: sync-app-docs
 
 on:
-  schedule:
-    - cron: '0 0 * * *' # Run daily at midnight UTC
   workflow_dispatch:
 
 jobs:
@@ -25,10 +23,12 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
         with:
-          python-version-file: 'docs/.python-version'
+          python-version-file: "docs/.python-version"
 
       - name: Install uv
-        run: pip install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
 
       - name: Run Sync Script
         run: |
@@ -44,10 +44,12 @@ jobs:
           git config --global user.name "gitea-bot"
           git config --global user.email "gitea-bot@alexlebens.net"
           git add docs/Applications/
-          
+
           if git diff --cached --quiet; then
             echo "No changes to commit"
+
           else
             git commit -m "chore: auto-sync application versions from infrastructure"
             git push origin main
+
           fi
