@@ -149,21 +149,22 @@ def update_docs():
             content += f"\n\n{replacement}\n"
 
         endpoints_html = []
+        labels_to_strip = ["Open App.*?"]
         if info["endpoints"]:
             for i, e in enumerate(info["endpoints"]):
-                label = "Open App" if len(info["endpoints"]) == 1 else f"Open App {i+1}"
+                hostname = e.split(".")[0]
+                label = hostname.replace("-", " ").title()
+
+                escaped_label = re.escape(label)
+                if escaped_label not in labels_to_strip:
+                    labels_to_strip.append(escaped_label)
+
                 url = e if e.startswith("http") else f"https://{e}"
                 endpoints_html.append(
                     f'  <a href="{url}" class="md-button md-button--primary">{label}</a>'
                 )
 
         endpoints_block = "\n".join(endpoints_html)
-
-        content = re.sub(
-            r'\n?\s*<a href="[^"]*" class="md-button md-button--primary">Open App.*?</a>',
-            "",
-            content,
-        )
 
         if endpoints_block:
             if '<div align="center">' in content:

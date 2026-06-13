@@ -14,7 +14,7 @@ icon: simple/jellyfin
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfoyexf5b53i8f?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://jellyfin.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://jellyfin.alexlebens.net" class="md-button md-button--primary">Jellyfin</a>
 </div>
 
 </br>

@@ -13,7 +13,7 @@ icon: simple/paperlessngx
 </figure>
 
 <div align="center">
-  <a href="https://paperless-ngx.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://paperless-ngx.alexlebens.net" class="md-button md-button--primary">Paperless Ngx</a>
 </div>
 
 </br>

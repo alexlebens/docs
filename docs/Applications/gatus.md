@@ -14,7 +14,7 @@ icon: material/chart-timeline-variant
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/afoyesmhi6q68c?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://gatus.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://gatus.alexlebens.net" class="md-button md-button--primary">Gatus</a>
 </div>
 
 </br>

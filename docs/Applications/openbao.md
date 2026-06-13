@@ -14,7 +14,7 @@ icon: simple/openbao
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfoyf2gydgqo0e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://bao.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://bao.alexlebens.net" class="md-button md-button--primary">Bao</a>
 </div>
 
 </br>

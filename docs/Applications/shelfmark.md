@@ -13,7 +13,7 @@ icon: material/book-open-page-variant-outline
 </figure>
 
 <div align="center">
-  <a href="https://shelfmark.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://shelfmark.alexlebens.net" class="md-button md-button--primary">Shelfmark</a>
 </div>
 
 </br>

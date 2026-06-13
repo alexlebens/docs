@@ -13,7 +13,7 @@ icon: material/bookshelf
 </figure>
 
 <div align="center">
-  <a href="https://grimmory.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://grimmory.alexlebens.net" class="md-button md-button--primary">Grimmory</a>
 </div>
 
 </br>

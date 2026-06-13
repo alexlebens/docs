@@ -14,7 +14,7 @@ icon: simple/ntfy
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/efoyf0e3zhnggc?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://ntfy.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://ntfy.alexlebens.net" class="md-button md-button--primary">Ntfy</a>
 </div>
 
 </br>

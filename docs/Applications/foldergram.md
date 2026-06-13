@@ -14,7 +14,7 @@ icon: material/image-multiple
 
 <div align="center">
   <a href="https://art.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
-  <a href="https://foldergram.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://foldergram.alexlebens.net" class="md-button md-button--primary">Foldergram</a>
 </div>
 
 </br>

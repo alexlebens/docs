@@ -14,7 +14,7 @@ icon: simple/radarr
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/cfoyf9176vf28d?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://radarr.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://radarr.alexlebens.net" class="md-button md-button--primary">Radarr</a>
 </div>
 
 </br>

@@ -13,7 +13,7 @@ icon: material/folder-multiple-image
 </figure>
 
 <div align="center">
-  <a href="https://yamtrack.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://yamtrack.alexlebens.net" class="md-button md-button--primary">Yamtrack</a>
 </div>
 
 </br>

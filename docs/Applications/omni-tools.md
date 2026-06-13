@@ -13,7 +13,7 @@ icon: material/tools
 </figure>
 
 <div align="center">
-  <a href="https://omni-tools.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://omni-tools.alexlebens.net" class="md-button md-button--primary">Omni Tools</a>
 </div>
 
 </br>

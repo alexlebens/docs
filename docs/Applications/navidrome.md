@@ -14,8 +14,8 @@ icon: material/music-box
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfoyefnfyrr40e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://navidrome.alexlebens.net" class="md-button md-button--primary">Open App 1</a>
-  <a href="https://feishin.alexlebens.net" class="md-button md-button--primary">Open App 2</a>
+  <a href="https://navidrome.alexlebens.net" class="md-button md-button--primary">Navidrome</a>
+  <a href="https://feishin.alexlebens.net" class="md-button md-button--primary">Feishin</a>
 </div>
 
 </br>

@@ -14,7 +14,7 @@ icon: simple/immich
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/dfoyewmhz2by8b?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://immich.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://immich.alexlebens.net" class="md-button md-button--primary">Immich</a>
 </div>
 
 </br>

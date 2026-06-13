@@ -13,7 +13,7 @@ icon: simple/jellyfin
 </figure>
 
 <div align="center">
-  <a href="https://jellystat.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://jellystat.alexlebens.net" class="md-button md-button--primary">Jellystat</a>
 </div>
 
 </br>

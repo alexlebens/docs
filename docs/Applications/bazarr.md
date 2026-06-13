@@ -13,7 +13,7 @@ icon: material/subtitles
 </figure>
 
 <div align="center">
-  <a href="https://bazarr.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://bazarr.alexlebens.net" class="md-button md-button--primary">Bazarr</a>
 </div>
 
 </br>

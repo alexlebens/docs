@@ -14,7 +14,7 @@ icon: simple/argo
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/afoybxdr3asxsc?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://argocd.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://argocd.alexlebens.net" class="md-button md-button--primary">Argocd</a>
 </div>
 
 </br>

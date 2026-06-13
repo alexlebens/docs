@@ -13,7 +13,7 @@ icon: material/image-search
 </figure>
 
 <div align="center">
-  <a href="https://houndarr.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://houndarr.alexlebens.net" class="md-button md-button--primary">Houndarr</a>
 </div>
 
 </br>

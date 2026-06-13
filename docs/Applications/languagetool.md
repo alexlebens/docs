@@ -13,7 +13,7 @@ icon: simple/languagetool
 </figure>
 
 <div align="center">
-  <a href="https://languagetool.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://languagetool.alexlebens.net" class="md-button md-button--primary">Languagetool</a>
 </div>
 
 </br>

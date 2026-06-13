@@ -13,7 +13,7 @@ icon: material/music
 </figure>
 
 <div align="center">
-  <a href="https://lidarr.alexlebens.net" class="md-button md-button--primary">Open App</a>
+  <a href="https://lidarr.alexlebens.net" class="md-button md-button--primary">Lidarr</a>
 </div>
 
 </br>
