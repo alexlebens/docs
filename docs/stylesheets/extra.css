@@ -21,3 +21,17 @@
 .md-button:hover {
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
+
+/* Customizations for Grafana buttons */
+.md-button.md-button--grafana {
+  background-color: #F47A20;
+  border-color: #F47A20;
+  color: white;
+}
+
+.md-button.md-button--grafana:hover,
+.md-button.md-button--grafana:focus {
+  background-color: #d16111;
+  border-color: #d16111;
+  color: white;
+}
