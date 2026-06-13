@@ -201,7 +201,7 @@ def update_docs():
         endpoints_html = []
         seen_urls = set()
         if info["endpoints"]:
-            for i, e in enumerate(info["endpoints"]):
+            for i, e in enumerate(sorted(info["endpoints"])):
                 url = e if e.startswith("http") else f"https://{e}"
                 if url in seen_urls:
                     continue
