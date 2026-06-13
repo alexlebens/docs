@@ -13,7 +13,7 @@ icon: material/music-box-multiple
 </figure>
 
 <div align="center">
-  <a href="https://music-grabber.alexlebens.net" class="md-button md-button--primary">Music Grabber</a>
+  <a href="https://music-grabber.alexlebens.net" class="md-button md-button--app">Music Grabber</a>
 </div>
 
 </br>

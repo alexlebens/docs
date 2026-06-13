@@ -13,7 +13,7 @@ icon: simple/searxng
 </figure>
 
 <div align="center">
-  <a href="https://searxng.alexlebens.net" class="md-button md-button--primary">Searxng</a>
+  <a href="https://searxng.alexlebens.net" class="md-button md-button--app">Searxng</a>
 </div>
 
 </br>

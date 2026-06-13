@@ -14,10 +14,10 @@ icon: simple/prometheus
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/afoye2rh0qhogd?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://grafana.alexlebens.net/goto/cfoye6enmn2tcf?orgId=1" class="md-button md-button--primary">AirGradient Dashboard</a>
-  <a href="https://grafana.alexlebens.net/goto/ffoye7lvie8e8a?orgId=1" class="md-button md-button--primary">Blackbox Dashboard</a>
-  <a href="https://alertmanager.alexlebens.net" class="md-button md-button--primary">Alertmanager</a>
-  <a href="https://prometheus.alexlebens.net" class="md-button md-button--primary">Prometheus</a>
+  <a href="https://grafana.alexlebens.net/goto/cfoye6enmn2tcf?orgId=1" class="md-button md-button--grafana">AirGradient Dashboard</a>
+  <a href="https://grafana.alexlebens.net/goto/ffoye7lvie8e8a?orgId=1" class="md-button md-button--grafana">Blackbox Dashboard</a>
+  <a href="https://prometheus.alexlebens.net" class="md-button md-button--app">Prometheus</a>
+  <a href="https://alertmanager.alexlebens.net" class="md-button md-button--app">Alertmanager</a>
 </div>
 
 </br>

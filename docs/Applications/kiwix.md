@@ -13,7 +13,7 @@ icon: simple/kiwix
 </figure>
 
 <div align="center">
-  <a href="https://kiwix.alexlebens.net" class="md-button md-button--primary">Kiwix</a>
+  <a href="https://kiwix.alexlebens.net" class="md-button md-button--app">Kiwix</a>
 </div>
 
 </br>

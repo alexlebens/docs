@@ -13,7 +13,7 @@ icon: simple/plex
 </figure>
 
 <div align="center">
-  <a href="https://plex.alexlebens.net" class="md-button md-button--primary">Plex</a>
+  <a href="https://plex.alexlebens.net" class="md-button md-button--app">Plex</a>
 </div>
 
 </br>

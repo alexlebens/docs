@@ -14,7 +14,7 @@ icon: material/text-box
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/ffoyeak26mnswa?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://loki.alexlebens.net" class="md-button md-button--primary">Loki</a>
+  <a href="https://loki.alexlebens.net" class="md-button md-button--app">Loki</a>
 </div>
 
 </br>

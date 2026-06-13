@@ -13,8 +13,8 @@ icon: material/home-assistant
 </figure>
 
 <div align="center">
-  <a href="https://home-assistant-code-server.alexlebens.net" class="md-button md-button--primary">Home Assistant Code Server</a>
-  <a href="https://home-assistant.alexlebens.net" class="md-button md-button--primary">Home Assistant</a>
+  <a href="https://home-assistant-code-server.alexlebens.net" class="md-button md-button--app">Home Assistant Code Server</a>
+  <a href="https://home-assistant.alexlebens.net" class="md-button md-button--app">Home Assistant</a>
 </div>
 
 </br>

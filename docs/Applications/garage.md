@@ -14,8 +14,8 @@ icon: material/nas
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/dfoyerw6lqfwgf?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://garage-s3.alexlebens.net" class="md-button md-button--primary">Garage S3</a>
-  <a href="https://garage-webui.alexlebens.net" class="md-button md-button--primary">Garage Webui</a>
+  <a href="https://garage-s3.alexlebens.net" class="md-button md-button--app">Garage S3</a>
+  <a href="https://garage-webui.alexlebens.net" class="md-button md-button--app">Garage Webui</a>
 </div>
 
 </br>

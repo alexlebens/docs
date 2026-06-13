@@ -161,12 +161,20 @@ def update_docs():
 
                 url = e if e.startswith("http") else f"https://{e}"
                 endpoints_html.append(
-                    f'  <a href="{url}" class="md-button md-button--primary">{label}</a>'
+                    f'  <a href="{url}" class="md-button md-button--app">{label}</a>'
                 )
 
         endpoints_block = "\n".join(endpoints_html)
 
         if endpoints_block:
+            # Strip old generated buttons (both "Open App" and the new dynamic labels)
+            strip_pattern = (
+                r'\n?\s*<a href="[^"]*" class="md-button md-button--(?:primary|app)">(?:'
+                + "|".join(labels_to_strip)
+                + r")</a>"
+            )
+            content = re.sub(strip_pattern, "", content)
+
             if '<div align="center">' in content:
                 content = re.sub(
                     r'(<div align="center">.*?)(</div>)',

@@ -13,7 +13,7 @@ icon: material/table-arrow-right
 </figure>
 
 <div align="center">
-  <a href="https://slskd.alexlebens.net" class="md-button md-button--primary">Slskd</a>
+  <a href="https://slskd.alexlebens.net" class="md-button md-button--app">Slskd</a>
 </div>
 
 </br>

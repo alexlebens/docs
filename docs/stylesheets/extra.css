@@ -22,16 +22,35 @@
   box-shadow: 0 5px 9px rgba(0, 0, 0, 0.22);
 }
 
+/* Customizations for Primary buttons for consistency */
+.md-button.md-button--primary:hover,
+.md-button.md-button--primary:focus {
+  filter: brightness(1.1);
+  color: white;
+}
+
 /* Customizations for Grafana buttons */
 .md-button.md-button--grafana {
-  background-color: #F47A20;
-  border-color: #F47A20;
+  background: linear-gradient(135deg, #F05A28 0%, #FBA819 100%);
+  border-color: transparent;
   color: white;
 }
 
 .md-button.md-button--grafana:hover,
 .md-button.md-button--grafana:focus {
-  background-color: #d16111;
-  border-color: #d16111;
+  filter: brightness(1.1);
+  color: white;
+}
+
+/* Customizations for App buttons */
+.md-button.md-button--app {
+  background-color: #5fa5d9;
+  border-color: transparent;
+  color: white;
+}
+
+.md-button.md-button--app:hover,
+.md-button.md-button--app:focus {
+  filter: brightness(1.1);
   color: white;
 }

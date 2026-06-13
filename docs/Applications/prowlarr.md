@@ -13,7 +13,7 @@ icon: material/transit-connection-variant
 </figure>
 
 <div align="center">
-  <a href="https://prowlarr.alexlebens.net" class="md-button md-button--primary">Prowlarr</a>
+  <a href="https://prowlarr.alexlebens.net" class="md-button md-button--app">Prowlarr</a>
 </div>
 
 </br>

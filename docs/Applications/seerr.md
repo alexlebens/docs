@@ -13,7 +13,7 @@ icon: material/image-search-outline
 </figure>
 
 <div align="center">
-  <a href="https://seerr.alexlebens.net" class="md-button md-button--primary">Seerr</a>
+  <a href="https://seerr.alexlebens.net" class="md-button md-button--app">Seerr</a>
 </div>
 
 </br>

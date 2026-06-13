@@ -13,7 +13,7 @@ icon: simple/audiobookshelf
 </figure>
 
 <div align="center">
-  <a href="https://audiobookshelf.alexlebens.net" class="md-button md-button--primary">Audiobookshelf</a>
+  <a href="https://audiobookshelf.alexlebens.net" class="md-button md-button--app">Audiobookshelf</a>
 </div>
 
 </br>

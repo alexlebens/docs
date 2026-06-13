@@ -13,7 +13,7 @@ icon: simple/docker
 </figure>
 
 <div align="center">
-  <a href="https://komodo.alexlebens.net" class="md-button md-button--primary">Komodo</a>
+  <a href="https://komodo.alexlebens.net" class="md-button md-button--app">Komodo</a>
 </div>
 
 </br>

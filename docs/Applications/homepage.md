@@ -13,7 +13,7 @@ icon: simple/homepage
 </figure>
 
 <div align="center">
-  <a href="https://home.alexlebens.net" class="md-button md-button--primary">Home</a>
+  <a href="https://home.alexlebens.net" class="md-button md-button--app">Home</a>
 </div>
 
 </br>

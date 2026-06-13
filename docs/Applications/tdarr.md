@@ -14,7 +14,7 @@ icon: material/play-network
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/efoyfu82ddxj4c?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://tdarr.alexlebens.net" class="md-button md-button--primary">Tdarr</a>
+  <a href="https://tdarr.alexlebens.net" class="md-button md-button--app">Tdarr</a>
 </div>
 
 </br>

@@ -13,7 +13,7 @@ icon: material/multimedia
 </figure>
 
 <div align="center">
-  <a href="https://medialyze.alexlebens.net" class="md-button md-button--primary">Medialyze</a>
+  <a href="https://medialyze.alexlebens.net" class="md-button md-button--app">Medialyze</a>
 </div>
 
 </br>

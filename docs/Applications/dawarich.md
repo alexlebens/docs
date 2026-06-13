@@ -13,7 +13,7 @@ icon: material/earth
 </figure>
 
 <div align="center">
-  <a href="https://dawarich.alexlebens.net" class="md-button md-button--primary">Dawarich</a>
+  <a href="https://dawarich.alexlebens.net" class="md-button md-button--app">Dawarich</a>
 </div>
 
 </br>

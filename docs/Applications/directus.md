@@ -13,7 +13,7 @@ icon: simple/directus
 </figure>
 
 <div align="center">
-  <a href="https://directus.alexlebens.net" class="md-button md-button--primary">Directus</a>
+  <a href="https://directus.alexlebens.net" class="md-button md-button--app">Directus</a>
 </div>
 
 </br>

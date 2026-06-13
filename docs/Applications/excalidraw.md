@@ -13,7 +13,7 @@ icon: simple/excalidraw
 </figure>
 
 <div align="center">
-  <a href="https://excalidraw.alexlebens.net" class="md-button md-button--primary">Excalidraw</a>
+  <a href="https://excalidraw.alexlebens.net" class="md-button md-button--app">Excalidraw</a>
 </div>
 
 ## Notes

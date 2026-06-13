@@ -13,7 +13,7 @@ icon: material/database-eye
 </figure>
 
 <div align="center">
-  <a href="https://whodb.alexlebens.net" class="md-button md-button--primary">Whodb</a>
+  <a href="https://whodb.alexlebens.net" class="md-button md-button--app">Whodb</a>
 </div>
 
 </br>
