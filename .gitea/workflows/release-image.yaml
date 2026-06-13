@@ -1,6 +1,8 @@
 name: release-image
 
 on:
+  schedule:
+    - cron: "0 0 * * 0"
   pull_request:
     types:
       - closed
@@ -64,7 +66,7 @@ jobs:
 
   build:
     needs: [sync-docs]
-    if: ${{ github.event.pull_request.merged == true }}
+    if: ${{ github.event.pull_request.merged == true || github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
