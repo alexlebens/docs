@@ -1,10 +1,23 @@
+/* Customization for images in markdown */
 .md-typeset img {
   margin: 15px;
   border-radius: 10px;
   box-shadow: 0px 0px 10px 2px gray;
 }
 
+/* Add option to remove shadow for image */
 .no-image-shadow {
   border-radius: 0px !important;
   box-shadow: 0px 0px 0px 0px gray !important;
+}
+
+/* Customizations for buttons */
+.md-button {
+  margin: .3rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in-out !important;
+}
+
+.md-button:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
