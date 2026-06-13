@@ -1,49 +1,30 @@
 {
-    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:recommended",
-        "mergeConfidence:all-badges",
-        ":rebaseStalePrs"
-    ],
-    "timezone": "America/Chicago",
-    "labels": [],
-    "prHourlyLimit": 0,
-    "prConcurrentLimit": 0,
-    "pinDigests": true,
-    "baseBranchPatterns": [
-        "main"
-    ],
-    "customManagers": [
-        {
-        "description": "Update Sematic version in GitHub Actions env",
-        "customType": "regex",
-        "managerFilePatterns": [
-            "/^\\.gitea/workflows/.*\\.ya?ml$/"
-        ],
-        "matchStrings": [
-            "SEMANTIC_VERSION: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
-        ],
-        "depNameTemplate": "python-semantic-release",
-        "datasourceTemplate": "pypi",
-        "versioningTemplate": "semver"
-        }
-    ],
-    "packageRules": [
-        {
-        "description": "Automerge minor, specific packages, without release age",
-        "matchUpdateTypes": [
-            "patch",
-            "minor"
-        ],
-        "matchPackageNames": [
-            "/(^|/|-)(renovate)/",
-            "/(^|/|-)(python-semantic-release)/"
-        ],
-        "addLabels": [
-            "{{{datasource}}}",
-            "automerge"
-        ],
-        "automerge": true
-        }
-    ]
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "mergeConfidence:all-badges", ":rebaseStalePrs"],
+  "timezone": "America/Chicago",
+  "labels": [],
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "pinDigests": true,
+  "baseBranchPatterns": ["main"],
+  "customManagers": [
+    {
+      "description": "Update Sematic version in GitHub Actions env",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.gitea/workflows/.*\\.ya?ml$/"],
+      "matchStrings": ["SEMANTIC_VERSION: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
+      "depNameTemplate": "python-semantic-release",
+      "datasourceTemplate": "pypi",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Automerge minor, specific packages, without release age",
+      "matchUpdateTypes": ["patch", "minor"],
+      "addLabels": ["{{{datasource}}}", "automerge"],
+      "automerge": true,
+      "minimumReleaseAge": "7 days"
+    }
+  ]
 }
