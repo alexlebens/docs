@@ -13,7 +13,6 @@ icon: material/weight-lifter
 </figure>
 
 <div align="center">
-  <a href="https://sparkyfitness.alexlebens.net" class="md-button md-button--primary">Open App</a>
 </div>
 
 </br>
