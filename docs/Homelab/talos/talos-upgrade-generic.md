@@ -4,6 +4,8 @@ description: Steps followed for the standard upgrade process
 icon: simple/talos
 ---
 
+[Application Docs](/applications/talos/){ .md-button }
+
 This is the standard upgrade process for Talos. Relatively simple, just verify, run commands, and verify.
 
 ## Health Check

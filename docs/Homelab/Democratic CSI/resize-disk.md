@@ -4,6 +4,8 @@ description: Steps followed to resize iSCSI disks
 icon: lucide/server
 ---
 
+[Application Docs](/applications/democratic-csi-synology-iscsi/){ .md-button }
+
 ## Resizing the Disk
 
 There is an issue resizing iSCSI disks. The following GitHub issue has instructions on how to manually resize if a permissions error is thrown.

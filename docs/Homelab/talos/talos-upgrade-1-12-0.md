@@ -4,6 +4,8 @@ description: Steps followed for the v1.12.0 upgrade process
 icon: simple/talos
 ---
 
+[Application Docs](/applications/talos/){ .md-button }
+
 The upgrade to this version was more extension as there have been migrations to using configuration documents. This required rewriting the configuration document to a series of patches and provide a deterministic generation command for the different host types. In addition there was also a change to storage layout to separate ceph, local-path, and ephemeral storage on the NUC hosts.
 
 ## Preparation
@@ -65,7 +67,7 @@ talosctl apply-config -f generated/worker-nuc.yaml -n 10.232.1.23 --insecure
 Add the required labels if Talos does not add them:
 
 ```yaml
-node-role.kubernetes.io/bgp: "65020"
+node-role.kubernetes.io/bgp: '65020'
 node-role.kubernetes.io/local-storage-node: local-storage-node
 node-role.kubernetes.io/rook-osd-node: rook-osd-node
 ```
