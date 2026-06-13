@@ -76,3 +76,139 @@
 .md-sidebar {
   width: 13rem !important;
 }
+
+/* Custom Hero Section */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4rem 3rem;
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem !important;
+  font-weight: 900;
+  margin: 0 0 1rem 0 !important;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--md-primary-fg-color), var(--md-accent-fg-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+  translate: 0 10px;
+}
+
+[data-md-color-scheme="slate"] .hero-content h1 {
+  background: linear-gradient(135deg, #34D399, #06B6D4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.6;
+  margin: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards;
+  opacity: 0;
+  translate: 0 20px;
+}
+
+.hero-image {
+  position: relative;
+  flex: 0 0 250px;
+  display: flex;
+  justify-content: center;
+  order: 2;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 250px;
+  margin: 0;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Enhanced Grid Cards (Custom HTML) */
+.custom-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.custom-card {
+  display: block;
+  padding: 1.5rem;
+  background: #fafafa;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease !important;
+  border-radius: 15px;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+[data-md-color-scheme="slate"] .custom-card {
+  background: var(--md-default-bg-color--lighter);
+}
+
+.custom-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.5rem;
+}
+
+.custom-card .card-header img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.custom-card h3 {
+  margin: 0 !important;
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+}
+
+.custom-card p {
+  margin-bottom: 0 !important;
+  color: var(--md-default-fg-color--light);
+}
+
+.custom-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background: var(--md-default-bg-color);
+}
+
+/* Adjustments for screen size */
+@media screen and (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .hero-content {
+    padding-right: 0;
+    order: 2;
+  }
+  .hero-content h1 {
+    font-size: 2.5rem !important;
+  }
+  .hero-content p {
+    font-size: 1.1rem;
+  }
+  .hero-image {
+    margin-bottom: 2rem;
+    max-width: 180px;
+    order: 1;
+  }
+}
