@@ -142,15 +142,15 @@ scheme = "default"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 primary = "teal"
-accent = "light blue"
+accent = "teal"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
-primary = "teal"
-accent = "light blue"
+primary = "green"
+accent = "green"
 
 # Read more: https://zensical.org/docs/setup/footer/#social-links
 [[project.extra.social]]
