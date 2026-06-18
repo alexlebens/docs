@@ -20,11 +20,23 @@
   ],
   "packageRules": [
     {
-      "description": "Automerge minor, specific packages, without release age",
+      "description": "Label dependency",
+      "matchPackageNames": ["*"],
+      "addLabels": ["{{{datasource}}}"]
+    },
+    {
+      "description": "Automerge dependency patch and minor",
       "matchUpdateTypes": ["patch", "minor"],
       "addLabels": ["{{{datasource}}}", "automerge"],
       "automerge": true,
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Automerge renovate",
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "matchPackageNames": ["/(^|/|-)(renovate)/"],
+      "addLabels": ["{{{datasource}}}", "automerge"],
+      "automerge": true
     }
   ]
 }
