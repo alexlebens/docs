@@ -28,7 +28,7 @@ Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexle
 
 ## Guides
 
-- [Update Komodo Hosts](../Homelab/komodo/update-hosts.md)
+- [Update Komodo Hosts](../Homelab/Komodo/update-hosts.md)
 
 ## Sources
 
