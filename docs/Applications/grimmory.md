@@ -26,7 +26,7 @@ Only app that uses [MariaDB](./mariadb-operator/).
 
 ## Sources
 
-- **Version:** `v3.2.0`
+- **Version:** `v3.2.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grimmory)
 - **App Sources:**
     - [github.com/grimmory-tools/grimmory](https://github.com/grimmory-tools/grimmory)

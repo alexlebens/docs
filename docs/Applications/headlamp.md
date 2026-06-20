@@ -24,7 +24,7 @@ I also use the desktop app which is identical.
 
 ## Sources
 
-- **Version:** `vv0.42.0`
+- **Version:** `vv0.43.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/headlamp)
 - **App Sources:**
     - [github.com/headlamp-k8s/headlamp](https://github.com/headlamp-k8s/headlamp)

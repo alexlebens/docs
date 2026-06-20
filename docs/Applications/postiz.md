@@ -27,7 +27,7 @@ Haven't begun to use, but want to connect to automate posting of my blog.
 
 ## Sources
 
-- **Version:** `v2.21.8`
+- **Version:** `v2.21.9`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postiz)
 - **App Sources:**
     - [github.com/gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app)

@@ -1,20 +1,16 @@
 ---
-title: Site Profile
+title: Blog
 description: >-
     Personal site made with Astro for blogging and information about myself.
 icon: material/post
 ---
 
-<h1 align="center">Site Profile</h1>
+<h1 align="center">Blog</h1>
 
 <figure markdown="span">
-  ![Site Profile](../images/favicon.svg){ width="300" .no-image-shadow }
+  ![Blog](../images/favicon.svg){ width="300" .no-image-shadow }
   <figcaption>Personal site made with Astro for blogging and information about myself.</figcaption>
 </figure>
-
-<div align="center">
-  <a href="https://www.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
-</div>
 
 </br>
 
@@ -24,17 +20,15 @@ icon: material/post
 
 ## Notes
 
-Built with Astro.
-
-Connects to [Directus](./directus) during build for content.
+Built with Astro. Migrated to using local markdown instead of [Directus](./directus).
 
 ## Sources
 
-- **Version:** `3.23.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/site-profile)
+- **Version:** `3.25.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blog)
 - **App Sources:**
-    - [gitea.alexlebens.dev/alexlebens/site-profile](https://gitea.alexlebens.dev/alexlebens/site-profile)
+    - [gitea.alexlebens.dev/alexlebens/blog](https://gitea.alexlebens.dev/alexlebens/blog)
     - [github.com/withastro/astro](https://github.com/withastro/astro)
-    - [harbor.alexlebens.net/harbor/projects/11/repositories/site-profile](https://harbor.alexlebens.net/harbor/projects/11/repositories/site-profile)
+    - [harbor.alexlebens.net/harbor/projects/11/repositories/blog](https://harbor.alexlebens.net/harbor/projects/11/repositories/blog)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)

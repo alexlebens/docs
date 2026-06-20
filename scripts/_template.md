@@ -1,6 +1,7 @@
 ---
 title: {{APP_NAME_TITLE}}
-description: Description for {{APP_NAME_TITLE}}.
+description: >-
+    Description for {{APP_NAME_TITLE}}.
 icon: {{APP_ICON}}
 ---
 
