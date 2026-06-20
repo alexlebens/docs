@@ -5,8 +5,8 @@ on:
     branches:
       - main
     paths-ignore:
-      - '.gitea/workflows/**'
-      - '**.md'
+      - ".gitea/workflows/**"
+      - "**.md"
 
   pull_request:
     branches:
@@ -22,11 +22,16 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
         with:
-          python-version-file: '.python-version'
-          cache: 'pip'
+          python-version-file: ".python-version"
+          cache: "pip"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          enable-cache: true
 
       - name: Install Zensical
-        run: pip install zensical
+        run: uv pip install --system zensical
 
       - name: Test Build
         run: zensical build
@@ -35,13 +40,13 @@ jobs:
         uses: niniyas/ntfy-action@fcbd1469d91ef0f1a13fa1f9eee8a59baddc2c19 # master
         if: failure()
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: 'Test Failure - Docs'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "Test Failure - Docs"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'Tests have failed for building Docs'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Tests have failed for building Docs"
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/alexlebens/docs/actions?workflow=test-build.yaml", "clear": true}]'
           image: true
