@@ -16,7 +16,7 @@ hide:
     >
   </div>
   <div class="hero-content">
-    <h1>Alex's Documentation</h1>
+    <h1>Documentation</h1>
     <p>Guides, configurations, reference architectures, and tooling for my infrastructure and 3D printing projects.</p>
   </div>
 </div>
