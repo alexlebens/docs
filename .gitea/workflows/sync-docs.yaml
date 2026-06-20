@@ -23,24 +23,18 @@ jobs:
           path: infrastructure
           token: ${{ secrets.BOT_TOKEN }}
 
-      - name: Setup Python
-        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
-        with:
-          python-version-file: "docs/.python-version"
-          cache: "pip"
-
-      - name: Install uv
+      - name: Set up uv
         uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
         with:
           enable-cache: true
 
       - name: Run Sync Script
-        run: |
-          cd docs
-          uv run scripts/sync-app-versions.py
         env:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
+        run: |
+          cd docs
+          uv run scripts/sync-app-versions.py
 
       - name: Commit and Push
         run: |
