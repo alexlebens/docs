@@ -91,7 +91,7 @@ jobs:
         run: uv pip install --system zensical
 
       - name: Test Build
-        run: zensical build
+        run: zensical build --strict
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@fcbd1469d91ef0f1a13fa1f9eee8a59baddc2c19 # master
