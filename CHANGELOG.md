@@ -2,6 +2,83 @@
 
 <!-- version list -->
 
+## v1.13.0 (2026-06-20)
+
+### Bug Fixes
+
+- Wrong path to link
+  ([`ace1c46`](https://gitea.alexlebens.net/alexlebens/docs/commit/ace1c46a8d80a13c33394c1587bca640d9feeac4))
+
+### Chores
+
+- Auto-sync application versions from infrastructure
+  ([`100d63c`](https://gitea.alexlebens.net/alexlebens/docs/commit/100d63c1115b43e7b485e9f1665b84bf6b459d73))
+
+- Auto-sync application versions from infrastructure
+  ([`f2f1c0d`](https://gitea.alexlebens.net/alexlebens/docs/commit/f2f1c0d616920c96dcd6c476737dc55f46f2d3d8))
+
+- **deps**: Update actions/checkout action to v7
+  ([`67b51d6`](https://gitea.alexlebens.net/alexlebens/docs/commit/67b51d68a2611e299cae43b72e8f149464c300b0))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 04931b2
+  ([`1f5c7bf`](https://gitea.alexlebens.net/alexlebens/docs/commit/1f5c7bf945609d42e539f75ba06922211de097c8))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 1751c3c
+  ([`3067659`](https://gitea.alexlebens.net/alexlebens/docs/commit/306765961d2aaf1fff803e7fa9b41302036ee86f))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 1f7eddc
+  ([`2423586`](https://gitea.alexlebens.net/alexlebens/docs/commit/242358619b0600ccd6411443538256fdb81dcf0f))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 393b69e
+  ([`38eab33`](https://gitea.alexlebens.net/alexlebens/docs/commit/38eab331121e7e890f9f147aca183e0a8fddcd02))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 47831f7
+  ([`c21d9f6`](https://gitea.alexlebens.net/alexlebens/docs/commit/c21d9f68e8384413b34f89e850277d030eb68ae9))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 498de63
+  ([`0f24824`](https://gitea.alexlebens.net/alexlebens/docs/commit/0f2482428915a88da7b85be8ef85ec8100e0e562))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 6a173a9
+  ([`5eeca83`](https://gitea.alexlebens.net/alexlebens/docs/commit/5eeca8311dfdc19f2bffea36146f2c236663a84b))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 7d6049f
+  ([`e0b15ea`](https://gitea.alexlebens.net/alexlebens/docs/commit/e0b15eaa44cd604fcc36afd8e8625e8aa4072f65))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 85b0f31
+  ([`4d08079`](https://gitea.alexlebens.net/alexlebens/docs/commit/4d080798134231d0155346feb5c95d61ee394a60))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to a25ce0e
+  ([`f640304`](https://gitea.alexlebens.net/alexlebens/docs/commit/f6403041a52f78098e8c98c6e94c750824afee4f))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to aa3af52
+  ([`4cd1b65`](https://gitea.alexlebens.net/alexlebens/docs/commit/4cd1b65f1a6b02416bd281b588bfd888f6311620))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to bd6dc28
+  ([`ffb2e8f`](https://gitea.alexlebens.net/alexlebens/docs/commit/ffb2e8fc6539d5d2b254b343c26410e81cfa4a20))
+
+### Continuous Integration
+
+- Merge renovate updates
+  ([`df4ef83`](https://gitea.alexlebens.net/alexlebens/docs/commit/df4ef83441f08cd1dacf372ea2d6a2fbead64e78))
+
+- Reconfigure
+  ([`3ab4423`](https://gitea.alexlebens.net/alexlebens/docs/commit/3ab4423cfb829d1365278646afb25d6e0327d423))
+
+- Run weekly
+  ([`f7b8d9b`](https://gitea.alexlebens.net/alexlebens/docs/commit/f7b8d9bd7b96e8f385f3ea0b119deb7a06b50058))
+
+### Features
+
+- Rebase
+  ([`fd14592`](https://gitea.alexlebens.net/alexlebens/docs/commit/fd145920a8175a0c4f233a122f7a2bdd731f0f1d))
+
+- Remove name from title
+  ([`3ecad97`](https://gitea.alexlebens.net/alexlebens/docs/commit/3ecad97b70c5520ecb5346f9c4d4647f9304c91c))
+
+- Update docs
+  ([`83a55da`](https://gitea.alexlebens.net/alexlebens/docs/commit/83a55dabafe23529b402f41b1a8fcb081c717481))
+
+
 ## v1.12.0 (2026-06-13)
 
 ### Chores
