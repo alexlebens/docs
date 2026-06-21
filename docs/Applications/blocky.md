@@ -28,7 +28,7 @@ DNS over TLS to Cloudflare servers and somewhat aggressive blocking.
 
 ## Sources
 
-- **Version:** `v0.32.0`
+- **Version:** `v0.32.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blocky)
 - **App Sources:**
     - [github.com/0xERR0R/blocky](https://github.com/0xERR0R/blocky)
