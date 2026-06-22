@@ -211,7 +211,7 @@ jobs:
           actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
-  release-harbor:
+  release:
     runs-on: ubuntu-latest
     needs: [semantic]
     if: ${{ needs.semantic.outputs.released == 'true' }}
