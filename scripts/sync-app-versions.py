@@ -71,6 +71,24 @@ def extract_info(app_name, app_dir):
     return info
 
 
+def archive_orphaned_docs():
+    if not HELM_DIR.exists() or not APPS_DOCS_DIR.exists():
+        return
+
+    active_apps = {
+        d.name for d in HELM_DIR.iterdir() if d.is_dir() and not d.name.startswith(".")
+    }
+    archive_dir = DOCS_DIR / "archive" / "Applications"
+
+    for md_file in APPS_DOCS_DIR.iterdir():
+        if md_file.is_file() and md_file.suffix == ".md" and md_file.stem != "index":
+            if md_file.stem not in active_apps:
+                archive_dir.mkdir(parents=True, exist_ok=True)
+                target_file = archive_dir / md_file.name
+                md_file.rename(target_file)
+                print(f"Archived orphaned doc: {md_file.name} to {archive_dir.name}/")
+
+
 def update_docs():
     if not HELM_DIR.exists():
         print(f"Error: Helm directory {HELM_DIR} not found.")
@@ -249,6 +267,8 @@ def update_docs():
         content = content.rstrip() + "\n"
         with open(target_file, "w") as f:
             f.write(content)
+
+    archive_orphaned_docs()
 
     print("\nRunning prettier on updated files...")
     try:
