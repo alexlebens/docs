@@ -23,7 +23,7 @@ icon: material/text-box
 
 Collects logs from pods and makes them available in Grafana. Uses iSCSI for log storage.
 
-Generally unused as I inspect most logs in [ArgoCD](./argo-cd/) or [Headlamp](./headlamp/). But this does keep them for longer retention
+Generally unused as I inspect most logs in [ArgoCD](./argocd/) or [Headlamp](./headlamp/). But this does keep them for longer retention
 
 Maybe someday will integrate AI from [Ollama](./ollama/) to monitor and report on logs.
 

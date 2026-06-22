@@ -4,7 +4,7 @@ description: Mounting secrets inside pods using Secret Store CSI driver and Open
 icon: simple/openbao
 ---
 
-[OpenBao's Documentation ](https://openbao.org/docs/secrets/kubernetes/){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Application Docs](/applications/openbao/){ .md-button }
+[OpenBao's Documentation ](https://openbao.org/docs/secrets/kubernetes/){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Application Docs](../../Applications/openbao){ .md-button }
 
 !!! note
 
@@ -22,21 +22,21 @@ This template is used to create the volume and retrieve the secret from OpenBao.
 apiVersion: secrets-store.csi.x-k8s.io/v1
 kind: SecretProviderClass
 metadata:
-  name: web-config-secret
-  namespace: { { .Release.Namespace } }
-  labels:
-    app.kubernetes.io/name: web-config-secret
-    app.kubernetes.io/instance: { { .Release.Name } }
-    app.kubernetes.io/part-of: { { .Release.Name } }
+    name: web-config-secret
+    namespace: { { .Release.Namespace } }
+    labels:
+        app.kubernetes.io/name: web-config-secret
+        app.kubernetes.io/instance: { { .Release.Name } }
+        app.kubernetes.io/part-of: { { .Release.Name } }
 spec:
-  provider: openbao
-  parameters:
-    baoAddress: "http://openbao-internal.openbao:8200" # (1)!
-    roleName: web # (2)!
-    objects: | # (3)!
-      - objectName: config.yaml
-        secretPath: secret/data/web/config
-        secretKey: config.yaml
+    provider: openbao
+    parameters:
+        baoAddress: 'http://openbao-internal.openbao:8200' # (1)!
+        roleName: web # (2)!
+        objects: | # (3)!
+            - objectName: config.yaml
+              secretPath: secret/data/web/config
+              secretKey: config.yaml
 ```
 
 1.  **baoAddress** should point to the internal service
@@ -64,21 +64,21 @@ I frequently use the [app-template](https://github.com/bjw-s-labs/helm-charts/tr
 
 ```yaml
 persistence:
-  web-config:
-    type: custom
-    volumeSpec:
-      csi:
-        driver: secrets-store.csi.k8s.io
-        readOnly: true
-        volumeAttributes:
-          secretProviderClass: web-config-secret # (1)!
-    advancedMounts:
-      main:
-        main:
-          - path: /config/config.yaml
-            readOnly: true
-            mountPropagation: None
-            subPath: config.yaml
+    web-config:
+        type: custom
+        volumeSpec:
+            csi:
+                driver: secrets-store.csi.k8s.io
+                readOnly: true
+                volumeAttributes:
+                    secretProviderClass: web-config-secret # (1)!
+        advancedMounts:
+            main:
+                main:
+                    - path: /config/config.yaml
+                      readOnly: true
+                      mountPropagation: None
+                      subPath: config.yaml
 ```
 
 1. This is the **SecretProviderClass** from the begining

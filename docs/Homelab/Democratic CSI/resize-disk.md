@@ -4,7 +4,7 @@ description: Steps followed to resize iSCSI disks
 icon: lucide/server
 ---
 
-[Application Docs](/applications/democratic-csi-synology-iscsi/){ .md-button }
+[Application Docs](../../Applications/democratic-csi-synology-iscsi){ .md-button }
 
 ## Resizing the Disk
 

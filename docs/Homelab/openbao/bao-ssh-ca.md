@@ -4,7 +4,7 @@ description: Steps followed to enable using OpenBao as a CA for ssh login
 icon: simple/openbao
 ---
 
-[OpenBao's Documentation ](https://openbao.org/docs/secrets/ssh/signed-ssh-certificates/){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Application Docs](/applications/openbao/){ .md-button }
+[OpenBao's Documentation ](https://openbao.org/docs/secrets/ssh/signed-ssh-certificates/){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Application Docs](../../Applications/openbao){ .md-button }
 
 ## Setup
 

@@ -20,7 +20,7 @@ icon: simple/directus
 
 ## Notes
 
-Content Management System tightly coupled to [my personal site](./site-profile/).
+Content Management System. Used to be used for my blog, but removed after liscense changes. Will remove at a future date.
 
 Most information is stored here and accessed at build time. Webhook setup so when I publish a blog post here it will initiate a new build of the image.
 
