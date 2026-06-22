@@ -2,6 +2,104 @@
 
 <!-- version list -->
 
+## v1.14.0 (2026-06-22)
+
+### Bug Fixes
+
+- Fix links
+  ([`293d330`](https://gitea.alexlebens.net/alexlebens/docs/commit/293d33087c01f1317802ee1d66773b72fafe8f15))
+
+### Chores
+
+- Auto-sync application versions from infrastructure
+  ([`42731e3`](https://gitea.alexlebens.net/alexlebens/docs/commit/42731e3cef5d046c70cce2097cefe6f624fb63a0))
+
+- Auto-sync application versions from infrastructure
+  ([`0643d79`](https://gitea.alexlebens.net/alexlebens/docs/commit/0643d79de7a5230f515dd9eaec630e32e1eca571))
+
+- Auto-sync application versions from infrastructure
+  ([`74025c1`](https://gitea.alexlebens.net/alexlebens/docs/commit/74025c1582991bfca13945e7d370d74b2ce8c0f0))
+
+- Auto-sync application versions from infrastructure
+  ([`63f0a7b`](https://gitea.alexlebens.net/alexlebens/docs/commit/63f0a7b545b782436849022e9dfaba3284e50203))
+
+- **deps**: Pin dependencies
+  ([`3c2e8c2`](https://gitea.alexlebens.net/alexlebens/docs/commit/3c2e8c254a50f80796195e02ddd8b0d63ea8d150))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.46
+  ([`dcd4f6e`](https://gitea.alexlebens.net/alexlebens/docs/commit/dcd4f6e6278069846768f5adf0e771ece1fc2a6d))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 14cc37c
+  ([`5aa645b`](https://gitea.alexlebens.net/alexlebens/docs/commit/5aa645b1b0dd0f313a95cba1e18a81dff986217b))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to fa30ad5
+  ([`fa9bef2`](https://gitea.alexlebens.net/alexlebens/docs/commit/fa9bef27abafcc8110716ac1b4443b68c98e9d96))
+
+### Continuous Integration
+
+- Add guarddog and checks
+  ([`40e707f`](https://gitea.alexlebens.net/alexlebens/docs/commit/40e707f056f4e0b6b0e6f8569cdb9700031ad0d9))
+
+- Add guarddog, checks, merge release jobs
+  ([`6397e8a`](https://gitea.alexlebens.net/alexlebens/docs/commit/6397e8a609078846705873dbdb6391cdb7c64b47))
+
+- Add root dir to check and include on sync docs
+  ([`f735dab`](https://gitea.alexlebens.net/alexlebens/docs/commit/f735dab7cdeca89c518db88f9884cbf924e40ca4))
+
+- Change naming
+  ([`bf62ceb`](https://gitea.alexlebens.net/alexlebens/docs/commit/bf62cebf6b73db88446324d1e8a11fd44c7be4e5))
+
+- Fix name
+  ([`eda62e6`](https://gitea.alexlebens.net/alexlebens/docs/commit/eda62e6898ac89920f26a948e12320da2c5c06cd))
+
+- Include link checks on sync docs
+  ([`a1ceacf`](https://gitea.alexlebens.net/alexlebens/docs/commit/a1ceacfe834f09d9fbf3cec0e4d24f2563898968))
+
+- Release early sunday mornings
+  ([`42e83f5`](https://gitea.alexlebens.net/alexlebens/docs/commit/42e83f5d9f2a3c6f4cec1807d0ffedc1152f8acf))
+
+- Remvoe test links on sync, run build after instead
+  ([`2b55c61`](https://gitea.alexlebens.net/alexlebens/docs/commit/2b55c617df31b103d1aba14bf27977f9b429461e))
+
+- Run sync daily
+  ([`7f06494`](https://gitea.alexlebens.net/alexlebens/docs/commit/7f064943dbd3dd3a493b9a4734b073b23a662478))
+
+- Tool install semantic
+  ([`6b92cd6`](https://gitea.alexlebens.net/alexlebens/docs/commit/6b92cd6c4b537c5fef8df0ca4277660bd90deb6e))
+
+- Tool install zensical
+  ([`6fd35ca`](https://gitea.alexlebens.net/alexlebens/docs/commit/6fd35cae01df8ad34ef555cbd210e4f9b5400fea))
+
+- Update cache handling
+  ([`3b77564`](https://gitea.alexlebens.net/alexlebens/docs/commit/3b775649348d87d9dc53f7eb0505f6fd55d6969a))
+
+### Features
+
+- Add archive function for removed applications
+  ([`1179953`](https://gitea.alexlebens.net/alexlebens/docs/commit/11799532da2e75eefd08d14f11cce3158a228367))
+
+- Add kaneo
+  ([`c482283`](https://gitea.alexlebens.net/alexlebens/docs/commit/c4822831c4e0c150349b6ff4e374cfbaedc98810))
+
+- Do not include .md at the end of links
+  ([`ae696af`](https://gitea.alexlebens.net/alexlebens/docs/commit/ae696af40953f7ad70374d37e5b42f09bde6f9bc))
+
+- Remove reference to mdx files
+  ([`0b39d3d`](https://gitea.alexlebens.net/alexlebens/docs/commit/0b39d3d82e59ad5ec880edd18f655fbd15076f96))
+
+- Update internal links
+  ([`c0e2162`](https://gitea.alexlebens.net/alexlebens/docs/commit/c0e2162611dd1542e59bd941b463d6b6c9c48ab0))
+
+- Update lock
+  ([`79a4685`](https://gitea.alexlebens.net/alexlebens/docs/commit/79a4685afb36430f74d87afc18719badcc7c2263))
+
+- Update README
+  ([`dc3c42f`](https://gitea.alexlebens.net/alexlebens/docs/commit/dc3c42f17404008f85a3f2e640b3c2f8b63e9f62))
+
+- Update README introduction
+  ([`6948263`](https://gitea.alexlebens.net/alexlebens/docs/commit/69482639844372b2a4dc63449c19f073c131e32b))
+
+
 ## v1.13.0 (2026-06-20)
 
 ### Bug Fixes
