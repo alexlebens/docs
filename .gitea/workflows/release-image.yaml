@@ -76,7 +76,7 @@ jobs:
           enable-cache: true
 
       - name: Install Zensical
-        run: uv pip install --system zensical
+        run: uv tool install zensical
 
       - name: Run Build
         run: zensical build --strict
