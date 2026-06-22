@@ -6,16 +6,12 @@ on:
       - main
     paths-ignore:
       - ".gitea/**"
-      - "**/*.md"
-      - "*.md"
 
   pull_request:
     branches:
       - main
     paths-ignore:
       - ".gitea/**"
-      - "**/*.md"
-      - "*.md"
 
 jobs:
   test-build:
