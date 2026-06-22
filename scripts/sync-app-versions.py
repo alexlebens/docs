@@ -71,6 +71,24 @@ def extract_info(app_name, app_dir):
     return info
 
 
+def archive_orphaned_docs():
+    if not HELM_DIR.exists() or not APPS_DOCS_DIR.exists():
+        return
+
+    active_apps = {
+        d.name for d in HELM_DIR.iterdir() if d.is_dir() and not d.name.startswith(".")
+    }
+    archive_dir = DOCS_DIR / "archive" / "Applications"
+
+    for md_file in APPS_DOCS_DIR.iterdir():
+        if md_file.is_file() and md_file.suffix == ".md" and md_file.stem != "index":
+            if md_file.stem not in active_apps:
+                archive_dir.mkdir(parents=True, exist_ok=True)
+                target_file = archive_dir / md_file.name
+                md_file.rename(target_file)
+                print(f"Archived orphaned doc: {md_file.name} to {archive_dir.name}/")
+
+
 def update_docs():
     if not HELM_DIR.exists():
         print(f"Error: Helm directory {HELM_DIR} not found.")
@@ -84,11 +102,6 @@ def update_docs():
         info = extract_info(app_name, app_dir)
 
         md_file = APPS_DOCS_DIR / f"{app_name}.md"
-        mdx_file = APPS_DOCS_DIR / f"{app_name}.mdx"
-
-        if mdx_file.exists() and not md_file.exists():
-            mdx_file.rename(md_file)
-            print(f"Renamed {mdx_file.name} to {md_file.name}")
 
         if not md_file.exists():
             template_file = DOCS_DIR / "scripts" / "_template.md"
@@ -150,11 +163,13 @@ def update_docs():
             ]
             folders.sort(key=lambda x: len(x.name), reverse=True)
             for folder in folders:
-                folder_words = [w for w in folder.name.lower().replace("-", " ").split() if w]
-                
+                folder_words = [
+                    w for w in folder.name.lower().replace("-", " ").split() if w
+                ]
+
                 if not app_words or not folder_words:
                     continue
-                
+
                 min_len = min(len(app_words), len(folder_words))
                 if app_words[:min_len] == folder_words[:min_len]:
                     target_folder = folder
@@ -178,6 +193,8 @@ def update_docs():
                         pass
 
                     rel_path_str = os.path.relpath(md_file, APPS_DOCS_DIR)
+                    if rel_path_str.endswith(".md"):
+                        rel_path_str = rel_path_str[:-3] + "/"
                     homelab_docs.append(f"- [{title}]({rel_path_str})")
 
                 if homelab_docs:
@@ -250,6 +267,8 @@ def update_docs():
         content = content.rstrip() + "\n"
         with open(target_file, "w") as f:
             f.write(content)
+
+    archive_orphaned_docs()
 
     print("\nRunning prettier on updated files...")
     try:

@@ -1,15 +1,15 @@
 ---
 title: Kaneo
 description: >-
-    Description for Kaneo.
+    All you need. Nothing you don't. Open source project management that works for you, not against you.
 icon: material/application
 ---
 
 <h1 align="center">Kaneo</h1>
 
 <figure markdown="span">
-  ![Kaneo](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
-  <figcaption>Description for Kaneo.</figcaption>
+  ![Kaneo](../images/logos/kaneo.webp){ width="300" .no-image-shadow }
+  <figcaption>All you need. Nothing you don't. Open source project management that works for you, not against you.</figcaption>
 </figure>
 
 <div align="center">
@@ -20,7 +20,9 @@ icon: material/application
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Hooks into Gitea to merge issue tracking in both apps.
+
+Presents as a Kanban board and while a little more limited than Capacities, this seems better for homelab tracking.
 
 ## Sources
 

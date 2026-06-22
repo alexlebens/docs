@@ -23,7 +23,7 @@ hide:
 
 <div class="grid custom-cards">
   <a 
-    href="/3D Printer/OrcaSlicer/orcaslicer/"
+    href="3D Printer/OrcaSlicer/orcaslicer"
     class="custom-card"
     markdown="1"
   >

@@ -16,7 +16,7 @@ icon: simple/argo
 
 ## Notes
 
-[App of Apps](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#app-of-apps) Application to manage deployments through [ArgoCD](./argo-cd/).
+[App of Apps](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#app-of-apps) Application to manage deployments through [ArgoCD](./argocd).
 
 Be very, very careful making changes. Consider this the 'root' for all deployments.
 

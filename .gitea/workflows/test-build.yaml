@@ -38,7 +38,7 @@ jobs:
       - name: Check for Broken Links
         uses: lycheeverse/lychee-action@8646ba30535128ac92d33dfc9133794bfdd9b411 # v2
         with:
-          args: --offline './site/**/*.html'
+          args: --offline --root-dir ./site './site/**/*.html'
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@fcbd1469d91ef0f1a13fa1f9eee8a59baddc2c19 # master
