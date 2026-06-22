@@ -2,6 +2,33 @@
 
 <!-- version list -->
 
+## v1.15.0 (2026-06-22)
+
+### Chores
+
+- Auto-sync application versions from infrastructure
+  ([`8800c6f`](https://gitea.alexlebens.net/alexlebens/docs/commit/8800c6fcbfa77a674e20f92933061e3297515977))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 52a4d9d
+  ([`e955823`](https://gitea.alexlebens.net/alexlebens/docs/commit/e9558235f5524aa09fb39c3ab2551ed6eb67c38b))
+
+### Continuous Integration
+
+- Allow tests on md changes
+  ([`48aedcf`](https://gitea.alexlebens.net/alexlebens/docs/commit/48aedcfda0a8413162dd6656da1837dfa9bdc6eb))
+
+- Remove if check on build step
+  ([`724e2c8`](https://gitea.alexlebens.net/alexlebens/docs/commit/724e2c877e07b600b9b1865135384f77c19ac704))
+
+- Rename job
+  ([`15b99c0`](https://gitea.alexlebens.net/alexlebens/docs/commit/15b99c0974c1934bf1571f6fcab36e6b44bb88f3))
+
+### Features
+
+- Change releases to use main branch, tiggered weekly
+  ([`c4feda7`](https://gitea.alexlebens.net/alexlebens/docs/commit/c4feda75cf8b76cf1a22a533b00e7ccb6d3be614))
+
+
 ## v1.14.0 (2026-06-22)
 
 ### Bug Fixes
