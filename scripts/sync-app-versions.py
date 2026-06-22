@@ -84,11 +84,6 @@ def update_docs():
         info = extract_info(app_name, app_dir)
 
         md_file = APPS_DOCS_DIR / f"{app_name}.md"
-        mdx_file = APPS_DOCS_DIR / f"{app_name}.mdx"
-
-        if mdx_file.exists() and not md_file.exists():
-            mdx_file.rename(md_file)
-            print(f"Renamed {mdx_file.name} to {md_file.name}")
 
         if not md_file.exists():
             template_file = DOCS_DIR / "scripts" / "_template.md"
@@ -150,11 +145,13 @@ def update_docs():
             ]
             folders.sort(key=lambda x: len(x.name), reverse=True)
             for folder in folders:
-                folder_words = [w for w in folder.name.lower().replace("-", " ").split() if w]
-                
+                folder_words = [
+                    w for w in folder.name.lower().replace("-", " ").split() if w
+                ]
+
                 if not app_words or not folder_words:
                     continue
-                
+
                 min_len = min(len(app_words), len(folder_words))
                 if app_words[:min_len] == folder_words[:min_len]:
                     target_folder = folder
@@ -178,8 +175,8 @@ def update_docs():
                         pass
 
                     rel_path_str = os.path.relpath(md_file, APPS_DOCS_DIR)
-                    if rel_path_str.endswith('.md'):
-                        rel_path_str = rel_path_str[:-3] + '/'
+                    if rel_path_str.endswith(".md"):
+                        rel_path_str = rel_path_str[:-3] + "/"
                     homelab_docs.append(f"- [{title}]({rel_path_str})")
 
                 if homelab_docs:
