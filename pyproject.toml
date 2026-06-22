@@ -14,7 +14,7 @@ version_toml = ["pyproject.toml:project.version"]
 commit_parser = "conventional"
 
 [tool.semantic_release.branches.main]
-match = "release"
+match = "main"
 
 [tool.semantic_release.remote]
 domain = "gitea.alexlebens.net"
