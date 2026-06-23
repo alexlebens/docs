@@ -28,5 +28,5 @@ Testing for future releases.
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellyfin-testing)
 - **App Sources:**
     - [github.com/jellyfin/jellyfin](https://github.com/jellyfin/jellyfin)
-    - [hub.docker.com/r/jellyfin/jellyfin](https://hub.docker.com/r/jellyfin/jellyfin)
-    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [github.com/jellyfin/jellyfin/pkgs/container/jellyfin](https://github.com/jellyfin/jellyfin/pkgs/container/jellyfin)
+    - [github.com/jellyfin/jellyfin-helm/tree/master/charts/jellyfin](https://github.com/jellyfin/jellyfin-helm/tree/master/charts/jellyfin)

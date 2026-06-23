@@ -22,7 +22,7 @@ Easier to manage then just deploying Helm Charts. Mostly used for [TubeArchivist
 
 ## Sources
 
-- **Version:** `v3.4.0`
+- **Version:** `v3.4.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/elastic-operator)
 - **App Sources:**
     - [github.com/elastic/cloud-on-k8s](https://github.com/elastic/cloud-on-k8s)

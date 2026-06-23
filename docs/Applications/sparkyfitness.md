@@ -25,7 +25,7 @@ Android app with Google Fit integration.
 
 ## Sources
 
-- **Version:** `vv0.17.0`
+- **Version:** `vv0.17.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
 - **App Sources:**
     - [github.com/CodeWithCJ/SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness)
