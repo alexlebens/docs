@@ -8,7 +8,7 @@ icon: simple/talos
 <h1 align="center">Talos</h1>
 
 <figure markdown="span">
-  ![Talos](../images/logos/talos.webp){ width="300" .no-image-shadow }
+  ![Talos](../images/logos/talos.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Automated tooling for managing the host OS.</figcaption>
 </figure>
 

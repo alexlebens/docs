@@ -8,7 +8,7 @@ icon: material/music
 <h1 align="center">Lidarr</h1>
 
 <figure markdown="span">
-  ![Lidarr](../images/logos/lidarr.webp){ width="300" .no-image-shadow }
+  ![Lidarr](../images/logos/lidarr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A music collection manager for Usenet and BitTorrent users.</figcaption>
 </figure>
 

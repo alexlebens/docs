@@ -8,7 +8,7 @@ icon: simple/postgresql
 <h1 align="center">CloudNativePG</h1>
 
 <figure markdown="span">
-  ![CloudNativePG](../images/logos/cloudnative-pg.webp){ width="300" .no-image-shadow }
+  ![CloudNativePG](../images/logos/cloudnative-pg.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An open-source platform designed to seamlessly manage PostgreSQL databases in Kubernetes environments.</figcaption>
 </figure>
 

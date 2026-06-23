@@ -8,7 +8,7 @@ icon: simple/adblock
 <h1 align="center">Blocky</h1>
 
 <figure markdown="span">
-  ![Blocky](../images/logos/blocky.webp){ width="300" .no-image-shadow }
+  ![Blocky](../images/logos/blocky.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A DNS proxy and ad-blocker for the local network written in Go with following features.</figcaption>
 </figure>
 

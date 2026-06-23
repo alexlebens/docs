@@ -8,7 +8,7 @@ icon: simple/ntfy
 <h1 align="center">ntfy</h1>
 
 <figure markdown="span">
-  ![ntfy](../images/logos/ntfy.webp){ width="300" .no-image-shadow }
+  ![ntfy](../images/logos/ntfy.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A simple HTTP-based pub-sub notification service.</figcaption>
 </figure>
 

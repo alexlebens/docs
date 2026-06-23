@@ -8,7 +8,7 @@ icon: simple/jellyfin
 <h1 align="center">Jellyfin</h1>
 
 <figure markdown="span">
-  ![Jellyfin](../images/logos/jellyfin.webp){ width="300" .no-image-shadow }
+  ![Jellyfin](../images/logos/jellyfin.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Running the latest release candidate, preview, or testing build.</figcaption>
 </figure>
 

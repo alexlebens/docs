@@ -8,7 +8,7 @@ icon: material/image-search-outline
 <h1 align="center">Seerr</h1>
 
 <figure markdown="span">
-  ![Seerr](../images/logos/seerr.webp){ width="300" .no-image-shadow }
+  ![Seerr](../images/logos/seerr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Open-source media request and discovery manager for Jellyfin, Plex, and Emby.</figcaption>
 </figure>
 

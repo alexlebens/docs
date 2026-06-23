@@ -8,7 +8,7 @@ icon: simple/outline
 <h1 align="center">Outline</h1>
 
 <figure markdown="span">
-  ![Outline](../images/logos/outline.webp){ width="300" .no-image-shadow }
+  ![Outline](../images/logos/outline.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A fast, collaborative, knowledge base for your team built using React and Node.js.</figcaption>
 </figure>
 

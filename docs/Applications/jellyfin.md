@@ -8,7 +8,7 @@ icon: simple/jellyfin
 <h1 align="center">Jellyfin</h1>
 
 <figure markdown="span">
-  ![Jellyfin](../images/logos/jellyfin.webp){ width="300" .no-image-shadow }
+  ![Jellyfin](../images/logos/jellyfin.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A Free Software Media System that puts you in control of managing and streaming your media.</figcaption>
 </figure>
 

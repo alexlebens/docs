@@ -8,7 +8,7 @@ icon: material/image-search
 <h1 align="center">Houndarr</h1>
 
 <figure markdown="span">
-  ![Houndarr](../images/logos/houndarr.webp){ width="300" .no-image-shadow }
+  ![Houndarr](../images/logos/houndarr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Automated missing-media search for your *arr stack. Small batches. Polite intervals. Zero indexer abuse.</figcaption>
 </figure>
 

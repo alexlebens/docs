@@ -8,7 +8,7 @@ icon: material/music-box
 <h1 align="center">Yubal</h1>
 
 <figure markdown="span">
-  ![Yubal](../images/logos/yubal.webp){ width="300" .no-image-shadow }
+  ![Yubal](../images/logos/yubal.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Self-hosted YouTube Music downloader. Tags, organizes, and keeps playlists in sync.</figcaption>
 </figure>
 

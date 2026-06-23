@@ -8,7 +8,7 @@ icon: material/key-chain
 <h1 align="center">External Secrets Operator</h1>
 
 <figure markdown="span">
-  ![External Secrets Operator](../images/logos/external-secrets.webp){ width="300" .no-image-shadow }
+  ![External Secrets Operator](../images/logos/external-secrets.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A Kubernetes operator that integrates external secret management systems.</figcaption>
 </figure>
 

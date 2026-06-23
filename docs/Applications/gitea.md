@@ -8,7 +8,7 @@ icon: simple/gitea
 <h1 align="center">Gitea</h1>
 
 <figure markdown="span">
-  ![Gitea](../images/logos/gitea.webp){ width="300" .no-image-shadow }
+  ![Gitea](../images/logos/gitea.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD.</figcaption>
 </figure>
 

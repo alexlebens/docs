@@ -8,7 +8,7 @@ icon: material/post
 <h1 align="center">Blog</h1>
 
 <figure markdown="span">
-  ![Blog](../images/favicon.svg){ width="300" .no-image-shadow }
+  ![Blog](../images/favicon.svg){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Personal site made with Astro for blogging and information about myself.</figcaption>
 </figure>
 

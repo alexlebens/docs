@@ -8,7 +8,7 @@ icon: simple/excalidraw
 <h1 align="center">Excalidraw</h1>
 
 <figure markdown="span">
-  ![Excalidraw](../images/logos/excalidraw.webp){ width="300" .no-image-shadow }
+  ![Excalidraw](../images/logos/excalidraw.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An open source virtual hand-drawn style whiteboard.</figcaption>
 </figure>
 

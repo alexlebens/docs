@@ -8,7 +8,7 @@ icon: material/folder-sync
 <h1 align="center">VolSync</h1>
 
 <figure markdown="span">
-  ![VolSync](../images/logos/volsync.webp){ width="300" .no-image-shadow }
+  ![VolSync](../images/logos/volsync.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Asynchronously replicates Kubernetes persistent volumes between clusters using either rsync or rclone. It also supports creating backups of persistent volumes via restic.</figcaption>
 </figure>
 

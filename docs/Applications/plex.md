@@ -8,7 +8,7 @@ icon: simple/plex
 <h1 align="center">Plex</h1>
 
 <figure markdown="span">
-  ![Plex](../images/logos/plex.webp){ width="300" .no-image-shadow }
+  ![Plex](../images/logos/plex.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices.</figcaption>
 </figure>
 

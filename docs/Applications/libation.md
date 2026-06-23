@@ -8,7 +8,7 @@ icon: simple/audible
 <h1 align="center">Libation</h1>
 
 <figure markdown="span">
-  ![Libation](../images/logos/libation.webp){ width="300" .no-image-shadow }
+  ![Libation](../images/logos/libation.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A free, open-source application for downloading and managing your Audible audiobooks. It decrypts your library, removes DRM, and lets you own your audiobooks forever.</figcaption>
 </figure>
 

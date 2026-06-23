@@ -8,7 +8,7 @@ icon: simple/directus
 <h1 align="center">Directus</h1>
 
 <figure markdown="span">
-  ![Directus](../images/logos/directus.webp){ width="300" .no-image-shadow }
+  ![Directus](../images/logos/directus.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A real-time API and App dashboard for managing SQL database content.</figcaption>
 </figure>
 

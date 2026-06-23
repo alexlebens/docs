@@ -8,7 +8,7 @@ icon: material/transit-connection-variant
 <h1 align="center">Prowlarr</h1>
 
 <figure markdown="span">
-  ![Prowlarr](../images/logos/prowlarr.webp){ width="300" .no-image-shadow }
+  ![Prowlarr](../images/logos/prowlarr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An indexer manager/proxy built on the popular *arr .net/reactjs base stack to integrate with your various PVR apps, supporting management of both Torrent Trackers and Usenet Indexers.</figcaption>
 </figure>
 

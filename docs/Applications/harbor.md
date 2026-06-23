@@ -8,7 +8,7 @@ icon: simple/harbor
 <h1 align="center">Harbor</h1>
 
 <figure markdown="span">
-  ![Harbor](../images/logos/harbor.webp){ width="300" .no-image-shadow }
+  ![Harbor](../images/logos/harbor.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An open source trusted cloud native registry project that stores, signs, and scans content.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: material/play-network
 <h1 align="center">Tdarr</h1>
 
 <figure markdown="span">
-  ![Tdarr](../images/logos/tdarr.webp){ width="300" .no-image-shadow }
+  ![Tdarr](../images/logos/tdarr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking.</figcaption>
 </figure>
 

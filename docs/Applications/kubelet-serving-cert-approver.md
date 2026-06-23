@@ -8,7 +8,7 @@ icon: simple/kubernetes
 <h1 align="center">Kubelet Serving Certificate Approver</h1>
 
 <figure markdown="span">
-  ![Kubelet Serving Certificate Approver](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Kubelet Serving Certificate Approver](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A custom approving controller which approves kubernetes.io/kubelet-serving Certificate Signing Request that kubelet use to serve TLS endpoints.</figcaption>
 </figure>
 

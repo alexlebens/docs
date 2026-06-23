@@ -8,7 +8,7 @@ icon: simple/homepage
 <h1 align="center">Homepage</h1>
 
 <figure markdown="span">
-  ![Homepage](../images/logos/homepage.webp){ width="300" .no-image-shadow }
+  ![Homepage](../images/logos/homepage.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations.</figcaption>
 </figure>
 

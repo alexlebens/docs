@@ -8,7 +8,7 @@ icon: simple/ollama
 <h1 align="center">Ollama</h1>
 
 <figure markdown="span">
-  ![Ollama](../images/logos/ollama.webp){ width="300" .no-image-shadow }
+  ![Ollama](../images/logos/ollama.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Local AI servers.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: material/archive
 <h1 align="center">Unpackerr</h1>
 
 <figure markdown="span">
-  ![Unpackerr](../images/logos/unpackerr.webp){ width="300" .no-image-shadow }
+  ![Unpackerr](../images/logos/unpackerr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Extracts downloads for Radarr, Sonarr, Lidarr, Readarr, and/or a Watch folder - Deletes extracted files after import.</figcaption>
 </figure>
 

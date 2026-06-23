@@ -8,7 +8,7 @@ icon: simple/adblock
 <h1 align="center">iSponsorBlockTV</h1>
 
 <figure markdown="span">
-  ![iSponsorBlockTV](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![iSponsorBlockTV](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A jailbreak tweak that implements the sponsorblock api to skip sponsorships in youtube videos.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: material/home-assistant
 <h1 align="center">Home Assistant</h1>
 
 <figure markdown="span">
-  ![Home Assistant](../images/logos/home-assistant.webp){ width="300" .no-image-shadow }
+  ![Home Assistant](../images/logos/home-assistant.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts.</figcaption>
 </figure>
 

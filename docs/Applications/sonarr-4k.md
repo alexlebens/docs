@@ -8,7 +8,7 @@ icon: simple/sonarr
 <h1 align="center">Sonarr 4K</h1>
 
 <figure markdown="span">
-  ![Sonarr 4K](../images/logos/sonarr.webp){ width="300" .no-image-shadow }
+  ![Sonarr 4K](../images/logos/sonarr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Sonarr 4K</figcaption>
 </figure>
 

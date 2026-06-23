@@ -8,7 +8,7 @@ icon: material/subtitles
 <h1 align="center">Bazarr</h1>
 
 <figure markdown="span">
-  ![Bazarr](../images/logos/bazarr.webp){ width="300" .no-image-shadow }
+  ![Bazarr](../images/logos/bazarr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A companion application to Sonarr and Radarr. It manages and downloads subtitles based on your requirements.</figcaption>
 </figure>
 

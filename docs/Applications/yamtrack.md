@@ -8,7 +8,7 @@ icon: material/folder-multiple-image
 <h1 align="center">Yamtrack</h1>
 
 <figure markdown="span">
-  ![Yamtrack](../images/logos/yamtrack.webp){ width="300" .no-image-shadow }
+  ![Yamtrack](../images/logos/yamtrack.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self hosted media tracker.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: simple/speedtest
 <h1 align="center">Speedtest Exporter</h1>
 
 <figure markdown="span">
-  ![Speedtest Exporter](../images/logos/speedtest.webp){ width="300" .no-image-shadow }
+  ![Speedtest Exporter](../images/logos/speedtest.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Metrics exporter for Prometheus written in Python using the official CLI from Ookla.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: simple/rclone
 <h1 align="center">Rclone</h1>
 
 <figure markdown="span">
-  ![Rclone](../images/logos/rclone.webp){ width="300" .no-image-shadow }
+  ![Rclone](../images/logos/rclone.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Rclone</figcaption>
 </figure>
 

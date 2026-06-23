@@ -8,7 +8,7 @@ icon: simple/eraser
 <h1 align="center">Eraser</h1>
 
 <figure markdown="span">
-  ![Eraser](../images/logos/eraser.webp){ width="300" .no-image-shadow }
+  ![Eraser](../images/logos/eraser.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Helps Kubernetes admins remove a list of non-running images from all Kubernetes nodes in a cluster.</figcaption>
 </figure>
 

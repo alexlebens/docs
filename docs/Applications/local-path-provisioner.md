@@ -8,7 +8,7 @@ icon: simple/kubernetes
 <h1 align="center">Local Path Provisioner</h1>
 
 <figure markdown="span">
-  ![Local Path Provisioner](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Local Path Provisioner](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Dynamically provisioning persistent local storage with Kubernetes.</figcaption>
 </figure>
 

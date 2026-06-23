@@ -8,7 +8,7 @@ icon: simple/grafana
 <h1 align="center">Grafana Operator</h1>
 
 <figure markdown="span">
-  ![Grafana Operator](../images/logos/grafana.webp){ width="300" .no-image-shadow }
+  ![Grafana Operator](../images/logos/grafana.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A Kubernetes operator built to help you manage your Grafana instances and its resources in and outside of Kubernetes.</figcaption>
 </figure>
 

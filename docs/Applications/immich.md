@@ -8,7 +8,7 @@ icon: simple/immich
 <h1 align="center">Immich</h1>
 
 <figure markdown="span">
-  ![Immich](../images/logos/immich.webp){ width="300" .no-image-shadow }
+  ![Immich](../images/logos/immich.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>High performance self-hosted photo and video management solution.</figcaption>
 </figure>
 

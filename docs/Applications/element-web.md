@@ -8,7 +8,7 @@ icon: simple/element
 <h1 align="center">Element Web</h1>
 
 <figure markdown="span">
-  ![Element Web](../images/logos/element-web.webp){ width="300" .no-image-shadow }
+  ![Element Web](../images/logos/element-web.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Element is a Matrix web & desktop client built using the Matrix JS SDK.</figcaption>
 </figure>
 

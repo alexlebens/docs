@@ -8,7 +8,7 @@ icon: simple/intel
 <h1 align="center">Intel Device Plugins Operator</h1>
 
 <figure markdown="span">
-  ![Intel Device Plugins Operator](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Intel Device Plugins Operator](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Manages plugins, then the GPU device plugin provides access to discrete and integrated Intel GPU device files.</figcaption>
 </figure>
 

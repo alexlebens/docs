@@ -8,7 +8,7 @@ icon: simple/argo
 <h1 align="center">ArgoCD</h1>
 
 <figure markdown="span">
-  ![ArgoCD](../images/logos/argo-cd.webp){ width="300" .no-image-shadow }
+  ![ArgoCD](../images/logos/argo-cd.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A declarative, GitOps continuous delivery tool for Kubernetes.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: material/table-arrow-right
 <h1 align="center">slskd</h1>
 
 <figure markdown="span">
-  ![slskd](../images/logos/slskd.webp){ width="300" .no-image-shadow }
+  ![slskd](../images/logos/slskd.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A modern client-server application for the Soulseek file sharing network.</figcaption>
 </figure>
 

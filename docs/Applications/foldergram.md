@@ -8,7 +8,7 @@ icon: material/image-multiple
 <h1 align="center">Foldergram</h1>
 
 <figure markdown="span">
-  ![Foldergram](../images/logos/foldergram.webp){ width="300" .no-image-shadow }
+  ![Foldergram](../images/logos/foldergram.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Photo and video gallery for folders, with an Instagram-inspired browsing pattern.</figcaption>
 </figure>
 

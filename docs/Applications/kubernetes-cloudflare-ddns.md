@@ -8,7 +8,7 @@ icon: simple/cloudflare
 <h1 align="center">Kubernetes Cloudflare DDNS</h1>
 
 <figure markdown="span">
-  ![Kubernetes Cloudflare DDNS](../images/logos/cloudflare.webp){ width="300" .no-image-shadow }
+  ![Kubernetes Cloudflare DDNS](../images/logos/cloudflare.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A simple Kubernetes cronjob which can be used for updating a DNS record on Cloudflare.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: simple/shelly
 <h1 align="center">Shelly Plug</h1>
 
 <figure markdown="span">
-  ![Shelly Plug](../images/logos/shelly.webp){ width="300" .no-image-shadow }
+  ![Shelly Plug](../images/logos/shelly.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Monitors the homelab's electricity usage by collecting metrics of smart plugs.</figcaption>
 </figure>
 

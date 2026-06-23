@@ -8,7 +8,7 @@ icon: simple/cilium
 <h1 align="center">Cilium</h1>
 
 <figure markdown="span">
-  ![Cilium](../images/logos/cilium.webp){ width="300" .no-image-shadow }
+  ![Cilium](../images/logos/cilium.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A networking, observability, and security solution with an eBPF-based dataplane.</figcaption>
 </figure>
 

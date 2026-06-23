@@ -8,7 +8,7 @@ icon: simple/prometheus
 <h1 align="center">Prometheus</h1>
 
 <figure markdown="span">
-  ![Prometheus](../images/logos/prometheus.webp){ width="300" .no-image-shadow }
+  ![Prometheus](../images/logos/prometheus.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A Cloud Native Computing Foundation project, is a systems and service monitoring system.</figcaption>
 </figure>
 

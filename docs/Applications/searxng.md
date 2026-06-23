@@ -8,7 +8,7 @@ icon: simple/searxng
 <h1 align="center">Searxng</h1>
 
 <figure markdown="span">
-  ![Searxng](../images/logos/searxng.webp){ width="300" .no-image-shadow }
+  ![Searxng](../images/logos/searxng.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A free internet metasearch engine which aggregates results from various search services and databases.</figcaption>
 </figure>
 

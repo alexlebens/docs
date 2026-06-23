@@ -8,7 +8,7 @@ icon: material/dns
 <h1 align="center">ExternalDNS</h1>
 
 <figure markdown="span">
-  ![ExternalDNS](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![ExternalDNS](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Synchronizes exposed Kubernetes Services and Ingresses with DNS providers.</figcaption>
 </figure>
 

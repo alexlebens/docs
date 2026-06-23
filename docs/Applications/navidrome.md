@@ -8,7 +8,7 @@ icon: material/music-box
 <h1 align="center">Navidrome</h1>
 
 <figure markdown="span">
-  ![Navidrome](../images/logos/navidrome.webp){ width="300" .no-image-shadow }
+  ![Navidrome](../images/logos/navidrome.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An open source web-based music collection server and streamer. It gives you freedom to listen to your music collection from any browser or mobile device.</figcaption>
 </figure>
 

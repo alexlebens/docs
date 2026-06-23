@@ -8,7 +8,7 @@ icon: simple/traefikproxy
 <h1 align="center">Traefik</h1>
 
 <figure markdown="span">
-  ![Traefik](../images/logos/traefik.webp){ width="300" .no-image-shadow }
+  ![Traefik](../images/logos/traefik.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A modern HTTP reverse proxy and load balancer that makes deploying microservices easy.</figcaption>
 </figure>
 

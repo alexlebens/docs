@@ -8,7 +8,7 @@ icon: simple/sonarr
 <h1 align="center">Sonarr Anime</h1>
 
 <figure markdown="span">
-  ![Sonarr Anime](../images/logos/sonarr.webp){ width="300" .no-image-shadow }
+  ![Sonarr Anime](../images/logos/sonarr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Sonarr Anime</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: material/nas
 <h1 align="center">Garage</h1>
 
 <figure markdown="span">
-  ![Garage](../images/logos/garage.webp){ width="300" .no-image-shadow }
+  ![Garage](../images/logos/garage.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An S3-compatible distributed object storage service designed for self-hosting at a small-to-medium scale.</figcaption>
 </figure>
 

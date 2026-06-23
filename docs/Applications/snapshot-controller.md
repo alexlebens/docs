@@ -8,7 +8,7 @@ icon: simple/kubernetes
 <h1 align="center">Snapshot Controller</h1>
 
 <figure markdown="span">
-  ![Snapshot Controller](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Snapshot Controller](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Sidecar container that watches Kubernetes Snapshot CRD objects and triggers CreateSnapshot/DeleteSnapshot against a CSI endpoint.</figcaption>
 </figure>
 

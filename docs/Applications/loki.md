@@ -8,7 +8,7 @@ icon: material/text-box
 <h1 align="center">Loki</h1>
 
 <figure markdown="span">
-  ![Loki](../images/logos/loki.webp){ width="300" .no-image-shadow }
+  ![Loki](../images/logos/loki.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A horizontally-scalable, highly-available, multi-tenant log aggregation system inspired by Prometheus.</figcaption>
 </figure>
 

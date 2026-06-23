@@ -8,7 +8,7 @@ icon: simple/mariadb
 <h1 align="center">MariaDB Operator</h1>
 
 <figure markdown="span">
-  ![MariaDB Operator](../images/logos/mariadb.webp){ width="300" .no-image-shadow }
+  ![MariaDB Operator](../images/logos/mariadb.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Run and operate MariaDB in a cloud native way. Declaratively manage your MariaDB using Kubernetes CRDs rather than imperative commands.</figcaption>
 </figure>
 

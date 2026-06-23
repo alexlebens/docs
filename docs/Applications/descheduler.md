@@ -8,7 +8,7 @@ icon: material/wrench-clock
 <h1 align="center">Descheduler</h1>
 
 <figure markdown="span">
-  ![Descheduler](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Descheduler](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Based on its policy, finds pods that can be moved and evicts them.</figcaption>
 </figure>
 

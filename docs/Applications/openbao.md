@@ -8,7 +8,7 @@ icon: simple/openbao
 <h1 align="center">OpenBao</h1>
 
 <figure markdown="span">
-  ![OpenBao](../images/logos/openbao.webp){ width="300" .no-image-shadow }
+  ![OpenBao](../images/logos/openbao.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A tool for secrets management, encryption as a service, and privileged access management.</figcaption>
 </figure>
 

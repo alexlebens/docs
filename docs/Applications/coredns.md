@@ -8,7 +8,7 @@ icon: material/dns
 <h1 align="center">CoreDNS</h1>
 
 <figure markdown="span">
-  ![CoreDNS](../images/logos/coredns.webp){ width="300" .no-image-shadow }
+  ![CoreDNS](../images/logos/coredns.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A DNS server/forwarder, written in Go, that chains plugins.</figcaption>
 </figure>
 

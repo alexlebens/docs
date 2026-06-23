@@ -8,7 +8,7 @@ icon: material/weight-lifter
 <h1 align="center">SparkyFitness</h1>
 
 <figure markdown="span">
-  ![SparkyFitness](../images/logos/sparkyfitness.webp){ width="300" .no-image-shadow }
+  ![SparkyFitness](../images/logos/sparkyfitness.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Built for Families. Powered by AI. Track food, fitness, water, and health — together.</figcaption>
 </figure>
 

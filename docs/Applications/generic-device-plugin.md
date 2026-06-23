@@ -8,7 +8,7 @@ icon: material/network
 <h1 align="center">Generic Device Plugin</h1>
 
 <figure markdown="span">
-  ![Generic Device Plugin](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Generic Device Plugin](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Enables allocating generic Linux devices, such as serial devices, the FUSE device, or video cameras, to Kubernetes Pods.</figcaption>
 </figure>
 

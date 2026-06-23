@@ -8,7 +8,7 @@ icon: simple/kubernetes
 <h1 align="center">Node Feature Discovery</h1>
 
 <figure markdown="span">
-  ![Node Feature Discovery](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Node Feature Discovery](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A Kubernetes add-on for detecting hardware features and system configuration.</figcaption>
 </figure>
 

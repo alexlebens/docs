@@ -8,7 +8,7 @@ icon: simple/vaultwarden
 <h1 align="center">Vaultwarden</h1>
 
 <figure markdown="span">
-  ![Vaultwarden](../images/logos/vaultwarden.webp){ width="300" .no-image-shadow }
+  ![Vaultwarden](../images/logos/vaultwarden.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Passwords manager.</figcaption>
 </figure>
 

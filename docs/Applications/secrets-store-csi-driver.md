@@ -8,7 +8,7 @@ icon: simple/kubernetes
 <h1 align="center">Secrets Store CSI driver</h1>
 
 <figure markdown="span">
-  ![Secrets Store CSI driver](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Secrets Store CSI driver](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Integrates secrets stores with Kubernetes via a CSI volume.</figcaption>
 </figure>
 

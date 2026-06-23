@@ -8,7 +8,7 @@ icon: material/music-box-multiple
 <h1 align="center">Music Grabber</h1>
 
 <figure markdown="span">
-  ![Music Grabber](../images/logos/music-grabber.webp){ width="300" .no-image-shadow }
+  ![Music Grabber](../images/logos/music-grabber.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hosted music acquisition service. Search YouTube, SoundCloud, Soulseek, MP3Phoenix and Monochrome (Tidal lossless), tap a result and it downloads the best quality audio straight into your music library.</figcaption>
 </figure>
 

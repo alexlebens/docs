@@ -8,7 +8,7 @@ icon: material/radar
 <h1 align="center">Rybbit</h1>
 
 <figure markdown="span">
-  ![Rybbit](../images/logos/rybbit.webp){ width="300" .no-image-shadow }
+  ![Rybbit](../images/logos/rybbit.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive.</figcaption>
 </figure>
 

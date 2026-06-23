@@ -8,7 +8,7 @@ icon: material/earth
 <h1 align="center">Dawarich</h1>
 
 <figure markdown="span">
-  ![Dawarich](../images/logos/dawarich.webp){ width="300" .no-image-shadow }
+  ![Dawarich](../images/logos/dawarich.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hostable web app designed to replace Google Timeline (aka Google Location History).</figcaption>
 </figure>
 

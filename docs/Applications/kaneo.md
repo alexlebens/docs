@@ -8,7 +8,7 @@ icon: material/application
 <h1 align="center">Kaneo</h1>
 
 <figure markdown="span">
-  ![Kaneo](../images/logos/kaneo.webp){ width="300" .no-image-shadow }
+  ![Kaneo](../images/logos/kaneo.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>All you need. Nothing you don't. Open source project management that works for you, not against you.</figcaption>
 </figure>
 

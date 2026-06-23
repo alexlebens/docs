@@ -8,7 +8,7 @@ icon: simple/qbittorrent
 <h1 align="center">qBittorrent</h1>
 
 <figure markdown="span">
-  ![qBittorrent](../images/logos/qbittorrent.webp){ width="300" .no-image-shadow }
+  ![qBittorrent](../images/logos/qbittorrent.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A bittorrent client programmed in C++ / Qt that uses libtorrent.</figcaption>
 </figure>
 

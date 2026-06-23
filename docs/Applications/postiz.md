@@ -8,7 +8,7 @@ icon: simple/postiz
 <h1 align="center">Postiz</h1>
 
 <figure markdown="span">
-  ![Postiz](../images/logos/postiz.webp){ width="300" .no-image-shadow }
+  ![Postiz](../images/logos/postiz.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Offers everything you need to manage your social media posts, build an audience, capture leads, and grow your business.</figcaption>
 </figure>
 

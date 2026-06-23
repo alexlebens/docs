@@ -8,7 +8,7 @@ icon: material/chart-timeline-variant
 <h1 align="center">Gatus</h1>
 
 <figure markdown="span">
-  ![Gatus](../images/logos/gatus.webp){ width="300" .no-image-shadow }
+  ![Gatus](../images/logos/gatus.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A developer-oriented health dashboard that gives you the ability to monitor your services using HTTP, ICMP, TCP, and even DNS queries as well as evaluate the result of said queries by using a list of conditions on values like the status code, the response time, the certificate expiration, the body and many others.</figcaption>
 </figure>
 

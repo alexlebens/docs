@@ -8,7 +8,7 @@ icon: material/harddisk
 <h1 align="center">Democratic CSI</h1>
 
 <figure markdown="span">
-  ![Democratic CSI](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Democratic CSI](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Implements the CSI (container storage interface) spec providing storage for various container orchestration systems.</figcaption>
 </figure>
 

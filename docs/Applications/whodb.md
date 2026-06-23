@@ -8,7 +8,7 @@ icon: material/database-eye
 <h1 align="center">WhoDB</h1>
 
 <figure markdown="span">
-  ![WhoDB](../images/logos/whodb.webp){ width="300" .no-image-shadow }
+  ![WhoDB](../images/logos/whodb.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A lightweight next-gen data explorer - Postgres, MySQL, SQLite, MongoDB, Redis, MariaDB, Elastic Search, and Clickhouse with Chat interface.</figcaption>
 </figure>
 

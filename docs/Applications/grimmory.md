@@ -8,7 +8,7 @@ icon: material/bookshelf
 <h1 align="center">Grimmory</h1>
 
 <figure markdown="span">
-  ![Grimmory](../images/logos/grimmory.webp){ width="300" .no-image-shadow }
+  ![Grimmory](../images/logos/grimmory.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hosted application for managing your entire book collection in one place.</figcaption>
 </figure>
 

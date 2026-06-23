@@ -8,7 +8,7 @@ icon: material/certificate
 <h1 align="center">Cert Manager</h1>
 
 <figure markdown="span">
-  ![Cert Manager](../images/logos/cert-manager.webp){ width="300" .no-image-shadow }
+  ![Cert Manager](../images/logos/cert-manager.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Adds certificates and certificate issuers as resource types in Kubernetes clusters, and simplifies the process of obtaining, renewing and using those certificates.</figcaption>
 </figure>
 

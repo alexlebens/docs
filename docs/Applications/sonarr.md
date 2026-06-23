@@ -8,7 +8,7 @@ icon: simple/sonarr
 <h1 align="center">Sonarr</h1>
 
 <figure markdown="span">
-  ![Sonarr](../images/logos/sonarr.webp){ width="300" .no-image-shadow }
+  ![Sonarr](../images/logos/sonarr.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A PVR for Usenet and BitTorrent users.</figcaption>
 </figure>
 

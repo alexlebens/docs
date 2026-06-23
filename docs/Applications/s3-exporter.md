@@ -8,7 +8,7 @@ icon: material/server-network
 <h1 align="center">S3 Exporter</h1>
 
 <figure markdown="span">
-  ![S3 Exporter](../images/logos/amazon-s3.webp){ width="300" .no-image-shadow }
+  ![S3 Exporter](../images/logos/amazon-s3.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An S3 bucket exporter exposing metrics size and number of objects.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: simple/ceph
 <h1 align="center">Rook Ceph</h1>
 
 <figure markdown="span">
-  ![Rook Ceph](../images/logos/ceph.webp){ width="300" .no-image-shadow }
+  ![Rook Ceph](../images/logos/ceph.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An open source cloud-native storage orchestrator for Kubernetes, providing the platform, framework, and support for Ceph storage to natively integrate with Kubernetes.</figcaption>
 </figure>
 

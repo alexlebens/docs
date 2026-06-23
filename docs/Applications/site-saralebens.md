@@ -8,7 +8,7 @@ icon: material/face-woman-profile
 <h1 align="center">Site Sara Lebens</h1>
 
 <figure markdown="span">
-  ![Site Sara Lebens](../images/favicon.svg){ width="300" .no-image-shadow }
+  ![Site Sara Lebens](../images/favicon.svg){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Personal site made with Astro for information about Sara Lebens.</figcaption>
 </figure>
 

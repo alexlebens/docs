@@ -8,7 +8,7 @@ icon: simple/freshrss
 <h1 align="center">FreshRSS</h1>
 
 <figure markdown="span">
-  ![FreshRSS](../images/logos/freshrss.webp){ width="300" .no-image-shadow }
+  ![FreshRSS](../images/logos/freshrss.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hosted RSS feed aggregator. It is lightweight, easy to work with, powerful, customizable, and has been translated into many languages.</figcaption>
 </figure>
 

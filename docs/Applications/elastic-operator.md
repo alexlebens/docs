@@ -8,7 +8,7 @@ icon: simple/elasticsearch
 <h1 align="center">Elastic Cloud</h1>
 
 <figure markdown="span">
-  ![Elastic Cloud](../images/logos/elasticsearch.webp){ width="300" .no-image-shadow }
+  ![Elastic Cloud](../images/logos/elasticsearch.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Automates the deployment, provisioning, management, and orchestration of Elasticsearch, Kibana, APM Server, Enterprise Search, Beats, Elastic Agent, Elastic Maps Server, Logstash, Elastic AutoOps Agent, and Elastic Package Registry on Kubernetes based on the operator pattern.</figcaption>
 </figure>
 

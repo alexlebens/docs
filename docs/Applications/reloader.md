@@ -8,7 +8,7 @@ icon: material/reload
 <h1 align="center">Reloader</h1>
 
 <figure markdown="span">
-  ![Reloader](../images/logos/reloader.webp){ width="300" .no-image-shadow }
+  ![Reloader](../images/logos/reloader.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Reloader</figcaption>
 </figure>
 

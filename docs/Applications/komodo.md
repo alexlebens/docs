@@ -8,7 +8,7 @@ icon: simple/docker
 <h1 align="center">Komodo</h1>
 
 <figure markdown="span">
-  ![Komodo](../images/logos/komodo.webp){ width="300" .no-image-shadow }
+  ![Komodo](../images/logos/komodo.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A tool to build and deploy software across many servers.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: simple/ubiquiti
 <h1 align="center">UnPoller</h1>
 
 <figure markdown="span">
-  ![UnPoller](../images/logos/ubiquiti-unifi.webp){ width="300" .no-image-shadow }
+  ![UnPoller](../images/logos/ubiquiti-unifi.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Generates metrics from the Ubiquity network devices.</figcaption>
 </figure>
 

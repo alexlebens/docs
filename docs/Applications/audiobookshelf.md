@@ -8,7 +8,7 @@ icon: simple/audiobookshelf
 <h1 align="center">Audiobookshelf</h1>
 
 <figure markdown="span">
-  ![Audiobookshelf](../images/logos/audiobookshelf.webp){ width="300" .no-image-shadow }
+  ![Audiobookshelf](../images/logos/audiobookshelf.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hosted audiobook, podcast, and book server.</figcaption>
 </figure>
 

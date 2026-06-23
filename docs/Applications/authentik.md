@@ -8,7 +8,7 @@ icon: simple/authentik
 <h1 align="center">Authentik</h1>
 
 <figure markdown="span">
-  ![Authentik](../images/logos/authentik.webp){ width="300" .no-image-shadow }
+  ![Authentik](../images/logos/authentik.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Authentik is an open-source Identity Provider (IdP) for modern SSO. It supports SAML, OAuth2/OIDC, LDAP, RADIUS, and more, designed for self-hosting from small labs to large production clusters.</figcaption>
 </figure>
 

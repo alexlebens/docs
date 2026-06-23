@@ -8,7 +8,7 @@ icon: simple/argo
 <h1 align="center">Stack</h1>
 
 <figure markdown="span">
-  ![Stack](../images/logos/argo-cd.webp){ width="300" .no-image-shadow }
+  ![Stack](../images/logos/argo-cd.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>App of Apps Chart to deploy infrastructure by ArgoCD.</figcaption>
 </figure>
 

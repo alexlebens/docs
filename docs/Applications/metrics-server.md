@@ -8,7 +8,7 @@ icon: simple/kubernetes
 <h1 align="center">Metrics Server</h1>
 
 <figure markdown="span">
-  ![Metrics Server](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Metrics Server](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A scalable, efficient source of container resource metrics for Kubernetes built-in autoscaling pipelines.</figcaption>
 </figure>
 

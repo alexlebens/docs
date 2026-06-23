@@ -8,7 +8,7 @@ icon: simple/kubernetes
 <h1 align="center">Version Checker</h1>
 
 <figure markdown="span">
-  ![Version Checker](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Version Checker](../images/logos/kubernetes.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Kubernetes utility for exposing image versions in use, compared to latest available upstream, as metrics.</figcaption>
 </figure>
 

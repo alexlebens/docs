@@ -8,7 +8,7 @@ icon: material/book-open-page-variant-outline
 <h1 align="center">Shelfmark</h1>
 
 <figure markdown="span">
-  ![Shelfmark](../images/logos/shelfmark.webp){ width="300" .no-image-shadow }
+  ![Shelfmark](../images/logos/shelfmark.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Self-hosted web interface for searching and downloading books and audiobooks from multiple sources.</figcaption>
 </figure>
 

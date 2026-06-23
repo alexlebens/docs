@@ -8,7 +8,7 @@ icon: material/tools
 <h1 align="center">OmniTools</h1>
 
 <figure markdown="span">
-  ![OmniTools](../images/logos/omnitools.webp){ width="300" .no-image-shadow }
+  ![OmniTools](../images/logos/omnitools.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hosted collection of powerful web-based tools for everyday tasks. No ads, no tracking, just fast, accessible utilities right from your browser!</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: material/multimedia
 <h1 align="center">MediaLyze</h1>
 
 <figure markdown="span">
-  ![MediaLyze](../images/logos/medialyze.webp){ width="300" .no-image-shadow }
+  ![MediaLyze](../images/logos/medialyze.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Self-hosted media library analysis for large video collections.</figcaption>
 </figure>
 
