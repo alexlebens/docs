@@ -32,7 +32,7 @@ Documentation is written in Markdown with a little HTML.
 
 ## Sources
 
-- **Version:** `1.14.0`
+- **Version:** `1.15.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/docs)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/docs](https://gitea.alexlebens.dev/alexlebens/docs)
