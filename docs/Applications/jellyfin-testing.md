@@ -1,15 +1,15 @@
 ---
 title: Jellyfin Testing
 description: >-
-    Description for Jellyfin Testing.
-icon: material/application
+    Running the latest release candidate, preview, or testing build.
+icon: simple/jellyfin
 ---
 
-<h1 align="center">Jellyfin Testing</h1>
+<h1 align="center">Jellyfin</h1>
 
 <figure markdown="span">
-  ![Jellyfin Testing](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
-  <figcaption>Description for Jellyfin Testing.</figcaption>
+  ![Jellyfin](../images/logos/jellyfin.webp){ width="300" .no-image-shadow }
+  <figcaption>Running the latest release candidate, preview, or testing build.</figcaption>
 </figure>
 
 <div align="center">
@@ -20,7 +20,7 @@ icon: material/application
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Testing for future releases.
 
 ## Sources
 
