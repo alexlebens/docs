@@ -2,6 +2,66 @@
 
 <!-- version list -->
 
+## v1.16.0 (2026-06-23)
+
+### Bug Fixes
+
+- Wrong path generation
+  ([`6355856`](https://gitea.alexlebens.net/alexlebens/docs/commit/63558567cc596e9e57851cd2a5b6566899167895))
+
+- Wrong path generation
+  ([`d67fbd0`](https://gitea.alexlebens.net/alexlebens/docs/commit/d67fbd0a33913b1d54055cc4c5a57213f0b8caf4))
+
+- Wrong path generation
+  ([`6abc1b1`](https://gitea.alexlebens.net/alexlebens/docs/commit/6abc1b19ae7d8c4659cda35e68f84a4d98fa5b27))
+
+- Wrong path generation
+  ([`74e0275`](https://gitea.alexlebens.net/alexlebens/docs/commit/74e0275b136ad27aad615252a4370ddcc77ecf05))
+
+- Wrong path generation
+  ([`83b94dc`](https://gitea.alexlebens.net/alexlebens/docs/commit/83b94dcc2dbb0145f2cf733373f3bbe11159e8c8))
+
+### Chores
+
+- Auto-sync application versions from infrastructure
+  ([`26ef1de`](https://gitea.alexlebens.net/alexlebens/docs/commit/26ef1de1ef833ed99f8e14792fc2a84c2fde79c4))
+
+- Auto-sync application versions from infrastructure
+  ([`d0f3f7c`](https://gitea.alexlebens.net/alexlebens/docs/commit/d0f3f7c861b5041981bd62314d17b10a45b3083a))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 0c7e6b5
+  ([`03ff05c`](https://gitea.alexlebens.net/alexlebens/docs/commit/03ff05c6968d6bb44995adc1dc1d798f73f6ba2e))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 8bba018
+  ([`b49ff68`](https://gitea.alexlebens.net/alexlebens/docs/commit/b49ff680a5f8885ebfbc320dcbbcccdb1a91d0b7))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to a9fc5b7
+  ([`77b431a`](https://gitea.alexlebens.net/alexlebens/docs/commit/77b431a0140701b3c484242550f84bbf1bf05d75))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to c711415
+  ([`0cdfcec`](https://gitea.alexlebens.net/alexlebens/docs/commit/0cdfcec5ae6af90e850ab80f7ef2dade569179d8))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to d9c8bc1
+  ([`56ae151`](https://gitea.alexlebens.net/alexlebens/docs/commit/56ae151034a6bf9347360b5a8986f2545134d4ad))
+
+### Features
+
+- Add lazy loading
+  ([`d9746cc`](https://gitea.alexlebens.net/alexlebens/docs/commit/d9746cc09f7a98b35a1a7b5ffcef423232d15e16))
+
+- Organize index pages
+  ([`e9ece76`](https://gitea.alexlebens.net/alexlebens/docs/commit/e9ece76f24df1bfeda7373050d4d3db31646a6b3))
+
+- Rename paths
+  ([`bd46173`](https://gitea.alexlebens.net/alexlebens/docs/commit/bd461731ffb56fbb4665b8f5f5ebf2d9b4b49371))
+
+- Rename to Guides
+  ([`0f47167`](https://gitea.alexlebens.net/alexlebens/docs/commit/0f47167c600e6f56a11f56cdb119977ac42a8cde))
+
+- Update docs
+  ([`9d0e82e`](https://gitea.alexlebens.net/alexlebens/docs/commit/9d0e82e10b18fd6839320679900c10dc001d7c16))
+
+
 ## v1.15.0 (2026-06-22)
 
 ### Chores
