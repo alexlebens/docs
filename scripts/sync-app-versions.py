@@ -194,7 +194,7 @@ def update_docs():
 
                     rel_path_str = os.path.relpath(md_file, APPS_DOCS_DIR)
                     if rel_path_str.endswith(".md"):
-                        rel_path_str = rel_path_str[:-3]
+                        rel_path_str = "../" + rel_path_str[:-3] + "/"
                     homelab_docs.append(f"- [{title}]({rel_path_str})")
 
                 if homelab_docs:
