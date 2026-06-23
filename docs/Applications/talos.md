@@ -27,8 +27,8 @@ Automated tooling for managing the host OS:
 
 ## Guides
 
-- [Talos Upgrade 1.12.0](../Homelab/Talos/talos-upgrade-1-12-0.md)
-- [Talos Upgrade Generic](../Homelab/Talos/talos-upgrade-generic.md)
+- [Talos Upgrade 1.12.0](../Homelab/Talos/talos-upgrade-1-12-0)
+- [Talos Upgrade Generic](../Homelab/Talos/talos-upgrade-generic)
 
 ## Sources
 

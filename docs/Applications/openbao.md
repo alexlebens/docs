@@ -29,8 +29,8 @@ And by 'secrets' this means passwords, keys, etc, that are confidential and non-
 
 ## Guides
 
-- [OpenBao SSH Certificate Authority](../Homelab/OpenBao/bao-ssh-ca.md)
-- [Using Secret Store CSI with OpenBao](../Homelab/OpenBao/secret-store-csi.md)
+- [OpenBao SSH Certificate Authority](../Homelab/OpenBao/bao-ssh-ca)
+- [Using Secret Store CSI with OpenBao](../Homelab/OpenBao/secret-store-csi)
 
 ## Sources
 
