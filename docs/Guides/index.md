@@ -1,5 +1,5 @@
 ---
-title: Homelab
+title: Guides
 description: Overiew of the homelab
 icon: lucide/house
 ---

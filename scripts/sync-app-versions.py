@@ -151,7 +151,7 @@ def update_docs():
                 visible_text = re.sub(r"^https?://", "", s)
                 lines.append(f"    - [{visible_text}]({s})")
 
-        homelab_dir = DOCS_DIR / "docs" / "Homelab"
+        homelab_dir = DOCS_DIR / "docs" / "Guides"
         app_words = [w for w in app_name.lower().replace("-", " ").split() if w]
 
         if homelab_dir.exists():
