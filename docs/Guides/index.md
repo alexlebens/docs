@@ -1,13 +1,12 @@
 ---
 title: Guides
-description: Overiew of the homelab
-icon: lucide/house
 ---
 
-## Hardware
+<h1 align="center">Guides</h1>
 
-Currently using a mix of RPIs, Intel based NUCs, Synology NAS, and Ubiquity networking.
+<figure markdown="span">
+  ![Actual](../images/documentation.svg){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Specific guides and SOPs for the homelab.</figcaption>
+</figure>
 
-## Software
-
-Kubernetes for the main cluster. Docker managed by Komodo for the single hosts.
+</br>
