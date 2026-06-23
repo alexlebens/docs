@@ -20,7 +20,7 @@ Used for applications that need to store a lot of data, but not over the NFS con
 
 ## Guides
 
-- [Resizing An Erroring iSCSI Disk](../../Homelab/Democratic CSI/resize-disk/)
+- [Resizing An Erroring iSCSI Disk](../Homelab/Democratic CSI/resize-disk/index.html)
 
 ## Sources
 
