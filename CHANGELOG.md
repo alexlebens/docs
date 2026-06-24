@@ -2,6 +2,30 @@
 
 <!-- version list -->
 
+## v1.17.0 (2026-06-24)
+
+### Chores
+
+- Auto-sync application versions from infrastructure
+  ([`ab39d84`](https://gitea.alexlebens.net/alexlebens/docs/commit/ab39d842cd9842db6c76c8972768d4738a273047))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 822dcc0
+  ([`be29aff`](https://gitea.alexlebens.net/alexlebens/docs/commit/be29aff47b382afa58c58f1464a8d318da5d49c8))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to dd3163b
+  ([`ce742aa`](https://gitea.alexlebens.net/alexlebens/docs/commit/ce742aac932cdce30396be168eaf6c49f326edc9))
+
+### Continuous Integration
+
+- Fix reference
+  ([`a286ab7`](https://gitea.alexlebens.net/alexlebens/docs/commit/a286ab70b9e902c2e81fcb8d98fda1061fa351f0))
+
+### Features
+
+- Add simple fade effect on page transitions
+  ([`68fed5c`](https://gitea.alexlebens.net/alexlebens/docs/commit/68fed5cd1d41dc7a938664dc980ff05829b8eb43))
+
+
 ## v1.16.0 (2026-06-23)
 
 ### Bug Fixes
