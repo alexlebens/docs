@@ -17,7 +17,7 @@ icon: material/power-plug-battery-outline
 
 Bought on Amazon on Oct 7, 2024, [here's the order link](https://www.amazon.com/dp/B0CDD9V7VK).
 
-Currently plugged into the [Shelly plug](./iot/shelly-plus-plug) for power consumption monitoring and management.
+Currently plugged into the [Shelly plug](./IoT/shelly-plus-plug) for power consumption monitoring and management.
 
 Outputs to the two 1U power strips. USB output is connected to the [Synology](./synology-nas) NAS for graceful shutdown. At some point setting up shutdown services for other devices would be a good idea.
 
