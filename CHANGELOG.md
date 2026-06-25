@@ -2,6 +2,33 @@
 
 <!-- version list -->
 
+## v1.18.0 (2026-06-25)
+
+### Bug Fixes
+
+- Link to shelly plug
+  ([`ade2dc9`](https://gitea.alexlebens.net/alexlebens/docs/commit/ade2dc9d0974d6d63473328110407315142d34b7))
+
+### Chores
+
+- Auto-sync application versions from infrastructure
+  ([`1fc8a36`](https://gitea.alexlebens.net/alexlebens/docs/commit/1fc8a36157b0b64361ca6c258f118887244d5405))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 5159fec
+  ([`e2d0201`](https://gitea.alexlebens.net/alexlebens/docs/commit/e2d02017e752ec9dec0ff43bd1f52d0b6abf3b45))
+
+### Features
+
+- Add hardware section and docs
+  ([`1b79c8a`](https://gitea.alexlebens.net/alexlebens/docs/commit/1b79c8a078caaa3ef708a2806dbb056cee79e2dc))
+
+- Add more linking
+  ([`c33f031`](https://gitea.alexlebens.net/alexlebens/docs/commit/c33f03103f262f351458ca2e9d6e7a15278ae5cd))
+
+- Spell check pass
+  ([`2f12bde`](https://gitea.alexlebens.net/alexlebens/docs/commit/2f12bdec54aa5bdf59c045ee83881f37c8be5f1d))
+
+
 ## v1.17.0 (2026-06-24)
 
 ### Chores
