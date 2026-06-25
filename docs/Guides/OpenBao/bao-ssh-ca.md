@@ -102,7 +102,7 @@ Host ps08rp
 
 !!! note
 
-    This step is currently manual as I have few hosts that I need ssh for. The most common tool for automation would be [Ansible](https://github.com/ansible/ansible). But this would only be useful for my RaspberyPis and I plan to migrate those to Talos and Kubernetes in the future.
+    This step is currently manual as I have few hosts that I need ssh for. The most common tool for automation would be [Ansible](https://github.com/ansible/ansible). But this would only be useful for my RaspberyPis and I plan to migrate those to [Talos](../../Applications/talos) and Kubernetes in the future.
 
 ### Renew Client Certificate
 

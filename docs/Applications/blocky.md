@@ -22,7 +22,7 @@ icon: simple/adblock
 
 Very fast and declarative config DNS with built-in ad blocking. Used for local domain name configuration as well.
 
-Deployments in cluster, on RaspberryPis, and the PiBox. Cluster and Tailscale use the cluster endpoint, clients use the RaspberyPis, and home network used the PiBox.
+Deployments in cluster, on RaspberryPis, and the [PiBox](../Hardware/Raspberry%20Pi/ps10rp). Cluster and Tailscale use the cluster endpoint, clients use the RaspberyPis, and home network used the PiBox.
 
 DNS over TLS to Cloudflare servers and somewhat aggressive blocking.
 

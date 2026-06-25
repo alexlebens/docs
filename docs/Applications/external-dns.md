@@ -22,7 +22,7 @@ icon: material/dns
 
 Makes DNS entries of Kubernetes resources into an external DNS provider.
 
-Blocky can't be configured this way, so I am exploring other options to use this automation. But it is currently setup to configure the Ubiquity devices.
+[Blocky](./blocky) can't be configured this way, so I am exploring other options to use this automation. But it is currently setup to configure the [Ubiquity](../Hardware/Ubiquity/dream-machine-pro) devices.
 
 ## Sources
 

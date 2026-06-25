@@ -22,7 +22,7 @@ icon: material/dns
 
 Upstream to [Blocky](./blocky/) for external DNS queries and also to the [Tailscale](./tailscale-operator/) DNS server for Tailnet access.
 
-Deploys as part of the Talos upgrades, but managed by Helm chart for the above custom configuration.
+Deploys as part of the [Talos](./talos) upgrades, but managed by Helm chart for the above custom configuration.
 
 ## Sources
 

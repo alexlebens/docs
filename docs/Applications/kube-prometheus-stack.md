@@ -34,8 +34,8 @@ External Scraping:
 
 - Node metrics
 - Tailscale Garage
-- AirGradient
-- PiKVM
+- [AirGradient](../Hardware/IoT/airgradient-one)
+- [PiKVM](../Hardware/Raspberry%20Pi/pikvm)
 
 ## Sources
 

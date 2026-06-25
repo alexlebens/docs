@@ -23,7 +23,7 @@ icon: simple/harbor
 
 Pull through cache and registry for personal images built in Gitea.
 
-Talos is configured to direct pulls to Docker, GitHub, and others to Harbor first. Stores these images as a cache to avoid rate limiting, primarily by Docker hub.
+[Talos](./talos) is configured to direct pulls to Docker, GitHub, and others to Harbor first. Stores these images as a cache to avoid rate limiting, primarily by Docker hub.
 
 Any of my own images also get stored here to deploy.
 
