@@ -23,19 +23,19 @@ Bought on Amazon on Mar 2, 2021, [here's the order link](https://www.amazon.com/
 
 Primary backing storage device. All 12 bays are filled with 8TB and 12TB HDDs. A few have needed replacement. Currently pool is 95TB and usage is around 70TB.
 
-Set to SHR-1, which I am dissapointed with. I wish it was SHR-2 which has 2 parity drives. This is effectively RAID5.
+Set to SHR-1, which I am disappointed with. I wish it was SHR-2 which has 2 parity drives. This is effectively RAID5.
 
 I do not really use any of the extra features of the NAS. Its primary purpose is to provide NFS and [iSCSI](../Applications/democratic-csi-synology-iscsi) endpoints as well as Time Machine backups.
 
-The synology-bond.alexlebens.net address is a bond of 2 10GBe ports to provide theorretically 20GBe and redundant access and should be used for any storage acccess.
+The synology-bond.alexlebens.net address is a bond of 2 10GBe ports to provide theoretically 20GBe and redundant access and should be used for any storage access.
 
 ### Replacement
 
-Since Synology is not a good company I have been thinking about replacement. The number of drives plus its age make it expesnive to power. Ideally shrinking to a 8 bay NAS is the goal.
+Since Synology is not a good company I have been thinking about replacement. The number of drives plus its age make it expensive to power. Ideally shrinking to a 8 bay NAS is the goal.
 
 Ubiquity is a possible alternative since they are now providing a low cost "dumb" NAS that only provides NFS. However the current 8 bay option is limited to NFSv3 and no iSCSI.
 
-I've mostly considred building a whitebox running either TrueNAS or a stable Linux OS and manually mangaging the server.
+I've mostly considered building a whitebox running either TrueNAS or a stable Linux OS and manually managing the server.
 
 ## Vendor Information
 

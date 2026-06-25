@@ -17,7 +17,7 @@ icon: simple/ubiquiti
 
 Ordered on Sep 2, 2022 from the vendor's site.
 
-The main swtich to plug devices in. Unless its [10GB](./switch-10gb). POE is used to power devices like access points, cameras, and the RaspberryPis across the network.
+The main switch to plug devices in. Unless its [10GB](./switch-10gb). POE is used to power devices like access points, cameras, and the RaspberryPis across the network.
 
 ## Vendor Information
 

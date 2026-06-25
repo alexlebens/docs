@@ -23,7 +23,7 @@ Ordered from the vendor's site on Nov 30, 2020.
 
 The main networking control device. Provides the UI for network configuration.
 
-WAN port is 10GBe capable, very useful if the ISP provides a cat6 connection for above 1GB speeds. Switch and disk features are not used. A 4G fallback device is plugged in, but I don't think is currently useable.
+WAN port is 10GBe capable, very useful if the ISP provides a cat6 connection for above 1GB speeds. Switch and disk features are not used. A 4G fallback device is plugged in, but I don't think is currently usable.
 
 ## Vendor Information
 

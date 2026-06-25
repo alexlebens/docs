@@ -15,7 +15,7 @@ icon: simple/philipshue
 
 ## Notes
 
-Very simple bridge to connect Philips Hue lights to smart home systems, like [Home Assistant](../../Applications/home-assistant). Tends to be reliable so preferred over Zigbee connections for thier devices.
+Very simple bridge to connect Philips Hue lights to smart home systems, like [Home Assistant](../../Applications/home-assistant). Tends to be reliable so preferred over Zigbee connections for their devices.
 
 ## Vendor Information
 

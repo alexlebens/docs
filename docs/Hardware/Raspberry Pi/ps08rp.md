@@ -17,7 +17,7 @@ icon: simple/raspberrypi
 
 Raspberry Pi 4 Model B (8GB) used as a single node for DNS using [Blocky](../../Applications//blocky).
 
-Powered using the POE Hat and the [POE swtich](../Ubiquity/switch-24-poe.md).
+Powered using the POE Hat and the [POE switch](../Ubiquity/switch-24-poe.md).
 
 This is useful in case the cluster starts to have issues. Though I often think about making the [Gateway](../Ubiquity/dream-machine-pro) the fallback DNS and adding these to the cluster. I think in the future when I replace cluster RPIs with mini PCs I will create a second cluster with all the RaspberryPis.
 

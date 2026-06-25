@@ -83,7 +83,7 @@ kvmd-certbot certonly \
    -d dv02kv.alexlebens.net
 ```
 
-1. Same email as the Cloudflare account where the the API token and DNS name are managed.
+1. Same email as the Cloudflare account where the API token and DNS name are managed.
 2. I use two DNS names, with `dv02kv` being the "device" name and the `pikvm` as a more human-readable alias.
 
 ### Install Certificate

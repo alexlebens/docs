@@ -17,7 +17,7 @@ icon: simple/ubiquiti
 
 Bought Oct 3, 2019, ordered on [Amazon](https://www.amazon.com/dp/B01N5QOK0K). Used as the core aggregation switch connecting the servers and primary networking gear at 10 Gbps.
 
-I would like to get a newer device, this is my oldest networking swtich, but replacements are either less ports or very expensive.
+I would like to get a newer device, this is my oldest networking switch, but replacements are either less ports or very expensive.
 
 ## Vendor Information
 

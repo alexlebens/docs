@@ -81,4 +81,4 @@ persistence:
                       subPath: config.yaml
 ```
 
-1. This is the **SecretProviderClass** from the begining
+1. This is the **SecretProviderClass** from the beginning

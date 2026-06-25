@@ -28,13 +28,13 @@ There is an issue resizing iSCSI disks. The following GitHub issue has instructi
     umount <path>
     ```
 
-4.  Mannually resize the disk.
+4.  Manually resize the disk.
 
     ```bash
     resize2fs /dev/<disk name>
     ```
 
-5.  Receive the error that the filesystem isn't clean, press `y` to optimize
+5.  Receive the error that the file-system isn't clean, press `y` to optimize
 
 6.  Run file check on the disk
 

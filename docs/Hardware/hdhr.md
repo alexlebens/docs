@@ -21,7 +21,7 @@ icon: material/television-classic
 
 Bought on Amazon on Oct 7, 2024, [here's the order link](https://www.amazon.com/dp/B092GCN9NL).
 
-Needs to be plugged into a TV attenea, though these days they are compact and stick to a window.
+Needs to be plugged into a TV antenna, though these days they are compact and stick to a window.
 
 Integration with both [Plex](../Applications/plex) and [Jellyfin](../Applications/jellyfin) and serves a TV guide. Supports 4K and can view and record 4 channels at once.
 

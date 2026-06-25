@@ -17,7 +17,7 @@ icon: simple/ubiquiti
 
 Used to provide wireless access across the network. Powered via PoE.
 
-I think this is my first Ubiquity device, its kind of old and uses Wifi 5. I don't exatcly need a new device, maybe Wifi 6E for my laptop and phone. There would be advantages in additional radios or frequencies in newer models.
+I think this is my first Ubiquity device, its kind of old and uses Wifi 5. I don't exactly need a new device, maybe Wifi 6E for my laptop and phone. There would be advantages in additional radios or frequencies in newer models.
 
 ## Vendor Information
 

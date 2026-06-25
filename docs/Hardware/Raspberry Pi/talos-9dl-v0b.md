@@ -17,7 +17,7 @@ icon: simple/raspberrypi
 
 Raspberry Pi 4 Model B (8GB) used as a control plane node in the Talos Kubernetes cluster.
 
-Powered using the POE Hat and the [POE swtich](../Ubiquity/switch-24-poe.md).
+Powered using the POE Hat and the [POE switch](../Ubiquity/switch-24-poe.md).
 
 Should be replaced by mini PCs in the future since these are hitting resource limits.
 
