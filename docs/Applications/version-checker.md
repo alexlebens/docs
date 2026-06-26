@@ -24,7 +24,7 @@ Used as a backup and validation of Renovate's checks.
 
 ## Sources
 
-- **Version:** `v0.10.0`
+- **Version:** `v0.11.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/version-checker)
 - **App Sources:**
     - [github.com/jetstack/version-checker](https://github.com/jetstack/version-checker)

@@ -29,7 +29,7 @@ Maybe someday will integrate AI from [Ollama](./ollama/) to monitor and report o
 
 ## Sources
 
-- **Version:** `3.7.2`
+- **Version:** `3.7.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/loki)
 - **App Sources:**
     - [github.com/grafana/loki](https://github.com/grafana/loki)
