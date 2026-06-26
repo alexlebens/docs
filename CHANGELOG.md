@@ -2,6 +2,46 @@
 
 <!-- version list -->
 
+## v1.19.0 (2026-06-26)
+
+### Chores
+
+- Auto-sync application versions from infrastructure
+  ([`a170fc9`](https://gitea.alexlebens.net/alexlebens/docs/commit/a170fc952197155b96a47885614f3418088e42da))
+
+- Auto-sync application versions from infrastructure
+  ([`66ef6c9`](https://gitea.alexlebens.net/alexlebens/docs/commit/66ef6c9047f6af5871b1ca67324e929ce4c1893c))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 51a9a1e
+  ([`f0569bb`](https://gitea.alexlebens.net/alexlebens/docs/commit/f0569bbaf18706d8ad62850174b7dfac528c2c8d))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 5ff1e93
+  ([`cc7df29`](https://gitea.alexlebens.net/alexlebens/docs/commit/cc7df29179ea8733b1f3d392f3c7434509c50d03))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 6a5475c
+  ([`63be3bc`](https://gitea.alexlebens.net/alexlebens/docs/commit/63be3bc71e679e6b556c9bf100cc3613569ea1c7))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 9065c77
+  ([`c384738`](https://gitea.alexlebens.net/alexlebens/docs/commit/c3847380bcf19d223062c94c83ad8b7069171135))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 9e7084c
+  ([`2a6d4fb`](https://gitea.alexlebens.net/alexlebens/docs/commit/2a6d4fb52b68fa1f11dea007a5476622654267e1))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 9f9a0b9
+  ([`ed7cfcc`](https://gitea.alexlebens.net/alexlebens/docs/commit/ed7cfcca22047960b47828d7baf4a57d71a58ffd))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to c693a8d
+  ([`26edf3b`](https://gitea.alexlebens.net/alexlebens/docs/commit/26edf3b66f71263826682300a453c77d657e35f3))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to e7154e5
+  ([`c78cbbe`](https://gitea.alexlebens.net/alexlebens/docs/commit/c78cbbeb6e5cecdbae7c3af308bf66852467a160))
+
+### Features
+
+- Add docs for helper script
+  ([`cc548a2`](https://gitea.alexlebens.net/alexlebens/docs/commit/cc548a20da0eefb48202066c23a2a7149ec09cfb))
+
+
 ## v1.18.0 (2026-06-25)
 
 ### Bug Fixes
