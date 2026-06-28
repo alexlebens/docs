@@ -25,6 +25,6 @@ Downloads into the NAS directory that [Audiobookshelf](./audiobookshelf) reads f
 - **App Sources:**
     - [github.com/rmcrackan/Libation](https://github.com/rmcrackan/Libation)
     - [hub.docker.com/r/rmcrackan/libation](https://hub.docker.com/r/rmcrackan/libation)
-    - [hub.docker.com/\_/ubuntu/tags](https://hub.docker.com/_/ubuntu/tags)
+    - [hub.docker.com/_/ubuntu/tags](https://hub.docker.com/_/ubuntu/tags)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
