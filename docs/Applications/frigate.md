@@ -25,7 +25,7 @@ Mostly just testing out features with a small cheap camera. Uses iSCSI storage f
 
 ## Sources
 
-- **Version:** `0.17.1`
+- **Version:** `0.17.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/frigate)
 - **App Sources:**
     - [frigate.video/](https://frigate.video/)
