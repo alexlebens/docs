@@ -15,6 +15,7 @@ icon: simple/postiz
 <div align="center">
   <a href="https://postiz.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
   <a href="https://postiz-spotlight.alexlebens.net" class="md-button md-button--app">Postiz Spotlight</a>
+  <a href="https://postiz-temporal.alexlebens.net" class="md-button md-button--app">Postiz Temporal</a>
 </div>
 
 </br>

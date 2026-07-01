@@ -26,7 +26,7 @@ Presents as a Kanban board and while a little more limited than Capacities, this
 
 ## Sources
 
-- **Version:** `2.7.7`
+- **Version:** `2.9.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
 - **App Sources:**
     - [kaneo.app](https://kaneo.app)
