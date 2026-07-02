@@ -22,7 +22,7 @@ Used by a few apps, such as homepage where it's entirely configured by ConfigMap
 
 ## Sources
 
-- **Version:** `v1.4.17`
+- **Version:** `v1.4.19`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reloader)
 - **App Sources:**
     - [github.com/stakater/Reloader](https://github.com/stakater/Reloader)
