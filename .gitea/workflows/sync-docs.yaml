@@ -2,7 +2,7 @@ name: sync-app-docs
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: '0 5 * * *'
 
   workflow_dispatch:
 
@@ -47,7 +47,7 @@ jobs:
             echo "No changes to commit"
 
           else
-            git commit -m "chore: auto-sync application versions from infrastructure"
+            git commit -m "fix: auto-sync application versions from infrastructure"
             git push origin main
 
           fi

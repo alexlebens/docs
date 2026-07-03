@@ -50,7 +50,7 @@ jobs:
             echo "No changes to commit"
 
           else
-            git commit -m "chore: auto-sync application versions from infrastructure"
+            git commit -m "fix: auto-sync application versions from infrastructure"
             git push origin main
 
           fi
