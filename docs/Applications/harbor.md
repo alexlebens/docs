@@ -29,7 +29,7 @@ Any of my own images also get stored here to deploy.
 
 ## Sources
 
-- **Version:** `v2.15.1`
+- **Version:** `v2.15.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/harbor)
 - **App Sources:**
     - [github.com/goharbor](https://github.com/goharbor)

@@ -26,7 +26,7 @@ Most information is stored here and accessed at build time. Webhook setup so whe
 
 ## Sources
 
-- **Version:** `12.0.2`
+- **Version:** `12.1.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/directus)
 - **App Sources:**
     - [github.com/directus/directus](https://github.com/directus/directus)
