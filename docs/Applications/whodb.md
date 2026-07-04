@@ -26,7 +26,7 @@ Has AI features, but I don't know why.
 
 ## Sources
 
-- **Version:** `0.118.0`
+- **Version:** `0.119.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/whodb)
 - **App Sources:**
     - [github.com/clidey/whodb](https://github.com/clidey/whodb)

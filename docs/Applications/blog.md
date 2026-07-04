@@ -24,7 +24,7 @@ Built with Astro. Migrated to using local markdown instead of [Directus](./direc
 
 ## Sources
 
-- **Version:** `3.32.2`
+- **Version:** `3.33.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blog)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/blog](https://gitea.alexlebens.dev/alexlebens/blog)
