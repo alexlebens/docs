@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.20.1 (2026-07-05)
+
+### Bug Fixes
+
+- Auto-sync application versions from infrastructure
+  ([`678e3b4`](https://gitea.alexlebens.net/alexlebens/docs/commit/678e3b4176c4a06ada331daca76baed3dd834657))
+
+
 ## v1.20.0 (2026-07-03)
 
 ### Chores
