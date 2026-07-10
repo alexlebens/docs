@@ -24,7 +24,7 @@ Provides front end for [Matrix-Synapse](./matrix-synapse/)
 
 ## Sources
 
-- **Version:** `v1.12.22`
+- **Version:** `v1.12.23`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/element-web)
 - **App Sources:**
     - [github.com/element-hq/element-web](https://github.com/element-hq/element-web)
