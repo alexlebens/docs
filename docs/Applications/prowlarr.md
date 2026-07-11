@@ -26,7 +26,7 @@ Setup once here and all the others work.
 
 ## Sources
 
-- **Version:** `2.4.0.5397-ls152`
+- **Version:** `2.4.0.5397-ls153`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/prowlarr)
 - **App Sources:**
     - [github.com/Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr)

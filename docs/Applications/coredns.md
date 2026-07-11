@@ -26,7 +26,7 @@ Deploys as part of the [Talos](./talos) upgrades, but managed by Helm chart for 
 
 ## Sources
 
-- **Version:** `v1.14.5`
+- **Version:** `v1.14.6`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/coredns)
 - **App Sources:**
     - [github.com/coredns/coredns](https://github.com/coredns/coredns)

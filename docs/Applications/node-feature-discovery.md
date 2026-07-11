@@ -20,7 +20,7 @@ Background service that adds labels to nodes based on detected hardware features
 
 ## Sources
 
-- **Version:** `0.18.3`
+- **Version:** `0.19.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/node-feature-discovery)
 - **App Sources:**
     - [github.com/kubernetes-sigs/node-feature-discovery](https://github.com/kubernetes-sigs/node-feature-discovery)

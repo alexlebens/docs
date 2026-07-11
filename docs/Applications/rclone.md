@@ -20,7 +20,7 @@ Syncs bucket from in cluster [Garage](./garage/) to remote or Digital Ocean.
 
 ## Sources
 
-- **Version:** `v1.74.3`
+- **Version:** `v1.74.4`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/rclone)
 - **App Sources:**
     - [github.com/rclone/rclone](https://github.com/rclone/rclone)
