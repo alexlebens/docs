@@ -7,7 +7,7 @@ on:
     - cron: "0 8 * * 0"
 
 env:
-  SEMANTIC_VERSION: "10.5.3"
+  SEMANTIC_VERSION: "10.6.0"
 
 jobs:
   sync-docs:
