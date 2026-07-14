@@ -2,6 +2,76 @@
 
 <!-- version list -->
 
+## v1.20.3 (2026-07-14)
+
+### Bug Fixes
+
+- Auto-sync application versions from infrastructure
+  ([`489b676`](https://gitea.alexlebens.net/alexlebens/docs/commit/489b67615989b84987b6e1716bc7a0e868e6d2c0))
+
+- Auto-sync application versions from infrastructure
+  ([`d875c1d`](https://gitea.alexlebens.net/alexlebens/docs/commit/d875c1df25aa7da125554de0c6805cf2715ac46a))
+
+- Auto-sync application versions from infrastructure
+  ([`40da6cd`](https://gitea.alexlebens.net/alexlebens/docs/commit/40da6cd2b461e0d51a128b5910a78ef772380ba8))
+
+### Chores
+
+- **deps**: Update astral-sh/setup-uv action to v8.3.0
+  ([`38624de`](https://gitea.alexlebens.net/alexlebens/docs/commit/38624dedac53458a659fc3c81734b1ba5aa457c8))
+
+- **deps**: Update astral-sh/setup-uv action to v8.3.1
+  ([`47d61d1`](https://gitea.alexlebens.net/alexlebens/docs/commit/47d61d1552d86cf45c617a7a6734c03a90c0d776))
+
+- **deps**: Update astral-sh/setup-uv action to v8.3.2
+  ([`d4ff2f0`](https://gitea.alexlebens.net/alexlebens/docs/commit/d4ff2f0e1a3bd67f1bc13168c884ec8743c3797a))
+
+- **deps**: Update dependency python-semantic-release to v10.6.1
+  ([`93d3314`](https://gitea.alexlebens.net/alexlebens/docs/commit/93d33147e6ac6eaf45267d62bde7e67c9cb45add))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.47
+  ([`47b0206`](https://gitea.alexlebens.net/alexlebens/docs/commit/47b0206ff34e98a9af69dc34c5b13ee36a7344fe))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.50
+  ([`605b571`](https://gitea.alexlebens.net/alexlebens/docs/commit/605b571fe0be0fa0bdf0d185314c06f8577c05b8))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 381a688
+  ([`28ad3c6`](https://gitea.alexlebens.net/alexlebens/docs/commit/28ad3c676a9c4720192b0c0316d9f9ee744fd88c))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 5f7422a
+  ([`f1ffeef`](https://gitea.alexlebens.net/alexlebens/docs/commit/f1ffeef9889b2ca8166dc51c398ab14c2e4a8117))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 6d6fd4d
+  ([`d657123`](https://gitea.alexlebens.net/alexlebens/docs/commit/d657123e98a8265d0d1713abe243cd0dc6ebbc1f))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 8eabe48
+  ([`269f6b4`](https://gitea.alexlebens.net/alexlebens/docs/commit/269f6b4aef65e566338c7824407604342d142b8a))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 9a24d75
+  ([`807d668`](https://gitea.alexlebens.net/alexlebens/docs/commit/807d668e23d0ed5829342b07c66c7f0c9e698c25))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to adc66d8
+  ([`4b3a156`](https://gitea.alexlebens.net/alexlebens/docs/commit/4b3a1561fd8c8f7fcf8cd6264ddd9f893fc050de))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to aec9bb9
+  ([`2c3fe10`](https://gitea.alexlebens.net/alexlebens/docs/commit/2c3fe1044626ad63185f2d34a68d187b75d729c7))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to b4c05f4
+  ([`ae82276`](https://gitea.alexlebens.net/alexlebens/docs/commit/ae822767338b650492957c1f85d737e23fa26241))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to da34f0a
+  ([`6b224df`](https://gitea.alexlebens.net/alexlebens/docs/commit/6b224df83479630ab156bb004856f0af0d41a8ba))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to dbdb501
+  ([`1d6e3d5`](https://gitea.alexlebens.net/alexlebens/docs/commit/1d6e3d5ba2e0f62a962d1aab9f4664ecdd0ab4d4))
+
+- **deps**: Update lycheeverse/lychee-action digest to e747777
+  ([`e4f1090`](https://gitea.alexlebens.net/alexlebens/docs/commit/e4f1090b1562d9a23bee257192c4881b2dbf9750))
+
+- **deps**: Update niniyas/ntfy-action digest to 28b287a
+  ([`3df8ae7`](https://gitea.alexlebens.net/alexlebens/docs/commit/3df8ae723a70399f3a68273cff615b4955c2fc95))
+
+
 ## v1.20.2 (2026-07-12)
 
 ### Bug Fixes
