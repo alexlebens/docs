@@ -22,7 +22,7 @@ Like some other services, it happily runs in the background without trouble.
 
 ## Sources
 
-- **Version:** `0.8.1`
+- **Version:** `0.9.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/metrics-server)
 - **App Sources:**
     - [github.com/kubernetes-sigs/metrics-server](https://github.com/kubernetes-sigs/metrics-server)

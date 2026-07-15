@@ -27,7 +27,7 @@ Currently unused.
 
 ## Sources
 
-- **Version:** `2026.7.1`
+- **Version:** `2026.7.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/home-assistant)
 - **App Sources:**
     - [github.com/home-assistant/core](https://github.com/home-assistant/core)

@@ -28,7 +28,7 @@ For size constraint reasons, does not backup most video content.
 
 ## Sources
 
-- **Version:** `v1.13.0`
+- **Version:** `v1.14.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/backrest)
 - **App Sources:**
     - [github.com/garethgeorge/backrest](https://github.com/garethgeorge/backrest)
