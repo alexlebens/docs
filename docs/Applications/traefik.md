@@ -26,7 +26,7 @@ Really want to swap it out for Cillium's built-in Gateway implementation.
 
 ## Sources
 
-- **Version:** `v3.7.7`
+- **Version:** `v3.7.8`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/traefik)
 - **App Sources:**
     - [github.com/traefik/traefik](https://github.com/traefik/traefik)
