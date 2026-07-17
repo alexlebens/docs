@@ -25,7 +25,7 @@ Photos are stored internally, though a full copy is also kept on the NAS.
 
 ## Sources
 
-- **Version:** `v3.0.2`
+- **Version:** `v3.0.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/immich)
 - **App Sources:**
     - [github.com/immich-app/immich](https://github.com/immich-app/immich)
