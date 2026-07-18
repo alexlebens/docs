@@ -28,7 +28,7 @@ Used in conjunction with [this](https://gitea.alexlebens.dev/alexlebens/helm-cha
 
 ## Sources
 
-- **Version:** `1.29.1`
+- **Version:** `1.30.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cloudnative-pg)
 - **App Sources:**
     - [github.com/cloudnative-pg/cloudnative-pg](https://github.com/cloudnative-pg/cloudnative-pg)
