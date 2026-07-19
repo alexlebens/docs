@@ -25,7 +25,7 @@ Anime instance of [Sonarr](./sonarr).
 
 ## Sources
 
-- **Version:** `4.0.19.2979-ls319`
+- **Version:** `4.0.19.2979-ls320`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr-anime)
 - **App Sources:**
     - [github.com/Sonarr/Sonarr](https://github.com/Sonarr/Sonarr)

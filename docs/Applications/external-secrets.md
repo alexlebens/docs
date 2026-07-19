@@ -26,7 +26,7 @@ Secrets come from [OpenBao](./openbao).
 
 ## Sources
 
-- **Version:** `vv2.7.0`
+- **Version:** `vv2.8.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-secrets)
 - **App Sources:**
     - [github.com/external-secrets/external-secrets](https://github.com/external-secrets/external-secrets)
