@@ -20,7 +20,7 @@ icon: material/post
 
 ## Notes
 
-Built with Astro. Migrated to using local markdown instead of [Directus](./directus).
+Built with Astro. Migrated to using local markdown instead of Directus.
 
 ## Sources
 
