@@ -24,7 +24,7 @@ Works in collaboration with [Lidarr](./lidarr).
 
 ## Sources
 
-- **Version:** `0.25.1`
+- **Version:** `0.26.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/slskd)
 - **App Sources:**
     - [github.com/slskd/slskd](https://github.com/slskd/slskd)

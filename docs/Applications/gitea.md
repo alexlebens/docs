@@ -15,7 +15,7 @@ icon: simple/gitea
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfoyetklktmo0d?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
   <a href="https://gitea.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
-
+  <a href="https://gitea.alexlebens.net" class="md-button md-button--app">Gitea</a>
 </div>
 
 </br>
