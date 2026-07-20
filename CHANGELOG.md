@@ -2,6 +2,88 @@
 
 <!-- version list -->
 
+## v1.20.4 (2026-07-20)
+
+### Bug Fixes
+
+- Auto-sync application versions from infrastructure
+  ([`501de42`](https://gitea.alexlebens.net/alexlebens/docs/commit/501de429cc79ed36d0e190218b2a82a3173d6114))
+
+- Auto-sync application versions from infrastructure
+  ([`2571dde`](https://gitea.alexlebens.net/alexlebens/docs/commit/2571ddeaa481f39ac88b647e050bf360def0c1f3))
+
+- Auto-sync application versions from infrastructure
+  ([`0369b20`](https://gitea.alexlebens.net/alexlebens/docs/commit/0369b206a39fd4a32cbbc7238ac562311e890402))
+
+- Auto-sync application versions from infrastructure
+  ([`fdc3087`](https://gitea.alexlebens.net/alexlebens/docs/commit/fdc308751d35e85186ac66a70b6b611491f3bcc3))
+
+- Auto-sync application versions from infrastructure
+  ([`309e396`](https://gitea.alexlebens.net/alexlebens/docs/commit/309e3960b400ba958b50c2916296601216bfd1da))
+
+- Auto-sync application versions from infrastructure
+  ([`8b60a43`](https://gitea.alexlebens.net/alexlebens/docs/commit/8b60a43b942aa7944d619f9cbefaa4e7b56fc9d4))
+
+- Remove link
+  ([`ae54232`](https://gitea.alexlebens.net/alexlebens/docs/commit/ae54232e757f8a294e60d77b9b76980ae35ce2dc))
+
+### Chores
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.51
+  ([`91699c3`](https://gitea.alexlebens.net/alexlebens/docs/commit/91699c383782a8eda61f8f52f31ce72688d5c8ce))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 042b110
+  ([`5018a2a`](https://gitea.alexlebens.net/alexlebens/docs/commit/5018a2af7aefd7d95c652c366b6fa234b655c07f))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 062bec4
+  ([`443bbcf`](https://gitea.alexlebens.net/alexlebens/docs/commit/443bbcfbfd01ffca6d32319a564c5175aedf1eba))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 0ee1b02
+  ([`d8d3cd5`](https://gitea.alexlebens.net/alexlebens/docs/commit/d8d3cd51a19c5d1a88e426288f27d9003702fde6))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 142e252
+  ([`b8c9f56`](https://gitea.alexlebens.net/alexlebens/docs/commit/b8c9f56a1fb28e23eefa8b6aa14850d5e09cd581))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 1820f4d
+  ([`aa93d68`](https://gitea.alexlebens.net/alexlebens/docs/commit/aa93d68b772a9514d67863db1d152b195646d8af))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 2d55099
+  ([`db8cbc9`](https://gitea.alexlebens.net/alexlebens/docs/commit/db8cbc954d4ef7d60a486e8b334a76db68e30509))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 3af233e
+  ([`c32d9fd`](https://gitea.alexlebens.net/alexlebens/docs/commit/c32d9fdaa4e257d4466801a845c890c61b8a6580))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 41cdfcc
+  ([`aa453f0`](https://gitea.alexlebens.net/alexlebens/docs/commit/aa453f065a71ef0714b603f67febbbcd17acf6a7))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 6f215fc
+  ([`2a9c79a`](https://gitea.alexlebens.net/alexlebens/docs/commit/2a9c79ae48c8360944426cebca57da2cce64f513))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 6f28799
+  ([`c9aa285`](https://gitea.alexlebens.net/alexlebens/docs/commit/c9aa28591e300cc5886c03458d47859d1383d451))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 7d9f8ff
+  ([`2df233f`](https://gitea.alexlebens.net/alexlebens/docs/commit/2df233f54ece5846e2ca2436768bcf198416cb3c))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 80b3ee7
+  ([`8744925`](https://gitea.alexlebens.net/alexlebens/docs/commit/874492526161776f08010dad690d76f3f588b530))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 92fc74e
+  ([`16bd579`](https://gitea.alexlebens.net/alexlebens/docs/commit/16bd57941ee3434be6daf0d6a05b6055e6f9b289))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 96abb1a
+  ([`d74005c`](https://gitea.alexlebens.net/alexlebens/docs/commit/d74005cb506e09f44f916ab2935f2636ab9bb9cb))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to 98ec7a9
+  ([`be7f5e1`](https://gitea.alexlebens.net/alexlebens/docs/commit/be7f5e10b7dd1921cbf60c6c0a05db4b0095d032))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to b45dd18
+  ([`b541e4a`](https://gitea.alexlebens.net/alexlebens/docs/commit/b541e4a83c91f9a1813b7985d00d5e8ce283ef80))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:43 docker digest to ef296dc
+  ([`86019c1`](https://gitea.alexlebens.net/alexlebens/docs/commit/86019c1aaa6d5f2e2d23299b6db0ec62d4ef9fdf))
+
+
 ## v1.20.3 (2026-07-14)
 
 ### Bug Fixes
