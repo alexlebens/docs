@@ -1,22 +1,22 @@
 ---
 title: Trek
 description: >-
-    Description for Trek.
-icon: material/application
+    A self-hosted travel/trip planner with real-time collaboration, interactive maps, PWA support, SSO, budgets, packing lists, and more.
+icon: material/wallet-travel
 ---
 
 <h1 align="center">Trek</h1>
 
 <figure markdown="span">
-  ![Trek](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
-  <figcaption>Description for Trek.</figcaption>
+  ![Trek](../images/logos/trek.webp){ width="300" .no-image-shadow }
+  <figcaption>A self-hosted travel/trip planner with real-time collaboration, interactive maps, PWA support, SSO, budgets, packing lists, and more.</figcaption>
 </figure>
 
 </br>
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Testing out to see if its useful to plan and organize trips.
 
 ## Sources
 
