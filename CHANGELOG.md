@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.21.0 (2026-07-20)
+
+### Bug Fixes
+
+- Auto-sync application versions from infrastructure
+  ([`389fb23`](https://gitea.alexlebens.net/alexlebens/docs/commit/389fb238a9da35121c19937e14e0239667982fb5))
+
+### Features
+
+- Update trek
+  ([`a400e5e`](https://gitea.alexlebens.net/alexlebens/docs/commit/a400e5e6ec462dd1d1ed5867352d90ad0d31e1be))
+
+
 ## v1.20.4 (2026-07-20)
 
 ### Bug Fixes
