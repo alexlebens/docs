@@ -25,7 +25,7 @@ Anime instance of [Radarr](./radarr).
 
 ## Sources
 
-- **Version:** `6.3.0.10514-ls311`
+- **Version:** `6.3.0.10514-ls312`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr-anime)
 - **App Sources:**
     - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)
