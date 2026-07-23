@@ -34,7 +34,7 @@ And by 'secrets' this means passwords, keys, etc, that are confidential and non-
 
 ## Sources
 
-- **Version:** `v2.6.0`
+- **Version:** `v2.6.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
 - **App Sources:**
     - [github.com/openbao/openbao](https://github.com/openbao/openbao)

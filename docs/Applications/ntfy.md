@@ -25,7 +25,7 @@ Very useful service that sends notifications to my phone and is widely adopted b
 
 ## Sources
 
-- **Version:** `2.26.0`
+- **Version:** `2.26.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ntfy)
 - **App Sources:**
     - [github.com/binwiederhier/ntfy](https://github.com/binwiederhier/ntfy)
