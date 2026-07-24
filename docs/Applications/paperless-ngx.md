@@ -28,7 +28,7 @@ Need to ensure backups are good and proper first.
 
 ## Sources
 
-- **Version:** `2.20.15`
+- **Version:** `3.0.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
 - **App Sources:**
     - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
