@@ -26,7 +26,7 @@ Very critical to keep backups of.
 
 ## Sources
 
-- **Version:** `1.36.0`
+- **Version:** `1.37.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/vaultwarden)
 - **App Sources:**
     - [github.com/dani-garcia/vaultwarden](https://github.com/dani-garcia/vaultwarden)
