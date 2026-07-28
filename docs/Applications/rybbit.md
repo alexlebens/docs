@@ -24,7 +24,7 @@ Pretty dashboard to let me know that literally no one looks at my sites.
 
 ## Sources
 
-- **Version:** `v2.7.0`
+- **Version:** `v2.8.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/rybbit)
 - **App Sources:**
     - [github.com/rybbit-io/rybbit](https://github.com/rybbit-io/rybbit)
