@@ -39,7 +39,7 @@ External Scraping:
 
 ## Sources
 
-- **Version:** `v0.92.1`
+- **Version:** `v0.93.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack)
 - **App Sources:**
     - [github.com/prometheus/prometheus](https://github.com/prometheus/prometheus)

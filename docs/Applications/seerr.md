@@ -28,7 +28,7 @@ Credentials are from [Jellyfin](./jellyfin/).
 
 ## Sources
 
-- **Version:** `v3.3.0`
+- **Version:** `v3.4.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/seerr)
 - **App Sources:**
     - [github.com/seerr-team/seerr](https://github.com/seerr-team/seerr)

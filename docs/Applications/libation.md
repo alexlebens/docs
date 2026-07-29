@@ -20,7 +20,7 @@ Downloads into the NAS directory that [Audiobookshelf](./audiobookshelf) reads f
 
 ## Sources
 
-- **Version:** `13.6.0`
+- **Version:** `13.7.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/libation)
 - **App Sources:**
     - [github.com/rmcrackan/Libation](https://github.com/rmcrackan/Libation)
