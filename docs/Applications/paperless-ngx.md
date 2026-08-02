@@ -35,6 +35,7 @@ Need to ensure backups are good and proper first.
     - [github.com/gotenberg/gotenberg](https://github.com/gotenberg/gotenberg)
     - [github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx)
     - [hub.docker.com/r/gotenberg/gotenberg](https://hub.docker.com/r/gotenberg/gotenberg)
+    - [hub.docker.com/r/apache/tika](https://hub.docker.com/r/apache/tika)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)

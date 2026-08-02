@@ -35,6 +35,10 @@ While I can use [Jellyfin](./jellyfin) for music, I prefer separation for dedica
 - **App Sources:**
     - [github.com/navidrome/navidrome](https://github.com/navidrome/navidrome)
     - [github.com/jeffvli/feishin](https://github.com/jeffvli/feishin)
+    - [github.com/NeptuneHub/AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI)
+    - [github.com/NeptuneHub/AudioMuse-AI-NV-plugin](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin)
+    - [github.com/J0R6IT0/navidrome-lyrics-plugin](https://github.com/J0R6IT0/navidrome-lyrics-plugin)
+    - [github.com/andykelk/navidrome-ntfy-plugin](https://github.com/andykelk/navidrome-ntfy-plugin)
     - [github.com/navidrome/navidrome/pkgs/container/navidrome](https://github.com/navidrome/navidrome/pkgs/container/navidrome)
     - [github.com/jeffvli/feishin/pkgs/container/feishin](https://github.com/jeffvli/feishin/pkgs/container/feishin)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

@@ -29,8 +29,10 @@ Photos are stored internally, though a full copy is also kept on the NAS.
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/immich)
 - **App Sources:**
     - [github.com/immich-app/immich](https://github.com/immich-app/immich)
+    - [github.com/ismaildakrory/immich-memories-notify](https://github.com/ismaildakrory/immich-memories-notify)
     - [github.com/immich-app/immich/pkgs/container/immich-server](https://github.com/immich-app/immich/pkgs/container/immich-server)
     - [github.com/orgs/immich-app/packages/container/package/immich-machine-learning](https://github.com/orgs/immich-app/packages/container/package/immich-machine-learning)
+    - [github.com/ismaildakrory/immich-memories-notify/pkgs/container/immich-memories-notify](https://github.com/ismaildakrory/immich-memories-notify/pkgs/container/immich-memories-notify)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
