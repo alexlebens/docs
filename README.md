@@ -10,7 +10,7 @@ This repository contains my personal documentation site, built using [Zensical](
 
 ## Features
 
-- **Automated Application Synchronization**: A custom Python script (`scripts/sync-app-versions.py`) automatically syncs application versions, ingress endpoints, and deployment sources directly from the main infrastructure repository, ensuring documentation is always accurate.
+- **Automated Application Synchronization**: Custom Python scripts automatically syncs application versions, ingress endpoints, deployment sources, schedules, and more directly from the main infrastructure repository, ensuring documentation is always accurate.
 - **Automated Archiving**: Detects when applications are removed from the live infrastructure and seamlessly moves their documentation to an `archive/` folder, preventing the site from getting cluttered with orphaned apps.
 - **Broken Link Detection**: Enforces documentation integrity via `lychee`, ensuring no dead links across the site.
 - **Dockerized Builds**: Multi-stage `Dockerfile` to build and serve the static files via a lightweight web server.
