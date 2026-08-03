@@ -6,8 +6,6 @@ icon: material/calendar-today
 
 <h1 align="center">Daily Jobs</h1>
 
-</br>
-
 | Time  | Application      | Job Type         | Cron Expression |
 | ----- | ---------------- | ---------------- | --------------- |
 | 00:00 | vaultwarden      | Postgres Backups | `0 0 0 * * *`   |
