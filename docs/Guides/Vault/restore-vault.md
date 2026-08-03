@@ -28,41 +28,41 @@ Along with the snapshot file the **unseal keys** and **root token** must also be
 
     ```yaml
     services:
-      vault:
-        image: hashicorp/vault:latest
-        container_name: vault
-        restart: unless-stopped
-        environment:
-          VAULT_ADDR: "http://127.0.0.1:8200"
-          VAULT_API_ADDR: "http://127.0.0.1:8200"
-          VAULT_CLUSTER_ADDR: "http://127.0.0.1:8201"
-          VAULT_LOCAL_CONFIG: |
-            {
-              "listener": [{
-                "tcp": {
-                  "address": "0.0.0.0:8200",
-                  "cluster_address": "0.0.0.0:8201",
-                  "tls_disable": 1,
-                }
-              }],
-              "storage": {
-                "raft": {
-                  "path": "/vault/data"
-                }
-              },
-              "disable_mlock": true,
-              "default_lease_ttl": "168h",
-              "max_lease_ttl": "720h",
-              "ui": true
-            }
-        ports:
-          - "8200:8200"
-        volumes:
-          - ./data:/vault/data
-          - ./snapshot:/vault/snapshot
-        cap_add:
-          - IPC_LOCK
-        command: "vault server -config vault/config/local.json"
+        vault:
+            image: hashicorp/vault:latest
+            container_name: vault
+            restart: unless-stopped
+            environment:
+                VAULT_ADDR: 'http://127.0.0.1:8200'
+                VAULT_API_ADDR: 'http://127.0.0.1:8200'
+                VAULT_CLUSTER_ADDR: 'http://127.0.0.1:8201'
+                VAULT_LOCAL_CONFIG: |
+                    {
+                      "listener": [{
+                        "tcp": {
+                          "address": "0.0.0.0:8200",
+                          "cluster_address": "0.0.0.0:8201",
+                          "tls_disable": 1,
+                        }
+                      }],
+                      "storage": {
+                        "raft": {
+                          "path": "/vault/data"
+                        }
+                      },
+                      "disable_mlock": true,
+                      "default_lease_ttl": "168h",
+                      "max_lease_ttl": "720h",
+                      "ui": true
+                    }
+            ports:
+                - '8200:8200'
+            volumes:
+                - ./data:/vault/data
+                - ./snapshot:/vault/snapshot
+            cap_add:
+                - IPC_LOCK
+            command: 'vault server -config vault/config/local.json'
     ```
 
 4.  The temp folder should now look like the following.

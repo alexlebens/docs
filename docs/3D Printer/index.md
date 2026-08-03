@@ -24,7 +24,7 @@ In order to print objects you first need a model, usually a stl file, then the m
 
 ### Specifications
 
-| Attribute        | Size            |
+| Attribute         | Size            |
 | ----------------- | --------------- |
 | Filament Diameter | 1.75mm          |
 | Nozzle Diameter   | 0.4mm           |

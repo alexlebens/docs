@@ -32,5 +32,4 @@ Follow the official docs [here](https://guilouz.github.io/Creality-Helper-Script
 
 ## Installed Packages
 
-The desired state when using the script is to install Moonraker, Mainsail, Entware, Klipper Gcode Shell Command, and the Guppy Screen. Disable and remove Creality Web Interface so Mainsail takes over. 
-
+The desired state when using the script is to install Moonraker, Mainsail, Entware, Klipper Gcode Shell Command, and the Guppy Screen. Disable and remove Creality Web Interface so Mainsail takes over.
