@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.22.1 (2026-08-03)
+
+### Bug Fixes
+
+- Cache on build image
+  ([`d357066`](https://gitea.alexlebens.net/alexlebens/docs/commit/d3570664c18bfdad244eed140f96beaea069d96e))
+
+### Documentation
+
+- Auto-sync infrastructure schedules
+  ([`b6f0d52`](https://gitea.alexlebens.net/alexlebens/docs/commit/b6f0d526efe7c8b2e6ba94f895298f9aef68a862))
+
+
 ## v1.22.0 (2026-08-03)
 
 ### Bug Fixes
