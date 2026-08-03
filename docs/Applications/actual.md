@@ -24,7 +24,7 @@ Currently unused, need to setup bank integration or some other for of automation
 
 ## Sources
 
-- **Version:** `26.7.0`
+- **Version:** `26.8.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/actual)
 - **App Sources:**
     - [github.com/actualbudget/actual](https://github.com/actualbudget/actual)

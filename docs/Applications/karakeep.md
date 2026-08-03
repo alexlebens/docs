@@ -26,7 +26,7 @@ Connect to [Ollama](./ollama/) for using AI to generate the tags.
 
 ## Sources
 
-- **Version:** `0.33.0`
+- **Version:** `0.33.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
 - **App Sources:**
     - [github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep)

@@ -28,7 +28,7 @@ Long term goals include migrating the Ingress/Gateway from [Traefik](./traefik/)
 
 ## Sources
 
-- **Version:** `1.19.6`
+- **Version:** `1.20.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cilium)
 - **App Sources:**
     - [github.com/cilium/cilium](https://github.com/cilium/cilium)
