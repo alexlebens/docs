@@ -163,7 +163,7 @@ article {
   display: block;
   padding: 1.5rem;
   background: #fafafa;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--md-default-fg-color--lightest);
   transition: all 0.3s ease !important;
   border-radius: 15px;
   text-decoration: none !important;
@@ -171,7 +171,12 @@ article {
 }
 
 [data-md-color-scheme='slate'] .custom-card {
-  background: var(--md-default-bg-color--lighter);
+  background: var(--md-default-bg-color);
+  border-color: var(--md-default-bg-color--lighter);
+}
+
+[data-md-color-scheme='slate'] .custom-card:hover {
+  background: var(--md-default-bg-color--light);
 }
 
 .custom-card .card-header {
@@ -199,7 +204,6 @@ article {
 }
 
 .custom-card:hover {
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
   background: var(--md-default-bg-color);
 }
 
