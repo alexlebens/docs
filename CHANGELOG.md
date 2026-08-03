@@ -2,6 +2,76 @@
 
 <!-- version list -->
 
+## v1.22.0 (2026-08-03)
+
+### Bug Fixes
+
+- Auto-sync application versions from infrastructure
+  ([`b59b773`](https://gitea.alexlebens.net/alexlebens/docs/commit/b59b773c24e5b7aec3bf78cfa660d5f87462290d))
+
+- Image alt
+  ([`8154855`](https://gitea.alexlebens.net/alexlebens/docs/commit/81548556908eaf74fe5146006f6f7e1e8669eaf1))
+
+### Chores
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 1400de9
+  ([`e25c5db`](https://gitea.alexlebens.net/alexlebens/docs/commit/e25c5db4b0460557862974306163a6041da071c6))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to d94898f
+  ([`d0a5977`](https://gitea.alexlebens.net/alexlebens/docs/commit/d0a5977195037300150858b0cc6f4af9ab7e71dc))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to e23f94c
+  ([`0701631`](https://gitea.alexlebens.net/alexlebens/docs/commit/07016310f3a62c5e1bdcf09ad6b887f684847351))
+
+### Continuous Integration
+
+- Consolidate scripts
+  ([`90d357b`](https://gitea.alexlebens.net/alexlebens/docs/commit/90d357b1cc7d92acd7a0cec1d6f0b009225686ac))
+
+### Documentation
+
+- Auto-sync infrastructure schedules
+  ([`03bf765`](https://gitea.alexlebens.net/alexlebens/docs/commit/03bf765c4ba6496571c5f37b4514a4f1d466be54))
+
+- Auto-sync infrastructure schedules
+  ([`baf89ab`](https://gitea.alexlebens.net/alexlebens/docs/commit/baf89ababae86b39be1eb4e810dfcbb71e3377de))
+
+- Auto-sync infrastructure schedules
+  ([`33883e7`](https://gitea.alexlebens.net/alexlebens/docs/commit/33883e7423aaa56695a4793e5059bb3592f6f3f9))
+
+### Features
+
+- Add ntfy
+  ([`bb9307b`](https://gitea.alexlebens.net/alexlebens/docs/commit/bb9307bf74c53c790a07352d2491b08c35d93008))
+
+- Add schedule script
+  ([`32f91cf`](https://gitea.alexlebens.net/alexlebens/docs/commit/32f91cf0f4d94262853d78929535945d7557cbd8))
+
+- Build after script
+  ([`880a3fd`](https://gitea.alexlebens.net/alexlebens/docs/commit/880a3fd5d21dc7e7b4e8fb3cf9636d6e94e416ef))
+
+- Cache script
+  ([`37afd72`](https://gitea.alexlebens.net/alexlebens/docs/commit/37afd72b3c2ea58d64618d237823807bcfbb0fc7))
+
+- Css adjustments
+  ([`f082dcc`](https://gitea.alexlebens.net/alexlebens/docs/commit/f082dcc216f801d4cbca23a7de9ecbd9a09973d4))
+
+- Prettier format
+  ([`a6c12d4`](https://gitea.alexlebens.net/alexlebens/docs/commit/a6c12d4c6c273850e921bfb7e8ea592cfce4c397))
+
+- Remove figure/image from schedule header
+  ([`cdf429a`](https://gitea.alexlebens.net/alexlebens/docs/commit/cdf429aa58ac72c3fc34f2b7a8a4ab9f0c0d5a44))
+
+- Rename script
+  ([`a69ea07`](https://gitea.alexlebens.net/alexlebens/docs/commit/a69ea071dc9dfd04bf518d2d4199ce9e1edaf011))
+
+- Update deps
+  ([`2973112`](https://gitea.alexlebens.net/alexlebens/docs/commit/2973112afeb2b6cf50d7e9ad74c24e338399de10))
+
+- Update formatting and layout
+  ([`0abc4a3`](https://gitea.alexlebens.net/alexlebens/docs/commit/0abc4a340db0ebfb2526cd55fdedd679a7a7c66e))
+
+
 ## v1.21.3 (2026-08-02)
 
 ### Bug Fixes
