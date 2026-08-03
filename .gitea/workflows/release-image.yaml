@@ -10,7 +10,7 @@ env:
   SEMANTIC_VERSION: '10.6.1'
 
 jobs:
-  sync-docs:
+  sync-scripts:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Docs
@@ -34,7 +34,7 @@ jobs:
             docs/uv.lock
             docs/scripts/*.py
 
-      - name: Run Sync Script
+      - name: Run Sync Docs
         env:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
@@ -58,31 +58,7 @@ jobs:
 
           fi
 
-  sync-schedules:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Docs
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: docs
-          token: ${{ secrets.BOT_TOKEN }}
-
-      - name: Checkout Infrastructure
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: alexlebens/infrastructure
-          path: infrastructure
-          token: ${{ secrets.BOT_TOKEN }}
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
-        with:
-          enable-cache: true
-          cache-dependency-glob: |
-            docs/uv.lock
-            docs/scripts/*.py
-
-      - name: Run Sync Script
+      - name: Run Sync Schedules
         env:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
@@ -106,8 +82,23 @@ jobs:
 
           fi
 
+      - name: ntfy Failed
+        uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
+        if: failure()
+        with:
+          url: '${{ secrets.NTFY_URL }}'
+          topic: '${{ secrets.NTFY_TOPIC }}'
+          title: 'Sync Scripts Failure - Docs'
+          priority: 4
+          headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
+          tags: action,failed
+          details: 'Failed to synchronize infrastructure data in ${{ github.repository }}'
+          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
+          image: true
+
   build:
-    needs: [sync-docs, sync-schedules]
+    needs: [sync-scripts]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
