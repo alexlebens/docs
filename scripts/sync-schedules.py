@@ -181,15 +181,6 @@ def generate_daily_table(daily_schedules):
     table_lines.append("")
     table_lines.append('<h1 align="center">Daily Jobs</h1>')
     table_lines.append("")
-    table_lines.append('<figure markdown="span">')
-    table_lines.append(
-        '  ![Daily Jobs](../images/server.png){ width="300" loading=lazy .no-image-shadow }'
-    )
-    table_lines.append("  <figcaption>Cron Jobs running each day.</figcaption>")
-    table_lines.append("</figure>")
-    table_lines.append("")
-    table_lines.append("</br>")
-    table_lines.append("")
     table_lines.append("| Time | Application | Job Type | Cron Expression |")
     table_lines.append("|---|---|---|---|")
     for row in rows:
@@ -253,15 +244,6 @@ def generate_weekly_table(weekly_schedules):
     table_lines.append("---")
     table_lines.append("")
     table_lines.append('<h1 align="center">Weekly Jobs</h1>')
-    table_lines.append("")
-    table_lines.append('<figure markdown="span">')
-    table_lines.append(
-        '  ![Weekly Jobs](../images/server.png){ width="300" loading=lazy .no-image-shadow }'
-    )
-    table_lines.append("  <figcaption>Cron Jobs running each week.</figcaption>")
-    table_lines.append("</figure>")
-    table_lines.append("")
-    table_lines.append("</br>")
     table_lines.append("")
     header = ["Day"] + functions
     table_lines.append("| " + " | ".join(header) + " |")

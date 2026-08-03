@@ -6,11 +6,6 @@ icon: material/calendar-today
 
 <h1 align="center">Daily Jobs</h1>
 
-<figure markdown="span">
-  ![Daily Jobs](../images/server.png){ width="300" loading=lazy .no-image-shadow }
-  <figcaption>Cron Jobs running each day.</figcaption>
-</figure>
-
 </br>
 
 | Time  | Application      | Job Type         | Cron Expression |

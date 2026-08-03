@@ -6,11 +6,6 @@ icon: material/calendar-today
 
 <h1 align="center">Weekly Jobs</h1>
 
-<figure markdown="span">
-  ![Weekly Jobs](../images/server.png){ width="300" loading=lazy .no-image-shadow }
-  <figcaption>Cron Jobs running each week.</figcaption>
-</figure>
-
 </br>
 
 | Day       | Postgres Backups                                 | VolSync Backups                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Audiobookshelf Tasks | Kaneo Tasks                    | Karakeep Tasks                       | Openbao Tasks                      | Rclone Tasks   | Talos Tasks                                     |
