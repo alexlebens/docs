@@ -326,8 +326,8 @@ jobs:
             COMMIT_SHA=${{ github.sha }}
             IS_RELEASE=true
           file: ./Dockerfile
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=registry,ref=${{ vars.REGISTRY_HOST }}/images/docs:buildcache
+          cache-to: type=registry,ref=${{ vars.REGISTRY_HOST }}/images/docs:buildcache,mode=max
 
       - name: ntfy Success
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
