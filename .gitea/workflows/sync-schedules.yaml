@@ -39,6 +39,11 @@ jobs:
           cd docs
           uv run scripts/sync-schedules.py
 
+      - name: Validate Build
+        run: |
+          cd docs
+          uv run zensical build --strict
+
       - name: Commit and Push
         run: |
           cd docs
