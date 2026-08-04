@@ -26,7 +26,7 @@ Set and forget, runs as a service in the background.
 
 ## Sources
 
-- **Version:** `v1.13.0`
+- **Version:** `v1.13.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/houndarr)
 - **App Sources:**
     - [github.com/av1155/houndarr](https://github.com/av1155/houndarr)
