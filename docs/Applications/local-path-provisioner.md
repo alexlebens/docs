@@ -22,7 +22,7 @@ Primarily used by the databases, PostgreSQL and MariaDB, since they have interna
 
 ## Sources
 
-- **Version:** `v0.0.36`
+- **Version:** `v0.0.37`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/local-path-provisioner)
 - **App Sources:**
     - [github.com/rancher/local-path-provisioner](https://github.com/rancher/local-path-provisioner)

@@ -32,6 +32,8 @@ DNS over TLS to Cloudflare servers and somewhat aggressive blocking.
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blocky)
 - **App Sources:**
     - [github.com/0xERR0R/blocky](https://github.com/0xERR0R/blocky)
+    - [github.com/PowerDNS/pdns](https://github.com/PowerDNS/pdns)
     - [github.com/0xERR0R/blocky/pkgs/container/blocky](https://github.com/0xERR0R/blocky/pkgs/container/blocky)
+    - [hub.docker.com/r/powerdns/pdns-auth-48](https://hub.docker.com/r/powerdns/pdns-auth-48)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
