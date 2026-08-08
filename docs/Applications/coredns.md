@@ -30,5 +30,5 @@ Deploys as part of the [Talos](./talos) upgrades, but managed by Helm chart for 
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/coredns)
 - **App Sources:**
     - [github.com/coredns/coredns](https://github.com/coredns/coredns)
-    - [explore.ggcr.dev/?repo=registry.k8s.io%2Fcoredns%2Fcoredns](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fcoredns%2Fcoredns)
+    - [hub.docker.com/r/coredns/coredns](https://hub.docker.com/r/coredns/coredns)
     - [github.com/coredns/helm](https://github.com/coredns/helm)

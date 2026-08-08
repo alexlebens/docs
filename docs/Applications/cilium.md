@@ -14,6 +14,7 @@ icon: simple/cilium
 
 <div align="center">
   <a href="https://hubble.alexlebens.net/" class="md-button md-button--primary">Hubble Dashboard</a>
+  <a href="https://hubble.alexlebes.net" class="md-button md-button--app">Hubble</a>
 </div>
 
 </br>

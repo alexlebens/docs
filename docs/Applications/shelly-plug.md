@@ -30,4 +30,4 @@ Can provide historical wattage use of the Shelly plug which the entire homelab's
     - [github.com/geerlingguy/shelly-plug-prometheus](https://github.com/geerlingguy/shelly-plug-prometheus)
     - [hub.docker.com/r/alpine/git](https://hub.docker.com/r/alpine/git)
     - [hub.docker.com/_/php](https://hub.docker.com/_/php)
-    - [github.com/bjw-s/helm-charts/blob/main/charts/other/app-template/values.yaml](https://github.com/bjw-s/helm-charts/blob/main/charts/other/app-template/values.yaml)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template/values.yaml](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template/values.yaml)

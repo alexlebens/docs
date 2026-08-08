@@ -29,4 +29,4 @@ Mostly to monitor storage consumption.
 - **App Sources:**
     - [github.com/molu8bits/s3bucket_exporter](https://github.com/molu8bits/s3bucket_exporter)
     - [hub.docker.com/r/molu8bits/s3bucket_exporter](https://hub.docker.com/r/molu8bits/s3bucket_exporter)
-    - [github.com/bjw-s/helm-charts/blob/main/charts/other/app-template](https://github.com/bjw-s/helm-charts/blob/main/charts/other/app-template)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

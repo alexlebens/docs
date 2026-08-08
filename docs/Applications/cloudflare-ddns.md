@@ -25,4 +25,4 @@ Add any specific setup, maintenance, or usage notes here.
 - **App Sources:**
     - [github.com/favonia/cloudflare-ddns](https://github.com/favonia/cloudflare-ddns)
     - [hub.docker.com/r/favonia/cloudflare-ddns](https://hub.docker.com/r/favonia/cloudflare-ddns)
-    - [github.com/bjw-s/helm-charts/blob/main/charts/other/app-template/values.yaml](https://github.com/bjw-s/helm-charts/blob/main/charts/other/app-template/values.yaml)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
