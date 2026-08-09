@@ -26,7 +26,7 @@ Also where I keep my watch list.
 
 ## Sources
 
-- **Version:** `0.25.3`
+- **Version:** `0.26.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/yamtrack)
 - **App Sources:**
     - [github.com/FuzzyGrim/Yamtrack](https://github.com/FuzzyGrim/Yamtrack)
