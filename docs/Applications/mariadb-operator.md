@@ -28,3 +28,4 @@ Only really used for [Grimmory](./grimmory) though.
     - [github.com/mariadb-operator/mariadb-operator](https://github.com/mariadb-operator/mariadb-operator)
     - [github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator](https://github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator)
     - [github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator-crds](https://github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator-crds)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)

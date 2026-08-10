@@ -26,11 +26,13 @@ Presents as a Kanban board and while a little more limited than Capacities, this
 
 ## Sources
 
-- **Version:** `2.15.0`
+- **Version:** `2.16.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
 - **App Sources:**
     - [kaneo.app](https://kaneo.app)
     - [github.com/usekaneo/kaneo](https://github.com/usekaneo/kaneo)
     - [github.com/usekaneo/kaneo/pkgs/container/kaneo](https://github.com/usekaneo/kaneo/pkgs/container/kaneo)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)

@@ -36,4 +36,4 @@ Used in conjunction with [this](https://gitea.alexlebens.dev/alexlebens/helm-cha
     - [github.com/cloudnative-pg/postgres-containers/pkgs/container/postgresql](https://github.com/cloudnative-pg/postgres-containers/pkgs/container/postgresql)
     - [github.com/cloudnative-pg/charts/tree/main/charts/cloudnative-pg](https://github.com/cloudnative-pg/charts/tree/main/charts/cloudnative-pg)
     - [github.com/cloudnative-pg/charts/tree/main/charts/plugin-barman-cloud](https://github.com/cloudnative-pg/charts/tree/main/charts/plugin-barman-cloud)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
