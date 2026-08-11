@@ -30,3 +30,4 @@ Testing for future releases.
     - [github.com/jellyfin/jellyfin](https://github.com/jellyfin/jellyfin)
     - [github.com/jellyfin/jellyfin/pkgs/container/jellyfin](https://github.com/jellyfin/jellyfin/pkgs/container/jellyfin)
     - [github.com/jellyfin/jellyfin-helm/tree/master/charts/jellyfin](https://github.com/jellyfin/jellyfin-helm/tree/master/charts/jellyfin)
+    - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)

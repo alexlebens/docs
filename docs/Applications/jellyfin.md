@@ -31,9 +31,7 @@ Planned migration to PostgreSQL when feature is supported.
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellyfin)
 - **App Sources:**
     - [github.com/jellyfin/jellyfin](https://github.com/jellyfin/jellyfin)
-    - [github.com/rebelcore/jellyfin_exporter](https://github.com/rebelcore/jellyfin_exporter)
-    - [hub.docker.com/r/jellyfin/jellyfin](https://hub.docker.com/r/jellyfin/jellyfin)
-    - [hub.docker.com/r/rebelcore/jellyfin-exporter](https://hub.docker.com/r/rebelcore/jellyfin-exporter)
-    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [github.com/jellyfin/jellyfin/pkgs/container/jellyfin](https://github.com/jellyfin/jellyfin/pkgs/container/jellyfin)
+    - [github.com/jellyfin/jellyfin-helm/tree/master/charts/jellyfin](https://github.com/jellyfin/jellyfin-helm/tree/master/charts/jellyfin)
     - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
