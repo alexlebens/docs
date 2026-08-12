@@ -26,7 +26,7 @@ Connect to [Ollama](./ollama/) for using AI to generate the tags.
 
 ## Sources
 
-- **Version:** `0.33.1`
+- **Version:** `0.33.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
 - **App Sources:**
     - [github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep)
@@ -36,5 +36,5 @@ Connect to [Ollama](./ollama/) for using AI to generate the tags.
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket)

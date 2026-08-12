@@ -32,7 +32,7 @@ Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexle
 
 ## Sources
 
-- **Version:** `v2.3.1`
+- **Version:** `v2.3.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo)
 - **App Sources:**
     - [github.com/moghtech/komodo](https://github.com/moghtech/komodo)
