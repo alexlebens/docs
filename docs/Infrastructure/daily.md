@@ -12,6 +12,8 @@ icon: material/calendar-today
 | 00:00 | cloudnative-pg     | Postgres Backups | `0 0 * * *`     |
 | 00:00 | kaneo              | Kaneo Tasks      | `0 0 * * *`     |
 | 00:00 | kaneo              | Kaneo Tasks      | `0 0 * * *`     |
+| 00:00 | karakeep           | Karakeep Tasks   | `0 0 * * *`     |
+| 00:00 | karakeep           | Karakeep Tasks   | `0 0 * * *`     |
 | 00:00 | vaultwarden        | Postgres Backups | `0 0 0 * * *`   |
 | 01:00 | ntfy               | Ntfy Tasks       | `0 1 * * *`     |
 | 02:00 | talos              | Talos Tasks      | `0 2 * * *`     |
