@@ -27,7 +27,7 @@ Also used as a dashboard for resources, mostly for logs and restarting deploymen
 
 ## Sources
 
-- **Version:** `v3.5.0`
+- **Version:** `v3.5.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/argocd)
 - **App Sources:**
     - [github.com/argoproj/argo-cd](https://github.com/argoproj/argo-cd)
