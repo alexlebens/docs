@@ -13,6 +13,7 @@ icon: simple/ollama
 </figure>
 
 <div align="center">
+  <a href="https://ollama-web.alexlebens.net" class="md-button md-button--app">Ollama Web</a>
   <a href="https://ollama.alexlebens.net" class="md-button md-button--app">Ollama</a>
 </div>
 

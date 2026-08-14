@@ -30,7 +30,7 @@ Primary code repo, repositories set to replicate to a PiBox as well as GitHub fo
 
 ## Sources
 
-- **Version:** `1.27.1`
+- **Version:** `1.27.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitea)
 - **App Sources:**
     - [github.com/go-gitea/gitea](https://github.com/go-gitea/gitea)
