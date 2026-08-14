@@ -14,8 +14,10 @@ icon: material/calendar-today
 | 00:00 | kaneo              | Kaneo Tasks      | `0 0 * * *`     |
 | 00:00 | karakeep           | Karakeep Tasks   | `0 0 * * *`     |
 | 00:00 | karakeep           | Karakeep Tasks   | `0 0 * * *`     |
+| 00:00 | ntfy               | Ntfy Tasks       | `0 0 * * *`     |
+| 00:00 | outline            | Outline Tasks    | `0 0 * * *`     |
+| 00:00 | outline            | Outline Tasks    | `0 0 * * *`     |
 | 00:00 | vaultwarden        | Postgres Backups | `0 0 0 * * *`   |
-| 01:00 | ntfy               | Ntfy Tasks       | `0 1 * * *`     |
 | 02:00 | talos              | Talos Tasks      | `0 2 * * *`     |
 | 03:00 | talos              | Talos Tasks      | `0 3 * * *`     |
 | 04:00 | openbao            | Openbao Tasks    | `0 4 * * *`     |
@@ -51,7 +53,6 @@ icon: material/calendar-today
 | 08:20 | audiobookshelf     | VolSync Backups  | `20 8 * * *`    |
 | 08:20 | backrest           | VolSync Backups  | `20 8 * * *`    |
 | 08:20 | grimmory           | VolSync Backups  | `20 8 * * *`    |
-| 08:20 | outline            | VolSync Backups  | `20 8 * * *`    |
 | 08:20 | qbittorrent        | VolSync Backups  | `20 8 * * *`    |
 | 08:20 | seerr              | VolSync Backups  | `20 8 * * *`    |
 | 08:25 | bazarr             | VolSync Backups  | `25 8 * * *`    |
