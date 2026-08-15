@@ -8,7 +8,7 @@ icon: material/book-multiple
 <h1 align="center">Docs</h1>
 
 <figure markdown="span">
-  ![Docs](../images/logos/docs-collaboration.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Docs](../images/logos/docs.svg){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A site made with Zensical for hosting documentation on my homelab.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ icon: material/application
 <h1 align="center">Pocket Id Operator</h1>
 
 <figure markdown="span">
-  ![Pocket Id Operator](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
+  ![Pocket Id Operator](../images/logos/auth.svg){ width="300" .no-image-shadow }
   <figcaption>Description for Pocket Id Operator.</figcaption>
 </figure>
 

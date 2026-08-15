@@ -10,7 +10,7 @@ hide:
 <div class="hero">
   <div class="hero-image">
     <img
-      src="images/documentation.svg"
+      src="images/favicon.svg"
       alt="Documentation Logo"
       class="no-image-shadow"
     >
