@@ -26,7 +26,7 @@ Do not set to RollingUpdate or use multiple replicas. Has some kind of loading i
 
 ## Sources
 
-- **Version:** `v1.13.2`
+- **Version:** `v2.0.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/homepage)
 - **App Sources:**
     - [github.com/gethomepage/homepage](https://github.com/gethomepage/homepage)
