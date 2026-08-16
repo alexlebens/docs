@@ -28,7 +28,7 @@ Backing storage comes from [Democratic CSI](./democratic-csi-synology-iscsi).
 
 Primary endpoint for most S3 targets, alongside PiBox and Backblaze B2.
 
-[Rclone](./rclone) handles any kind of syncing to the other endpoints as needed.
+Rclone handles any kind of syncing to the other endpoints as needed.
 
 ## Sources
 
