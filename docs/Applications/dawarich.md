@@ -26,7 +26,7 @@ Need to import Google Location history
 
 ## Sources
 
-- **Version:** `1.12.1`
+- **Version:** `1.12.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/dawarich)
 - **App Sources:**
     - [github.com/Freika/dawarich](https://github.com/Freika/dawarich)

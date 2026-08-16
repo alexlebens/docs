@@ -24,7 +24,7 @@ Mostly to ensure I get to keep videos that may be deleted or removed from YouTub
 
 ## Sources
 
-- **Version:** `v0.5.10`
+- **Version:** `v0.5.11`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tubearchivist)
 - **App Sources:**
     - [github.com/tubearchivist/tubearchivist](https://github.com/tubearchivist/tubearchivist)

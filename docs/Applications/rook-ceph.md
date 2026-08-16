@@ -15,6 +15,7 @@ icon: simple/ceph
 <div align="center">
   <a href="https://ceph.alexlebens.net/" class="md-button md-button--primary">Dashboard</a>
   <a href="https://grafana.alexlebens.net/goto/afoyfejn6eneob?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://ceph.alexlebens.net" class="md-button md-button--app">Ceph</a>
 </div>
 
 </br>
@@ -37,6 +38,6 @@ One of the main pressures to increase node count to expand host and disk count o
     - [github.com/ceph/ceph-csi-operator](https://github.com/ceph/ceph-csi-operator)
     - [github.com/rook/rook](https://github.com/rook/rook)
     - [quay.io/repository/ceph/ceph?tab=tags](https://quay.io/repository/ceph/ceph?tab=tags)
-    - [github.com/rook/rook/tree/master/deploy/charts/rook-ceph](https://github.com/rook/rook/tree/master/deploy/charts/rook-ceph)
     - [github.com/ceph/ceph-csi-operator/tree/main/deploy/charts/ceph-csi-drivers](https://github.com/ceph/ceph-csi-operator/tree/main/deploy/charts/ceph-csi-drivers)
+    - [github.com/rook/rook/tree/master/deploy/charts/rook-ceph](https://github.com/rook/rook/tree/master/deploy/charts/rook-ceph)
     - [github.com/rook/rook/tree/master/deploy/charts/rook-ceph-cluster](https://github.com/rook/rook/tree/master/deploy/charts/rook-ceph-cluster)
