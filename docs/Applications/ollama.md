@@ -29,7 +29,7 @@ Tailscale connection to the desktop GPU for larger model processing.
 
 ## Sources
 
-- **Version:** `0.32.13`
+- **Version:** `0.32.14`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
 - **App Sources:**
     - [github.com/ollama/ollama](https://github.com/ollama/ollama)

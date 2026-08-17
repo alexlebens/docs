@@ -32,3 +32,4 @@ Used in conjunction with [this chart](https://gitea.alexlebens.dev/alexlebens/he
     - [github.com/backube/volsync](https://github.com/backube/volsync)
     - [quay.io/repository/backube/volsync?tab=tags](https://quay.io/repository/backube/volsync?tab=tags)
     - [github.com/backube/volsync/tree/main/helm/volsync](https://github.com/backube/volsync/tree/main/helm/volsync)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
