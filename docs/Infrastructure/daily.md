@@ -82,7 +82,6 @@ icon: material/calendar-today
 | 08:45 | matrix-synapse     | VolSync Backups  | `45 8 * * *`    |
 | 08:45 | sparkyfitness      | VolSync Backups  | `45 8 * * *`    |
 | 08:47 | frigate            | VolSync Backups  | `47 8 * * *`    |
-| 14:05 | authentik          | Postgres Backups | `0 5 14 * * *`  |
 | 14:05 | pocket-id-operator | Postgres Backups | `0 5 14 * * *`  |
 | 14:10 | dawarich           | Postgres Backups | `0 10 14 * * *` |
 | 14:15 | navidrome          | Postgres Backups | `0 15 14 * * *` |
