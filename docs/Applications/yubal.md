@@ -24,7 +24,7 @@ Places it into [Navidrome](./navidrome/)
 
 ## Sources
 
-- **Version:** `v0.9.1`
+- **Version:** `v0.10.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/yubal)
 - **App Sources:**
     - [github.com/guillevc/yubal](https://github.com/guillevc/yubal)
