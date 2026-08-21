@@ -26,7 +26,7 @@ Makes DNS entries of Kubernetes resources into an external DNS provider.
 
 ## Sources
 
-- **Version:** `v0.21.0`
+- **Version:** `v0.22.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-dns)
 - **App Sources:**
     - [github.com/kubernetes-sigs/external-dns](https://github.com/kubernetes-sigs/external-dns)

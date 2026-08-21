@@ -32,7 +32,7 @@ One of the main pressures to increase node count to expand host and disk count o
 
 ## Sources
 
-- **Version:** `v1.20.5`
+- **Version:** `v1.20.6`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/rook-ceph)
 - **App Sources:**
     - [github.com/ceph/ceph-csi-operator](https://github.com/ceph/ceph-csi-operator)
