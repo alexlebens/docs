@@ -22,7 +22,7 @@ Connected to living room TV.
 
 ## Sources
 
-- **Version:** `v2.10.0`
+- **Version:** `v2.11.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/isponsorblocktv)
 - **App Sources:**
     - [github.com/dmunozv04/iSponsorBlockTV](https://github.com/dmunozv04/iSponsorBlockTV)
