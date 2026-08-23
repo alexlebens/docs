@@ -10,6 +10,8 @@ icon: material/calendar-today
 | ----- | ------------------ | --------------------- | --------------- |
 | 00:00 | cloudnative-pg     | Postgres Backups      | `0 0 * * *`     |
 | 00:00 | cloudnative-pg     | Postgres Backups      | `0 0 * * *`     |
+| 00:00 | gitea              | Gitea Tasks           | `0 0 * * *`     |
+| 00:00 | gitea              | Gitea Tasks           | `0 0 * * *`     |
 | 00:00 | kaneo              | Kaneo Tasks           | `0 0 * * *`     |
 | 00:00 | kaneo              | Kaneo Tasks           | `0 0 * * *`     |
 | 00:00 | karakeep           | Karakeep Tasks        | `0 0 * * *`     |
