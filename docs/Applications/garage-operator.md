@@ -20,7 +20,7 @@ Add any specific setup, maintenance, or usage notes here.
 
 ## Sources
 
-- **Version:** `vv0.7.5`
+- **Version:** `v0.7.6`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-operator)
 - **App Sources:**
     - [git.deuxfleurs.fr/Deuxfleurs/garage](https://git.deuxfleurs.fr/Deuxfleurs/garage)
