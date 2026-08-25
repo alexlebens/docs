@@ -24,7 +24,7 @@ Uses the dashboard json in the [alexlebens/grafana-dashboards](https://gitea.ale
 
 ## Sources
 
-- **Version:** `v5.24.0`
+- **Version:** `v5.25.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grafana-operator)
 - **App Sources:**
     - [github.com/grafana/grafana-operator](https://github.com/grafana/grafana-operator)

@@ -24,7 +24,7 @@ Kind of neat to see the stats, but haven't found much purpose outside of curiosi
 
 ## Sources
 
-- **Version:** `0.17.0`
+- **Version:** `0.18.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/medialyze)
 - **App Sources:**
     - [github.com/frederikemmer/MediaLyze](https://github.com/frederikemmer/MediaLyze)

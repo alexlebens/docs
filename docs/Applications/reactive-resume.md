@@ -24,7 +24,7 @@ Add any specific setup, maintenance, or usage notes here.
 
 ## Sources
 
-- **Version:** `v5.2.7`
+- **Version:** `v5.2.8`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
 - **App Sources:**
     - [github.com/amruthpillai/reactive-resume](https://github.com/amruthpillai/reactive-resume)
