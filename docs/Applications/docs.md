@@ -14,6 +14,7 @@ icon: material/book-multiple
 
 <div align="center">
   <a href="https://docs.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://docs.alexlebens.dev" class="md-button md-button--app">Docs</a>
 </div>
 
 </br>

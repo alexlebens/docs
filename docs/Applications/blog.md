@@ -12,6 +12,11 @@ icon: material/post
   <figcaption>Personal site made with Astro for blogging and information about myself.</figcaption>
 </figure>
 
+<div align="center">
+  <a href="https://blog.alexlebens.dev" class="md-button md-button--app">Blog</a>
+  <a href="https://www.alexlebens.dev" class="md-button md-button--app">Www</a>
+</div>
+
 </br>
 
 !!! note "Tracking With Rybbit"

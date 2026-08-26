@@ -14,6 +14,7 @@ icon: material/radar
 
 <div align="center">
   <a href="https://rybbit.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://rybbit.alexlebens.dev" class="md-button md-button--app">Rybbit</a>
 </div>
 
 </br>

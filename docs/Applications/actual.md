@@ -13,7 +13,7 @@ icon: simple/actualbudget
 </figure>
 
 <div align="center">
-  <a href="https://actual.alexlebens.net" class="md-button md-button--app">Actual</a>
+  <a href="https://actual.alexlebens.dev" class="md-button md-button--app">Actual</a>
 </div>
 
 </br>

@@ -12,6 +12,10 @@ icon: material/wallet-travel
   <figcaption>A self-hosted travel/trip planner with real-time collaboration, interactive maps, PWA support, SSO, budgets, packing lists, and more.</figcaption>
 </figure>
 
+<div align="center">
+  <a href="https://trek.alexlebens.dev" class="md-button md-button--app">Trek</a>
+</div>
+
 </br>
 
 ## Notes

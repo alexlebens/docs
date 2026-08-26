@@ -13,7 +13,7 @@ icon: material/cloud-upload
 </figure>
 
 <div align="center">
-  <a href="https://backrest.alexlebens.net" class="md-button md-button--app">Backrest</a>
+  <a href="https://backrest.alexlebens.dev" class="md-button md-button--app">Backrest</a>
 </div>
 
 </br>

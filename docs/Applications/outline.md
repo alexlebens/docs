@@ -14,6 +14,7 @@ icon: simple/outline
 
 <div align="center">
   <a href="https://outline.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://outline.alexlebens.dev" class="md-button md-button--app">Outline</a>
 </div>
 
 </br>
