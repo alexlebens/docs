@@ -17,5 +17,5 @@ commit_parser = "conventional"
 match = "main"
 
 [tool.semantic_release.remote]
-domain = "gitea.alexlebens.net"
+domain = "gitea.alexlebens.dev"
 type = "gitea"
