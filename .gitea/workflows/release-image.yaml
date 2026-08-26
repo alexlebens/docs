@@ -271,13 +271,6 @@ jobs:
           username: alexlebens
           password: ${{ secrets.GIT_TOKEN }}
 
-      - name: Login to Docker
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
-        with:
-          registry: ${{ vars.DH_REGISTRY }}
-          username: ${{ secrets.DH_USERNAME }}
-          password: ${{ secrets.DH_TOKEN }}
-
       - name: Create Kubeconfig
         run: |
           mkdir $HOME/.kube
