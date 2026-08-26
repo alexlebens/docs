@@ -269,7 +269,7 @@ jobs:
         with:
           registry: ${{ vars.GIT_HOST }}
           username: alexlebens
-          password: ${{ secrets.REPOSITORY_TOKEN }}
+          password: ${{ secrets.GIT_TOKEN }}
 
       - name: Login to Docker
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
