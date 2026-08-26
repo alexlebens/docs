@@ -94,7 +94,7 @@ jobs:
           tags: action,failed
           details: 'Failed to synchronize infrastructure data in ${{ github.repository }}'
           icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
           image: true
 
   build:
@@ -134,7 +134,7 @@ jobs:
           tags: action,failed
           details: 'During release tests failed for building ${{ github.repository }}'
           icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
           image: true
 
   guarddog:
@@ -165,7 +165,7 @@ jobs:
           tags: action,failed
           details: 'Guarddog scan failed for ${{ github.repository }} during release.'
           icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/alexlebens/docs/actions?workflow=test-build.yaml", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=test-build.yaml", "clear": true}]'
           image: true
 
   semantic:
@@ -229,7 +229,7 @@ jobs:
           tags: action,skipped
           details: 'Semantic Release evaluated ${{ github.repository }} but no new version was required.'
           icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
       - name: ntfy Failed
@@ -244,7 +244,7 @@ jobs:
           tags: action,failed
           details: 'Semantic Release has failed for ${{ github.repository }} on branch ${{ github.ref_name }}'
           icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
   release:
@@ -260,14 +260,14 @@ jobs:
       - name: Login to Harbor Registry
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
         with:
-          registry: ${{ vars.REGISTRY_HOST }}
-          username: ${{ vars.REGISTRY_USER }}
-          password: ${{ secrets.REGISTRY_SECRET }}
+          registry: ${{ vars.HARBOR_HOST }}
+          username: ${{ vars.HARBOR_USER }}
+          password: ${{ secrets.HARBOR_USER_SECRET }}
 
       - name: Login to Gitea Registry
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
         with:
-          registry: ${{ vars.REPOSITORY_HOST }}
+          registry: ${{ vars.GIT_HOST }}
           username: alexlebens
           password: ${{ secrets.REPOSITORY_TOKEN }}
 
@@ -303,8 +303,8 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: |
-            ${{ vars.REGISTRY_HOST }}/images/docs
-            ${{ vars.REPOSITORY_HOST }}/${{ gitea.repository }}
+            ${{ vars.HARBOR_HOST }}/images/docs
+            ${{ vars.GIT_HOST }}/${{ gitea.repository }}
           tags: |
             type=ref,event=branch
             type=sha,format=long
@@ -326,8 +326,8 @@ jobs:
             COMMIT_SHA=${{ github.sha }}
             IS_RELEASE=true
           file: ./Dockerfile
-          cache-from: type=registry,ref=${{ vars.REGISTRY_HOST }}/images/docs:buildcache
-          cache-to: type=registry,ref=${{ vars.REGISTRY_HOST }}/images/docs:buildcache,mode=max
+          cache-from: type=registry,ref=${{ vars.HARBOR_HOST }}/images/docs:buildcache
+          cache-to: type=registry,ref=${{ vars.HARBOR_HOST }}/images/docs:buildcache,mode=max
 
       - name: ntfy Success
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
@@ -354,5 +354,5 @@ jobs:
           tags: action,failed
           details: 'Harbor and Gitea Images for ${{ github.repository }} have failed to be released.'
           icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
           image: true
