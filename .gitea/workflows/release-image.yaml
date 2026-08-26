@@ -195,7 +195,7 @@ jobs:
 
       - name: Install Semantic Release
         run: |
-          uv tool install python-semantic-release==${{ env.SEMANTIC_VERSION }}
+          uv tool install python-semantic-release==${{ env.SEMANTIC_VERSION }} --with 'gitpython<3.1.44'
 
       - name: Run Semantic Release
         id: semver
