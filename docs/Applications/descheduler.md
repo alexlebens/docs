@@ -26,7 +26,7 @@ Mostly used to balance number of pods. Current limit is set to 200 which is near
 
 ## Sources
 
-- **Version:** `vv0.36.0`
+- **Version:** `v0.36.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/descheduler)
 - **App Sources:**
     - [github.com/kubernetes-sigs/descheduler](https://github.com/kubernetes-sigs/descheduler)
