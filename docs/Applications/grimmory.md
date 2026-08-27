@@ -13,7 +13,7 @@ icon: material/bookshelf
 </figure>
 
 <div align="center">
-  <a href="https://grimmory.alexlebens.net" class="md-button md-button--app">Grimmory</a>
+  <a href="https://grimmory.alexlebens.dev" class="md-button md-button--app">Grimmory</a>
 </div>
 
 </br>
@@ -34,3 +34,4 @@ Only app that uses [MariaDB](./mariadb-operator/).
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-cluster](https://github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

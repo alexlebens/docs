@@ -34,3 +34,4 @@ Long term goals include migrating the Ingress/Gateway from [Traefik](./traefik/)
 - **App Sources:**
     - [github.com/cilium/cilium](https://github.com/cilium/cilium)
     - [github.com/cilium/cilium/tree/main/install/kubernetes/cilium](https://github.com/cilium/cilium/tree/main/install/kubernetes/cilium)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

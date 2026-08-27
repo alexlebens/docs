@@ -14,6 +14,7 @@ icon: simple/harbor
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfoydl7ssm22of?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://harbor.alexlebens.dev" class="md-button md-button--app">Harbor</a>
   <a href="https://harbor.alexlebens.net" class="md-button md-button--app">Harbor</a>
 </div>
 
@@ -37,3 +38,5 @@ Any of my own images also get stored here to deploy.
     - [github.com/goharbor/harbor-helm](https://github.com/goharbor/harbor-helm)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -31,3 +31,4 @@ Commonly used automatic background service used by other services.
 - **App Sources:**
     - [github.com/cert-manager/cert-manager](https://github.com/cert-manager/cert-manager)
     - [github.com/cert-manager/cert-manager/tree/master/deploy/charts/cert-manager](https://github.com/cert-manager/cert-manager/tree/master/deploy/charts/cert-manager)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

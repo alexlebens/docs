@@ -13,7 +13,7 @@ icon: simple/kiwix
 </figure>
 
 <div align="center">
-  <a href="https://kiwix.alexlebens.net" class="md-button md-button--app">Kiwix</a>
+  <a href="https://kiwix.alexlebens.dev" class="md-button md-button--app">Kiwix</a>
 </div>
 
 </br>
@@ -32,3 +32,4 @@ Full collections, including images, of Wikipedia and other wiki type sites.
     - [github.com/kiwix](https://github.com/kiwix)
     - [github.com/kiwix/kiwix-tools/pkgs/container/kiwix-serve](https://github.com/kiwix/kiwix-tools/pkgs/container/kiwix-serve)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

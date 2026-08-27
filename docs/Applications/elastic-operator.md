@@ -27,3 +27,4 @@ Easier to manage then just deploying Helm Charts. Mostly used for [TubeArchivist
 - **App Sources:**
     - [github.com/elastic/cloud-on-k8s](https://github.com/elastic/cloud-on-k8s)
     - [github.com/elastic/cloud-on-k8s/tree/main/deploy/eck-operator](https://github.com/elastic/cloud-on-k8s/tree/main/deploy/eck-operator)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

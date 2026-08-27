@@ -13,7 +13,7 @@ icon: simple/docker
 </figure>
 
 <div align="center">
-  <a href="https://komodo.alexlebens.net" class="md-button md-button--app">Komodo</a>
+  <a href="https://komodo.alexlebens.dev" class="md-button md-button--app">Komodo</a>
 </div>
 
 </br>
@@ -42,3 +42,4 @@ Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexle
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

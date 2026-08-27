@@ -13,7 +13,7 @@ icon: material/home-assistant
 </figure>
 
 <div align="center">
-  <a href="https://home-assistant.alexlebens.net" class="md-button md-button--app">Home Assistant</a>
+  <a href="https://home-assistant.alexlebens.dev" class="md-button md-button--app">Home Assistant</a>
 </div>
 
 </br>
@@ -33,3 +33,4 @@ Currently unused.
     - [github.com/home-assistant/core/pkgs/container/home-assistant](https://github.com/home-assistant/core/pkgs/container/home-assistant)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

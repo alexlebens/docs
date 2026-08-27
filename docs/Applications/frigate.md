@@ -14,7 +14,7 @@ icon: simple/frigate
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfppwi6gttv5sd?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://frigate.alexlebens.net" class="md-button md-button--app">Frigate</a>
+  <a href="https://frigate.alexlebens.dev" class="md-button md-button--app">Frigate</a>
 </div>
 
 </br>
@@ -32,3 +32,4 @@ Mostly just testing out features with a small cheap camera. Uses iSCSI storage f
     - [github.com/blakeblackshear/frigate](https://github.com/blakeblackshear/frigate)
     - [github.com/blakeblackshear/frigate/pkgs/container/frigate](https://github.com/blakeblackshear/frigate/pkgs/container/frigate)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -30,5 +30,6 @@ Uses the dashboard json in the [alexlebens/grafana-dashboards](https://gitea.ale
     - [github.com/grafana/grafana-operator](https://github.com/grafana/grafana-operator)
     - [github.com/grafana/grafana/pkgs/container/grafana%2Fgrafana](https://github.com/grafana/grafana/pkgs/container/grafana%2Fgrafana)
     - [github.com/grafana/grafana-operator/tree/master/deploy/helm/grafana-operator](https://github.com/grafana/grafana-operator/tree/master/deploy/helm/grafana-operator)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

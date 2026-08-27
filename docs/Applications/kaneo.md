@@ -13,7 +13,7 @@ icon: material/application
 </figure>
 
 <div align="center">
-  <a href="https://kaneo.alexlebens.net" class="md-button md-button--app">Kaneo</a>
+  <a href="https://kaneo.alexlebens.dev" class="md-button md-button--app">Kaneo</a>
 </div>
 
 </br>
@@ -36,3 +36,4 @@ Presents as a Kanban board and while a little more limited than Capacities, this
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

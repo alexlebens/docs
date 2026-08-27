@@ -27,3 +27,4 @@ Used by recommendation in [Tailscale Docs](https://docs.siderolabs.com/kubernete
 - **App Sources:**
     - [github.com/squat/generic-device-plugin](https://github.com/squat/generic-device-plugin)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/generic-device-plugin](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/generic-device-plugin)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

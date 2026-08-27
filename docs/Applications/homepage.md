@@ -13,7 +13,7 @@ icon: simple/homepage
 </figure>
 
 <div align="center">
-  <a href="https://home.alexlebens.net" class="md-button md-button--app">Home</a>
+  <a href="https://home.alexlebens.dev" class="md-button md-button--app">Home</a>
 </div>
 
 </br>
@@ -32,3 +32,4 @@ Do not set to RollingUpdate or use multiple replicas. Has some kind of loading i
     - [github.com/gethomepage/homepage](https://github.com/gethomepage/homepage)
     - [github.com/gethomepage/homepage/pkgs/container/homepage](https://github.com/gethomepage/homepage/pkgs/container/homepage)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -32,3 +32,4 @@ Deploys as part of the [Talos](./talos) upgrades, but managed by Helm chart for 
     - [github.com/coredns/coredns](https://github.com/coredns/coredns)
     - [hub.docker.com/r/coredns/coredns](https://hub.docker.com/r/coredns/coredns)
     - [github.com/coredns/helm](https://github.com/coredns/helm)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

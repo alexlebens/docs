@@ -26,3 +26,4 @@ Add any specific setup, maintenance, or usage notes here.
     - [github.com/favonia/cloudflare-ddns](https://github.com/favonia/cloudflare-ddns)
     - [hub.docker.com/r/favonia/cloudflare-ddns](https://hub.docker.com/r/favonia/cloudflare-ddns)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

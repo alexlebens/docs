@@ -14,7 +14,7 @@ icon: simple/jellyfin
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfoyexf5b53i8f?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://jellyfin.alexlebens.net" class="md-button md-button--app">Jellyfin</a>
+  <a href="https://jellyfin.alexlebens.dev" class="md-button md-button--app">Jellyfin</a>
 </div>
 
 </br>
@@ -35,3 +35,4 @@ Planned migration to PostgreSQL when feature is supported.
     - [github.com/jellyfin/jellyfin-helm/tree/master/charts/jellyfin](https://github.com/jellyfin/jellyfin-helm/tree/master/charts/jellyfin)
     - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

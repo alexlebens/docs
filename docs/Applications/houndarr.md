@@ -13,7 +13,7 @@ icon: material/image-search
 </figure>
 
 <div align="center">
-  <a href="https://houndarr.alexlebens.net" class="md-button md-button--app">Houndarr</a>
+  <a href="https://houndarr.alexlebens.dev" class="md-button md-button--app">Houndarr</a>
 </div>
 
 </br>
@@ -33,3 +33,4 @@ Set and forget, runs as a service in the background.
     - [github.com/av1155/houndarr/pkgs/container/houndarr](https://github.com/av1155/houndarr/pkgs/container/houndarr)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

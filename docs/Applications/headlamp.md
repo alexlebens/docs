@@ -13,7 +13,7 @@ icon: material/remote-desktop
 </figure>
 
 <div align="center">
-  <a href="https://headlamp.alexlebens.net" class="md-button md-button--app">Headlamp</a>
+  <a href="https://headlamp.alexlebens.dev" class="md-button md-button--app">Headlamp</a>
 </div>
 
 </br>
@@ -29,3 +29,4 @@ I also use the desktop app which is identical.
 - **App Sources:**
     - [github.com/headlamp-k8s/headlamp](https://github.com/headlamp-k8s/headlamp)
     - [github.com/headlamp-k8s/headlamp/tree/main/charts/headlamp](https://github.com/headlamp-k8s/headlamp/tree/main/charts/headlamp)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
