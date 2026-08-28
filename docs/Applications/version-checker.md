@@ -30,3 +30,4 @@ Used as a backup and validation of Renovate's checks.
     - [github.com/jetstack/version-checker](https://github.com/jetstack/version-checker)
     - [quay.io/repository/jetstack/version-checker?tab=tags](https://quay.io/repository/jetstack/version-checker?tab=tags)
     - [github.com/jetstack/version-checker/tree/main/deploy/charts/version-checker](https://github.com/jetstack/version-checker/tree/main/deploy/charts/version-checker)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

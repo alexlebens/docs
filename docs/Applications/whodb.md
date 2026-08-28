@@ -32,3 +32,4 @@ Has AI features, but I don't know why.
     - [github.com/clidey/whodb](https://github.com/clidey/whodb)
     - [hub.docker.com/r/clidey/whodb](https://hub.docker.com/r/clidey/whodb)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

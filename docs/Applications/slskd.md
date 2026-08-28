@@ -31,6 +31,6 @@ Works in collaboration with [Lidarr](./lidarr).
     - [github.com/qdm12/gluetun](https://github.com/qdm12/gluetun)
     - [github.com/slskd/slskd/pkgs/container/slskd](https://github.com/slskd/slskd/pkgs/container/slskd)
     - [github.com/qdm12/gluetun/pkgs/container/gluetun](https://github.com/qdm12/gluetun/pkgs/container/gluetun)
-    - [hub.docker.com/\_/busybox](https://hub.docker.com/_/busybox)
+    - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

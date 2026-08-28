@@ -22,7 +22,7 @@ Mostly just used for cluster first install or when certs are renewed to ensure a
 
 ## Sources
 
-- **Version:** `0.11.1`
+- **Version:** `0.12.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kubelet-serving-cert-approver)
 - **App Sources:**
     - [github.com/alex1989hu/kubelet-serving-cert-approver](https://github.com/alex1989hu/kubelet-serving-cert-approver)
