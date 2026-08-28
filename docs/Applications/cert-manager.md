@@ -13,7 +13,7 @@ icon: material/certificate
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/dfoyc3f2n5jb4c?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/dfoyc3f2n5jb4c?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
 </div>
 
 </br>

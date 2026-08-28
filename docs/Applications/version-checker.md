@@ -13,7 +13,7 @@ icon: simple/kubernetes
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/afoyfz6xt91c0b?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/afoyfz6xt91c0b?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
 </div>
 
 </br>

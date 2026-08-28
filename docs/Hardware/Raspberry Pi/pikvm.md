@@ -12,7 +12,7 @@ icon: material/monitor-share
 </figure>
 
 <div align="center">
-  <a href="https://pikvm.alexlebens.net/" class="md-button md-button--app">Device Web Page</a>
+  <a href="https://pikvm.alexlebens.dev/" class="md-button md-button--app">Device Web Page</a>
 </div>
 
 </br>

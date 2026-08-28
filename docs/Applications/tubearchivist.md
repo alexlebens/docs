@@ -13,7 +13,7 @@ icon: simple/youtube
 </figure>
 
 <div align="center">
-  <a href="https://tubearchivist.alexlebens.net" class="md-button md-button--app">Tubearchivist</a>
+  <a href="https://tubearchivist.alexlebens.dev" class="md-button md-button--app">Tubearchivist</a>
 </div>
 
 </br>

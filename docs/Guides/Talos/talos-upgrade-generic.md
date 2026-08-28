@@ -24,7 +24,7 @@ talosctl -n 10.232.1.11,10.232.1.12,10.232.1.13 etcd status
 
 Check if ceph is healthy and no placement groups are balancing.
 
-Either browse to the [webpage](https://ceph.alexlebens.net/#/dashboard), or run the following commands on the tools container
+Either browse to the [webpage](https://ceph.alexlebens.dev/#/dashboard), or run the following commands on the tools container
 
 ```bash
 kubectl -n rook-ceph exec -it $(kubectl -n rook-ceph get pod -l "app=rook-ceph-tools" -o jsonpath='{.items\[\*].metadata.name}') -- bash
@@ -40,13 +40,13 @@ ceph status
 
 Check the status of the Cloudnative-PG clusters to ensure they are all healthy. There is potential data loss if a worker node has a failure or the local volume isn't reattached.
 
-[Dashboard](https://grafana.alexlebens.net/d/cloudnative-pg/cloudnativepg)
+[Dashboard](https://grafana.alexlebens.dev/d/cloudnative-pg/cloudnativepg)
 
 ### Garage
 
 Check the status of the Garage cluster to ensure there is no data loss of the local S3 store. This will result in data loss of short term WALs if this cluster fails.
 
-[Dashboard](https://garage-webui.alexlebens.net/)
+[Dashboard](https://garage-webui.alexlebens.dev/)
 
 ## Upgrade
 

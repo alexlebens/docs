@@ -12,7 +12,7 @@ icon: material/server-network-outline
 </figure>
 
 <div align="center">
-  <a href="https://synology.alexlebens.net/" class="md-button md-button--app">Device Web Page</a>
+  <a href="https://synology.alexlebens.dev/" class="md-button md-button--app">Device Web Page</a>
 </div>
 
 </br>
@@ -27,7 +27,7 @@ Set to SHR-1, which I am disappointed with. I wish it was SHR-2 which has 2 pari
 
 I do not really use any of the extra features of the NAS. Its primary purpose is to provide NFS and [iSCSI](../Applications/democratic-csi-synology-iscsi) endpoints as well as Time Machine backups.
 
-The synology-bond.alexlebens.net address is a bond of 2 10GBe ports to provide theoretically 20GBe and redundant access and should be used for any storage access.
+The synology-bond.alexlebens.dev address is a bond of 2 10GBe ports to provide theoretically 20GBe and redundant access and should be used for any storage access.
 
 ### Replacement
 

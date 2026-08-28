@@ -13,7 +13,11 @@ icon: material/music-box
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/bfoyefnfyrr40e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+<<<<<<< HEAD
+  <a href="https://grafana.alexlebens.dev/goto/bfoyefnfyrr40e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+=======
+  <a href="https://grafana.alexlebens.dev/goto/bfoyefnfyrr40e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+>>>>>>> d4a613d (feat: change links)
   <a href="https://feishin.alexlebens.dev" class="md-button md-button--app">Feishin</a>
   <a href="https://navidrome.alexlebens.dev" class="md-button md-button--app">Navidrome</a>
 </div>

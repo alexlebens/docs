@@ -12,7 +12,7 @@ icon: material/television-classic
 </figure>
 
 <div align="center">
-  <a href="http://hdhr.alexlebens.net/" class="md-button md-button--app">Device Web Page</a>
+  <a href="http://hdhr.alexlebens.dev/" class="md-button md-button--app">Device Web Page</a>
 </div>
 
 </br>

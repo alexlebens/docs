@@ -48,7 +48,7 @@ jobs:
         run: |
           cd docs
           git config --global user.name "gitea-bot"
-          git config --global user.email "gitea-bot@alexlebens.net"
+          git config --global user.email "gitea-bot@alexlebens.dev"
           git add docs/Applications/
 
           if git diff --cached --quiet; then

@@ -13,7 +13,7 @@ icon: simple/gitea
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/bfoyetklktmo0d?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/bfoyetklktmo0d?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
   <a href="https://gitea.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
   <a href="https://gitea.alexlebens.dev" class="md-button md-button--app">Gitea</a>
 </div>
@@ -40,7 +40,7 @@ Primary code repo, repositories set to replicate to a PiBox as well as GitHub fo
     - [hub.docker.com/r/gitea/gitea](https://hub.docker.com/r/gitea/gitea)
     - [hub.docker.com/r/renovate/renovate](https://hub.docker.com/r/renovate/renovate)
     - [hub.docker.com/r/d3fk/s3cmd/](https://hub.docker.com/r/d3fk/s3cmd/)
-    - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
+    - [hub.docker.com/\_/busybox](https://hub.docker.com/_/busybox)
     - [gitea.com/gitea/helm-chart](https://gitea.com/gitea/helm-chart)
     - [gitea.com/gitea/helm-actions](https://gitea.com/gitea/helm-actions)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

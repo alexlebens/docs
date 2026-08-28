@@ -13,7 +13,11 @@ icon: simple/frigate
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/bfppwi6gttv5sd?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+<<<<<<< HEAD
+  <a href="https://grafana.alexlebens.dev/goto/bfppwi6gttv5sd?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+=======
+  <a href="https://grafana.alexlebens.dev/goto/bfppwi6gttv5sd?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+>>>>>>> d4a613d (feat: change links)
   <a href="https://frigate.alexlebens.dev" class="md-button md-button--app">Frigate</a>
 </div>
 

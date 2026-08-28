@@ -2,7 +2,7 @@ name: renovate
 
 on:
   schedule:
-    - cron: "10 */6 * * *"
+    - cron: '10 */6 * * *'
 
   push:
     branches:
@@ -24,7 +24,7 @@ jobs:
           RENOVATE_PLATFORM: gitea
           RENOVATE_ENDPOINT: ${{ gitea.server_url }}
           RENOVATE_REPOSITORIES: ${{ gitea.repository }}
-          RENOVATE_GIT_AUTHOR: Renovate Bot <renovate-bot@alexlebens.net>
+          RENOVATE_GIT_AUTHOR: Renovate Bot <renovate-bot@alexlebens.dev>
           RENOVATE_REDIS_URL: ${{ vars.RENOVATE_REDIS_URL }}
           LOG_LEVEL: debug
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}

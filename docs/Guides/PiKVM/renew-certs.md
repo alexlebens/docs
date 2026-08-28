@@ -79,8 +79,8 @@ kvmd-certbot certonly \
    --agree-tos \
    -n \
    --email <cloudflare user email> \ # (1)!
-   -d pikvm.alexlebens.net \ # (2)!
-   -d dv02kv.alexlebens.net
+   -d pikvm.alexlebens.dev \ # (2)!
+   -d dv02kv.alexlebens.dev
 ```
 
 1. Same email as the Cloudflare account where the API token and DNS name are managed.
@@ -91,11 +91,11 @@ kvmd-certbot certonly \
 Run the following two commands to install the certificate into the web severs. This also restarts the servers to start using the certs right away.
 
 ```bash
-kvmd-certbot install_nginx pikvm.alexlebens.net
+kvmd-certbot install_nginx pikvm.alexlebens.dev
 ```
 
 ```bash
-kvmd-certbot install_vnc pikvm.alexlebens.net
+kvmd-certbot install_vnc pikvm.alexlebens.dev
 ```
 
 With all edits complete, the file system can be set back to read only.

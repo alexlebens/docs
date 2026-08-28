@@ -13,7 +13,7 @@ icon: simple/talos
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/dfoyft6m6qvi8c?orgId=1" class="md-button md-button--grafana">Etcd Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/dfoyft6m6qvi8c?orgId=1" class="md-button md-button--grafana">Etcd Grafana Dashboard</a>
 </div>
 
 </br>

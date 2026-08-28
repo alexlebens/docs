@@ -12,7 +12,7 @@ icon: simple/ubiquiti
 </figure>
 
 <div align="center">
-  <a href="https://unifi.alexlebens.net/" class="md-button md-button--app">Device Web Page</a>
+  <a href="https://unifi.alexlebens.dev/" class="md-button md-button--app">Device Web Page</a>
 </div>
 
 </br>

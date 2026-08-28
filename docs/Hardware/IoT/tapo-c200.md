@@ -12,7 +12,7 @@ icon: material/webcam
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/dfoyfiosq2xhcf?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/dfoyfiosq2xhcf?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
 </div>
 
 </br>

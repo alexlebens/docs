@@ -46,7 +46,7 @@ jobs:
         run: |
           cd docs
           git config --global user.name "gitea-bot"
-          git config --global user.email "gitea-bot@alexlebens.net"
+          git config --global user.email "gitea-bot@alexlebens.dev"
           git add docs/Applications/
 
           if git diff --cached --quiet; then
@@ -70,7 +70,7 @@ jobs:
         run: |
           cd docs
           git config --global user.name "gitea-bot"
-          git config --global user.email "gitea-bot@alexlebens.net"
+          git config --global user.email "gitea-bot@alexlebens.dev"
           git add docs/Infrastructure/
 
           if git diff --cached --quiet; then
@@ -186,7 +186,7 @@ jobs:
       - name: Configure Git
         run: |
           git config --global user.name "gitea-bot"
-          git config --global user.email "gitea-bot@alexlebens.net"
+          git config --global user.email "gitea-bot@alexlebens.dev"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -286,7 +286,7 @@ jobs:
             qemu.install=true
           buildkitd-config-inline: |
             [registry."docker.io"]
-              mirrors = ["harbor.alexlebens.net/proxy-hub.docker/"]
+              mirrors = ["harbor.alexlebens.dev/proxy-hub.docker/"]
 
       - name: Available Platforms
         run: echo ${{ steps.buildx.outputs.platforms }}

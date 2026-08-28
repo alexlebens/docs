@@ -13,7 +13,11 @@ icon: material/text-box
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/ffoyeak26mnswa?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+<<<<<<< HEAD
+  <a href="https://grafana.alexlebens.dev/goto/ffoyeak26mnswa?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+=======
+  <a href="https://grafana.alexlebens.dev/goto/ffoyeak26mnswa?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+>>>>>>> d4a613d (feat: change links)
   <a href="https://loki.alexlebens.dev" class="md-button md-button--app">Loki</a>
 </div>
 

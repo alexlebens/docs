@@ -26,10 +26,10 @@ icon: lucide/server
     3. Run the followoing command. It is repeatable and non-destructive and will update to the latest version.
         ````bash
         curl -sSL https://raw.githubusercontent.com/moghtech/komodo/main/scripts/setup-periphery.py \
-          | python3 - --core-address="https://komodo.alexlebens.net"
+          | python3 - --core-address="https://komodo.alexlebens.dev"
         ````
 
-    4. Verify updates on the [Komodo servers page.](https://komodo.alexlebens.net/servers)
+    4. Verify updates on the [Komodo servers page.](https://komodo.alexlebens.dev/servers)
 
 === "Docker Managed Hosts"
 
@@ -71,4 +71,4 @@ icon: lucide/server
 
     7. Verify updates on the Komodo servers page.
 
-        [Komodo](https://komodo.alexlebens.net/servers)
+        [Komodo](https://komodo.alexlebens.dev/servers)

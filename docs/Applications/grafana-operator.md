@@ -13,7 +13,7 @@ icon: simple/grafana
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/afoyeur2fqqkgc?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/afoyeur2fqqkgc?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
 </div>
 
 </br>

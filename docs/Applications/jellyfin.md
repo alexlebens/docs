@@ -13,7 +13,11 @@ icon: simple/jellyfin
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/bfoyexf5b53i8f?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+<<<<<<< HEAD
+  <a href="https://grafana.alexlebens.dev/goto/bfoyexf5b53i8f?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+=======
+  <a href="https://grafana.alexlebens.dev/goto/bfoyexf5b53i8f?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+>>>>>>> d4a613d (feat: change links)
   <a href="https://jellyfin.alexlebens.dev" class="md-button md-button--app">Jellyfin</a>
 </div>
 

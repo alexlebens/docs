@@ -13,7 +13,7 @@ icon: material/key-chain
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/bfoyeqtx8agw0c?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/bfoyeqtx8agw0c?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
 </div>
 
 </br>

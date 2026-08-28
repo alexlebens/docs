@@ -13,7 +13,7 @@ icon: material/music-box
 </figure>
 
 <div align="center">
-  <a href="https://yubal.alexlebens.net" class="md-button md-button--app">Yubal</a>
+  <a href="https://yubal.alexlebens.dev" class="md-button md-button--app">Yubal</a>
 </div>
 
 </br>

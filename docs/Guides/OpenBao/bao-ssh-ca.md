@@ -116,7 +116,7 @@ I added the following to my [.zshrc](https://zsh.sourceforge.io/) to make this e
 
 ```bash
 # OpenBao
-export BAO_ADDR="https://bao.alexlebens.net"
+export BAO_ADDR="https://bao.alexlebens.dev"
 alias bao-renew='bao write -field=signed_key ssh-client-signer/sign/<role> public_key=@$HOME/.ssh/id_rsa_host.pub > ~/.ssh/id_rsa_host-cert.pub'
 ```
 

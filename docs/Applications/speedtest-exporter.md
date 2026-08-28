@@ -13,7 +13,7 @@ icon: simple/speedtest
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.net/goto/bfoyfr7yj57ggd?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/bfoyfr7yj57ggd?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
 </div>
 
 </br>
