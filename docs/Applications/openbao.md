@@ -14,7 +14,7 @@ icon: simple/openbao
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfoyf2gydgqo0e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://bao.alexlebens.net" class="md-button md-button--app">Bao</a>
+  <a href="https://bao.alexlebens.dev" class="md-button md-button--app">Bao</a>
 </div>
 
 </br>
@@ -46,3 +46,4 @@ And by 'secrets' this means passwords, keys, etc, that are confidential and non-
     - [github.com/openbao/openbao-helm/tree/main/charts/openbao](https://github.com/openbao/openbao-helm/tree/main/charts/openbao)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

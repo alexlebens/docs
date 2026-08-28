@@ -24,7 +24,7 @@ I usually just go to the UniFi page, but this is useful for historical analysis.
 
 ## Sources
 
-- **Version:** `v4.0.1`
+- **Version:** `v5.1.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpoller)
 - **App Sources:**
     - [github.com/unpoller/unpoller](https://github.com/unpoller/unpoller)

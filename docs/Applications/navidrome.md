@@ -14,8 +14,8 @@ icon: material/music-box
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/bfoyefnfyrr40e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://feishin.alexlebens.net" class="md-button md-button--app">Feishin</a>
-  <a href="https://navidrome.alexlebens.net" class="md-button md-button--app">Navidrome</a>
+  <a href="https://feishin.alexlebens.dev" class="md-button md-button--app">Feishin</a>
+  <a href="https://navidrome.alexlebens.dev" class="md-button md-button--app">Navidrome</a>
 </div>
 
 </br>
@@ -45,3 +45,4 @@ While I can use [Jellyfin](./jellyfin) for music, I prefer separation for dedica
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

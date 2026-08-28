@@ -13,7 +13,7 @@ icon: material/application
 </figure>
 
 <div align="center">
-  <a href="https://resume.alexlebens.net" class="md-button md-button--app">Resume</a>
+  <a href="https://resume.alexlebens.dev" class="md-button md-button--app">Resume</a>
 </div>
 
 </br>
@@ -24,7 +24,7 @@ Add any specific setup, maintenance, or usage notes here.
 
 ## Sources
 
-- **Version:** `v5.2.8`
+- **Version:** `v5.2.9`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
 - **App Sources:**
     - [github.com/amruthpillai/reactive-resume](https://github.com/amruthpillai/reactive-resume)
@@ -33,3 +33,4 @@ Add any specific setup, maintenance, or usage notes here.
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

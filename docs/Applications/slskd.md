@@ -13,7 +13,7 @@ icon: material/table-arrow-right
 </figure>
 
 <div align="center">
-  <a href="https://slskd.alexlebens.net" class="md-button md-button--app">Slskd</a>
+  <a href="https://slskd.alexlebens.dev" class="md-button md-button--app">Slskd</a>
 </div>
 
 </br>
@@ -33,3 +33,4 @@ Works in collaboration with [Lidarr](./lidarr).
     - [github.com/qdm12/gluetun/pkgs/container/gluetun](https://github.com/qdm12/gluetun/pkgs/container/gluetun)
     - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

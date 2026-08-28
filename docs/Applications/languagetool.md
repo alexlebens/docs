@@ -13,7 +13,7 @@ icon: simple/languagetool
 </figure>
 
 <div align="center">
-  <a href="https://languagetool.alexlebens.net" class="md-button md-button--app">Languagetool</a>
+  <a href="https://languagetool.alexlebens.dev" class="md-button md-button--app">Languagetool</a>
 </div>
 
 </br>
@@ -32,3 +32,4 @@ Provides higher level grammar and spell checking service. Used by Zettlr and a w
     - [hub.docker.com/r/erikvl87/languagetool](https://hub.docker.com/r/erikvl87/languagetool)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -14,7 +14,7 @@ icon: material/text-box
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/ffoyeak26mnswa?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://loki.alexlebens.net" class="md-button md-button--app">Loki</a>
+  <a href="https://loki.alexlebens.dev" class="md-button md-button--app">Loki</a>
 </div>
 
 </br>
@@ -29,7 +29,7 @@ Maybe someday will integrate AI from [Ollama](./ollama/) to monitor and report o
 
 ## Sources
 
-- **Version:** `3.7.6`
+- **Version:** `3.7.7`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/loki)
 - **App Sources:**
     - [github.com/grafana/loki](https://github.com/grafana/loki)
@@ -37,3 +37,4 @@ Maybe someday will integrate AI from [Ollama](./ollama/) to monitor and report o
     - [github.com/grafana-community/helm-charts/tree/main/charts/loki](https://github.com/grafana-community/helm-charts/tree/main/charts/loki)
     - [github.com/grafana/alloy/tree/main/operations/helm/charts/alloy](https://github.com/grafana/alloy/tree/main/operations/helm/charts/alloy)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

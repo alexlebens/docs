@@ -13,8 +13,8 @@ icon: simple/ollama
 </figure>
 
 <div align="center">
-  <a href="https://ollama-web.alexlebens.net" class="md-button md-button--app">Ollama Web</a>
-  <a href="https://ollama.alexlebens.net" class="md-button md-button--app">Ollama</a>
+  <a href="https://ollama-web.alexlebens.dev" class="md-button md-button--app">Ollama Web</a>
+  <a href="https://ollama.alexlebens.dev" class="md-button md-button--app">Ollama</a>
 </div>
 
 </br>
@@ -39,3 +39,4 @@ Tailscale connection to the desktop GPU for larger model processing.
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

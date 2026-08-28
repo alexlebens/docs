@@ -14,7 +14,7 @@ icon: simple/radarr
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/afoyfcckxjqwwc?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://radarr-standup.alexlebens.net" class="md-button md-button--app">Radarr Standup</a>
+  <a href="https://radarr-standup.alexlebens.dev" class="md-button md-button--app">Radarr Standup</a>
 </div>
 
 </br>
@@ -38,3 +38,4 @@ Standup instance of [Radarr](./radarr).
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

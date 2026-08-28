@@ -13,7 +13,7 @@ icon: material/music
 </figure>
 
 <div align="center">
-  <a href="https://lidarr.alexlebens.net" class="md-button md-button--app">Lidarr</a>
+  <a href="https://lidarr.alexlebens.dev" class="md-button md-button--app">Lidarr</a>
 </div>
 
 </br>
@@ -39,3 +39,4 @@ Runs on nightly branch to integrate plugins.
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

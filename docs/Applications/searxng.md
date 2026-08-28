@@ -13,7 +13,7 @@ icon: simple/searxng
 </figure>
 
 <div align="center">
-  <a href="https://searxng.alexlebens.net" class="md-button md-button--app">Searxng</a>
+  <a href="https://searxng.alexlebens.dev" class="md-button md-button--app">Searxng</a>
 </div>
 
 </br>
@@ -36,3 +36,4 @@ Updates based on latest digest.
     - [hub.docker.com/r/valkey/valkey](https://hub.docker.com/r/valkey/valkey)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -13,7 +13,7 @@ icon: material/image-search-outline
 </figure>
 
 <div align="center">
-  <a href="https://seerr.alexlebens.net" class="md-button md-button--app">Seerr</a>
+  <a href="https://seerr.alexlebens.dev" class="md-button md-button--app">Seerr</a>
 </div>
 
 </br>
@@ -35,3 +35,4 @@ Credentials are from [Jellyfin](./jellyfin/).
     - [github.com/seerr-team/seerr/pkgs/container/seerr](https://github.com/seerr-team/seerr/pkgs/container/seerr)
     - [github.com/seerr-team/seerr/tree/develop/charts/seerr-chart](https://github.com/seerr-team/seerr/tree/develop/charts/seerr-chart)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

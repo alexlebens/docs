@@ -14,7 +14,7 @@ icon: simple/radarr
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/cfoyf9176vf28d?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://radarr.alexlebens.net" class="md-button md-button--app">Radarr</a>
+  <a href="https://radarr.alexlebens.dev" class="md-button md-button--app">Radarr</a>
 </div>
 
 </br>
@@ -42,3 +42,4 @@ Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

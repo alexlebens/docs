@@ -31,3 +31,4 @@ Used with [OpenBao](./openbao/) to usually mount file secrets, such as json or y
     - [explore.ggcr.dev/?repo=registry.k8s.io%2Fsig-storage%2Fcsi-node-driver-registrar](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fsig-storage%2Fcsi-node-driver-registrar)
     - [explore.ggcr.dev/?repo=registry.k8s.io%2Fsig-storage%2Flivenessprobe](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fsig-storage%2Flivenessprobe)
     - [github.com/kubernetes-sigs/secrets-store-csi-driver/tree/main/charts/secrets-store-csi-driver](https://github.com/kubernetes-sigs/secrets-store-csi-driver/tree/main/charts/secrets-store-csi-driver)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

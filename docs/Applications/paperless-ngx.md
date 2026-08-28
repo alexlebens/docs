@@ -13,7 +13,7 @@ icon: simple/paperlessngx
 </figure>
 
 <div align="center">
-  <a href="https://paperless-ngx.alexlebens.net" class="md-button md-button--app">Paperless Ngx</a>
+  <a href="https://paperless-ngx.alexlebens.dev" class="md-button md-button--app">Paperless Ngx</a>
 </div>
 
 </br>
@@ -28,7 +28,7 @@ Need to ensure backups are good and proper first.
 
 ## Sources
 
-- **Version:** `3.0.5`
+- **Version:** `3.1.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
 - **App Sources:**
     - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
@@ -40,3 +40,4 @@ Need to ensure backups are good and proper first.
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

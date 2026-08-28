@@ -14,8 +14,8 @@ icon: simple/qbittorrent
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/dfoyf6ipd6eiob?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://qbittorrent.alexlebens.net" class="md-button md-button--app">Qbittorrent</a>
-  <a href="https://qui.alexlebens.net" class="md-button md-button--app">Qui</a>
+  <a href="https://qbittorrent.alexlebens.dev" class="md-button md-button--app">Qbittorrent</a>
+  <a href="https://qui.alexlebens.dev" class="md-button md-button--app">Qui</a>
 </div>
 
 </br>
@@ -48,3 +48,4 @@ Both [qbit-manage](https://github.com/StuffAnThings/qbit_manage) and [qui](https
     - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

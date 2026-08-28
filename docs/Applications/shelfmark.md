@@ -13,7 +13,7 @@ icon: material/book-open-page-variant-outline
 </figure>
 
 <div align="center">
-  <a href="https://shelfmark.alexlebens.net" class="md-button md-button--app">Shelfmark</a>
+  <a href="https://shelfmark.alexlebens.dev" class="md-button md-button--app">Shelfmark</a>
 </div>
 
 </br>
@@ -33,3 +33,4 @@ Gets help from [qBittorrent](./qbittorrent/)
     - [github.com/calibrain/shelfmark/pkgs/container/shelfmark](https://github.com/calibrain/shelfmark/pkgs/container/shelfmark)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

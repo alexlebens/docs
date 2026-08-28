@@ -13,7 +13,7 @@ icon: material/tools
 </figure>
 
 <div align="center">
-  <a href="https://omni-tools.alexlebens.net" class="md-button md-button--app">Omni Tools</a>
+  <a href="https://omni-tools.alexlebens.dev" class="md-button md-button--app">Omni Tools</a>
 </div>
 
 </br>
@@ -34,3 +34,4 @@ The hardest part is remembering the things it can do. Images, video, audio, text
     - [hub.docker.com/r/iib0011/omni-tools](https://hub.docker.com/r/iib0011/omni-tools)
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

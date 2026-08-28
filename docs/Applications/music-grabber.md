@@ -13,7 +13,7 @@ icon: material/music-box-multiple
 </figure>
 
 <div align="center">
-  <a href="https://music-grabber.alexlebens.net" class="md-button md-button--app">Music Grabber</a>
+  <a href="https://music-grabber.alexlebens.dev" class="md-button md-button--app">Music Grabber</a>
 </div>
 
 </br>
@@ -33,3 +33,4 @@ Unused currently.
     - [hub.docker.com/r/g33kphr33k/musicgrabber](https://hub.docker.com/r/g33kphr33k/musicgrabber)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

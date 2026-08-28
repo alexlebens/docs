@@ -13,7 +13,7 @@ icon: simple/plex
 </figure>
 
 <div align="center">
-  <a href="https://plex.alexlebens.net" class="md-button md-button--app">Plex</a>
+  <a href="https://plex.alexlebens.dev" class="md-button md-button--app">Plex</a>
 </div>
 
 </br>
@@ -33,3 +33,4 @@ Primarily migrated over to [Jellyfin](./jellyfin).
     - [github.com/linuxserver/docker-plex](https://github.com/linuxserver/docker-plex)
     - [github.com/linuxserver/docker-plex/pkgs/container/plex](https://github.com/linuxserver/docker-plex/pkgs/container/plex)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

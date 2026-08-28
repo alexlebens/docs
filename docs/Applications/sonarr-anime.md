@@ -14,7 +14,7 @@ icon: simple/sonarr
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/ffoyfml6krocgb?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://sonarr-anime.alexlebens.net" class="md-button md-button--app">Sonarr Anime</a>
+  <a href="https://sonarr-anime.alexlebens.dev" class="md-button md-button--app">Sonarr Anime</a>
 </div>
 
 </br>
@@ -38,3 +38,4 @@ Anime instance of [Sonarr](./sonarr).
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -13,7 +13,7 @@ icon: material/multimedia
 </figure>
 
 <div align="center">
-  <a href="https://medialyze.alexlebens.net" class="md-button md-button--app">Medialyze</a>
+  <a href="https://medialyze.alexlebens.dev" class="md-button md-button--app">Medialyze</a>
 </div>
 
 </br>
@@ -31,3 +31,4 @@ Kind of neat to see the stats, but haven't found much purpose outside of curiosi
     - [github.com/frederikemmer/MediaLyze/pkgs/container/medialyze](https://github.com/frederikemmer/MediaLyze/pkgs/container/medialyze)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

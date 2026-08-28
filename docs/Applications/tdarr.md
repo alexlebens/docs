@@ -14,7 +14,7 @@ icon: material/play-network
 
 <div align="center">
   <a href="https://grafana.alexlebens.net/goto/efoyfu82ddxj4c?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-  <a href="https://tdarr.alexlebens.net" class="md-button md-button--app">Tdarr</a>
+  <a href="https://tdarr.alexlebens.dev" class="md-button md-button--app">Tdarr</a>
 </div>
 
 </br>
@@ -38,3 +38,4 @@ Need to check the error queue, sometimes there are false errors.
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [github.com/homeylab/helm-charts/tree/main/charts/tdarr-exporter](https://github.com/homeylab/helm-charts/tree/main/charts/tdarr-exporter)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

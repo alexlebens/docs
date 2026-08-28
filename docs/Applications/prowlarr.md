@@ -13,7 +13,7 @@ icon: material/transit-connection-variant
 </figure>
 
 <div align="center">
-  <a href="https://prowlarr.alexlebens.net" class="md-button md-button--app">Prowlarr</a>
+  <a href="https://prowlarr.alexlebens.dev" class="md-button md-button--app">Prowlarr</a>
 </div>
 
 </br>
@@ -38,3 +38,4 @@ Setup once here and all the others work.
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
