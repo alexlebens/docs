@@ -13,11 +13,7 @@ icon: material/text-box
 </figure>
 
 <div align="center">
-<<<<<<< HEAD
   <a href="https://grafana.alexlebens.dev/goto/ffoyeak26mnswa?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-=======
-  <a href="https://grafana.alexlebens.dev/goto/ffoyeak26mnswa?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
->>>>>>> d4a613d (feat: change links)
   <a href="https://loki.alexlebens.dev" class="md-button md-button--app">Loki</a>
 </div>
 
@@ -25,7 +21,7 @@ icon: material/text-box
 
 ## Notes
 
-Collects logs from pods and makes them available in Grafana. Uses iSCSI for log storage.
+Collects logs from pods and makes them available in Grafana. Uses Garage S3 for log storage.
 
 Generally unused as I inspect most logs in [ArgoCD](./argocd/) or [Headlamp](./headlamp/). But this does keep them for longer retention
 
