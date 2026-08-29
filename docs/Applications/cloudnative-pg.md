@@ -22,7 +22,7 @@ icon: simple/postgresql
 
 A very important application since many core services and applications depend on PostgreSQL databases.
 
-Backups to the NAS with replication of the base backups to remote and DigitalOcean S3 endpoints.
+Backups to the NAS with replication of the base backups to remote and Backblaze S3 endpoints.
 
 Used in conjunction with [this](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster) Helm Chart to easily deploy and manage the application PostgreSQL instances.
 
