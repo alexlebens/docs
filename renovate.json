@@ -6,6 +6,10 @@
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
   "pinDigests": true,
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "baseBranchPatterns": ["main"],
   "customManagers": [
     {
@@ -26,7 +30,7 @@
     },
     {
       "description": "Automerge dependency patch and minor",
-      "matchUpdateTypes": ["patch", "minor"],
+      "matchUpdateTypes": ["patch", "minor", "lockFileMaintenance"],
       "addLabels": ["{{{datasource}}}", "automerge"],
       "automerge": true,
       "minimumReleaseAge": "7 days"
