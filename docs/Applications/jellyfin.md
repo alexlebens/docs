@@ -13,11 +13,7 @@ icon: simple/jellyfin
 </figure>
 
 <div align="center">
-<<<<<<< HEAD
   <a href="https://grafana.alexlebens.dev/goto/bfoyexf5b53i8f?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-=======
-  <a href="https://grafana.alexlebens.dev/goto/bfoyexf5b53i8f?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
->>>>>>> d4a613d (feat: change links)
   <a href="https://jellyfin.alexlebens.dev" class="md-button md-button--app">Jellyfin</a>
 </div>
 
@@ -25,9 +21,11 @@ icon: simple/jellyfin
 
 ## Notes
 
-A little finicky and not as polished as Plex, but open source and supports plugins.
+A little finicky and not as polished as Plex, but it is open source and supports plugins.
 
 Planned migration to PostgreSQL when feature is supported.
+
+Connects to [Tubearchivist](./tubearchivist.md) for Youtube vidoes and [Yamtrack](./yamtrack.md) for watch history.
 
 ## Sources
 
