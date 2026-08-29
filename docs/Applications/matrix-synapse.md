@@ -20,7 +20,7 @@ icon: simple/matrix
 
 ## Notes
 
-Very difficult to maintain, especially with encryption.
+Very difficult to maintain, especially with encryption. Works as a kind of selfhosted Slack.
 
 Used mostly for bridging Discord and WhatsApp.
 
@@ -34,7 +34,7 @@ Used mostly for bridging Discord and WhatsApp.
     - [github.com/mautrix/discord](https://github.com/mautrix/discord)
     - [github.com/mautrix/whatsapp](https://github.com/mautrix/whatsapp)
     - [github.com/rtsp/docker-lighttpd/pkgs/container/docker-lighttpd](https://github.com/rtsp/docker-lighttpd/pkgs/container/docker-lighttpd)
-    - [hub.docker.com/_/alpine](https://hub.docker.com/_/alpine)
+    - [hub.docker.com/\_/alpine](https://hub.docker.com/_/alpine)
     - [hub.docker.com/r/halfshot/matrix-hookshot](https://hub.docker.com/r/halfshot/matrix-hookshot)
     - [mau.dev/mautrix/discord/container_registry](https://mau.dev/mautrix/discord/container_registry)
     - [mau.dev/mautrix/whatsapp/container_registry](https://mau.dev/mautrix/whatsapp/container_registry)
