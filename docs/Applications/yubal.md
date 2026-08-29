@@ -20,7 +20,7 @@ icon: material/music-box
 
 ## Notes
 
-Places it into [Navidrome](./navidrome/)
+Places music into [Navidrome](./navidrome/)
 
 ## Sources
 
