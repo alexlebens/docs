@@ -20,7 +20,7 @@ icon: material/bookshelf
 
 ## Notes
 
-Used to be called 'Booklore'.
+Used to be called 'Booklore'. Very good management for books. Can even email to Kindle.
 
 Only app that uses [MariaDB](./mariadb-operator/).
 
