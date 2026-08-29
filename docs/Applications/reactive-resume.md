@@ -1,15 +1,15 @@
 ---
 title: Reactive Resume
 description: >-
-    Description for Reactive Resume.
-icon: material/application
+    A free and open-source resume builder that simplifies the process of creating, updating, and sharing your resume.
+icon: material/file-account
 ---
 
 <h1 align="center">Reactive Resume</h1>
 
 <figure markdown="span">
-  ![Reactive Resume](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
-  <figcaption>Description for Reactive Resume.</figcaption>
+  ![Reactive Resume](../images/logos/reactive-resume.webp){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>A free and open-source resume builder that simplifies the process of creating, updating, and sharing your resume.</figcaption>
 </figure>
 
 <div align="center">
@@ -20,7 +20,11 @@ icon: material/application
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Self-hosted resume builder used to create, manage, and export tailored resumes.
+
+Integrates with [PostgreSQL](./cloudnative-pg.md) for data storage, [Valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey) for caching, and [Garage](./garage-operator.md) S3 for storing rendered PDF exports and uploads.
+
+I want to explore options about automating some of this. Right now I keep data in my blog for career, but I would like a single source of truth for some of this.
 
 ## Sources
 
