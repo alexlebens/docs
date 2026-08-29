@@ -1,22 +1,30 @@
 ---
 title: Garage Operator
 description: >-
-    Description for Garage Operator.
-icon: material/application
+    Automates the deployment and management of Garage, an open-source distributed S3-compatible object storage service, on Kubernetes.
+icon: material/server-network
 ---
 
 <h1 align="center">Garage Operator</h1>
 
 <figure markdown="span">
-  ![Garage Operator](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
-  <figcaption>Description for Garage Operator.</figcaption>
+  ![Garage Operator](../images/logos/garage.webp){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Automates the deployment and management of Garage, an open-source distributed S3-compatible object storage service, on Kubernetes.</figcaption>
 </figure>
+
+<div align="center">
+  <a href="https://garage-webui.alexlebens.dev/" class="md-button md-button--app">Garage UI</a>
+</div>
 
 </br>
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Provides a self-hosted, distributed S3-compatible object storage cluster in Kubernetes.
+
+Backed by iSCSI storage via [Democratic CSI](./democratic-csi-synology-iscsi.md) and [Local Paths](./local-path-provisioner.md) for cluster storage. Primarily used for local S3 buckets, short-term PostgreSQL WAL archives, and backups for cluster applications provisioned through the [garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket) chart.
+
+There is also an instance running on [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md) for "remote" backups.
 
 ## Sources
 
