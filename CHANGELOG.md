@@ -2,6 +2,226 @@
 
 <!-- version list -->
 
+## v1.28.0 (2026-08-29)
+
+### Bug Fixes
+
+- Auto-sync application versions from infrastructure
+  ([`35415d6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/35415d645560b9a2da7a7c73e6497a6bf125d8fc))
+
+### Chores
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to dd5a8ca
+  ([`2dcf236`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2dcf2360083ec6c87fb6bffcd4cbb55a89911b3a))
+
+### Continuous Integration
+
+- Single commit for sync
+  ([`543da27`](https://gitea.alexlebens.dev/alexlebens/docs/commit/543da2738bc86f422083b85358f7d01e202e4485))
+
+### Documentation
+
+- Auto-sync infrastructure schedules
+  ([`c1df16b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c1df16b3f43ae7118548f0177a915a7b586020d3))
+
+### Features
+
+- Updat jellyfin
+  ([`733dbee`](https://gitea.alexlebens.dev/alexlebens/docs/commit/733dbeed894042408f420d7ad4e2d18398e3ae8b))
+
+- Update argocd
+  ([`c3bc5ec`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c3bc5eca4941a89201a6a2c9d64e573530a2b219))
+
+- Update audiobookshelf
+  ([`2fb06e9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2fb06e9d19eeb345de306cb5b6af494b2c8914cb))
+
+- Update bazarr
+  ([`760c5f7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/760c5f755b75096e4f996231ac9e3775019d5f09))
+
+- Update blocky
+  ([`2872cf5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2872cf59a8b99cf3dd0e270e9a5afbdff796721c))
+
+- Update blog
+  ([`555f874`](https://gitea.alexlebens.dev/alexlebens/docs/commit/555f874137d0bf0ccee0cbda0412ddcb3d87f3cf))
+
+- Update cert-manager
+  ([`1b66d0b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1b66d0bb1a577bf9555977323c890b9d92e20f26))
+
+- Update cilium
+  ([`a9720f7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a9720f7c6d5e0cb2b598c257dd05a83379afba5a))
+
+- Update cloudflare-ddns
+  ([`f91e24e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f91e24e51462c6653fc6cead219a89dfb2984174))
+
+- Update cnpg
+  ([`8423b93`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8423b9332733532d29fbe42bb1ea964614f2c0ba))
+
+- Update dawarich
+  ([`14bbef6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/14bbef607103010e4dd11f08147a2fca62f04a6a))
+
+- Update demo csi
+  ([`0e01422`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0e0142297170dcf80b9ea437b06cd172f7b66362))
+
+- Update docs
+  ([`d31583c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d31583c913c2156dccd2d85b872e5a4b7e6097d4))
+
+- Update element web
+  ([`03774d4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/03774d4af1e7576ca32e777812ddd765afa1ca8a))
+
+- Update external-dns
+  ([`a60e7c4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a60e7c4554aaa926f6d551de1a4adcd648486c6d))
+
+- Update frigate
+  ([`fce82e1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fce82e15fcc6b4ec278d5dcde32691c1714eafa9))
+
+- Update garage-operator
+  ([`7ebf487`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7ebf4879f10f0e0e309825c918864ec563cfbca9))
+
+- Update gitea
+  ([`02961aa`](https://gitea.alexlebens.dev/alexlebens/docs/commit/02961aa714de5cd5b24f3d201d28b848a568b399))
+
+- Update grafana
+  ([`bd3be75`](https://gitea.alexlebens.dev/alexlebens/docs/commit/bd3be75fb03825745178e9adcdd1b6a89f78bb9e))
+
+- Update grafana
+  ([`49b00af`](https://gitea.alexlebens.dev/alexlebens/docs/commit/49b00af954958caef22bfe380f3058cd0eab0122))
+
+- Update grimmory
+  ([`0325eb5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0325eb52aeeae46e4ba158449220ed27ae561fbc))
+
+- Update harbor
+  ([`c857598`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c8575980150688da30cce1161f402baa9c897ccb))
+
+- Update headlamp
+  ([`f4fedc0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f4fedc0ef176fd66e79e73d3da24d76c9427e6ce))
+
+- Update immich
+  ([`7f3d8dc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7f3d8dcf6e809e6f3c78b5f90bd7ed840af25d69))
+
+- Update index
+  ([`d5f562a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d5f562a20d0a57694466b813ea5d06daa0dc749d))
+
+- Update karakeep
+  ([`3d1c077`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3d1c0771e39e1d3665cd9a2a3253fc442c26902a))
+
+- Update komodo
+  ([`830bed0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/830bed097fb60c14e391516d84745692eb735024))
+
+- Update local
+  ([`a99da8c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a99da8cb0d286c19fc880c470deaff576a082132))
+
+- Update lock
+  ([`5cd888f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5cd888f450dfb524492787b532f97026f35932aa))
+
+- Update loki
+  ([`52c2d92`](https://gitea.alexlebens.dev/alexlebens/docs/commit/52c2d921f48758ab8aac7417963f3b70071324fe))
+
+- Update matrix
+  ([`1156eed`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1156eedfdb5c846f158121d1b35f336666c2f449))
+
+- Update medialyze
+  ([`c1b5304`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c1b5304339ca33b18527c0958e88a825f7d29ab3))
+
+- Update navidrome
+  ([`060195e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/060195eebb078879af27b717ed1cfb3f79f145a7))
+
+- Update ntfy
+  ([`ecd5049`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ecd50496b22f69762966937a4df8bf1f839732f4))
+
+- Update ollama
+  ([`67718d3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/67718d3a90c7d92e1b171ab03e905b9ca58a6467))
+
+- Update openbao
+  ([`c17b566`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c17b5669765aa576b226445a03073595e62a5e83))
+
+- Update outline
+  ([`cf11caf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cf11caf343edaab86b60b69366ce19032fb5c38a))
+
+- Update paperless
+  ([`4bc9c66`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4bc9c661a1c9eaa496c974b6f51085f3141e4577))
+
+- Update pocket-id
+  ([`f48020d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f48020d58085485d2e0e28f182f4da53d5490956))
+
+- Update prometheus
+  ([`30b6428`](https://gitea.alexlebens.dev/alexlebens/docs/commit/30b64288369c909adcb5a7494f24166869a67bfc))
+
+- Update qbitorrent
+  ([`62b61a0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/62b61a0d51d5b1141d1d374c6f4b90287c62e5fb))
+
+- Update radarr
+  ([`ba18b17`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ba18b1717e9665577465941efafdb7ca896bd29f))
+
+- Update reactive resume
+  ([`ebe2c2f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ebe2c2f46c172daa743f0369d41b04a6237adfa6))
+
+- Update reference
+  ([`8f7a85e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8f7a85e93c07b3d8b2bb931826fc378c47c60c80))
+
+- Update rook-ceph
+  ([`115de1a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/115de1a436a58075c699779993ec21376a2b1f55))
+
+- Update rybitt
+  ([`f3bfcbf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f3bfcbf90f36755c1b97f8c0fdf3b286cb7703e2))
+
+- Update s3
+  ([`60e5128`](https://gitea.alexlebens.dev/alexlebens/docs/commit/60e512838ffa0b217238f4498d89629d93c19575))
+
+- Update secret store
+  ([`26d1bbf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/26d1bbfca82836f0c92b87b5441e2c722860c5a0))
+
+- Update seerr
+  ([`6c0c693`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6c0c693979c3ebd877191acef7b0b52b0a77e23b))
+
+- Update shelly
+  ([`4a02db8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4a02db8095165923ad88660245b2deccbbdda89e))
+
+- Update sonarr
+  ([`20ce7e2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/20ce7e2a15cbfa4b935b3023f871d04512ed2d8c))
+
+- Update sparkyfitness
+  ([`fd4c4fe`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fd4c4fef2a07aeadf1c6b6c8b196f1ad65732ae3))
+
+- Update tailscale
+  ([`901db6f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/901db6fa80b5ab17865a4ae30f7f711e2217592d))
+
+- Update tdarr
+  ([`350cda9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/350cda9fe4319456f487112657257c5d22ad6092))
+
+- Update traefik
+  ([`a4a482a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a4a482a172b1139eb195829da85d4911c072116d))
+
+- Update trek
+  ([`043e48f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/043e48fb5170c2efbd33934aa5b430dd1bb2d576))
+
+- Update unpoller
+  ([`3a75c20`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3a75c20bce418a487554d4a892c119089cf21f06))
+
+- Update vaultwarden
+  ([`ec714b0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ec714b0e158bbfde2e47a40acc32ae352f814554))
+
+- Update version checker
+  ([`51923a5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/51923a5a6e586119e79c96c2f4c9171faeb1be5f))
+
+- Update volsync
+  ([`daedf83`](https://gitea.alexlebens.dev/alexlebens/docs/commit/daedf8369c9266afdb1101c391c2137806fbc258))
+
+- Update web-assets
+  ([`7cf54a0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7cf54a05b3c13a500c7d2ac55a1282d430fb35d4))
+
+- Update who-db
+  ([`6015c29`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6015c29741d97b47d57206e62480346c073b4d67))
+
+- Update yamtrack
+  ([`9e1506e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9e1506ea790e29eee61a7f71cb4d1f6743238bd0))
+
+- Update yamtrack
+  ([`8d55d55`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8d55d5512f66f8537fec9754cd0a43995f8201fd))
+
+- Update yubal
+  ([`9871c2d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9871c2df30f284a56ff4b865f7703a03a7769efd))
+
+
 ## v1.27.0 (2026-08-29)
 
 ### Bug Fixes
