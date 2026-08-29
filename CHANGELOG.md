@@ -2,6 +2,29 @@
 
 <!-- version list -->
 
+## v1.29.0 (2026-08-29)
+
+### Chores
+
+- **deps**: Update python to >=3.14.7
+  ([`9ce242c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9ce242cbae2754ffc29b2e6082fe3e910a343d70))
+
+### Continuous Integration
+
+- Lockfile maintanance
+  ([`126e39c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/126e39c5845e43d36a24d3973ff501598b45d66f))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`488b155`](https://gitea.alexlebens.dev/alexlebens/docs/commit/488b155521675046e672d22eb1eeabf336de4480))
+
+### Features
+
+- Update deps
+  ([`f9f2331`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f9f2331c35019c68cc5acff09dbc677839752813))
+
+
 ## v1.28.0 (2026-08-29)
 
 ### Bug Fixes
