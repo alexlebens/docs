@@ -20,9 +20,9 @@ icon: material/folder-sync
 
 ## Notes
 
-Backups Persistent Volumes to S3.
+Backups Persistent Volumes to S3. Generally backups to [Garage](./garage-operator.md) Cluster A, Garage Remote, and Backblaze.
 
-Used in conjunction with [this chart](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target) as an easy way to add backups to any PVC.
+Used in conjunction with [this chart](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target) as an easy way to add backups to any PVC. Just name the PVC and schedule.
 
 ## Sources
 
