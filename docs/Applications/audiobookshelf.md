@@ -20,9 +20,11 @@ icon: simple/audiobookshelf
 
 ## Notes
 
-Mostly for podcast archiving and listening to audiobooks. Backup for [Grimmory](./grimmory/) for books, but not primary.
+Mostly for podcast archiving and listening to audiobooks.
 
-Kind of difficult to manage podcasts though, and the phone apps don't auto download to the phone.
+Backup for [Grimmory](./grimmory/) for books, but not primary.
+
+Kind of difficult to manage podcasts though, and the phone apps don't auto download to the phone. But works as a very effective archive.
 
 ## Sources
 
@@ -35,7 +37,7 @@ Kind of difficult to manage podcasts though, and the phone apps don't auto downl
     - [github.com/advplyr/audiobookshelf/pkgs/container/audiobookshelf](https://github.com/advplyr/audiobookshelf/pkgs/container/audiobookshelf)
     - [github.com/caronc/apprise-api/pkgs/container/apprise](https://github.com/caronc/apprise-api/pkgs/container/apprise)
     - [hub.docker.com/r/rmcrackan/libation](https://hub.docker.com/r/rmcrackan/libation)
-    - [hub.docker.com/_/ubuntu/tags](https://hub.docker.com/_/ubuntu/tags)
+    - [hub.docker.com/\_/ubuntu/tags](https://hub.docker.com/_/ubuntu/tags)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
