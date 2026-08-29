@@ -20,7 +20,7 @@ icon: material/remote-desktop
 
 ## Notes
 
-I also use the desktop app which is identical.
+I also use the desktop app which is identical. Logs in with OIDC configured on Talos. Very useful and often updated.
 
 ## Sources
 
