@@ -13,11 +13,7 @@ icon: simple/sonarr
 </figure>
 
 <div align="center">
-<<<<<<< HEAD
   <a href="https://grafana.alexlebens.dev/goto/ffoyfml6krocgb?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-=======
-  <a href="https://grafana.alexlebens.dev/goto/ffoyfml6krocgb?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
->>>>>>> d4a613d (feat: change links)
   <a href="https://sonarr-anime.alexlebens.dev" class="md-button md-button--app">Sonarr Anime</a>
 </div>
 
