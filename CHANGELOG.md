@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.30.0 (2026-08-29)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`029171f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/029171f89d288b5c662774b8315dbdf974e12590))
+
+### Features
+
+- Spell check pass
+  ([`d978be0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d978be029f2bc2a5ef7e74948b03ab8102785912))
+
+
 ## v1.29.0 (2026-08-29)
 
 ### Chores
