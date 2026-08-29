@@ -21,7 +21,7 @@ icon: simple/karakeep
 
 ## Notes
 
-Used to be called 'Hoarder', new name is better.
+Used to be called 'Hoarder', new name is better. It works as a much more featured bookmarks manager than one built into a browser.
 
 Connect to [Ollama](./ollama/) for using AI to generate the tags.
 
