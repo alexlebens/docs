@@ -21,11 +21,11 @@ icon: simple/cilium
 
 ## Notes
 
-Core networking service connecting nodes and pods together. Provides a metal LoadBalancer service.
+Core networking service connecting nodes and pods together. Provides a metal LoadBalancer service. Connected with Unifi via Border Gateway Protocol for dynamic and highly available addresses.
 
 One of the most important apps in cluster. Any updates need special care to ensure success.
 
-Long term goals include migrating the Ingress/Gateway from [Traefik](./traefik/) to Cilium and using BGP for connecting to the network devices.
+Long term goals include migrating the Ingress/Gateway from [Traefik](./traefik/) to Cilium.
 
 ## Sources
 
