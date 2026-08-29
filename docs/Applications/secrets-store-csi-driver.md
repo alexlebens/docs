@@ -20,6 +20,8 @@ Provides a way to mount secrets from an external provider into a pod.
 
 Used with [OpenBao](./openbao/) to usually mount file secrets, such as json or yaml files.
 
+This is a lot more secure than using ENV, but most containers use ENV config.
+
 ## Sources
 
 - **Version:** `v1.6.0`
