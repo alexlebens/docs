@@ -20,6 +20,8 @@ icon: material/multimedia
 
 ## Notes
 
+Collects and presents metadata on all media, shows graphs and such.
+
 Kind of neat to see the stats, but haven't found much purpose outside of curiosity.
 
 ## Sources
