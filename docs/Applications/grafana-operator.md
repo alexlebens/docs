@@ -20,7 +20,7 @@ icon: simple/grafana
 
 ## Notes
 
-Dashboards are provisioned by json in a "dashboards" foler in each chart that is added by a GrafanaDashboard CRD. Datasources are from [Prometheus](./kube-prometheus-stack.md) and [Loki](./loki.md).
+Dashboards are provisioned by json in a "dashboards" folder in each chart that is added by a GrafanaDashboard CRD. Datasources are from [Prometheus](./kube-prometheus-stack.md) and [Loki](./loki.md).
 
 ## Sources
 
