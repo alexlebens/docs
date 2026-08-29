@@ -13,11 +13,7 @@ icon: simple/radarr
 </figure>
 
 <div align="center">
-<<<<<<< HEAD
   <a href="https://grafana.alexlebens.dev/goto/bfoyfbvi6nsw0e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-=======
-  <a href="https://grafana.alexlebens.dev/goto/bfoyfbvi6nsw0e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
->>>>>>> d4a613d (feat: change links)
   <a href="https://radarr-anime.alexlebens.dev" class="md-button md-button--app">Radarr Anime</a>
 </div>
 
