@@ -23,7 +23,9 @@ icon: simple/vaultwarden
 
 Sync to browser and Android app. Can also store passkeys, but that defeats their purpose.
 
-Very critical to keep backups of.
+Very critical to keep backups of, just like OpenBao.
+
+Also make sure to have regular "hygeine" and maintance of the login info and rotate passwords.
 
 ## Sources
 
