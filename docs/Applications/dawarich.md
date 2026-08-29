@@ -20,9 +20,7 @@ icon: material/earth
 
 ## Notes
 
-Requires the provided Android app for tracking.
-
-Need to import Google Location history
+Requires the provided Android app for tracking. Imported historical data from Google timelines. Provides a history of places I've been.
 
 ## Sources
 
