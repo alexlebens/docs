@@ -1,22 +1,26 @@
 ---
-title: Pocket Id Operator
+title: Pocket ID Operator
 description: >-
-    Description for Pocket Id Operator.
-icon: material/application
+    A Kubernetes operator to declaratively manage Pocket ID, a lightweight OIDC provider using passkeys for authentication.
+icon: material/account-key
 ---
 
-<h1 align="center">Pocket Id Operator</h1>
+<h1 align="center">Pocket ID Operator</h1>
 
 <figure markdown="span">
-  ![Pocket Id Operator](../images/logos/auth.svg){ width="300" .no-image-shadow }
-  <figcaption>Description for Pocket Id Operator.</figcaption>
+  ![Pocket ID Operator](../images/logos/auth.svg){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>A Kubernetes operator to declaratively manage Pocket ID, a lightweight OIDC provider using passkeys for authentication.</figcaption>
 </figure>
 
 </br>
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Declaratively manages Pocket ID instances and OIDC client credentials using Kubernetes Custom Resources.
+
+Provides a simple, lightweight OpenID Connect (OIDC) authentication backend powered by passkeys / WebAuthn. Backed by [PostgreSQL](./cloudnative-pg.md) for data storage and [Garage](./garage-operator.md) for S3 object storage.
+
+Oh so much better for what I need over Authentik. Very lightweight and managed entirely by CRDs in each Chart.
 
 ## Sources
 
