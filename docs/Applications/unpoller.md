@@ -20,6 +20,8 @@ icon: simple/ubiquiti
 
 ## Notes
 
+Scrapes Unifi for metrics into a [Grafana](./grafana-operator.md) dashboard.
+
 I usually just go to the UniFi page, but this is useful for historical analysis.
 
 ## Sources
