@@ -29,7 +29,7 @@ It this very site!
 
 Built with Zensical, a successor to Material for MkDocs.
 
-Documentation is written in Markdown with a little HTML.
+Documentation is written in Markdown with a little HTML. Working on creating scripts to automate some documentation generation.
 
 ## Sources
 
