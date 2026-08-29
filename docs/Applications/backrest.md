@@ -20,7 +20,7 @@ icon: material/cloud-upload
 
 ## Notes
 
-Must be manually configured in the app. Has been set up for targets at the remote - PiBox - or the Digital Ocean S3 buckets.
+Must be manually configured in the app. Has been set up for targets at the remote - PiBox - or the Backblaze S3 buckets.
 
 Mainly just for irreplaceable files.
 
