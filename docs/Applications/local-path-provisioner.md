@@ -18,7 +18,7 @@ icon: simple/kubernetes
 
 Storage for paths on the local node's NVME drive. When high performance, but non-redundant storage is required.
 
-Primarily used by the databases, PostgreSQL and MariaDB, since they have internal clustering and increasing their read/write speeds is very beneficial.
+Primarily used by [Garage](./garage-operator.md) and the databases, [PostgreSQL](./cloudnative-pg.md) and [MariaDB](./mariadb-operator.md), since they have internal clustering and increasing their read/write speeds is very beneficial.
 
 ## Sources
 
