@@ -29,7 +29,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: |
             docs/uv.lock
-            docs/scripts/*.py
+            docs/pyproject.toml
 
       - name: Run Sync Docs
         id: sync_docs
