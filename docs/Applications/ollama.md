@@ -21,13 +21,13 @@ icon: simple/ollama
 
 ## Notes
 
-[Open WebUI](https://github.com/open-webui/open-webui) frontend.
+[Open WebUI](https://github.com/open-webui/open-webui) front end.
 
 Configured mostly to run the Gemma models, latest being gemma4:e4b.
 
 Tailscale connection to the desktop GPU for larger model processing.
 
-Has a HAProxy routing service to prioritise the desktop GPU, or fallback to local for ollama.
+Has a HAProxy routing service to prioritize the desktop GPU, or fallback to local for Ollama.
 
 ## Sources
 

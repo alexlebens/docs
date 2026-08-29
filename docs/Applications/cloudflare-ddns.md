@@ -16,7 +16,7 @@ icon: simple/cloudflare
 
 ## Notes
 
-Dynamic DNS updates the A record of the ddns.alexlebens.dev name to the public residential ip address of the homelab. This is useful for any direct connections that need to be made, such as Unifi's vpn service or Let's Encrypt certificates.
+Dynamic DNS updates the A record of the ddns.alexlebens.dev name to the public residential IP address of the homelab. This is useful for any direct connections that need to be made, such as Unifi's VPN service or Let's Encrypt certificates.
 
 ## Sources
 

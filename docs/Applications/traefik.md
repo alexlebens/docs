@@ -20,7 +20,7 @@ icon: simple/traefikproxy
 
 ## Notes
 
-Gateway for the cluster, enables external access of the webpages for both host routing and TLS.
+Gateway for the cluster, enables external access of the web pages for both host routing and TLS.
 
 Really want to swap it out for Cillium's built-in Gateway implementation. But it does work just fine.
 

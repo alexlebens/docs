@@ -21,7 +21,7 @@ icon: simple/immich
 
 ## Notes
 
-Photos are stored internally, though a full copy is also kept on the NAS. Publically available if I ever want to share links. Generally I keep the photos here somewhat currated from the raw that is saved in Google Photos.
+Photos are stored internally, though a full copy is also kept on the NAS. Publicly available if I ever want to share links. Generally I keep the photos here somewhat curated from the raw that is saved in Google Photos.
 
 ## Sources
 

@@ -21,7 +21,7 @@ icon: simple/outline
 
 ## Notes
 
-Used to use Outline in before transitioning to this docs site. Works as a kind of note taking app.
+Used to use Outline in before transitioning to this docs site. Works as a kind of note-taking app.
 
 Backup in case I want to migrate away from Capacities. I prefer the object types in Capacities, but can work too.
 

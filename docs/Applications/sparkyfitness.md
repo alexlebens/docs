@@ -21,7 +21,7 @@ icon: material/weight-lifter
 
 Fitness and health tracker with an Android app that syncs for Google Fit integration.
 
-I don't really use it over Google Health right now, but like [Dawarich](./dawarich.md), its better at least archive my own data.
+I don't really use it over Google Health right now, but like [Dawarich](./dawarich.md), it's better at least archive my own data.
 
 ## Sources
 

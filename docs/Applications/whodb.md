@@ -20,7 +20,7 @@ icon: material/database-eye
 
 ## Notes
 
-Connects to Postgres as a GUI for reviewing databases. Used if I need to see specific data or manipulate the database content. I generally prefer this to running SQL commands for short stuff.
+Connects to PostgreSQL as a GUI for reviewing databases. Used if I need to see specific data or manipulate the database content. I generally prefer this to running SQL commands for short stuff.
 
 Has AI features, but I don't know why.
 

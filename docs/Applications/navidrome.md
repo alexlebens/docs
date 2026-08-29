@@ -24,7 +24,7 @@ icon: material/music-box
 
 Music server that uses the subsonic protocol.
 
-Added plugin for [AudioMuse](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) which is a kind of AI music matcher service to generate Instant Mix and Radio for similiar songs. Works with Feishin, Tempus, and Symfonium.
+Added plugin for [AudioMuse](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) which is a kind of AI music matcher service to generate Instant Mix and Radio for similar songs. Works with Feishin, Tempus, and Symfonium.
 
 Chart also deploys a web client of [Feishin](https://github.com/jeffvli/feishin), but I mostly use the desktop app. On Android I use [Symfonium](https://symfonium.app/).
 

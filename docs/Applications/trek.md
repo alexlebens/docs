@@ -20,7 +20,7 @@ icon: material/wallet-travel
 
 ## Notes
 
-Testing out to see if its useful to plan and organize trips. If it works then I'll share with family.
+Testing out to see if it's useful to plan and organize trips. If it works then I'll share with family.
 
 ## Sources
 

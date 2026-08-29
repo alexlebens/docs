@@ -16,7 +16,7 @@ icon: simple/kubernetes
 
 ## Notes
 
-Snapshots are point in time "pictures" of storage volumes. They are not the same as backups, they are just the state of the volume at a given moment. This is very useful for creating backups as the filesystem in a snapshot will not be modified by the application at that moment and creating an inconsistent state.
+Snapshots are point in time "pictures" of storage volumes. They are not the same as backups, they are just the state of the volume at a given moment. This is very useful for creating backups as the file system in a snapshot will not be modified by the application at that moment and creating an inconsistent state.
 
 [Rook Ceph](./rook-ceph) supports snapshots and is used by [Volsync](./volsync) for creating backups.
 

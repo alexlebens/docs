@@ -25,7 +25,7 @@ Sync to browser and Android app. Can also store passkeys, but that defeats their
 
 Very critical to keep backups of, just like OpenBao.
 
-Also make sure to have regular "hygeine" and maintance of the login info and rotate passwords.
+Also make sure to have regular "hygiene" and maintenance of the login info and rotate passwords.
 
 ## Sources
 

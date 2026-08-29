@@ -24,7 +24,7 @@ Must be manually configured in the app. Has been set up for targets at the remot
 
 Mainly just for irreplaceable files.
 
-For size constraint reasons, does not backup most video content.
+For size constraint reasons, does not back up most video content.
 
 ## Sources
 

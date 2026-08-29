@@ -18,9 +18,9 @@ icon: material/account-key
 
 Declaratively manages Pocket ID instances and OIDC client credentials using Kubernetes Custom Resources.
 
-Provides a simple, lightweight OpenID Connect (OIDC) authentication backend powered by passkeys / WebAuthn. Backed by [PostgreSQL](./cloudnative-pg.md) for data storage and [Garage](./garage-operator.md) for S3 object storage.
+Provides a simple, lightweight OpenID Connect (OIDC) authentication back end powered by passkeys / WebAuthn. Backed by [PostgreSQL](./cloudnative-pg.md) for data storage and [Garage](./garage-operator.md) for S3 object storage.
 
-Oh so much better for what I need over Authentik. Very lightweight and managed entirely by CRDs in each Chart.
+Oh, so much better for what I need over Authentik. Very lightweight and managed entirely by CRDs in each Chart.
 
 ## Sources
 

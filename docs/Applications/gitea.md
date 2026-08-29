@@ -28,11 +28,11 @@ icon: simple/gitea
 
 Primary code repo, repositories set to replicate to a PiBox as well as GitHub for a layer of backup.
 
-Runs Actions for workflows for testing, rendering, and releaseing images/charts.
+Runs Actions for workflows for testing, rendering, and releasing images/charts.
 
 One of the more important applications running in cluster.
 
-Recovery plan for disaters is complex since it stores data in Postgres, S3 bucket, and on Ceph filesystem and preferably the recovery needs to be very consistent in point-in-time. Hopefully that never happens.
+Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bucket, and on Ceph file system and preferably the recovery needs to be very consistent in point-in-time. Hopefully that never happens.
 
 ## Sources
 

@@ -20,7 +20,7 @@ icon: simple/actualbudget
 
 ## Notes
 
-Currently unused, need to setup bank integration or some other for of automation.
+Currently unused, need to set up bank integration or some other for of automation.
 
 ## Sources
 

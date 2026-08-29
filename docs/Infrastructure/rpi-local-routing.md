@@ -43,4 +43,4 @@ WantedBy=multi-user.target
 
 ### Possible Mitigation
 
-This should likely not be necesary if I move all my non cluster devices to a separte VLAN. A dedicated VLAN per cluster seems like a good practice to follow in the future.
+This should likely not be necessary if I move all my non cluster devices to a separate VLAN. A dedicated VLAN per cluster seems like a good practice to follow in the future.

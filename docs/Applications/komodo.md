@@ -26,7 +26,7 @@ Manual setup, but follows Git ops with webhook triggered updates from Gitea.
 
 Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/hosts) under the hosts dir.
 
-Strongly considering removing this. It requires MongoDB, but currently passed through a shim called FerretDB is use Postgres. Very heavy for what I need. Would replace with podman and cron on each host instead.
+Strongly considering removing this. It requires MongoDB, but currently passed through a shim called FerretDB is use PostgreSQL. Very heavy for what I need. Would replace with podman and cron on each host instead.
 
 ## Guides
 
