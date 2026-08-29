@@ -20,7 +20,7 @@ icon: material/subtitles
 
 ## Notes
 
-Haven't setup properly or sure if subtitles are being downloaded. Since I don't use subtitles very often I have thought about removing this.
+Downloads subtitle files for the Servarr apps. Slowly processing through the library.
 
 ## Sources
 
