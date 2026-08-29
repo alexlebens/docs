@@ -20,7 +20,7 @@ icon: material/certificate
 
 ## Notes
 
-Manages certificates inside the Kubernetes cluster.
+Manages certificates inside the Kubernetes cluster. Configured to issue certs from my Cloudflare domains.
 
 Commonly used automatic background service used by other services.
 
