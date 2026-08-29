@@ -20,11 +20,11 @@ icon: simple/paperlessngx
 
 ## Notes
 
-Designed to scan in and run OCR on files, as well as upload digital documents.
+Designed to scan in and run OCR on files, integrate AI, as well as upload digital documents or by hooking into email.
 
 Based around tagging instead of folders.
 
-Need to ensure backups are good and proper first.
+Has a decent community, but the UI feels a bit older.
 
 ## Sources
 
