@@ -21,6 +21,8 @@ icon: simple/ntfy
 
 ## Notes
 
+A Pub/Sub based notification service.
+
 Very useful service that sends notifications to my phone and is widely adopted by a lot of other apps or has bridging support such as through [apprise](https://github.com/caronc/apprise).
 
 ## Sources
