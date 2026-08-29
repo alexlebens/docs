@@ -25,7 +25,7 @@ icon: material/post
 
 ## Notes
 
-Built with Astro. Migrated to using local markdown instead of Directus.
+Built with Astro. Migrated to using local markdown instead of Directus. Contains blog, carreer with resume, and about me pages.
 
 ## Sources
 
