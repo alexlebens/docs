@@ -24,7 +24,7 @@ Testing out to see if its useful to plan and organize trips.
 
 ## Sources
 
-- **Version:** `v4.0.0`
+- **Version:** `v4.1.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/trek)
 - **App Sources:**
     - [github.com/liketrek/TREK](https://github.com/liketrek/TREK)
