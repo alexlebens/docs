@@ -13,11 +13,7 @@ icon: simple/openbao
 </figure>
 
 <div align="center">
-<<<<<<< HEAD
   <a href="https://grafana.alexlebens.dev/goto/bfoyf2gydgqo0e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-=======
-  <a href="https://grafana.alexlebens.dev/goto/bfoyf2gydgqo0e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
->>>>>>> d4a613d (feat: change links)
   <a href="https://bao.alexlebens.dev" class="md-button md-button--app">Bao</a>
 </div>
 
@@ -25,11 +21,13 @@ icon: simple/openbao
 
 ## Notes
 
-Retrieved by [External Secrets](./external-secrets/) for making them available in cluster.
+Retrieved by either [External Secrets](./external-secrets/) or [Secrets CSI](./secrets-store-csi-driver.md) for making them available in cluster.
 
 Can store other secrets, but primarily used for cluster secrets.
 
 And by 'secrets' this means passwords, keys, etc, that are confidential and non-public.
+
+Very, _very_ important not to lose data. Very backed up and very tested to restore.
 
 ## Guides
 
