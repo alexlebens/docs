@@ -20,7 +20,7 @@ icon: material/image-search-outline
 
 ## Notes
 
-Recently updated as a merger from Overseer and Jellyseer.
+Recently updated as a merger from Overseer and Jellyseer. Manages requests of media to make them available in Jellyfin.
 
 Pending integration of [Lidarr](./lidarr/), currently just for the [Radarr](./radarr/) and [Sonarr](./sonarr/) services.
 
