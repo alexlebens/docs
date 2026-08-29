@@ -1,22 +1,37 @@
 ---
 title: Web Assets
 description: >-
-    Description for Web Assets.
-icon: material/application
+    Static asset hosting service for homelab services and personal websites, synchronized via Rclone to Garage S3 buckets.
+icon: simple/rclone
 ---
 
 <h1 align="center">Web Assets</h1>
 
 <figure markdown="span">
-  ![Web Assets](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
-  <figcaption>Description for Web Assets.</figcaption>
+  ![Web Assets](../images/logos/blog.svg){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Static asset hosting service for homelab services and personal websites.</figcaption>
 </figure>
 
 </br>
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Web Assets serves static assets (such as logos, site favicons, backgrounds, and blog images) across homelab services (e.g., Homepage, Element Web, Gitea, Sparky Fitness, Postiz, and Docs) and personal websites.
+
+### Architecture & Storage
+
+- **Primary Cloud Storage**: Master assets are stored in a Backblaze B2 bucket (`web-assets-770aef58c931fcf4`).
+- **Local S3 Hosting**: Assets are hosted on the local cluster using [Garage](./garage-operator.md) configured with static website hosting (`indexDocument: index.html`, `errorDocument: error.html`).
+- **Gateway & Ingress**: Exposed at [web-assets.alexlebens.dev](https://web-assets.alexlebens.dev) via a Gateway API `HTTPRoute` mapped to Garage's S3 HTTP endpoint.
+
+### Synchronization
+
+Assets are automatically synchronized from Backblaze B2 using Rclone CronJobs:
+
+- **Local Sync (`web-assets-local-rclone`)**: Syncs from Backblaze B2 to the local cluster Garage bucket every Friday at 06:00 UTC (`0 6 * * 5`).
+- **Remote Sync (`web-assets-remote-rclone`)**: Syncs from Backblaze B2 to the remote Garage instance on [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md) every Saturday at 06:00 UTC (`0 6 * * 6`).
+
+Weekly execution schedules can also be reviewed in [Weekly Schedules](../Infrastructure/weekly.md).
 
 ## Sources
 
