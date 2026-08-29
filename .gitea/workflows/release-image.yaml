@@ -30,6 +30,7 @@ jobs:
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
+          python-version: '3.14'
           cache-dependency-glob: |
             docs/uv.lock
             docs/pyproject.toml
@@ -122,6 +123,7 @@ jobs:
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
+          python-version: '3.14'
           cache-dependency-glob: |
             uv.lock
             pyproject.toml
@@ -161,6 +163,7 @@ jobs:
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
+          python-version: '3.14'
 
       - name: Run GuardDog
         run: uvx guarddog pypi scan ./
@@ -204,6 +207,7 @@ jobs:
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
           enable-cache: true
+          python-version: '3.14'
 
       - name: Install Semantic Release
         run: |
