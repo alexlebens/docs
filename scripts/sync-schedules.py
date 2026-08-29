@@ -132,14 +132,38 @@ def is_daily(cron_expr):
         return False
 
 
+def format_app_link(app_name):
+    if not app_name or app_name == "unknown":
+        return "System"
+    app_file = DOCS_DIR / "docs" / "Applications" / f"{app_name}.md"
+    if app_file.exists():
+        return f"[{app_name}](../Applications/{app_name}.md)"
+    return app_name
+
+
+def render_markdown_table(rows, indent="    "):
+    if not rows:
+        return f"{indent}*No tasks scheduled.*\n"
+    lines = [
+        f"{indent}| Time | Application | Job Type | Schedule |",
+        f"{indent}|---|---|---|---|",
+    ]
+    for t, app, func, cron in rows:
+        app_link = format_app_link(app)
+        lines.append(f"{indent}| {t} | {app_link} | {func} | {cron} |")
+    return "\n".join(lines) + "\n"
+
+
 def generate_daily_table(daily_schedules):
     now = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
     end = now + timedelta(days=1)
     start_time = now - timedelta(seconds=1)
-    rows = []
+    raw_rows = []
 
     for sched in daily_schedules:
         cron_expr = sched["cron"]
+        app = sched["app"]
+        func = sched["function"]
 
         times = []
         try:
@@ -157,34 +181,76 @@ def generate_daily_table(daily_schedules):
             pass
 
         if len(times) > 5:
-            rows.append(
-                ("High Frequency", sched["app"], sched["function"], f"`{cron_expr}`")
-            )
+            raw_rows.append(("High Frequency", app, func, f"`{cron_expr}`"))
         else:
             for t in times:
-                rows.append((t, sched["app"], sched["function"], f"`{cron_expr}`"))
+                raw_rows.append((t, app, func, f"`{cron_expr}`"))
 
-    def sort_key(row):
-        t = row[0]
-        if t == "High Frequency":
-            return ("25:00", row[1], row[2])
-        return (t, row[1], row[2])
+    # Deduplicate entries
+    unique_rows = sorted(
+        list(set(raw_rows)),
+        key=lambda r: (
+            "25:00" if r[0] == "High Frequency" else r[0],
+            r[1],
+            r[2],
+        ),
+    )
 
-    rows.sort(key=sort_key)
+    # Sub-lists by time block
+    overnight = [r for r in unique_rows if r[0] < "07:00"]
+    morning = [r for r in unique_rows if "07:00" <= r[0] < "12:00"]
+    afternoon = [r for r in unique_rows if r[0] >= "12:00" and r[0] != "High Frequency"]
+    high_freq = [r for r in unique_rows if r[0] == "High Frequency"]
 
-    table_lines = []
-    table_lines.append("---")
-    table_lines.append("title: Daily Jobs")
-    table_lines.append("description: Cron Jobs running each day")
-    table_lines.append("icon: material/calendar-today")
-    table_lines.append("---")
-    table_lines.append("")
-    table_lines.append('<h1 align="center">Daily Jobs</h1>')
-    table_lines.append("")
-    table_lines.append("| Time | Application | Job Type | Cron Expression |")
-    table_lines.append("|---|---|---|---|")
-    for row in rows:
-        table_lines.append(f"| {row[0]} | {row[1]} | {row[2]} | {row[3]} |")
+    # Sub-lists by category
+    volsync = [r for r in unique_rows if r[2] == "VolSync Backups"]
+    postgres = [r for r in unique_rows if r[2] == "Postgres Backups"]
+    system_tasks = [
+        r for r in unique_rows if r[2] not in ("VolSync Backups", "Postgres Backups")
+    ]
+
+    table_lines = [
+        "---",
+        "title: Daily Jobs",
+        "description: Cron Jobs running each day",
+        "icon: material/calendar-today",
+        "---",
+        "",
+        '<h1 align="center">Daily Jobs</h1>',
+        "",
+        "*Summary of all automated tasks and backups scheduled to run daily across the cluster.*",
+        "",
+        '=== "Time Window"',
+        "",
+        "    ### Overnight (00:00 – 06:59)",
+        render_markdown_table(overnight, indent="    "),
+        "    ### Morning Backups (07:00 – 11:59)",
+        render_markdown_table(morning, indent="    "),
+        "    ### Afternoon & Evening (12:00 – 23:59)",
+        render_markdown_table(afternoon, indent="    "),
+    ]
+
+    if high_freq:
+        table_lines.extend(
+            [
+                "    ### ⚡ High Frequency",
+                render_markdown_table(high_freq, indent="    "),
+            ]
+        )
+
+    table_lines.extend(
+        [
+            '=== "VolSync Backups"',
+            "",
+            render_markdown_table(volsync, indent="    "),
+            '=== "Postgres Backups"',
+            "",
+            render_markdown_table(postgres, indent="    "),
+            '=== "System & App Tasks"',
+            "",
+            render_markdown_table(system_tasks, indent="    "),
+        ]
+    )
 
     return "\n".join(table_lines)
 
@@ -195,14 +261,12 @@ def generate_weekly_table(weekly_schedules):
     generic_start = now + timedelta(days=days_to_add)
     end_date = generic_start + timedelta(days=7)
 
-    occurrences = defaultdict(lambda: defaultdict(list))
-    all_functions = set()
+    occurrences = defaultdict(list)
 
     for sched in weekly_schedules:
         cron_expr = sched["cron"]
         func = sched["function"]
         app = sched["app"]
-        all_functions.add(func)
 
         try:
             if len(cron_expr.split()) == 6:
@@ -220,34 +284,9 @@ def generate_weekly_table(weekly_schedules):
                     break
                 day_name = nxt.strftime("%A")
                 t = nxt.strftime("%H:%M")
-                occurrences[day_name][func].append(f"{t} ({app})")
-        except Exception as e:
+                occurrences[day_name].append((t, app, func, f"`{cron_expr}`"))
+        except Exception:
             pass
-
-    functions = sorted(list(all_functions))
-    if "Postgres Backups" in functions:
-        functions.remove("Postgres Backups")
-        functions.insert(0, "Postgres Backups")
-    if "VolSync Backups" in functions:
-        functions.remove("VolSync Backups")
-        (
-            functions.insert(1, "VolSync Backups")
-            if len(functions) > 1
-            else functions.append("VolSync Backups")
-        )
-
-    table_lines = []
-    table_lines.append("---")
-    table_lines.append("title: Weekly Jobs")
-    table_lines.append("description: Cron Jobs running each week")
-    table_lines.append("icon: material/calendar-today")
-    table_lines.append("---")
-    table_lines.append("")
-    table_lines.append('<h1 align="center">Weekly Jobs</h1>')
-    table_lines.append("")
-    header = ["Day"] + functions
-    table_lines.append("| " + " | ".join(header) + " |")
-    table_lines.append("| " + " | ".join(["---"] * len(header)) + " |")
 
     days_of_week = [
         "Sunday",
@@ -259,16 +298,32 @@ def generate_weekly_table(weekly_schedules):
         "Saturday",
     ]
 
+    table_lines = [
+        "---",
+        "title: Weekly Jobs",
+        "description: Cron Jobs running each week",
+        "icon: material/calendar-today",
+        "---",
+        "",
+        '<h1 align="center">Weekly Jobs</h1>',
+        "",
+        "*Automated maintenance and backup tasks scheduled on specific days of the week.*",
+        "",
+    ]
+
     for day_name in days_of_week:
-        row = [day_name]
-        for func in functions:
-            events = occurrences[day_name].get(func, [])
-            if events:
-                events = sorted(list(set(events)))
-                row.append("<br>".join(events))
-            else:
-                row.append("-")
-        table_lines.append("| " + " | ".join(row) + " |")
+        events = sorted(
+            list(set(occurrences[day_name])),
+            key=lambda r: (r[0], r[1], r[2]),
+        )
+        table_lines.append(f'=== "{day_name}"')
+        table_lines.append("")
+        if events:
+            table_lines.append(render_markdown_table(events, indent="    "))
+        else:
+            table_lines.append(
+                "    *No weekly recurring jobs scheduled for this day.*\n"
+            )
 
     return "\n".join(table_lines)
 

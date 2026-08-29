@@ -1,13 +1,13 @@
 ---
 title: RPI Local Routing
-description: Cron Jobs running each week
+description: Routing settings on Raspberry Pi nodes
 icon: simple/raspberrypi
 ---
 
 <h1 align="center">RPI Local Routing</h1>
 
 <figure markdown="span">
-  ![Raspberry Pi 4](../../images/devices/raspberry-pi-4.png){ width="300" loading=lazy .no-image-shadow }
+  ![Raspberry Pi 4](../images/devices/raspberry-pi-4.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Documentation for routing setting on ps08rp and ps09rp.</figcaption>
 </figure>
 
