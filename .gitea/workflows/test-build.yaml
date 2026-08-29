@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - ".gitea/**"
+      - '.gitea/**'
 
   pull_request:
     branches:
@@ -38,14 +38,14 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ secrets.NTFY_TOPIC }}"
-          title: "Test Failure - Docs"
+          url: '${{ secrets.NTFY_URL }}'
+          topic: '${{ secrets.NTFY_TOPIC }}'
+          title: '🚨 Docs - Test Failure'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: "Tests have failed for building ${{ github.repository }}"
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
+          details: 'Tests have failed for building ${{ github.repository }}'
+          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=test-build.yaml", "clear": true}]'
           image: true
 
@@ -67,13 +67,13 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ secrets.NTFY_TOPIC }}"
-          title: "Guarddog Failure - Docs"
+          url: '${{ secrets.NTFY_URL }}'
+          topic: '${{ secrets.NTFY_TOPIC }}'
+          title: '🚨 Docs - Guarddog Failure'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: "Guarddog scan failed for ${{ github.repository }}"
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
+          details: 'Guarddog scan failed for ${{ github.repository }}'
+          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=test-build.yaml", "clear": true}]'
           image: true
