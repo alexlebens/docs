@@ -19,7 +19,6 @@ icon: simple/harbor
   <a href="https://grafana.alexlebens.dev/goto/bfoydl7ssm22of?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
 >>>>>>> d4a613d (feat: change links)
   <a href="https://harbor.alexlebens.dev" class="md-button md-button--app">Harbor</a>
-  <a href="https://harbor.alexlebens.net" class="md-button md-button--app">Harbor</a>
 </div>
 
 </br>
