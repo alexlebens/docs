@@ -1,22 +1,22 @@
 ---
-title: Cloudflare Ddns
+title: Cloudflare DDNS
 description: >-
-    Description for Cloudflare Ddns.
-icon: material/application
+    A small, fast, and feature-rich dynamic DNS updater for Cloudflare with minimal dependencies.
+icon: simple/cloudflare
 ---
 
-<h1 align="center">Cloudflare Ddns</h1>
+<h1 align="center">Cloudflare DDNS</h1>
 
 <figure markdown="span">
-  ![Cloudflare Ddns](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
-  <figcaption>Description for Cloudflare Ddns.</figcaption>
+  ![Cloudflare DDNS](../images/logos/cloudflare.webp){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>A small, fast, and feature-rich dynamic DNS updater for Cloudflare.</figcaption>
 </figure>
 
 </br>
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Dynamic DNS updates the A record of the ddns.alexlebens.dev name to the public residential ip address of the homelab. This is useful for any direct connections that need to be made, such as Unifi's vpn service or Let's Encrypt certificates.
 
 ## Sources
 
