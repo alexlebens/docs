@@ -13,11 +13,7 @@ icon: material/music-box
 </figure>
 
 <div align="center">
-<<<<<<< HEAD
   <a href="https://grafana.alexlebens.dev/goto/bfoyefnfyrr40e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-=======
-  <a href="https://grafana.alexlebens.dev/goto/bfoyefnfyrr40e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
->>>>>>> d4a613d (feat: change links)
   <a href="https://feishin.alexlebens.dev" class="md-button md-button--app">Feishin</a>
   <a href="https://navidrome.alexlebens.dev" class="md-button md-button--app">Navidrome</a>
 </div>
@@ -27,6 +23,8 @@ icon: material/music-box
 ## Notes
 
 Music server that uses the subsonic protocol.
+
+Added plugin for [AudioMuse](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) which is a kind of AI music matcher service to generate Instant Mix and Radio for similiar songs. Works with Feishin, Tempus, and Symfonium.
 
 Chart also deploys a web client of [Feishin](https://github.com/jeffvli/feishin), but I mostly use the desktop app. On Android I use [Symfonium](https://symfonium.app/).
 
