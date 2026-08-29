@@ -22,6 +22,8 @@ icon: simple/tailscale
 
 Manages the main subnet router, provides inter workload connections, allows access to the tailnet from inside the cluster, among other features.
 
+Very useful and free service that, like Cloudflare, makes the homelab available outside the LAN.
+
 ## Sources
 
 - **Version:** `v1.102.3`
