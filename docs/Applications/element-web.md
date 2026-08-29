@@ -20,7 +20,7 @@ icon: simple/element
 
 ## Notes
 
-Provides front end for [Matrix-Synapse](./matrix-synapse/)
+Provides front end for [Matrix-Synapse](./matrix-synapse/). Also available as a mobile app.
 
 ## Sources
 
