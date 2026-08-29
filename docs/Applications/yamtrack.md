@@ -24,6 +24,8 @@ Hooks into [Jellyfin](./jellyfin) for keeping track of watch history.
 
 Also where I keep my watch list for movies, tv, and even books I want to watch/read in the future.
 
+I really like the UI for some reason.
+
 ## Sources
 
 - **Version:** `0.26.3`
