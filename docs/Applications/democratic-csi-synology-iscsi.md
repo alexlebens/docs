@@ -16,7 +16,7 @@ icon: material/harddisk
 
 ## Notes
 
-Used for applications that need to store a lot of data, but not over the NFS connection. Examples include metrics and logging storage.
+Used for applications that need to store a lot of data, but not over the NFS connection. Examples include metrics and logging storage. Also used as backing storage for [Garage](./garage-operator.md) Cluster A.
 
 ## Guides
 
