@@ -20,7 +20,7 @@ icon: simple/kubernetes
 
 ## Notes
 
-Used as a backup and validation of Renovate's checks.
+Used as a backup and validation of Renovate's checks though the dashboard is a little confusing. I'm not sure how useful this is in practice, I may try to explore other options.
 
 ## Sources
 
