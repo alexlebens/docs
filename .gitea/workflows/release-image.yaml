@@ -88,7 +88,7 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ secrets.NTFY_TOPIC }}'
-          title: 'Sync Scripts Failure - Docs'
+          title: '🚨 Docs - Scripts Failure'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
@@ -128,7 +128,7 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ secrets.NTFY_TOPIC }}'
-          title: 'Test Failure - Docs'
+          title: '🚨 Docs - Test Failure'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
@@ -159,13 +159,13 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ secrets.NTFY_TOPIC }}'
-          title: 'Guarddog Failure - Docs'
+          title: '🚨 Docs - Guarddog Failure'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
           details: 'Guarddog scan failed for ${{ github.repository }} during release.'
           icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=test-build.yaml", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
           image: true
 
   semantic:
@@ -212,9 +212,11 @@ jobs:
             VERSION=${NEW_TAG#v}
             echo "version=$VERSION" >> $GITHUB_OUTPUT
             echo "tag=$NEW_TAG" >> $GITHUB_OUTPUT
+
           else
             echo "No new release was created."
             echo "released=false" >> $GITHUB_OUTPUT
+
           fi
 
       - name: ntfy Skipped
@@ -223,7 +225,7 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ secrets.NTFY_TOPIC }}'
-          title: 'Release Skipped - Docs'
+          title: '⏭️ Docs - Release Skipped'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,skipped
@@ -238,7 +240,7 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ secrets.NTFY_TOPIC }}'
-          title: 'Semantic Release Failure - Docs'
+          title: '🚨 Docs - Semantic Release Failure'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
@@ -328,7 +330,7 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ secrets.NTFY_TOPIC }}'
-          title: 'Release Success - Docs'
+          title: '✅ Docs - Release Success'
           priority: 3
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,successfully,completed
@@ -341,7 +343,7 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ secrets.NTFY_TOPIC }}'
-          title: 'Release Failure - Docs'
+          title: '🚨 Docs - Release Failure'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
