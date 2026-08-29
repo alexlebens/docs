@@ -20,7 +20,9 @@ icon: material/server-network
 
 ## Notes
 
-Mostly to monitor storage consumption.
+Mostly to monitor storage consumption of all my S3 targets. Garage Clusters A and B, Garage Remote, and Backblaze. Important for Backblaze to monitor cost.
+
+Metrics are scraped by [Prometheus](./kube-prometheus-stack.md) with a neat dashboard in [Grafana](./grafana-operator.md).
 
 ## Sources
 
