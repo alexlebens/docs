@@ -20,7 +20,7 @@ icon: simple/grafana
 
 ## Notes
 
-Uses the dashboard json in the [alexlebens/grafana-dashboards](https://gitea.alexlebens.dev/alexlebens/grafana-dashboards) repository.
+Dashboards are provisioned by json in a "dashboards" foler in each chart that is added by a GrafanaDashboard CRD. Datasources are from [Prometheus](./kube-prometheus-stack.md) and [Loki](./loki.md).
 
 ## Sources
 
