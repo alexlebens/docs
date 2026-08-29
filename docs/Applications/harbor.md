@@ -13,11 +13,7 @@ icon: simple/harbor
 </figure>
 
 <div align="center">
-<<<<<<< HEAD
   <a href="https://grafana.alexlebens.dev/goto/bfoydl7ssm22of?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-=======
-  <a href="https://grafana.alexlebens.dev/goto/bfoydl7ssm22of?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
->>>>>>> d4a613d (feat: change links)
   <a href="https://harbor.alexlebens.dev" class="md-button md-button--app">Harbor</a>
 </div>
 
@@ -30,6 +26,8 @@ Pull through cache and registry for personal images built in Gitea.
 [Talos](./talos) is configured to direct pulls to Docker, GitHub, and others to Harbor first. Stores these images as a cache to avoid rate limiting, primarily by Docker hub.
 
 Any of my own images also get stored here to deploy.
+
+Storage is saved in [Garage](./garage-operator.md) Cluster B, which is NVME backed.
 
 ## Sources
 
