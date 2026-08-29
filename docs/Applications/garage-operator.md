@@ -13,7 +13,6 @@ icon: material/server-network
 </figure>
 
 <div align="center">
-  <a href="https://garage-webui.alexlebens.dev/" class="md-button md-button--app">Garage UI</a>
 </div>
 
 </br>
