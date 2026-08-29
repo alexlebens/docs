@@ -23,6 +23,8 @@ icon: material/radar
 
 Pretty dashboard to let me know that literally no one looks at my sites.
 
+Ironically people acutally do for some reason.
+
 ## Sources
 
 - **Version:** `v2.8.0`
