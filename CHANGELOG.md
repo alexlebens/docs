@@ -2,6 +2,76 @@
 
 <!-- version list -->
 
+## v1.27.0 (2026-08-29)
+
+### Bug Fixes
+
+- Auto-sync application versions from infrastructure
+  ([`794a6da`](https://gitea.alexlebens.dev/alexlebens/docs/commit/794a6da0a4c22ae4cb4697fdff495f9ee467d4d3))
+
+- Auto-sync application versions from infrastructure
+  ([`eb4acbc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/eb4acbc438daa080b51f62bbbeb7f0f09d620dfd))
+
+### Chores
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 0049d7f
+  ([`20b27db`](https://gitea.alexlebens.dev/alexlebens/docs/commit/20b27dbb62f3e69e8b258ccb435a91aa3c1bf5a2))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 72bc126
+  ([`9509dd4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9509dd429ed494a74f6634221c39243d764c6afa))
+
+### Continuous Integration
+
+- Add emoji
+  ([`fa9210f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fa9210fdba8fdbe87c9c1cd76110f6bc6e6b6a63))
+
+- Merge sync workflow
+  ([`e97ccab`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e97ccab155593151bc734dd022e654eb63f0d368))
+
+- Setup for python version
+  ([`2f85cd1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2f85cd1c2ff68cc803cf558ff93a8ec1cb597723))
+
+- Setup from pyproject
+  ([`1b32a4b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1b32a4bf7be6d556fb6ae5076848d53bd55f1f40))
+
+### Documentation
+
+- Auto-sync infrastructure schedules
+  ([`3788bb9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3788bb92b35ca6724896c6402ab1dcc4e7409a95))
+
+- Auto-sync infrastructure schedules
+  ([`2042ba9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2042ba9768d2a663bf98df4a006ce02c5f72f96b))
+
+- Auto-sync infrastructure schedules
+  ([`026ee21`](https://gitea.alexlebens.dev/alexlebens/docs/commit/026ee21a0eee79e5973dee8bebe49efd474de3bf))
+
+- Auto-sync infrastructure schedules
+  ([`41c5002`](https://gitea.alexlebens.dev/alexlebens/docs/commit/41c50029a42261fab80582012cc8d35363102016))
+
+### Features
+
+- Add emoji
+  ([`6b15bd0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6b15bd058d3dbea2bf8687ff89cf8006b18a7f7b))
+
+- Add separate commits
+  ([`4cffe48`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4cffe4844460946fa1a99b7a7f2b523eb648ff09))
+
+- Change color theme to blue
+  ([`c48d4a5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c48d4a57b659eb3a67e2873d085c320665980d0a))
+
+- Update formatting on schedules to use tabs
+  ([`946c868`](https://gitea.alexlebens.dev/alexlebens/docs/commit/946c868a39580c4c93c5926815739eb48204b8ad))
+
+- Update images
+  ([`b61d3ab`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b61d3abe9a2f59726c9a6091c20dceb4bbd9ccf4))
+
+- Update shadows
+  ([`dcff0e6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dcff0e66b216d66eaaf1d2101e10d56d99198119))
+
+- Use python 3.12 for guarddog
+  ([`f535af2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f535af24c41efc579468a25ca31668f5d6eadfd7))
+
+
 ## v1.26.0 (2026-08-28)
 
 ### Bug Fixes
