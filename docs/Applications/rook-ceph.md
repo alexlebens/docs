@@ -13,13 +13,8 @@ icon: simple/ceph
 </figure>
 
 <div align="center">
-<<<<<<< HEAD
   <a href="https://ceph.alexlebens.dev/" class="md-button md-button--primary">Dashboard</a>
   <a href="https://grafana.alexlebens.dev/goto/afoyfejn6eneob?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
-=======
-  <a href="https://ceph.alexlebens.dev/" class="md-button md-button--primary">Dashboard</a>
-  <a href="https://grafana.alexlebens.dev/goto/afoyfejn6eneob?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
->>>>>>> d4a613d (feat: change links)
   <a href="https://ceph.alexlebens.dev" class="md-button md-button--app">Ceph</a>
 </div>
 
@@ -33,7 +28,7 @@ Runs [Ceph](https://ceph.io/en/) underneath and managed by Rook pods.
 
 Ensure this system is healthy before any upgrades and restarts.
 
-One of the main pressures to increase node count to expand host and disk count of this cluster for more space as well as durability during node outages.
+One of the main pressures to increase node count is to expand host and disk count of this cluster for more space as well as durability during node outages. Right now prioritizing migrating the control plan to something like N150 based mini PCs that have extra storage in them.
 
 ## Sources
 
