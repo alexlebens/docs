@@ -28,6 +28,12 @@ icon: simple/gitea
 
 Primary code repo, repositories set to replicate to a PiBox as well as GitHub for a layer of backup.
 
+Runs Actions for workflows for testing, rendering, and releaseing images/charts.
+
+One of the more important applications running in cluster.
+
+Recovery plan for disaters is complex since it stores data in Postgres, S3 bucket, and on Ceph filesystem and preferably the recovery needs to be very consistent in point-in-time. Hopefully that never happens.
+
 ## Sources
 
 - **Version:** `1.27.3`
@@ -40,7 +46,7 @@ Primary code repo, repositories set to replicate to a PiBox as well as GitHub fo
     - [hub.docker.com/r/gitea/gitea](https://hub.docker.com/r/gitea/gitea)
     - [hub.docker.com/r/renovate/renovate](https://hub.docker.com/r/renovate/renovate)
     - [hub.docker.com/r/d3fk/s3cmd/](https://hub.docker.com/r/d3fk/s3cmd/)
-    - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
+    - [hub.docker.com/\_/busybox](https://hub.docker.com/_/busybox)
     - [gitea.com/gitea/helm-chart](https://gitea.com/gitea/helm-chart)
     - [gitea.com/gitea/helm-actions](https://gitea.com/gitea/helm-actions)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
