@@ -21,7 +21,7 @@ icon: simple/argo
 
 ## Notes
 
-Syncs from templates defined in the [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/manifests/) repo, manifests branch. Deeply integrated with Gitea and the rendered manifests system.
+Syncs from templates defined in the [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/manifests/) repo, manifests branch. Deeply integrated with Gitea and the rendered manifests system. Enables fully GitOps management of the cluster, any changes to state must be made through this pipeline.
 
 Also used as a dashboard for resources, mostly for logs and restarting deployments. This is also done in [Headlamp](./headlamp/), which is the full-featured dashboard.
 
