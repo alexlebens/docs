@@ -49,22 +49,6 @@ jobs:
           cd docs
           uv run zensical build --strict
 
-      - name: Commit and Push
-        run: |
-          cd docs
-          git config --global user.name "gitea-bot"
-          git config --global user.email "gitea-bot@alexlebens.dev"
-          git add docs/Applications/
-
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-
-          else
-            git commit -m "fix: auto-sync application versions from infrastructure"
-            git push origin main
-
-          fi
-
       - name: Run Sync Schedules
         env:
           INFRA_DIR: ../infrastructure
@@ -90,7 +74,7 @@ jobs:
             echo "No changes to commit"
 
           else
-            git commit -m "docs: auto-sync infrastructure schedules"
+            git commit -m "docs: auto-sync documentation infrastructure"
             git push origin main
 
           fi
