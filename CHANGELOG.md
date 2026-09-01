@@ -2,6 +2,56 @@
 
 <!-- version list -->
 
+## v1.31.0 (2026-09-01)
+
+### Bug Fixes
+
+- Update lock
+  ([`4122b4c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4122b4cdb3c122c8f847d36246634023c467ea57))
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`06fb985`](https://gitea.alexlebens.dev/alexlebens/docs/commit/06fb9853a251abdc0180baec68e8d26b89a5ab93))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 291b819
+  ([`e83df38`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e83df3829eae512a9a8b3d8d5ecd735d21ad5611))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 3caf4d4
+  ([`fb7b6a0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fb7b6a04767770fbb8c6190b7135f755adcc0147))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 6922c73
+  ([`dd5cc81`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dd5cc818e7f6dd6698d35c6e007cf2c63d5aa125))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 778ff1b
+  ([`2261187`](https://gitea.alexlebens.dev/alexlebens/docs/commit/22611879ca2040d2406ab21a77179cb6f95d06e9))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to cf5336c
+  ([`af4fb79`](https://gitea.alexlebens.dev/alexlebens/docs/commit/af4fb7975a85f57191c3bf09ae54bbe9c41c5ceb))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`16e643a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/16e643a250f7f6c38691079c11594e6de6c07d99))
+
+- Auto-sync documentation infrastructure
+  ([`41f2e96`](https://gitea.alexlebens.dev/alexlebens/docs/commit/41f2e9634f7cf87ebce839399423200bb0df73da))
+
+- Auto-sync documentation infrastructure
+  ([`bbfcf69`](https://gitea.alexlebens.dev/alexlebens/docs/commit/bbfcf6944e3b22cd37f3bee68bc714f2deaeaa5c))
+
+- Auto-sync documentation infrastructure
+  ([`f55f5c4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f55f5c47aa2f4c6d0caa218a80083aca9f62f323))
+
+### Features
+
+- Add image of homelab
+  ([`600b807`](https://gitea.alexlebens.dev/alexlebens/docs/commit/600b807dba2e3bfa9851f3498970ff49c23742bc))
+
+- Merge
+  ([`5bb484b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5bb484bb6df27019337f0859e2cd6f0033bddf99))
+
+
 ## v1.30.0 (2026-08-29)
 
 ### Documentation
