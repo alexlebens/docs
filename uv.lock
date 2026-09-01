@@ -56,7 +56,11 @@ wheels = [
 
 [[package]]
 name = "docs"
+<<<<<<< HEAD
 version = "1.30.0"
+=======
+version = "1.29.0"
+>>>>>>> b4082cc (feat: update lock)
 source = { virtual = "." }
 
 [package.dev-dependencies]
