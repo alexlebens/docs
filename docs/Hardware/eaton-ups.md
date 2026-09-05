@@ -150,7 +150,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
 ## Observability
 
 - **Prometheus**: Scraped via `ScrapeConfig` targeting `ps08rp.alexlebens.dev:9199` (`/ups_metrics?ups=ups`).
-- **Grafana Dashboard**: `Eaton UPS` (`eaton-ups-telemetry`) dashboard in the Infrastructure folder tracking:
+- **Grafana Dashboard**: `Eaton UPS` (`eaton-ups-telemetry`) dashboard in the System folder tracking:
     - UPS state (Online, On Battery, Low Battery)
     - Battery charge percentage and remaining runtime
     - Output load (%) and real power draw (W)
