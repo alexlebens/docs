@@ -96,12 +96,50 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
 - Network UPS server IP: `10.232.1.51`
 - Set **Time before DiskStation enters Standby Mode**: Customize to **8 minutes**.
 
+### Raspberry Pi (`ps09rp`) on Local LAN
+- Direct LAN connection to `ps08rp` (`10.232.1.51:3493`).
+- **Install & Enable**:
+  ```bash
+  sudo apt update && sudo apt install -y nut-client
+  sudo systemctl enable --now nut-client
+  ```
+- **`/etc/nut/nut.conf`**:
+  ```ini
+  MODE=netclient
+  ```
+- **`/etc/nut/upsmon.conf`**:
+  ```ini
+  MONITOR eaton5px@10.232.1.51:3493 1 upsclient clientpass secondary
+  MINSUPPLIES 1
+  SHUTDOWNCMD "/sbin/shutdown -h +0"
+  POLLFREQ 5
+  POLLFREQALERT 2
+  HOSTSYNC 15
+  DEADTIME 15
+  POWERDOWNFLAG /etc/killpower
+  ```
+
 ### PiBox NAS (`ps10rp`) over Tailscale
-- Connects securely across Tailscale to `nut-ps08rp.boreal-beaufort.ts.net:3493` (or its 100.x Tailscale IP).
-- Configured via `/etc/nut/upsmon.conf`:
+- Connects securely across Tailscale to `nut-ps08rp.boreal-beaufort.ts.net:3493`.
+- **Install & Enable**:
+  ```bash
+  sudo apt update && sudo apt install -y nut-client
+  sudo systemctl enable --now nut-client
+  ```
+- **`/etc/nut/nut.conf`**:
+  ```ini
+  MODE=netclient
+  ```
+- **`/etc/nut/upsmon.conf`**:
   ```ini
   MONITOR eaton5px@nut-ps08rp.boreal-beaufort.ts.net:3493 1 upsclient clientpass secondary
+  MINSUPPLIES 1
   SHUTDOWNCMD "/sbin/shutdown -h +0"
+  POLLFREQ 5
+  POLLFREQALERT 2
+  HOSTSYNC 15
+  DEADTIME 15
+  POWERDOWNFLAG /etc/killpower
   ```
 
 ## Observability
