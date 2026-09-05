@@ -48,117 +48,123 @@ To protect data storage systems from filesystem corruption during a power outage
 Orderly shutdown is critical to avoid data corruption: workloads and distributed storage consumers (Talos nodes writing to Ceph and iSCSI) must stop and flush writes **before** the primary storage provider (Synology NAS) unmounts its storage pools.
 
 1. **Phase 1: Grace Period (0–4 minutes on battery)**:
-   - Brief power blips are absorbed by the battery without triggering service shutdowns.
+    - Brief power blips are absorbed by the battery without triggering service shutdowns.
 2. **Phase 2: Compute & Workloads (~5 minutes on battery or < 50% capacity)**:
-   - Talos nodes (`cl01tl`) running the `siderolabs/nut-client` extension receive notification and execute `/sbin/poweroff`.
-   - Pods are drained, Rook Ceph OSD writes are flushed to SSDs, and Democratic CSI iSCSI and NFS mounts are cleanly disconnected.
+    - Talos nodes (`cl01tl`) running the `siderolabs/nut-client` extension receive notification and execute `/sbin/poweroff`.
+    - Pods are drained, Rook Ceph OSD writes are flushed to SSDs, and Democratic CSI iSCSI, and NFS mounts are cleanly disconnected.
 3. **Phase 3: Shared Storage (~8 minutes on battery or < 30% capacity)**:
-   - The [Synology NAS](./synology-nas.md) receives the secondary signal from `ps08rp:3493` via DSM's native UPS client.
-   - DSM stops storage packages and unmounts the 95TB SHR-1 volume pool, entering Safe Mode with disks spun down.
+    - The [Synology NAS](./synology-nas.md) receives the secondary signal from `ps08rp:3493` via DSM's native UPS client.
+    - DSM stops storage packages and unmounts the 95TB SHR-1 volume pool, entering Safe Mode with disks spun down.
 4. **Phase 4: UPS Standby & Cutoff (< 15% capacity)**:
-   - `ps08rp` issues the final `upsdrvctl shutdown` command to the Eaton 5PX, instructing it to cut outlet power after a grace delay, and halts.
+    - `ps08rp` issues the final `upsdrvctl shutdown` command to the Eaton 5PX, instructing it to cut outlet power after a grace delay, and halts.
 5. **Phase 5: Power Restoration**:
-   - Mains power returns. The Eaton 5PX restarts its inverter and energizes the outlets.
-   - Connected servers automatically power on via BIOS "Restore on AC Power Loss" settings.
+    - Mains power returns. The Eaton 5PX restarts its inverter and energizes the outlets.
+    - Connected servers automatically power on via BIOS "Restore on AC Power Loss" settings.
 
 ## Service Configuration
 
 ### NUT Server (`ps08rp`)
+
 - **Location**: `infrastructure/hosts/ps08rp/nut-server`
 - **Compose services**:
-  - `nut-server`: Runs `instantlinux/nut-upsd` with `usbhid-ups` driver (vendorid `0463`).
-  - `tailscale-nut`: Joins the tailnet as `nut-ps08rp` sharing the network namespace with `nut-server`, allowing remote hosts (like `ps10rp`) to securely connect over Tailscale on port 3493.
-  - `nut-exporter`: Scrapes UPS metrics on port `9199` for Prometheus using [DRuggeri/nut_exporter](https://github.com/DRuggeri/nut_exporter).
+    - `nut-server`: Runs `instantlinux/nut-upsd` with `usbhid-ups` driver (vendorid `0463`).
+    - `tailscale-nut`: Joins the tailnet as `nut-ps08rp` sharing the network namespace with `nut-server`, allowing remote hosts (like `ps10rp`) to securely connect over Tailscale on port 3493.
+    - `nut-exporter`: Scrapes UPS metrics on port `9199` for Prometheus using [DRuggeri/nut_exporter](https://github.com/DRuggeri/nut_exporter).
 - **Port**: `3493` (NUT protocol), `9199` (Prometheus metrics)
 - **UPS Name**: `eaton5px`
 - **Users**:
-  - `admin`: Primary/master user with command permissions.
-  - `upsclient`: Secondary user for Talos nodes and Linux clients.
-  - `monuser` (password `secret`): Compatible with Synology DSM's default UPS client.
+    - `admin`: Primary/master user with command permissions.
+    - `upsclient`: Secondary user for Talos nodes and Linux clients.
+    - `monuser` (password `secret`): Compatible with Synology DSM's default UPS client.
 
 ### Talos Kubernetes Nodes (`cl01tl`)
+
 - **System Extension**: `siderolabs/nut-client` included in the Talos Image Factory schematic (`4f3db624afa8b9161981700937acdb1ff9000296f3e5f63c181e22daad239341` for AMD64 NUCs).
 - **Machine Config**: Configured via `talos-config/patches/common.yaml`:
-  ```yaml
-  apiVersion: v1alpha1
-  kind: ExtensionServiceConfig
-  name: nut-client
-  configFiles:
-    - content: |-
-          MONITOR eaton5px@10.232.1.51:3493 1 upsclient clientpass secondary
-          SHUTDOWNCMD "/sbin/poweroff"
-      mountPath: /usr/local/etc/nut/upsmon.conf
-  ```
+    ```yaml
+    apiVersion: v1alpha1
+    kind: ExtensionServiceConfig
+    name: nut-client
+    configFiles:
+        - content: |-
+              MONITOR eaton5px@10.232.1.51:3493 1 upsclient clientpass secondary
+              SHUTDOWNCMD "/sbin/poweroff"
+          mountPath: /usr/local/etc/nut/upsmon.conf
+    ```
 
 ### Synology NAS (`ps02sn`)
+
 - In DSM: **Control Panel > Hardware & Power > UPS**.
 - Check **Enable UPS support** and select **Synology UPS server**.
 - Network UPS server IP: `10.232.1.51`
 - Set **Time before DiskStation enters Standby Mode**: Customize to **8 minutes**.
 
 ### Raspberry Pi (`ps09rp`) on Local LAN
+
 - Direct LAN connection to `ps08rp` (`10.232.1.51:3493`).
 - **Install & Enable**:
-  ```bash
-  sudo apt update && sudo apt install -y nut-client
-  sudo systemctl enable --now nut-client
-  ```
+    ```bash
+    sudo apt update && sudo apt install -y nut-client
+    sudo systemctl enable --now nut-client
+    ```
 - **`/etc/nut/nut.conf`**:
-  ```ini
-  MODE=netclient
-  ```
+    ```ini
+    MODE=netclient
+    ```
 - **`/etc/nut/upsmon.conf`**:
-  ```ini
-  MONITOR eaton5px@10.232.1.51:3493 1 upsclient clientpass secondary
-  MINSUPPLIES 1
-  SHUTDOWNCMD "/sbin/shutdown -h +0"
-  POLLFREQ 5
-  POLLFREQALERT 2
-  HOSTSYNC 15
-  DEADTIME 15
-  POWERDOWNFLAG /etc/killpower
-  ```
+    ```ini
+    MONITOR eaton5px@10.232.1.51:3493 1 upsclient clientpass secondary
+    MINSUPPLIES 1
+    SHUTDOWNCMD "/sbin/shutdown -h +0"
+    POLLFREQ 5
+    POLLFREQALERT 2
+    HOSTSYNC 15
+    DEADTIME 15
+    POWERDOWNFLAG /etc/killpower
+    ```
 
 ### PiBox NAS (`ps10rp`) over Tailscale
+
 - Connects securely across Tailscale to `nut-ps08rp.boreal-beaufort.ts.net:3493`.
 - **Install & Enable**:
-  ```bash
-  sudo apt update && sudo apt install -y nut-client
-  sudo systemctl enable --now nut-client
-  ```
+    ```bash
+    sudo apt update && sudo apt install -y nut-client
+    sudo systemctl enable --now nut-client
+    ```
 - **`/etc/nut/nut.conf`**:
-  ```ini
-  MODE=netclient
-  ```
+    ```ini
+    MODE=netclient
+    ```
 - **`/etc/nut/upsmon.conf`**:
-  ```ini
-  MONITOR eaton5px@nut-ps08rp.boreal-beaufort.ts.net:3493 1 upsclient clientpass secondary
-  MINSUPPLIES 1
-  SHUTDOWNCMD "/sbin/shutdown -h +0"
-  POLLFREQ 5
-  POLLFREQALERT 2
-  HOSTSYNC 15
-  DEADTIME 15
-  POWERDOWNFLAG /etc/killpower
-  ```
+    ```ini
+    MONITOR eaton5px@nut-ps08rp.boreal-beaufort.ts.net:3493 1 upsclient clientpass secondary
+    MINSUPPLIES 1
+    SHUTDOWNCMD "/sbin/shutdown -h +0"
+    POLLFREQ 5
+    POLLFREQALERT 2
+    HOSTSYNC 15
+    DEADTIME 15
+    POWERDOWNFLAG /etc/killpower
+    ```
 
 ## Observability
 
 - **Prometheus**: Scraped via `ScrapeConfig` targeting `ps08rp.alexlebens.dev:9199` (`/ups_metrics?ups=eaton5px`).
 - **Grafana Dashboard**: `Eaton UPS` (`eaton-ups-telemetry`) dashboard in the Infrastructure folder tracking:
-  - UPS state (Online, On Battery, Low Battery)
-  - Battery charge percentage and remaining runtime
-  - Output load (%) and real power draw (W)
-  - Line voltage (V) and AC frequency (Hz)
-  - Internal battery string voltage and temperature
+    - UPS state (Online, On Battery, Low Battery)
+    - Battery charge percentage and remaining runtime
+    - Output load (%) and real power draw (W)
+    - Line voltage (V) and AC frequency (Hz)
+    - Internal battery string voltage and temperature
 
 ### Future Home Assistant Integration
+
 To integrate with Home Assistant later:
+
 1. In Home Assistant: **Settings > Devices & Services > Add Integration > Network UPS Tools (NUT)**.
 2. Host: `10.232.1.51`, Port: `3493`.
 3. Username: `upsclient` (or `admin`), Password: configured password.
 4. Entities will auto-populate for battery sensors, power draw, and binary outage sensors for automations (e.g. ntfy push alerts).
-
 
 ## Vendor Information
 
