@@ -2,6 +2,22 @@
 
 <!-- version list -->
 
+## v1.33.0 (2026-09-05)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`6acfb00`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6acfb0022bd60100909fcf4757903c04bf84f086))
+
+### Features
+
+- Update dashboard
+  ([`601b981`](https://gitea.alexlebens.dev/alexlebens/docs/commit/601b981c28b4ea1f0c6a7e7d7178857105de540e))
+
+- Update name of ups
+  ([`e1f78d1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e1f78d145449fe6be206cfcbda78817d3d82eeeb))
+
+
 ## v1.32.0 (2026-09-05)
 
 ### Chores
