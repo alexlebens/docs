@@ -71,7 +71,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
     - `tailscale-nut`: Joins the tailnet as `nut-ps08rp` sharing the network namespace with `nut-server`, allowing remote hosts (like `ps10rp`) to securely connect over Tailscale on port 3493.
     - `nut-exporter`: Scrapes UPS metrics on port `9199` for Prometheus using [DRuggeri/nut_exporter](https://github.com/DRuggeri/nut_exporter).
 - **Port**: `3493` (NUT protocol), `9199` (Prometheus metrics)
-- **UPS Name**: `eaton5px`
+- **UPS Name**: `ups`
 - **Users**:
     - `admin`: Primary/master user with command permissions.
     - `upsclient`: Secondary user for Talos nodes and Linux clients.
@@ -87,7 +87,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
     name: nut-client
     configFiles:
         - content: |-
-              MONITOR eaton5px@10.232.1.51:3493 1 upsclient clientpass secondary
+              MONITOR ups@10.232.1.51:3493 1 upsclient clientpass secondary
               SHUTDOWNCMD "/sbin/poweroff"
           mountPath: /usr/local/etc/nut/upsmon.conf
     ```
@@ -113,7 +113,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
     ```
 - **`/etc/nut/upsmon.conf`**:
     ```ini
-    MONITOR eaton5px@10.232.1.51:3493 1 upsclient clientpass secondary
+    MONITOR ups@10.232.1.51:3493 1 upsclient clientpass secondary
     MINSUPPLIES 1
     SHUTDOWNCMD "/sbin/shutdown -h +0"
     POLLFREQ 5
@@ -137,7 +137,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
     ```
 - **`/etc/nut/upsmon.conf`**:
     ```ini
-    MONITOR eaton5px@nut-ps08rp.boreal-beaufort.ts.net:3493 1 upsclient clientpass secondary
+    MONITOR ups@nut-ps08rp.boreal-beaufort.ts.net:3493 1 upsclient clientpass secondary
     MINSUPPLIES 1
     SHUTDOWNCMD "/sbin/shutdown -h +0"
     POLLFREQ 5
@@ -149,7 +149,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
 
 ## Observability
 
-- **Prometheus**: Scraped via `ScrapeConfig` targeting `ps08rp.alexlebens.dev:9199` (`/ups_metrics?ups=eaton5px`).
+- **Prometheus**: Scraped via `ScrapeConfig` targeting `ps08rp.alexlebens.dev:9199` (`/ups_metrics?ups=ups`).
 - **Grafana Dashboard**: `Eaton UPS` (`eaton-ups-telemetry`) dashboard in the Infrastructure folder tracking:
     - UPS state (Online, On Battery, Low Battery)
     - Battery charge percentage and remaining runtime
