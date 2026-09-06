@@ -29,17 +29,17 @@ To protect data storage systems from filesystem corruption during a power outage
 +-----------------------------------------------------------------------------------+
 |                        NUT Master Server (ps08rp - 10.232.1.51)                   |
 |                        - upsd (port 3493)                                         |
-|                        - prometheus-nut-exporter (port 9995)                      |
+|                        - nut-exporter (port 9199)                                 |
 |                        - Tailscale node (nut-ps08rp)                              |
 +--------------------+--------------------+--------------------+--------------------+
-                     |                    |                    |
-        upsmon (port 3493)   upsmon (port 3493)   upsmon (port 3493)   upsmon (Tailscale)
+                     |                    |                    |                    |
+        upsmon (port 3493)   upsmon (port 3493)   upsmon (port 3493)   upsmon (port 3493)
                      |                    |                    |                    |
                      v                    v                    v                    v
               +--------------+     +--------------+     +--------------+     +--------------+
-              | Talos NUCs   |     | Talos Pis    |     | Synology NAS |     | PiBox NAS    |
-              | (Rook Ceph)  |     | (etcd CP)    |     | (95TB SHR-1) |     | (ps10rp)     |
-              | Tier 1 (5m)  |     | Tier 1 (5m)  |     | Tier 2 (8m)  |     | Optional     |
+              | Talos NUCs   |     | Talos Pis    |     | Synology NAS |     | Raspberry Pi |
+              | (Rook Ceph)  |     | (etcd CP)    |     | (95TB SHR-1) |     | (ps09rp)     |
+              | Tier 1 (5m)  |     | Tier 1 (5m)  |     | Tier 2 (8m)  |     | Tier 1 (5m)  |
               +--------------+     +--------------+     +--------------+     +--------------+
 ```
 
@@ -68,7 +68,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
 - **Location**: `infrastructure/hosts/ps08rp/nut-server`
 - **Compose services**:
     - `nut-server`: Runs `instantlinux/nut-upsd` with `usbhid-ups` driver (vendorid `0463`).
-    - `tailscale-nut`: Joins the tailnet as `nut-ps08rp` sharing the network namespace with `nut-server`, allowing remote hosts (like `ps10rp`) to securely connect over Tailscale on port 3493.
+    - `tailscale-nut`: Joins the tailnet as `nut-ps08rp` sharing the network namespace with `nut-server`, allowing authorized tailnet devices to query or manage the server over Tailscale on port 3493.
     - `nut-exporter`: Scrapes UPS metrics on port `9199` for Prometheus using [DRuggeri/nut_exporter](https://github.com/DRuggeri/nut_exporter).
 - **Port**: `3493` (NUT protocol), `9199` (Prometheus metrics)
 - **UPS Name**: `ups`
@@ -124,29 +124,13 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
     POWERDOWNFLAG /etc/killpower
     ```
 
-### PiBox NAS (`ps10rp`) over Tailscale
+### Power Domain Isolation: PiBox NAS (`ps10rp`)
 
-- Connects securely across Tailscale to `nut-ps08rp.boreal-beaufort.ts.net:3493`.
-- **Install & Enable**:
-    ```bash
-    sudo apt update && sudo apt install -y nut-client
-    sudo systemctl enable --now nut-client
-    ```
-- **`/etc/nut/nut.conf`**:
-    ```ini
-    MODE=netclient
-    ```
-- **`/etc/nut/upsmon.conf`**:
-    ```ini
-    MONITOR ups@nut-ps08rp.boreal-beaufort.ts.net:3493 1 upsclient clientpass secondary
-    MINSUPPLIES 1
-    SHUTDOWNCMD "/sbin/shutdown -h +0"
-    POLLFREQ 5
-    POLLFREQALERT 2
-    HOSTSYNC 15
-    DEADTIME 15
-    POWERDOWNFLAG /etc/killpower
-    ```
+The PiBox NAS ([`ps10rp`](./Raspberry%20Pi/ps10rp.md)) is intentionally **isolated** from this Eaton UPS:
+
+- **Separate Power Domain**: `ps10rp` resides on an isolated network segment (`192.168.5.0/24`) and separate electrical circuit. Connecting it to the rack UPS over Tailscale would cause false-positive shutdowns during rack-specific power outages while `ps10rp`'s mains power remains active.
+- **Power Loss Resilience**: Configured with 2× 2.5" SATA SSDs in RAID 1, modern journaled filesystems (ext4), and PostgreSQL WAL crash recovery, ensuring data consistency across unexpected power interruptions.
+- **Future Plan**: A dedicated, localized UPS will be deployed directly for `ps10rp`'s power domain in the future if required.
 
 ## Observability
 
