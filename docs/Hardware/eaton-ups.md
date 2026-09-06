@@ -89,6 +89,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
         - content: |-
               MONITOR ups@10.232.1.51:3493 1 upsclient clientpass secondary
               SHUTDOWNCMD "/sbin/poweroff"
+              POWERDOWNFLAG /etc/killpower
           mountPath: /usr/local/etc/nut/upsmon.conf
     ```
 
