@@ -2,6 +2,25 @@
 
 <!-- version list -->
 
+## v1.34.0 (2026-09-06)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`335a5a9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/335a5a9fee4759546c3ba3382185ef61c6dec085))
+
+### Features
+
+- Update eaton docs
+  ([`62bf0b6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/62bf0b607c974561e2bdffae2013933bbb3af3ca))
+
+- Update eaton docs
+  ([`b0a4280`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b0a4280e977ce0fb216d5a37c3663558fac59f40))
+
+- Update extensions
+  ([`ab07807`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ab0780703c3a6f17fbc95d5b83948efc034b2b8d))
+
+
 ## v1.33.0 (2026-09-05)
 
 ### Documentation
