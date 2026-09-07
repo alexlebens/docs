@@ -24,7 +24,7 @@ Currently unused, need to set up bank integration or some other for of automatio
 
 ## Sources
 
-- **Version:** `26.8.1`
+- **Version:** `26.9.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/actual)
 - **App Sources:**
     - [github.com/actualbudget/actual](https://github.com/actualbudget/actual)

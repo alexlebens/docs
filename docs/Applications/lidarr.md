@@ -26,7 +26,7 @@ Runs on nightly branch to integrate plugins.
 
 ## Sources
 
-- **Version:** `3.1.4-nightly`
+- **Version:** `3.1.5-nightly`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/lidarr)
 - **App Sources:**
     - [github.com/Lidarr/Lidarr](https://github.com/Lidarr/Lidarr)

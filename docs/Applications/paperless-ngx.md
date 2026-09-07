@@ -28,7 +28,7 @@ Has a decent community, but the UI feels a bit older.
 
 ## Sources
 
-- **Version:** `3.1.0`
+- **Version:** `3.1.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
 - **App Sources:**
     - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)

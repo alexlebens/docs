@@ -35,7 +35,7 @@ Weekly execution schedules can also be reviewed in [Weekly Schedules](../Infrast
 
 ## Sources
 
-- **Version:** `v1.75.0`
+- **Version:** `v1.75.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/web-assets)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)

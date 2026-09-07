@@ -28,7 +28,7 @@ I want to explore options about automating some of this. Right now I keep data i
 
 ## Sources
 
-- **Version:** `v5.2.9`
+- **Version:** `v5.3.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
 - **App Sources:**
     - [github.com/amruthpillai/reactive-resume](https://github.com/amruthpillai/reactive-resume)

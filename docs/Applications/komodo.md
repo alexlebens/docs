@@ -34,7 +34,7 @@ Strongly considering removing this. It requires MongoDB, but currently passed th
 
 ## Sources
 
-- **Version:** `v2.3.2`
+- **Version:** `v2.3.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo)
 - **App Sources:**
     - [github.com/moghtech/komodo](https://github.com/moghtech/komodo)

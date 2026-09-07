@@ -31,7 +31,7 @@ Has a HAProxy routing service to prioritize the desktop GPU, or fallback to loca
 
 ## Sources
 
-- **Version:** `0.33.2`
+- **Version:** `0.33.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
 - **App Sources:**
     - [github.com/ollama/ollama](https://github.com/ollama/ollama)

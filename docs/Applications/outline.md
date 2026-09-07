@@ -27,7 +27,7 @@ Backup in case I want to migrate away from Capacities. I prefer the object types
 
 ## Sources
 
-- **Version:** `1.9.2`
+- **Version:** `1.10.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/outline)
 - **App Sources:**
     - [github.com/outline/outline](https://github.com/outline/outline)

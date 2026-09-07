@@ -26,7 +26,7 @@ Gets help from [qBittorrent](./qbittorrent/)
 
 ## Sources
 
-- **Version:** `v1.3.12`
+- **Version:** `v1.3.15`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/shelfmark)
 - **App Sources:**
     - [github.com/calibrain/shelfmark](https://github.com/calibrain/shelfmark)

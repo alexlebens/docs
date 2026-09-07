@@ -24,7 +24,7 @@ Some people like to make their files bundled in a zip or tar or something. This 
 
 ## Sources
 
-- **Version:** `0.15.2`
+- **Version:** `0.16.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpackerr)
 - **App Sources:**
     - [github.com/Unpackerr/unpackerr](https://github.com/Unpackerr/unpackerr)
