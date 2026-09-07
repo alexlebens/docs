@@ -67,7 +67,8 @@ jobs:
           cd docs
           git config --global user.name "gitea-bot"
           git config --global user.email "gitea-bot@alexlebens.dev"
-          git add docs/Infrastructure/
+          git add docs/
+          if [ -d "archive" ]; then git add -A archive/; fi
 
           if git diff --cached --quiet; then
             echo "No changes to commit"
