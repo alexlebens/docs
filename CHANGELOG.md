@@ -2,6 +2,45 @@
 
 <!-- version list -->
 
+## v1.36.0 (2026-09-07)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`93492f3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/93492f3fe399dd9b138bf2e5b37de0871c199559))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 4f97274
+  ([`0b1aa78`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0b1aa78313defeafacf331cf4a058028b02f60bf))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 53519ec
+  ([`2187698`](https://gitea.alexlebens.dev/alexlebens/docs/commit/21876986fb3bdf1024a711482e77675ad1f4538c))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 76b1bc6
+  ([`a9866b2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a9866b2197a7f9fff1cf195235b2e5869025ca86))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`a0aede7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a0aede79b392815267cd2898a5c3b5e648c6233a))
+
+- Auto-sync documentation infrastructure
+  ([`3230d23`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3230d2395f9b9896e0b2c42969f42ba02084f967))
+
+- Document n8n sandbox and ollama integration
+  ([`5c0ba85`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5c0ba85b448a3d4ca0d39483f05d7db9f83ddaea))
+
+### Features
+
+- Add new docs for apps
+  ([`aef2aca`](https://gitea.alexlebens.dev/alexlebens/docs/commit/aef2aca5e631736208ee251ecc1b62d5b029ab31))
+
+- Remove docs for removed apps
+  ([`2797c3e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2797c3e5bc8313b5faf0f1099a634fd4105001c9))
+
+- Update docs by script
+  ([`dab94bc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dab94bc640e99b5f5131a6855945b19cecf7a779))
+
+
 ## v1.35.0 (2026-09-07)
 
 ### Documentation
