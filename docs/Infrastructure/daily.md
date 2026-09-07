@@ -39,6 +39,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:00 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 10 6 * * *` |
+    | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:15 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:20 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [radarr-4k](../Applications/radarr-4k.md) | Postgres Backups | `0 25 6 * * *` |
@@ -92,6 +93,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:15 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `15 10 * * *` |
     | 10:20 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `20 10 * * *` |
     | 10:25 | [postiz](../Applications/postiz.md) | VolSync Backups | `25 10 * * *` |
+    | 10:30 | [n8n](../Applications/n8n.md) | VolSync Backups | `30 10 * * *` |
     | 10:30 | [postiz](../Applications/postiz.md) | VolSync Backups | `30 10 * * *` |
     | 10:35 | [prowlarr](../Applications/prowlarr.md) | VolSync Backups | `35 10 * * *` |
     | 10:40 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `40 10 * * *` |
@@ -162,6 +164,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:15 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `15 10 * * *` |
     | 10:20 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `20 10 * * *` |
     | 10:25 | [postiz](../Applications/postiz.md) | VolSync Backups | `25 10 * * *` |
+    | 10:30 | [n8n](../Applications/n8n.md) | VolSync Backups | `30 10 * * *` |
     | 10:30 | [postiz](../Applications/postiz.md) | VolSync Backups | `30 10 * * *` |
     | 10:35 | [prowlarr](../Applications/prowlarr.md) | VolSync Backups | `35 10 * * *` |
     | 10:40 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `40 10 * * *` |
@@ -206,6 +209,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:00 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 10 6 * * *` |
+    | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:15 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:20 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [radarr-4k](../Applications/radarr-4k.md) | Postgres Backups | `0 25 6 * * *` |

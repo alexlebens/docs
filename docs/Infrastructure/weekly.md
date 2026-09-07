@@ -43,6 +43,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:40 | [home-assistant](../Applications/home-assistant.md) | VolSync Backups | `40 9 * * 1` |
     | 09:45 | [lidarr](../Applications/lidarr.md) | VolSync Backups | `45 9 * * 1` |
     | 09:50 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `50 9 * * 1` |
+    | 09:55 | [n8n](../Applications/n8n.md) | VolSync Backups | `55 9 * * 1` |
     | 09:55 | [postiz](../Applications/postiz.md) | VolSync Backups | `55 9 * * 1` |
     | 10:00 | [radarr-anime](../Applications/radarr-anime.md) | VolSync Backups | `0 10 * * 1` |
     | 10:05 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `5 10 * * 1` |
@@ -52,6 +53,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:40 | [home-assistant](../Applications/home-assistant.md) | VolSync Backups | `40 10 * * 1` |
     | 10:45 | [lidarr](../Applications/lidarr.md) | VolSync Backups | `45 10 * * 1` |
     | 10:50 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `50 10 * * 1` |
+    | 10:55 | [n8n](../Applications/n8n.md) | VolSync Backups | `55 10 * * 1` |
     | 10:55 | [postiz](../Applications/postiz.md) | VolSync Backups | `55 10 * * 1` |
     | 11:00 | [radarr-anime](../Applications/radarr-anime.md) | VolSync Backups | `0 11 * * 1` |
     | 11:05 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `5 11 * * 1` |
