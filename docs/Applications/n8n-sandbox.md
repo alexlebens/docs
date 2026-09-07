@@ -1,22 +1,28 @@
 ---
-title: N8N Sandbox
+title: n8n Sandbox
 description: >-
-    Description for N8N Sandbox.
-icon: material/application
+    Dedicated execution environment for n8n AI Assistant code runner workloads in an isolated namespace.
+icon: simple/n8n
 ---
 
-<h1 align="center">N8N Sandbox</h1>
+<h1 align="center">n8n Sandbox</h1>
 
 <figure markdown="span">
-  ![N8N Sandbox](../images/logos/kubernetes.webp){ width="300" .no-image-shadow }
-  <figcaption>Description for N8N Sandbox.</figcaption>
+  ![n8n Sandbox](../images/logos/n8n.webp){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Dedicated execution environment for n8n AI Assistant code runner workloads in an isolated namespace.</figcaption>
 </figure>
 
 </br>
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+Provides an isolated environment for the n8n AI Assistant to execute Python, JavaScript, and custom workflow code.
+
+Deployed using the official `n8n-sandbox-service` Helm chart via an umbrella chart with in-cluster Docker-in-Docker runner.
+
+Because the cluster runs on **Talos Linux**, the runner operates with `runner.isolation: privileged` within a dedicated namespace (`n8n-sandbox`) enforced at the Pod Security Admission `privileged` level, keeping the main `n8n` namespace unprivileged and restricted.
+
+Internal communication between the sandbox API and runner is secured via mutual TLS (mTLS) using a local cert-manager self-signed Issuer. Ingress network policies restrict HTTP API access strictly to the `n8n` application and Prometheus scraping.
 
 ## Sources
 
