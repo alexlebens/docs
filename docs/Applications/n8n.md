@@ -24,6 +24,8 @@ Self-hosted workflow automation platform used for event-based automation, integr
 
 Configured in Queue Mode with a dedicated CloudNative-PG PostgreSQL database and Valkey message broker for distributed worker execution.
 
+Connected to in-cluster Ollama for AI Assistant workflow generation and an isolated `n8n-sandbox-service` for secure sandboxed code execution.
+
 Webhook endpoints are directly accessible for triggers, while the web UI and management API are protected behind Pocket-ID OIDC authentication via OAuth2-Proxy.
 
 ## Sources
@@ -34,6 +36,7 @@ Webhook endpoints are directly accessible for triggers, while the web UI and man
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)
     - [hub.docker.com/r/n8nio/n8n](https://hub.docker.com/r/n8nio/n8n)
     - [github.com/n8n-io/n8n-hosting/tree/main/charts/n8n](https://github.com/n8n-io/n8n-hosting/tree/main/charts/n8n)
+    - [github.com/n8n-io/n8n-sandbox-service](https://github.com/n8n-io/n8n-sandbox-service)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [github.com/oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy)
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
