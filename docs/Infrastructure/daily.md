@@ -44,6 +44,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:20 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [radarr-4k](../Applications/radarr-4k.md) | Postgres Backups | `0 25 6 * * *` |
     | 06:30 | [radarr-anime](../Applications/radarr-anime.md) | Postgres Backups | `0 30 6 * * *` |
+    | 06:35 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 35 6 * * *` |
     | 06:35 | [radarr-standup](../Applications/radarr-standup.md) | Postgres Backups | `0 35 6 * * *` |
     | 06:40 | [reactive-resume](../Applications/reactive-resume.md) | Postgres Backups | `0 40 6 * * *` |
     | 06:45 | [rybbit](../Applications/rybbit.md) | Postgres Backups | `0 45 6 * * *` |
@@ -214,6 +215,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:20 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [radarr-4k](../Applications/radarr-4k.md) | Postgres Backups | `0 25 6 * * *` |
     | 06:30 | [radarr-anime](../Applications/radarr-anime.md) | Postgres Backups | `0 30 6 * * *` |
+    | 06:35 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 35 6 * * *` |
     | 06:35 | [radarr-standup](../Applications/radarr-standup.md) | Postgres Backups | `0 35 6 * * *` |
     | 06:40 | [reactive-resume](../Applications/reactive-resume.md) | Postgres Backups | `0 40 6 * * *` |
     | 06:45 | [rybbit](../Applications/rybbit.md) | Postgres Backups | `0 45 6 * * *` |
