@@ -2,6 +2,80 @@
 
 <!-- version list -->
 
+## v1.37.0 (2026-09-09)
+
+### Chores
+
+- **deps**: Update dependency zensical to >=0.0.60
+  ([`1cace0f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1cace0f6cb763d97aca4000bafc6f99e43113833))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.60
+  ([`2c6d2b2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2c6d2b2ed547f497166b49d284ec2279c116dd18))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 165fdc4
+  ([`6773a2a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6773a2aac5eac08823ea1d13bf84620bd170c806))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 1f28f1c
+  ([`95ab2d6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/95ab2d6de97e9508e08208d04257ba928e85eeeb))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 5fc3954
+  ([`47167bb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/47167bb6163bec3ace2da47db4455387a35947ce))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 6d08f28
+  ([`fad72fb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fad72fb19232966c70728eed70a09de3fbfed4ac))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 890b854
+  ([`0cd472d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0cd472df86a4e85a24891155c143aa4721d2e123))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 8adbc16
+  ([`dab396d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dab396df10401ea36c7dc98cb1ca286ea1b229c5))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 9191c8b
+  ([`97af20d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/97af20d3aeb264e9cc85dc39b8152b54b04cf025))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to acee74a
+  ([`8ef350f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8ef350fb76d8ceacca25ac3e47c99ac080405d60))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to c6425a7
+  ([`ff74871`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ff7487124e0894953530ff5c02c69df9fcba7d54))
+
+### Continuous Integration
+
+- Add changes files under docs for commit
+  ([`2fc4b78`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2fc4b7802f990a8826cef02e44cd84be7e5478da))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`7951b27`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7951b27bf9489f32646b86be87aa5dfe3d872c51))
+
+- Auto-sync documentation infrastructure
+  ([`f7a8c4c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f7a8c4cb1900e51886827bbb9da78fa3da2f74c6))
+
+- Auto-sync documentation infrastructure
+  ([`d26dff4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d26dff4acd4f5a57cbefc72307cefafa50658a16))
+
+- Auto-sync documentation infrastructure
+  ([`cb1e105`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cb1e10506f63107e05955374be0d019c7acc4ed3))
+
+### Features
+
+- Update docs by script
+  ([`bb15225`](https://gitea.alexlebens.dev/alexlebens/docs/commit/bb152259cda0c24cbef16db943e19d471bf87449))
+
+- Update images
+  ([`c1430fc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c1430fcdacc8c472c0f9299ded1487cdad471f24))
+
+- Update n8n docs
+  ([`828f58d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/828f58ddcb78b772750649704afc48e0f12786a1))
+
+- Update postfix
+  ([`cc5b035`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cc5b035326547cac1b30d9ce2cf632e9938cdda7))
+
+- Update schedules from script
+  ([`4b443ff`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4b443ff4d1ddf60279e0f2ab3410c646842b4d09))
+
+
 ## v1.36.0 (2026-09-07)
 
 ### Chores
