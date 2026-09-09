@@ -26,7 +26,7 @@ Primarily migrated over to [Jellyfin](./jellyfin).
 
 ## Sources
 
-- **Version:** `1.43.3.10896-cb3ebc72d-ls322`
+- **Version:** `1.43.3.10896-cb3ebc72d-ls323`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/plex)
 - **App Sources:**
     - [www.plex.tv/](https://www.plex.tv/)

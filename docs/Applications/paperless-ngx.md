@@ -32,7 +32,9 @@ Has a decent community, but the UI feels a bit older.
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
 - **App Sources:**
     - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
+    - [github.com/icereed/paperless-gpt](https://github.com/icereed/paperless-gpt)
     - [github.com/gotenberg/gotenberg](https://github.com/gotenberg/gotenberg)
+    - [github.com/tensorchord/VectorChord](https://github.com/tensorchord/VectorChord)
     - [github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx/pkgs/container/paperless-ngx)
     - [hub.docker.com/r/gotenberg/gotenberg](https://hub.docker.com/r/gotenberg/gotenberg)
     - [hub.docker.com/r/apache/tika](https://hub.docker.com/r/apache/tika)

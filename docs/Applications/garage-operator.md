@@ -27,7 +27,7 @@ There is also an instance running on [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.
 
 ## Sources
 
-- **Version:** `v0.7.8`
+- **Version:** `v0.7.9`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-operator)
 - **App Sources:**
     - [git.deuxfleurs.fr/Deuxfleurs/garage](https://git.deuxfleurs.fr/Deuxfleurs/garage)

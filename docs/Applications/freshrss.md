@@ -27,7 +27,7 @@ A little finicky to set up, predates popular use of containers, but still functi
 
 ## Sources
 
-- **Version:** `1.29.1`
+- **Version:** `1.30.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/freshrss)
 - **App Sources:**
     - [github.com/FreshRSS/FreshRSS](https://github.com/FreshRSS/FreshRSS)

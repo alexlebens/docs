@@ -13,7 +13,6 @@ icon: simple/n8n
 </figure>
 
 <div align="center">
-  <a href="https://n8n.alexlebens.dev" class="md-button md-button--app">n8n</a>
 </div>
 
 </br>
@@ -30,7 +29,7 @@ Webhook endpoints are directly accessible for triggers, while the web UI and man
 
 ## Sources
 
-- **Version:** `2.38.4`
+- **Version:** `2.39.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
 - **App Sources:**
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)

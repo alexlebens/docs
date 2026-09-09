@@ -25,7 +25,7 @@ I don't really use it over Google Health right now, but like [Dawarich](./dawari
 
 ## Sources
 
-- **Version:** `vv1.6.4`
+- **Version:** `vv1.6.5`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
 - **App Sources:**
     - [github.com/CodeWithCJ/SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness)
