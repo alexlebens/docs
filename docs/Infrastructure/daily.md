@@ -17,10 +17,10 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../Applications/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../Applications/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
     | 00:00 | [karakeep](../Applications/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
-    | 00:00 | librechat | Librechat Tasks | `0 0 * * *` |
+    | 00:00 | [librechat](../Applications/librechat.md) | Librechat Tasks | `0 0 * * *` |
     | 00:00 | [ntfy](../Applications/ntfy.md) | Ntfy Tasks | `0 0 * * *` |
     | 00:00 | [outline](../Applications/outline.md) | Outline Tasks | `0 0 * * *` |
-    | 00:00 | psmdb-operator | Psmdb-operator Tasks | `0 0 * * *` |
+    | 00:00 | [psmdb-operator](../Applications/psmdb-operator.md) | Psmdb-operator Tasks | `0 0 * * *` |
     | 00:00 | [reactive-resume](../Applications/reactive-resume.md) | Reactive-resume Tasks | `0 0 * * *` |
     | 02:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 3 * * *` |
@@ -237,10 +237,10 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../Applications/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../Applications/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
     | 00:00 | [karakeep](../Applications/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
-    | 00:00 | librechat | Librechat Tasks | `0 0 * * *` |
+    | 00:00 | [librechat](../Applications/librechat.md) | Librechat Tasks | `0 0 * * *` |
     | 00:00 | [ntfy](../Applications/ntfy.md) | Ntfy Tasks | `0 0 * * *` |
     | 00:00 | [outline](../Applications/outline.md) | Outline Tasks | `0 0 * * *` |
-    | 00:00 | psmdb-operator | Psmdb-operator Tasks | `0 0 * * *` |
+    | 00:00 | [psmdb-operator](../Applications/psmdb-operator.md) | Psmdb-operator Tasks | `0 0 * * *` |
     | 00:00 | [reactive-resume](../Applications/reactive-resume.md) | Reactive-resume Tasks | `0 0 * * *` |
     | 02:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 3 * * *` |
