@@ -26,7 +26,7 @@ Internal communication between the sandbox API and runner is secured via mutual 
 
 ## Sources
 
-- **Version:** `1.3.3`
+- **Version:** `1.3.4`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n-sandbox)
 - **App Sources:**
     - [github.com/n8n-io/n8n-sandbox-service](https://github.com/n8n-io/n8n-sandbox-service)

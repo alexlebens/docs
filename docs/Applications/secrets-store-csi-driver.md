@@ -24,7 +24,7 @@ This is a lot more secure than using ENV, but most containers use ENV config.
 
 ## Sources
 
-- **Version:** `v1.6.0`
+- **Version:** `v1.6.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/secrets-store-csi-driver)
 - **App Sources:**
     - [github.com/kubernetes-sigs/secrets-store-csi-driver](https://github.com/kubernetes-sigs/secrets-store-csi-driver)
