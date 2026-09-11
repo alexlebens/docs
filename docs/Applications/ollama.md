@@ -13,7 +13,6 @@ icon: simple/ollama
 </figure>
 
 <div align="center">
-  <a href="https://ollama-web.alexlebens.dev" class="md-button md-button--app">Ollama Web</a>
   <a href="https://ollama.alexlebens.dev" class="md-button md-button--app">Ollama</a>
 </div>
 
@@ -31,14 +30,10 @@ Has a HAProxy routing service to prioritize the desktop GPU, or fallback to loca
 
 ## Sources
 
-- **Version:** `0.33.3`
+- **Version:** `0.34.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
 - **App Sources:**
     - [github.com/ollama/ollama](https://github.com/ollama/ollama)
-    - [github.com/open-webui/open-webui](https://github.com/open-webui/open-webui)
     - [hub.docker.com/r/ollama/ollama](https://hub.docker.com/r/ollama/ollama)
-    - [github.com/open-webui/open-webui/pkgs/container/open-webui](https://github.com/open-webui/open-webui/pkgs/container/open-webui)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

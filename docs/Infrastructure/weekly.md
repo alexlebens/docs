@@ -67,7 +67,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:35 | [dawarich](../Applications/dawarich.md) | VolSync Backups | `35 9 * * 2` |
     | 09:40 | [houndarr](../Applications/houndarr.md) | VolSync Backups | `40 9 * * 2` |
     | 09:45 | [matrix-synapse](../Applications/matrix-synapse.md) | VolSync Backups | `45 9 * * 2` |
-    | 09:50 | [ollama](../Applications/ollama.md) | VolSync Backups | `50 9 * * 2` |
     | 09:55 | [prowlarr](../Applications/prowlarr.md) | VolSync Backups | `55 9 * * 2` |
     | 10:00 | [radarr-standup](../Applications/radarr-standup.md) | VolSync Backups | `0 10 * * 2` |
     | 10:05 | [sonarr-anime](../Applications/sonarr-anime.md) | VolSync Backups | `5 10 * * 2` |
@@ -76,7 +75,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:35 | [dawarich](../Applications/dawarich.md) | VolSync Backups | `35 10 * * 2` |
     | 10:40 | [houndarr](../Applications/houndarr.md) | VolSync Backups | `40 10 * * 2` |
     | 10:45 | [matrix-synapse](../Applications/matrix-synapse.md) | VolSync Backups | `45 10 * * 2` |
-    | 10:50 | [ollama](../Applications/ollama.md) | VolSync Backups | `50 10 * * 2` |
     | 10:55 | [prowlarr](../Applications/prowlarr.md) | VolSync Backups | `55 10 * * 2` |
     | 11:00 | [radarr-standup](../Applications/radarr-standup.md) | VolSync Backups | `0 11 * * 2` |
     | 11:05 | [sonarr-anime](../Applications/sonarr-anime.md) | VolSync Backups | `5 11 * * 2` |

@@ -17,6 +17,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../Applications/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../Applications/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
     | 00:00 | [karakeep](../Applications/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
+    | 00:00 | [komodo](../Applications/komodo.md) | Komodo Tasks | `0 0 * * *` |
     | 00:00 | [librechat](../Applications/librechat.md) | Librechat Tasks | `0 0 * * *` |
     | 00:00 | [ntfy](../Applications/ntfy.md) | Ntfy Tasks | `0 0 * * *` |
     | 00:00 | [outline](../Applications/outline.md) | Outline Tasks | `0 0 * * *` |
@@ -33,12 +34,10 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:20 | [harbor](../Applications/harbor.md) | Postgres Backups | `0 20 5 * * *` |
     | 05:25 | [immich](../Applications/immich.md) | Postgres Backups | `0 25 5 * * *` |
     | 05:30 | [kaneo](../Applications/kaneo.md) | Postgres Backups | `0 30 5 * * *` |
-    | 05:35 | [komodo](../Applications/komodo.md) | Postgres Backups | `0 35 5 * * *` |
     | 05:40 | [lidarr](../Applications/lidarr.md) | Postgres Backups | `0 40 5 * * *` |
     | 05:45 | [matrix-synapse](../Applications/matrix-synapse.md) | Postgres Backups | `0 45 5 * * *` |
     | 05:50 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 50 5 * * *` |
     | 05:55 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 55 5 * * *` |
-    | 06:00 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 10 6 * * *` |
     | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
@@ -90,7 +89,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:45 | [medialyze](../Applications/medialyze.md) | VolSync Backups | `45 9 * * *` |
     | 09:50 | [music-grabber](../Applications/music-grabber.md) | VolSync Backups | `50 9 * * *` |
     | 09:55 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `55 9 * * *` |
-    | 10:00 | [ollama](../Applications/ollama.md) | VolSync Backups | `0 10 * * *` |
     | 10:05 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `5 10 * * *` |
     | 10:10 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `10 10 * * *` |
     | 10:15 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `15 10 * * *` |
@@ -161,7 +159,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:45 | [medialyze](../Applications/medialyze.md) | VolSync Backups | `45 9 * * *` |
     | 09:50 | [music-grabber](../Applications/music-grabber.md) | VolSync Backups | `50 9 * * *` |
     | 09:55 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `55 9 * * *` |
-    | 10:00 | [ollama](../Applications/ollama.md) | VolSync Backups | `0 10 * * *` |
     | 10:05 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `5 10 * * *` |
     | 10:10 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `10 10 * * *` |
     | 10:15 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `15 10 * * *` |
@@ -204,12 +201,10 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:20 | [harbor](../Applications/harbor.md) | Postgres Backups | `0 20 5 * * *` |
     | 05:25 | [immich](../Applications/immich.md) | Postgres Backups | `0 25 5 * * *` |
     | 05:30 | [kaneo](../Applications/kaneo.md) | Postgres Backups | `0 30 5 * * *` |
-    | 05:35 | [komodo](../Applications/komodo.md) | Postgres Backups | `0 35 5 * * *` |
     | 05:40 | [lidarr](../Applications/lidarr.md) | Postgres Backups | `0 40 5 * * *` |
     | 05:45 | [matrix-synapse](../Applications/matrix-synapse.md) | Postgres Backups | `0 45 5 * * *` |
     | 05:50 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 50 5 * * *` |
     | 05:55 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 55 5 * * *` |
-    | 06:00 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 10 6 * * *` |
     | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
@@ -237,6 +232,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../Applications/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../Applications/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
     | 00:00 | [karakeep](../Applications/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
+    | 00:00 | [komodo](../Applications/komodo.md) | Komodo Tasks | `0 0 * * *` |
     | 00:00 | [librechat](../Applications/librechat.md) | Librechat Tasks | `0 0 * * *` |
     | 00:00 | [ntfy](../Applications/ntfy.md) | Ntfy Tasks | `0 0 * * *` |
     | 00:00 | [outline](../Applications/outline.md) | Outline Tasks | `0 0 * * *` |
