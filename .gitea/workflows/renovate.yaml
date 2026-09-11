@@ -13,7 +13,7 @@ on:
 jobs:
   renovate:
     runs-on: ubuntu-latest
-    container: ghcr.io/renovatebot/renovate:44@sha256:965b516ae9e7209610725b092fb09298fe6e240f242b6773e5852412f80adc5e
+    container: ghcr.io/renovatebot/renovate:44
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -32,3 +32,4 @@ jobs:
           RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.RENOVATE_GITHUB_COM_TOKEN }}
           RENOVATE_REGISTRY_ALIASES: '{"dhi.io": "dhi.io"}'
           RENOVATE_HOST_RULES: '[{"matchHost":"dhi.io","hostType":"docker","username":"${{ secrets.RENOVATE_DHI_USER }}","password":"${{ secrets.RENOVATE_DHI_TOKEN }}"}]'
+          RENOVATE_INTERNAL_HOST_ACCESS: allow
