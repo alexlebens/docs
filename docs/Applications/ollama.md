@@ -35,5 +35,6 @@ Has a HAProxy routing service to prioritize the desktop GPU, or fallback to loca
 - **App Sources:**
     - [github.com/ollama/ollama](https://github.com/ollama/ollama)
     - [hub.docker.com/r/ollama/ollama](https://hub.docker.com/r/ollama/ollama)
+    - [github.com/BerriAI/litellm](https://github.com/BerriAI/litellm)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

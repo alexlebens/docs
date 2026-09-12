@@ -26,7 +26,7 @@ Commonly used automatic background service used by other services.
 
 ## Sources
 
-- **Version:** `v1.21.1`
+- **Version:** `v1.21.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cert-manager)
 - **App Sources:**
     - [github.com/cert-manager/cert-manager](https://github.com/cert-manager/cert-manager)
