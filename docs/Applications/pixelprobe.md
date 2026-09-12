@@ -26,6 +26,13 @@ PixelProbe validates video, image, and audio files across media libraries using 
 - Backed by CloudNative-PG PostgreSQL (v18) and Valkey for Celery task queuing.
 - Storage is mounted read-only from Synology NFS (`/volume2/Storage` to `/mnt/store`).
 
+### Notifications
+
+Notifications are configured through the API (or Settings UI), not environment variables. A **provider** defines where messages go, and a **rule** maps an event to a provider:
+
+- **Provider Types:** `pushover`, `ntfy`, `webhook`, `email`.
+- **Available Event Types:** `scan_start`, `scan_complete`, `scan_failed`, `scan_missed`, `corruption_found`, `bitrot_suspected`, `user_added`, `user_deleted`, `api_key_added`, `api_key_deleted`, `auth_failed`.
+
 ## Sources
 
 - **Version:** `2.8.11`
