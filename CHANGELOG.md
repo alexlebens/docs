@@ -2,6 +2,69 @@
 
 <!-- version list -->
 
+## v1.38.0 (2026-09-13)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`6ad18b9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6ad18b922bf85c2af84d4637a1bb21627271337f))
+
+- **deps**: Update astral-sh/setup-uv action to v10.1.0
+  ([`f89760b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f89760bc72b645375c9c3fd3a0dd32702e1cc66c))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 08abfb6
+  ([`1877cc7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1877cc77a5a2c23c02c3d4935b4c3fbea720798a))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 2e07bc2
+  ([`b8d6a05`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b8d6a0565ecd8652347874f619fbd2e85cb0d2b5))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 6888149
+  ([`2f9a5cb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2f9a5cb25401e9041922bf9eb229ce2e48d8130b))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 9327fbe
+  ([`76373c7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/76373c71b60a0acd67c21e322a43392db4feb35b))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to 965b516
+  ([`63d2df6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/63d2df61730397cedbe3ac0bc045e095af3a14ee))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to bacd588
+  ([`85f549e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/85f549e2be835497ff5e748ce94adf647d22b5af))
+
+- **deps**: Update ghcr.io/renovatebot/renovate:44 docker digest to d0348ac
+  ([`9bdf249`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9bdf249e8ce0ef4eba45cc1a7f431a303a1a15b7))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`9a29741`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9a29741688dbc509f84f616497cda5d35823caae))
+
+- Auto-sync documentation infrastructure
+  ([`50cc6ec`](https://gitea.alexlebens.dev/alexlebens/docs/commit/50cc6ec187f6bb7d922eb71b92ef1c1d57db5631))
+
+- Auto-sync documentation infrastructure
+  ([`c801452`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c8014527d199743496f78c04824e960af662a976))
+
+- Auto-sync documentation infrastructure
+  ([`e15dec7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e15dec7dd047c5476ffde832166996dbe0152af0))
+
+- Auto-sync documentation infrastructure
+  ([`b68415b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b68415b97e8cc45dd69ed4d493fc247fd2cd9f2e))
+
+### Features
+
+- Add bentopdf
+  ([`acb2dc8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/acb2dc8be53618ae0f447518992d69c8972ae0bb))
+
+- Add note on notifications
+  ([`31b9d33`](https://gitea.alexlebens.dev/alexlebens/docs/commit/31b9d332902027e924a8ffe3ea1bba9589a3c502))
+
+- Add pixelprobe
+  ([`9d1b303`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9d1b30382385de6d4c39114504dd3cb6bd667890))
+
+- Rebase
+  ([`be08f72`](https://gitea.alexlebens.dev/alexlebens/docs/commit/be08f72230472d5c0425f4d3f0d56adf0a5413ae))
+
+
 ## v1.37.0 (2026-09-09)
 
 ### Chores
