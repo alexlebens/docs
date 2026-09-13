@@ -26,7 +26,7 @@ Configured mostly to run the Gemma models, latest being gemma4:e4b.
 
 Tailscale connection to the desktop GPU for larger model processing.
 
-Has a HAProxy routing service to prioritize the desktop GPU, or fallback to local for Ollama.
+Has a LiteLLM routing proxy to prioritize the desktop GPU, or fallback to local Ollama servers.
 
 ## Sources
 
