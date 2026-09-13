@@ -29,7 +29,7 @@ Webhook endpoints are directly accessible for triggers, while the web UI and man
 
 ## Sources
 
-- **Version:** `2.39.1`
+- **Version:** `2.39.4`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
 - **App Sources:**
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)

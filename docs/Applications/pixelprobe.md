@@ -13,7 +13,7 @@ icon: material/file-video-outline
 </figure>
 
 <div align="center">
-  <a href="https://pixelprobe.alexlebens.dev" class="md-button md-button--app">PixelProbe</a>
+  <a href="https://pixelprobe.alexlebens.dev" class="md-button md-button--app">Pixelprobe</a>
 </div>
 
 </br>
