@@ -20,7 +20,27 @@ icon: material/application
 
 ## Notes
 
-Add any specific setup, maintenance, or usage notes here.
+LibreChat is deployed with LiteLLM, MongoDB, Valkey, MeiliSearch, and Garage S3 persistence.
+
+### Integrations
+
+- **Authentication:** OIDC via Pocket-ID (`AlexAuth`).
+- **Endpoints:**
+  - **LiteLLM:** Proxies Google Gemini models (`gemini-3.5-flash-lite`, `gemini-3.7-flash`, `gemini-3.8-flash`).
+  - **Ollama:** Remote Ollama host via Tailscale (`pd05wd`).
+- **Image Generation:** Stable Diffusion WebUI Forge on `pd05wd`.
+- **Web Search:** In-cluster [SearXNG](./searxng.md) (`searxng-api:8080`) with Tavily for markdown result extraction and scraping.
+- **Search:** Conversation and message full-text search backed by Meilisearch.
+
+### Model Context Protocol (MCP) Servers
+
+- **Paperless-ngx:** Connected via SSE through n8n (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/paperless`).
+- **Trek:** Connected via Streamable HTTP with OAuth (`https://trek.alexlebens.dev/mcp`).
+- **Karakeep:** Stdio execution via `@karakeep/mcp`.
+- **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
+- **SparkyFitness:** Connected via Streamable HTTP (`https://sparkyfitness.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/sparkyfitness/api` (property: `librechat`).
+- **Kaneo:** Connected via Streamable HTTP (`https://kaneo.alexlebens.dev/api/mcp`) using an API key stored in OpenBao at `/cl01tl/kaneo/api-key` (property: `librechat`).
+
 
 ## Sources
 
