@@ -33,7 +33,7 @@ Documentation is written in Markdown with a little HTML. Working on creating scr
 
 ## Sources
 
-- **Version:** `1.37.0`
+- **Version:** `1.38.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/docs)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/docs](https://gitea.alexlebens.dev/alexlebens/docs)

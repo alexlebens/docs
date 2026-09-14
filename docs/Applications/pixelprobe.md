@@ -35,7 +35,7 @@ Notifications are configured through the API (or Settings UI), not environment v
 
 ## Sources
 
-- **Version:** `2.8.11`
+- **Version:** `2.9.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pixelprobe)
 - **App Sources:**
     - [github.com/ttlequals0/PixelProbe](https://github.com/ttlequals0/PixelProbe)

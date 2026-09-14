@@ -24,7 +24,7 @@ Requires the provided Android app for tracking. Imported historical data from Go
 
 ## Sources
 
-- **Version:** `1.14.4`
+- **Version:** `1.14.5`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/dawarich)
 - **App Sources:**
     - [github.com/Freika/dawarich](https://github.com/Freika/dawarich)

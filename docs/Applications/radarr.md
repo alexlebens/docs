@@ -29,7 +29,7 @@ Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr
 
 ## Sources
 
-- **Version:** `6.3.0.10514-ls315`
+- **Version:** `6.3.0.10514-ls316`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr)
 - **App Sources:**
     - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)
