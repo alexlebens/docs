@@ -34,7 +34,7 @@ LibreChat is deployed with LiteLLM, MongoDB, Valkey, MeiliSearch, and Garage S3 
 
 ### Model Context Protocol (MCP) Servers
 
-- **Paperless-ngx:** Connected via SSE through n8n (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/paperless`).
+- **Documents:** Connected via SSE through n8n (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents`) for querying Paperless-ngx, documentation, and other document tools.
 - **Trek:** Connected via Streamable HTTP with OAuth (`https://trek.alexlebens.dev/mcp`).
 - **Karakeep:** Stdio execution via `@karakeep/mcp`.
 - **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).

@@ -25,7 +25,7 @@ A little finicky and not as polished as Plex, but it is open source and supports
 
 Planned migration to PostgreSQL when feature is supported.
 
-Connects to [TubeArchivist](./tubearchivist.md) for YouTube videos and [Yamtrack](./yamtrack.md) for watch history.
+Connects to [TubeArchivist](./tubearchivist.md) for YouTube videos, [Yamtrack](./yamtrack.md) for watch history, and [Streamystats](./streamystats.md) for statistics and analytics.
 
 ## Sources
 

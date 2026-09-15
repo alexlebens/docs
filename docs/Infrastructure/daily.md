@@ -43,6 +43,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:00 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 10 6 * * *` |
+    | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:15 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:20 | [pixelprobe](../Applications/pixelprobe.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 25 6 * * *` |
@@ -65,6 +66,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:30 | [actual](../Applications/actual.md) | VolSync Backups | `30 7 * * *` |
     | 07:30 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `35 7 * * *` |
+    | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
     | 07:40 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `40 7 * * *` |
     | 07:45 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `45 7 * * *` |
     | 07:50 | [backrest](../Applications/backrest.md) | VolSync Backups | `50 7 * * *` |
@@ -213,6 +215,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:00 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 10 6 * * *` |
+    | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:15 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:20 | [pixelprobe](../Applications/pixelprobe.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 25 6 * * *` |
@@ -229,6 +232,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:20 | [sparkyfitness](../Applications/sparkyfitness.md) | Postgres Backups | `0 20 7 * * *` |
     | 07:25 | [vaultwarden](../Applications/vaultwarden.md) | Postgres Backups | `0 25 7 * * *` |
     | 07:30 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 30 7 * * *` |
+    | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
     | 15:10 | [outline](../Applications/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../Applications/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
