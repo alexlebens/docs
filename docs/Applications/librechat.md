@@ -39,7 +39,7 @@ LibreChat is deployed with LiteLLM, MongoDB, Valkey, MeiliSearch, and Garage S3 
 - **Karakeep:** Stdio execution via `@karakeep/mcp`.
 - **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
 - **SparkyFitness:** Connected via Streamable HTTP (`http://sparkyfitness-server.sparkyfitness.svc.cluster.local:3010/mcp`) using an API key stored in OpenBao at `/cl01tl/sparkyfitness/api` (property: `librechat`).
-- **Kaneo:** Connected via Streamable HTTP (`https://kaneo.alexlebens.dev/api/mcp`) using an API key stored in OpenBao at `/cl01tl/kaneo/api-key` (property: `librechat`).
+- **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
 
 
 ## Sources
