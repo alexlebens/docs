@@ -23,9 +23,11 @@ Fitness and health tracker with an Android app that syncs for Google Fit integra
 
 I don't really use it over Google Health right now, but like [Dawarich](./dawarich.md), it's better at least archive my own data.
 
+Features native Model Context Protocol (MCP) support exposed at `/mcp` (`streamable-http`) for AI agents such as LibreChat.
+
 ## Sources
 
-- **Version:** `vv1.7.0`
+- **Version:** `v1.7.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
 - **App Sources:**
     - [github.com/CodeWithCJ/SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness)
