@@ -20,7 +20,7 @@ icon: material/application
 
 ## Notes
 
-LibreChat is deployed with LiteLLM, MongoDB, Valkey, MeiliSearch, and Garage S3 persistence.
+LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSearch, and Garage S3 persistence.
 
 ### Integrations
 
@@ -34,12 +34,12 @@ LibreChat is deployed with LiteLLM, MongoDB, Valkey, MeiliSearch, and Garage S3 
 
 ### Model Context Protocol (MCP) Servers
 
-- **Documents:** Connected via SSE through n8n (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents`) for querying Paperless-ngx, documentation, and other document tools.
 - **Trek:** Connected via Streamable HTTP with OAuth (`https://trek.alexlebens.dev/mcp`).
 - **Karakeep:** Stdio execution via `@karakeep/mcp`.
 - **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
 - **SparkyFitness:** Connected via Streamable HTTP (`http://sparkyfitness-server.sparkyfitness.svc.cluster.local:3010/mcp`) using an API key stored in OpenBao at `/cl01tl/sparkyfitness/api` (property: `librechat`).
 - **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
+- **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
 
 ## Sources
 
@@ -47,6 +47,7 @@ LibreChat is deployed with LiteLLM, MongoDB, Valkey, MeiliSearch, and Garage S3 
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
 - **App Sources:**
     - [github.com/danny-avila/LibreChat](https://github.com/danny-avila/LibreChat)
+    - [github.com/danny-avila/rag_api](https://github.com/danny-avila/rag_api)
     - [github.com/BerriAI/litellm](https://github.com/BerriAI/litellm)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
