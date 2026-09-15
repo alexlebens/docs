@@ -23,6 +23,7 @@ icon: material/chart-box-outline
 Hooks into [Jellyfin](./jellyfin) via its REST API to collect playback activity, watch history, and library statistics without requiring legacy reporting plugins.
 
 Key features:
+
 - Interactive dashboard for viewing habits, top played items, and watch time trends.
 - Vector search and watch recommendations based on watch history using VectorChord (`pgvector`).
 - Multi-user and client breakdown with session duration tracking.
@@ -33,9 +34,9 @@ Key features:
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/streamystats)
 - **App Sources:**
     - [github.com/fredrikburmester/streamystats](https://github.com/fredrikburmester/streamystats)
+    - [github.com/tensorchord/VectorChord](https://github.com/tensorchord/VectorChord)
     - [github.com/fredrikburmester/streamystats/pkgs/container/streamystats-nextjs](https://github.com/fredrikburmester/streamystats/pkgs/container/streamystats-nextjs)
     - [github.com/fredrikburmester/streamystats/pkgs/container/streamystats-job-server](https://github.com/fredrikburmester/streamystats/pkgs/container/streamystats-job-server)
-    - [github.com/tensorchord/VectorChord](https://github.com/tensorchord/VectorChord)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

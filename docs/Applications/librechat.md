@@ -26,8 +26,8 @@ LibreChat is deployed with LiteLLM, MongoDB, Valkey, MeiliSearch, and Garage S3 
 
 - **Authentication:** OIDC via Pocket-ID (`AlexAuth`).
 - **Endpoints:**
-  - **LiteLLM:** Proxies Google Gemini models (`gemini-3.5-flash-lite`, `gemini-3.7-flash`, `gemini-3.8-flash`).
-  - **Ollama:** Remote Ollama host via Tailscale (`pd05wd`).
+    - **LiteLLM:** Proxies Google Gemini models (`gemini-3.5-flash-lite`, `gemini-3.7-flash`, `gemini-3.8-flash`).
+    - **Ollama:** Remote Ollama host via Tailscale (`pd05wd`).
 - **Image Generation:** Stable Diffusion WebUI Forge on `pd05wd`.
 - **Web Search:** In-cluster [SearXNG](./searxng.md) (`searxng-api:8080`) with Tavily for markdown result extraction and scraping.
 - **Search:** Conversation and message full-text search backed by Meilisearch.
@@ -40,7 +40,6 @@ LibreChat is deployed with LiteLLM, MongoDB, Valkey, MeiliSearch, and Garage S3 
 - **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
 - **SparkyFitness:** Connected via Streamable HTTP (`http://sparkyfitness-server.sparkyfitness.svc.cluster.local:3010/mcp`) using an API key stored in OpenBao at `/cl01tl/sparkyfitness/api` (property: `librechat`).
 - **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
-
 
 ## Sources
 

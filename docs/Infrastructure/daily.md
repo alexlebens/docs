@@ -44,7 +44,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 10 6 * * *` |
     | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
-    | 06:15 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:20 | [pixelprobe](../Applications/pixelprobe.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 25 6 * * *` |
     | 06:30 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 30 6 * * *` |
@@ -216,7 +215,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 10 6 * * *` |
     | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
-    | 06:15 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 15 6 * * *` |
     | 06:20 | [pixelprobe](../Applications/pixelprobe.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 25 6 * * *` |
     | 06:30 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 30 6 * * *` |
