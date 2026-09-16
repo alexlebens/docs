@@ -30,7 +30,7 @@ Has a LiteLLM routing proxy to prioritize the desktop GPU, or fallback to local 
 
 ## Sources
 
-- **Version:** `0.34.0`
+- **Version:** `0.34.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
 - **App Sources:**
     - [github.com/ollama/ollama](https://github.com/ollama/ollama)

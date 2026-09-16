@@ -27,7 +27,7 @@ Features native Model Context Protocol (MCP) support exposed at `/mcp` (`streama
 
 ## Sources
 
-- **Version:** `vv1.7.1`
+- **Version:** `v1.7.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
 - **App Sources:**
     - [github.com/CodeWithCJ/SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness)

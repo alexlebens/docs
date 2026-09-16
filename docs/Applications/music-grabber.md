@@ -26,7 +26,7 @@ Unused currently.
 
 ## Sources
 
-- **Version:** `4.2.1`
+- **Version:** `4.2.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/music-grabber)
 - **App Sources:**
     - [gitlab.com/g33kphr33k/musicgrabber](https://gitlab.com/g33kphr33k/musicgrabber)

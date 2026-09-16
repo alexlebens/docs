@@ -26,7 +26,7 @@ Used mostly for bridging Discord and WhatsApp.
 
 ## Sources
 
-- **Version:** `v1.160.0`
+- **Version:** `vv1.161.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/matrix-synapse)
 - **App Sources:**
     - [github.com/element-hq/synapse](https://github.com/element-hq/synapse)

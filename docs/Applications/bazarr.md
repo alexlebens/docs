@@ -24,7 +24,7 @@ Downloads subtitle files for the Servarr apps. Slowly processing through the lib
 
 ## Sources
 
-- **Version:** `v1.6.0-ls354`
+- **Version:** `vv1.6.1-ls364`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/bazarr)
 - **App Sources:**
     - [github.com/morpheus65535/bazarr](https://github.com/morpheus65535/bazarr)

@@ -29,7 +29,7 @@ Connects to [TubeArchivist](./tubearchivist.md) for YouTube videos, [Yamtrack](.
 
 ## Sources
 
-- **Version:** `10.11.11`
+- **Version:** `12.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellyfin)
 - **App Sources:**
     - [github.com/jellyfin/jellyfin](https://github.com/jellyfin/jellyfin)
