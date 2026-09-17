@@ -8,7 +8,8 @@ icon: simple/paperlessngx
 <h1 align="center">Paperless-ngx</h1>
 
 <figure markdown="span">
-  ![Paperless-ngx](../images/logos/paperless-ngx.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Paperless-ngx](../images/logos/paperless-ngx.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Paperless-ngx](../images/logos/paperless-ngx-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A community-supported supercharged document management system; scan, index and archive all your documents.</figcaption>
 </figure>
 
