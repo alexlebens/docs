@@ -58,35 +58,35 @@ Designed for modern web applications that natively implement OIDC authentication
 
 ### Core Client Settings
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `mode` | string | `"oauth"` | Architecture pattern: `"oauth"` or `"oidc"`. |
-| `client.displayName` | string | `""` | User-friendly title displayed in Pocket ID dashboard. Defaults to Title Case of release name. |
-| `client.description` | string | `""` | Brief subtitle shown on the dashboard. |
-| `client.clientID` | string | `""` | Client UUID. If empty, deterministically generated from release name and namespace. |
-| `client.launchUrl` | string | `""` | App homepage URL. Defaults to `https://<namespace>.<domain>`. |
-| `client.callbackUrls` | list | `[]` | List of allowed redirect URIs. Auto-generated in `oauth` mode; required in `oidc` mode. |
-| `client.pkceEnabled` | boolean | `true` | Enforce Proof Key for Code Exchange (PKCE). |
-| `client.skipConsent` | boolean | `true` | Skip user consent approval prompt upon login. |
-| `client.allowedUserGroups` | list | `[{"name":"user",...}]` | Pocket ID groups authorized to access this client. |
+| Parameter                  | Type    | Default                 | Description                                                                                   |
+| :------------------------- | :------ | :---------------------- | :-------------------------------------------------------------------------------------------- |
+| `mode`                     | string  | `"oauth"`               | Architecture pattern: `"oauth"` or `"oidc"`.                                                  |
+| `client.displayName`       | string  | `""`                    | User-friendly title displayed in Pocket ID dashboard. Defaults to Title Case of release name. |
+| `client.description`       | string  | `""`                    | Brief subtitle shown on the dashboard.                                                        |
+| `client.clientID`          | string  | `""`                    | Client UUID. If empty, deterministically generated from release name and namespace.           |
+| `client.launchUrl`         | string  | `""`                    | App homepage URL. Defaults to `https://<namespace>.<domain>`.                                 |
+| `client.callbackUrls`      | list    | `[]`                    | List of allowed redirect URIs. Auto-generated in `oauth` mode; required in `oidc` mode.       |
+| `client.pkceEnabled`       | boolean | `true`                  | Enforce Proof Key for Code Exchange (PKCE).                                                   |
+| `client.skipConsent`       | boolean | `true`                  | Skip user consent approval prompt upon login.                                                 |
+| `client.allowedUserGroups` | list    | `[{"name":"user",...}]` | Pocket ID groups authorized to access this client.                                            |
 
 ### Logo & Dashboard Branding
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `client.logo.enabled` | boolean | `true` | Render application logo in Pocket ID dashboard. |
-| `client.logo.selfhstLogoName` | string | `""` | Icon slug from `selfhst/icons` (e.g. `sonarr`, `tube-archivist`). Defaults to namespace. |
-| `client.logo.selfhstDarkLogo` | boolean | `false` | Automatically append `-light` for dark mode variants. |
-| `client.logo.logoUrl` | string | `""` | Explicit custom image URL (overrides `selfhstLogoName`). |
+| Parameter                     | Type    | Default | Description                                                                              |
+| :---------------------------- | :------ | :------ | :--------------------------------------------------------------------------------------- |
+| `client.logo.enabled`         | boolean | `true`  | Render application logo in Pocket ID dashboard.                                          |
+| `client.logo.selfhstLogoName` | string  | `""`    | Icon slug from `selfhst/icons` (e.g. `sonarr`, `tube-archivist`). Defaults to namespace. |
+| `client.logo.selfhstDarkLogo` | boolean | `false` | Automatically append `-light` for dark mode variants.                                    |
+| `client.logo.logoUrl`         | string  | `""`    | Explicit custom image URL (overrides `selfhstLogoName`).                                 |
 
 ### ExternalSecrets & OpenBao
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `externalSecret.enabled` | boolean | `true` | Create an `ExternalSecret` resource for client credentials. |
-| `externalSecret.storeName` | string | `"openbao"` | Target `ClusterSecretStore` name. |
-| `externalSecret.secretPathPrefix` | string | `"/cl01tl/pocket-id/oidc"` | Path prefix in OpenBao. Generates `<prefix>/<namespace>`. |
-| `externalSecret.secretName` | string | `""` | Override Kubernetes Secret name. Defaults to `common-helpers` standard. |
+| Parameter                         | Type    | Default                    | Description                                                             |
+| :-------------------------------- | :------ | :------------------------- | :---------------------------------------------------------------------- |
+| `externalSecret.enabled`          | boolean | `true`                     | Create an `ExternalSecret` resource for client credentials.             |
+| `externalSecret.storeName`        | string  | `"openbao"`                | Target `ClusterSecretStore` name.                                       |
+| `externalSecret.secretPathPrefix` | string  | `"/cl01tl/pocket-id/oidc"` | Path prefix in OpenBao. Generates `<prefix>/<namespace>`.               |
+| `externalSecret.secretName`       | string  | `""`                       | Override Kubernetes Secret name. Defaults to `common-helpers` standard. |
 
 ---
 
@@ -101,14 +101,15 @@ Standard configuration for securing an application like [BentoPDF](../Applicatio
 mode: oauth
 
 client:
-  displayName: "BentoPDF"
-  description: "Privacy-first client-side PDF toolkit"
-  clientID: "42E8BB2A-F67C-4AA5-8A4C-D8317AEE10AE"
-  logo:
-    selfhstLogoName: "bentopdf"
+    displayName: 'BentoPDF'
+    description: 'Privacy-first client-side PDF toolkit'
+    clientID: '42E8BB2A-F67C-4AA5-8A4C-D8317AEE10AE'
+    logo:
+        selfhstLogoName: 'bentopdf'
 ```
 
 The chart automatically generates:
+
 - Redirect URI: `https://bentopdf.alexlebens.dev/oauth2/callback`
 - Secret: `bentopdf-oauth-proxy` containing `OAUTH2_PROXY_CLIENT_ID` and `OAUTH2_PROXY_CLIENT_SECRET` retrieved from OpenBao.
 
@@ -121,25 +122,25 @@ Configuration for an application with built-in OIDC support:
 mode: oidc
 
 client:
-  displayName: "Immich"
-  description: "Self-hosted photo and video management"
-  launchUrl: "https://photos.alexlebens.dev"
-  callbackUrls:
-    - "https://photos.alexlebens.dev/auth/login"
-    - "https://photos.alexlebens.dev/user-settings"
-    - "app.immich:///oauth-callback"
-  pkceEnabled: true
-  skipConsent: true
-  logo:
-    selfhstLogoName: "immich"
+    displayName: 'Immich'
+    description: 'Self-hosted photo and video management'
+    launchUrl: 'https://photos.alexlebens.dev'
+    callbackUrls:
+        - 'https://photos.alexlebens.dev/auth/login'
+        - 'https://photos.alexlebens.dev/user-settings'
+        - 'app.immich:///oauth-callback'
+    pkceEnabled: true
+    skipConsent: true
+    logo:
+        selfhstLogoName: 'immich'
 
 externalSecret:
-  secretPath: "/cl01tl/pocket-id/oidc/immich"
-  extraData:
-    - secretKey: OIDC_SCOPE
-      remoteRef:
-        key: /cl01tl/pocket-id/oidc/immich
-        property: scope
+    secretPath: '/cl01tl/pocket-id/oidc/immich'
+    extraData:
+        - secretKey: OIDC_SCOPE
+          remoteRef:
+              key: /cl01tl/pocket-id/oidc/immich
+              property: scope
 ```
 
 ---

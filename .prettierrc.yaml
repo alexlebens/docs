@@ -2,12 +2,12 @@ tabWidth: 2
 useTabs: false
 semi: true
 singleQuote: true
-trailingComma: "es5"
+trailingComma: 'es5'
 printWidth: 100
 
 overrides:
   - files:
-      - "*.md"
+      - '*.md'
     options:
       tabWidth: 4
-      proseWrap: "preserve"
+      proseWrap: 'preserve'

@@ -52,9 +52,9 @@ Probes are declared as Prometheus Operator `Probe` CRDs organized by functional 
 
 - **Configuration:** Module definitions (`blackbox.yaml`) are retrieved dynamically from OpenBao via External Secrets Operator (`/cl01tl/blackbox/config`).
 - **Automated Alerts (`PrometheusRule`):**
-  - **`EndpointDown`:** Triggers with `critical` severity if an endpoint probe fails for more than 30 seconds (`probe_success == 0`).
-  - **`EndpointHighLatency`:** Triggers with `warning` severity if response latency exceeds 5 seconds for more than 2 minutes.
-  - **`SSLCertificateExpiringSoon`:** Triggers with `warning` severity if an SSL/TLS certificate expires in less than 7 days.
+    - **`EndpointDown`:** Triggers with `critical` severity if an endpoint probe fails for more than 30 seconds (`probe_success == 0`).
+    - **`EndpointHighLatency`:** Triggers with `warning` severity if response latency exceeds 5 seconds for more than 2 minutes.
+    - **`SSLCertificateExpiringSoon`:** Triggers with `warning` severity if an SSL/TLS certificate expires in less than 7 days.
 
 ---
 

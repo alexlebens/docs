@@ -66,52 +66,52 @@ Deploying a stateful database in Kubernetes requires addressing backups, continu
 
 ### Cluster Core
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `mode` | string | `"standalone"` | Operational mode: `"standalone"` or `"recovery"`. |
-| `cluster.instances` | integer | `3` | Total cluster instances (1 primary + replicas). |
-| `cluster.image.repository` | string | `"ghcr.io/cloudnative-pg/postgresql"` | PostgreSQL container image. |
-| `cluster.image.tag` | string | `"18.6-standard-trixie"` | PostgreSQL release tag. |
-| `cluster.primaryUpdateMethod` | string | `"switchover"` | Rolling update strategy: `switchover` or `restart`. |
-| `cluster.storage.size` | string | `"10Gi"` | Data volume size for database files. |
-| `cluster.storage.storageClass` | string | `"local-path"` | StorageClass for persistent volume claims. |
-| `cluster.walStorage.enabled` | boolean | `true` | Dedicated storage volume for Write-Ahead Logs (WAL). |
-| `cluster.walStorage.size` | string | `"2Gi"` | Dedicated WAL volume size. |
+| Parameter                      | Type    | Default                               | Description                                          |
+| :----------------------------- | :------ | :------------------------------------ | :--------------------------------------------------- |
+| `mode`                         | string  | `"standalone"`                        | Operational mode: `"standalone"` or `"recovery"`.    |
+| `cluster.instances`            | integer | `3`                                   | Total cluster instances (1 primary + replicas).      |
+| `cluster.image.repository`     | string  | `"ghcr.io/cloudnative-pg/postgresql"` | PostgreSQL container image.                          |
+| `cluster.image.tag`            | string  | `"18.6-standard-trixie"`              | PostgreSQL release tag.                              |
+| `cluster.primaryUpdateMethod`  | string  | `"switchover"`                        | Rolling update strategy: `switchover` or `restart`.  |
+| `cluster.storage.size`         | string  | `"10Gi"`                              | Data volume size for database files.                 |
+| `cluster.storage.storageClass` | string  | `"local-path"`                        | StorageClass for persistent volume claims.           |
+| `cluster.walStorage.enabled`   | boolean | `true`                                | Dedicated storage volume for Write-Ahead Logs (WAL). |
+| `cluster.walStorage.size`      | string  | `"2Gi"`                               | Dedicated WAL volume size.                           |
 
 ### PostgreSQL Engine Parameters
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `cluster.postgresql.parameters.shared_buffers` | string | `"512MB"` | PostgreSQL shared buffer memory allocation. |
-| `cluster.postgresql.parameters.max_slot_wal_keep_size` | string | `"2000MB"` | Max WAL size retained before slot dropping. |
-| `cluster.postgresql.parameters.hot_standby_feedback` | string | `"on"` | Mitigate replication slot query cancellation conflicts. |
+| Parameter                                              | Type   | Default    | Description                                             |
+| :----------------------------------------------------- | :----- | :--------- | :------------------------------------------------------ |
+| `cluster.postgresql.parameters.shared_buffers`         | string | `"512MB"`  | PostgreSQL shared buffer memory allocation.             |
+| `cluster.postgresql.parameters.max_slot_wal_keep_size` | string | `"2000MB"` | Max WAL size retained before slot dropping.             |
+| `cluster.postgresql.parameters.hot_standby_feedback`   | string | `"on"`     | Mitigate replication slot query cancellation conflicts. |
 
 ### S3 Backups & WAL Archiving
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `backup.objectStore.enabled` | boolean | `true` | Enable Barman Cloud object store archiving. |
-| `backup.objectStore.endpointURL` | string | `"http://garage-cluster-a..."` | Internal S3 endpoint URL. |
-| `backup.objectStore.destinationBucket` | string | `"postgres-backups"` | Target S3 bucket name. |
-| `backup.objectStore.retentionPolicy` | string | `"7d"` | Backup retention window. |
-| `backup.objectStore.data.compression` | string | `"snappy"` | Compression algorithm (`snappy`, `gzip`, `bzip2`). |
-| `backup.scheduledBackup.enabled` | boolean | `true` | Enable automated daily scheduled base backups. |
-| `backup.scheduledBackup.schedule` | string | `"0 0 0 * * *"` | Daily midnight cron backup schedule. |
-| `backup.objectStore.endpointCredentials.createExternalSecret` | boolean | `true` | Fetch S3 credentials via ExternalSecrets. |
-| `backup.objectStore.endpointCredentials.externalSecretCredentialPath` | string | `"/garage/home-infra/postgres-backups"` | OpenBao path containing `ACCESS_KEY_ID` & `ACCESS_SECRET_KEY`. |
+| Parameter                                                             | Type    | Default                                 | Description                                                    |
+| :-------------------------------------------------------------------- | :------ | :-------------------------------------- | :------------------------------------------------------------- |
+| `backup.objectStore.enabled`                                          | boolean | `true`                                  | Enable Barman Cloud object store archiving.                    |
+| `backup.objectStore.endpointURL`                                      | string  | `"http://garage-cluster-a..."`          | Internal S3 endpoint URL.                                      |
+| `backup.objectStore.destinationBucket`                                | string  | `"postgres-backups"`                    | Target S3 bucket name.                                         |
+| `backup.objectStore.retentionPolicy`                                  | string  | `"7d"`                                  | Backup retention window.                                       |
+| `backup.objectStore.data.compression`                                 | string  | `"snappy"`                              | Compression algorithm (`snappy`, `gzip`, `bzip2`).             |
+| `backup.scheduledBackup.enabled`                                      | boolean | `true`                                  | Enable automated daily scheduled base backups.                 |
+| `backup.scheduledBackup.schedule`                                     | string  | `"0 0 0 * * *"`                         | Daily midnight cron backup schedule.                           |
+| `backup.objectStore.endpointCredentials.createExternalSecret`         | boolean | `true`                                  | Fetch S3 credentials via ExternalSecrets.                      |
+| `backup.objectStore.endpointCredentials.externalSecretCredentialPath` | string  | `"/garage/home-infra/postgres-backups"` | OpenBao path containing `ACCESS_KEY_ID` & `ACCESS_SECRET_KEY`. |
 
 ### Connection Poolers (PgBouncer)
 
 PgBouncer instances can be configured under the `poolers` list:
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `poolers[].name` | string | - | Pooler service name (e.g. `rw`, `ro`). |
-| `poolers[].type` | string | `"rw"` | Traffic target: `"rw"` (primary) or `"ro"` (replicas). |
-| `poolers[].poolMode` | string | `"transaction"` | Connection pooling mode: `transaction` or `session`. |
-| `poolers[].instances` | integer | `3` | PgBouncer pod count for high availability. |
-| `poolers[].parameters.max_client_conn` | string | `"1000"` | Max simultaneous client connections. |
-| `poolers[].parameters.default_pool_size` | string | `"25"` | Server connections per user/database pair. |
+| Parameter                                | Type    | Default         | Description                                            |
+| :--------------------------------------- | :------ | :-------------- | :----------------------------------------------------- |
+| `poolers[].name`                         | string  | -               | Pooler service name (e.g. `rw`, `ro`).                 |
+| `poolers[].type`                         | string  | `"rw"`          | Traffic target: `"rw"` (primary) or `"ro"` (replicas). |
+| `poolers[].poolMode`                     | string  | `"transaction"` | Connection pooling mode: `transaction` or `session`.   |
+| `poolers[].instances`                    | integer | `3`             | PgBouncer pod count for high availability.             |
+| `poolers[].parameters.max_client_conn`   | string  | `"1000"`        | Max simultaneous client connections.                   |
+| `poolers[].parameters.default_pool_size` | string  | `"25"`          | Server connections per user/database pair.             |
 
 ---
 
@@ -127,42 +127,42 @@ nameOverride: homelab-postgres
 kubernetesClusterName: cl01tl
 
 cluster:
-  instances: 3
-  storage:
-    storageClass: local-path
-    size: 20Gi
-  walStorage:
-    enabled: true
-    storageClass: local-path
-    size: 5Gi
-  resources:
-    requests:
-      cpu: 100m
-      memory: 1Gi
-    limits:
-      hugepages-2Mi: 256Mi
+    instances: 3
+    storage:
+        storageClass: local-path
+        size: 20Gi
+    walStorage:
+        enabled: true
+        storageClass: local-path
+        size: 5Gi
+    resources:
+        requests:
+            cpu: 100m
+            memory: 1Gi
+        limits:
+            hugepages-2Mi: 256Mi
 
 backup:
-  objectStore:
-    enabled: true
-    destinationBucket: postgres-backups
-    endpointURL: http://garage-cluster-a.garage-operator.svc.cluster.local:3900
-    retentionPolicy: 14d
-    endpointCredentials:
-      createExternalSecret: true
-      externalSecretCredentialPath: /garage/home-infra/postgres-backups
-  scheduledBackup:
-    enabled: true
-    schedule: "0 0 2 * * *" # 2:00 AM daily
+    objectStore:
+        enabled: true
+        destinationBucket: postgres-backups
+        endpointURL: http://garage-cluster-a.garage-operator.svc.cluster.local:3900
+        retentionPolicy: 14d
+        endpointCredentials:
+            createExternalSecret: true
+            externalSecretCredentialPath: /garage/home-infra/postgres-backups
+    scheduledBackup:
+        enabled: true
+        schedule: '0 0 2 * * *' # 2:00 AM daily
 
 poolers:
-  - name: rw
-    type: rw
-    poolMode: transaction
-    instances: 2
-    parameters:
-      max_client_conn: "1000"
-      default_pool_size: "30"
+    - name: rw
+      type: rw
+      poolMode: transaction
+      instances: 2
+      parameters:
+          max_client_conn: '1000'
+          default_pool_size: '30'
 ```
 
 ### 2. Restoring a Cluster from S3 Backup (`mode: recovery`)
@@ -175,16 +175,16 @@ mode: recovery
 nameOverride: postgres-recovered
 
 recovery:
-  method: objectStore
-  objectStore:
-    clusterName: homelab-postgres # Name of original cluster in backup metadata
-    destinationBucket: postgres-backups
-    endpointURL: http://garage-cluster-a.garage-operator.svc.cluster.local:3900
-    endpointCredentials:
-      createExternalSecret: true
-      externalSecretCredentialPath: /garage/home-infra/postgres-backups
-    pitrTarget:
-      time: "2026-09-15 14:30:00.000000+00" # Optional PITR timestamp
+    method: objectStore
+    objectStore:
+        clusterName: homelab-postgres # Name of original cluster in backup metadata
+        destinationBucket: postgres-backups
+        endpointURL: http://garage-cluster-a.garage-operator.svc.cluster.local:3900
+        endpointCredentials:
+            createExternalSecret: true
+            externalSecretCredentialPath: /garage/home-infra/postgres-backups
+        pitrTarget:
+            time: '2026-09-15 14:30:00.000000+00' # Optional PITR timestamp
 ```
 
 ### 3. Declarative Databases & Extensions
@@ -194,13 +194,13 @@ Provision multiple application databases with specific extensions automatically 
 ```yaml
 # values.yaml
 databases:
-  - name: immich
-    owner: immich
-    extensions:
-      - name: vector
-        version: "0.8.0"
-  - name: gitea
-    owner: gitea
+    - name: immich
+      owner: immich
+      extensions:
+          - name: vector
+            version: '0.8.0'
+    - name: gitea
+      owner: gitea
 ```
 
 ---

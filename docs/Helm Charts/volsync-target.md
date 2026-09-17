@@ -30,9 +30,9 @@ Using the battle-tested [Restic](https://restic.net/) mover, `volsync-target` ta
 - **PVC Targeted Backups:** Point the chart directly at an existing PVC (`pvcTarget: data`) to orchestrate backups without modifying application deployment manifests.
 - **Consistent Volume Snapshots:** Leverages CSI VolumeSnapshots (`ceph-blockpool-snapshot`) via the `Snapshot` copy method to ensure data consistency during active database or file writes.
 - **Multi-Destination Backup Tiers:**
-  - **Local Tier:** High-frequency snapshots to in-cluster [Garage S3](../Applications/garage-operator.md) for fast recoveries.
-  - **Remote Tier:** Secondary copies replicated to a separate node (e.g. Raspberry Pi cluster [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md) via Tailscale).
-  - **External Tier:** Weekly offsite archives encrypted and replicated directly to Backblaze B2.
+    - **Local Tier:** High-frequency snapshots to in-cluster [Garage S3](../Applications/garage-operator.md) for fast recoveries.
+    - **Remote Tier:** Secondary copies replicated to a separate node (e.g. Raspberry Pi cluster [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md) via Tailscale).
+    - **External Tier:** Weekly offsite archives encrypted and replicated directly to Backblaze B2.
 - **Grandfather-Father-Son Retention:** Built-in pruning policies preserving hourly, daily, weekly, and monthly snapshots.
 - **OpenBao Credential Integration:** External Secrets Operator provisions Restic repository passwords and S3 keys dynamically from OpenBao.
 - **Observability:** Built-in `PrometheusRule` alerting when replication cycles fail or synchronization is delayed.
@@ -73,12 +73,12 @@ Using the battle-tested [Restic](https://restic.net/) mover, `volsync-target` ta
 
 ### Target & Volume Settings
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `pvcTarget` | string | `"data"` | Name of the target PersistentVolumeClaim to back up. |
-| `nameOverride` | string | `""` | Name override. Defaults to `<pvcTarget>-backup`. |
-| `kubernetesClusterName` | string | `"cl01tl"` | Source cluster identifier included in backup metadata. |
-| `prometheusRule.enabled` | boolean | `true` | Deploy Prometheus alerts for replication failures. |
+| Parameter                | Type    | Default    | Description                                            |
+| :----------------------- | :------ | :--------- | :----------------------------------------------------- |
+| `pvcTarget`              | string  | `"data"`   | Name of the target PersistentVolumeClaim to back up.   |
+| `nameOverride`           | string  | `""`       | Name override. Defaults to `<pvcTarget>-backup`.       |
+| `kubernetesClusterName`  | string  | `"cl01tl"` | Source cluster identifier included in backup metadata. |
+| `prometheusRule.enabled` | boolean | `true`     | Deploy Prometheus alerts for replication failures.     |
 
 ### Destination Tiers
 
@@ -88,37 +88,37 @@ The chart provides three preconfigured destination tiers:
 
 Enabled by default (`external.enabled: true`):
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `external.schedule` | string | `"0 9 * * 0"` | Runs weekly on Sunday at 9:00 AM. |
-| `external.restic.copyMethod` | string | `"Snapshot"` | Snapshot method (`Snapshot`, `Direct`, `Clone`). |
-| `external.restic.storageClassName` | string | `"ceph-block"` | StorageClass used for temporary mover pods. |
-| `external.restic.volumeSnapshotClassName` | string | `"ceph-blockpool-snapshot"` | CSI snapshot class. |
-| `external.restic.retain.weekly` | integer | `12` | Keep 12 weekly snapshots. |
-| `external.restic.pruneIntervalDays` | integer | `35` | Reclaim storage by purging unreferenced blocks every 35 days. |
-| `external.externalSecret.credentialPath` | string | `"/backblaze/home-infra/volsync-backups"` | OpenBao path for credentials. |
+| Parameter                                 | Type    | Default                                   | Description                                                   |
+| :---------------------------------------- | :------ | :---------------------------------------- | :------------------------------------------------------------ |
+| `external.schedule`                       | string  | `"0 9 * * 0"`                             | Runs weekly on Sunday at 9:00 AM.                             |
+| `external.restic.copyMethod`              | string  | `"Snapshot"`                              | Snapshot method (`Snapshot`, `Direct`, `Clone`).              |
+| `external.restic.storageClassName`        | string  | `"ceph-block"`                            | StorageClass used for temporary mover pods.                   |
+| `external.restic.volumeSnapshotClassName` | string  | `"ceph-blockpool-snapshot"`               | CSI snapshot class.                                           |
+| `external.restic.retain.weekly`           | integer | `12`                                      | Keep 12 weekly snapshots.                                     |
+| `external.restic.pruneIntervalDays`       | integer | `35`                                      | Reclaim storage by purging unreferenced blocks every 35 days. |
+| `external.externalSecret.credentialPath`  | string  | `"/backblaze/home-infra/volsync-backups"` | OpenBao path for credentials.                                 |
 
 #### 2. `local` (In-Cluster Garage S3)
 
 Designed for fast local restores:
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `local.enabled` | boolean | `false` | Enable daily local S3 backup. |
-| `local.schedule` | string | `"0 8 * * *"` | Runs daily at 8:00 AM. |
-| `local.restic.retain.daily` | integer | `7` | Retain 7 daily snapshots. |
-| `local.restic.retain.weekly` | integer | `4` | Retain 4 weekly snapshots. |
-| `local.externalSecret.credentialPath` | string | `"/garage/home-infra/volsync-backups"` | OpenBao path for local S3 keys. |
+| Parameter                             | Type    | Default                                | Description                     |
+| :------------------------------------ | :------ | :------------------------------------- | :------------------------------ |
+| `local.enabled`                       | boolean | `false`                                | Enable daily local S3 backup.   |
+| `local.schedule`                      | string  | `"0 8 * * *"`                          | Runs daily at 8:00 AM.          |
+| `local.restic.retain.daily`           | integer | `7`                                    | Retain 7 daily snapshots.       |
+| `local.restic.retain.weekly`          | integer | `4`                                    | Retain 4 weekly snapshots.      |
+| `local.externalSecret.credentialPath` | string  | `"/garage/home-infra/volsync-backups"` | OpenBao path for local S3 keys. |
 
 #### 3. `remote` (Remote Node / Secondary Cluster)
 
 Designed for cross-site replication to another homelab node:
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `remote.enabled` | boolean | `false` | Enable remote node backup. |
-| `remote.schedule` | string | `"0 10 * * 0"` | Runs weekly on Sunday at 10:00 AM. |
-| `remote.restic.retain.weekly` | integer | `12` | Retain 12 weekly snapshots. |
+| Parameter                     | Type    | Default        | Description                        |
+| :---------------------------- | :------ | :------------- | :--------------------------------- |
+| `remote.enabled`              | boolean | `false`        | Enable remote node backup.         |
+| `remote.schedule`             | string  | `"0 10 * * 0"` | Runs weekly on Sunday at 10:00 AM. |
+| `remote.restic.retain.weekly` | integer | `12`           | Retain 12 weekly snapshots.        |
 
 ---
 
@@ -133,19 +133,19 @@ The standard configuration deployed alongside stateful applications (such as [Au
 pvcTarget: config
 
 external:
-  enabled: true
-  schedule: "0 4 * * 0" # Weekly Sunday at 4:00 AM
-  restic:
-    copyMethod: Snapshot
-    volumeSnapshotClassName: ceph-blockpool-snapshot
-    storageClassName: ceph-block
-    cacheCapacity: 2Gi
-    retain:
-      weekly: 8
-      monthly: 6
+    enabled: true
+    schedule: '0 4 * * 0' # Weekly Sunday at 4:00 AM
+    restic:
+        copyMethod: Snapshot
+        volumeSnapshotClassName: ceph-blockpool-snapshot
+        storageClassName: ceph-block
+        cacheCapacity: 2Gi
+        retain:
+            weekly: 8
+            monthly: 6
 
 prometheusRule:
-  enabled: true
+    enabled: true
 ```
 
 ### 2. Multi-Tier Strategy (Local Daily + Offsite Weekly)
@@ -158,27 +158,27 @@ pvcTarget: data
 
 # Tier 1: Fast daily local recovery
 local:
-  enabled: true
-  schedule: "0 3 * * *" # Daily at 3:00 AM
-  restic:
-    copyMethod: Snapshot
-    volumeSnapshotClassName: ceph-blockpool-snapshot
-    storageClassName: ceph-block
-    retain:
-      daily: 14
-      weekly: 4
+    enabled: true
+    schedule: '0 3 * * *' # Daily at 3:00 AM
+    restic:
+        copyMethod: Snapshot
+        volumeSnapshotClassName: ceph-blockpool-snapshot
+        storageClassName: ceph-block
+        retain:
+            daily: 14
+            weekly: 4
 
 # Tier 2: Cold offsite disaster recovery
 external:
-  enabled: true
-  schedule: "0 5 * * 0" # Weekly on Sunday at 5:00 AM
-  restic:
-    copyMethod: Snapshot
-    volumeSnapshotClassName: ceph-blockpool-snapshot
-    storageClassName: ceph-block
-    retain:
-      weekly: 12
-      monthly: 12
+    enabled: true
+    schedule: '0 5 * * 0' # Weekly on Sunday at 5:00 AM
+    restic:
+        copyMethod: Snapshot
+        volumeSnapshotClassName: ceph-blockpool-snapshot
+        storageClassName: ceph-block
+        retain:
+            weekly: 12
+            monthly: 12
 ```
 
 ---
@@ -191,15 +191,15 @@ To restore data onto a new PersistentVolumeClaim, create a VolSync `ReplicationD
 apiVersion: volsync.backube/v1alpha1
 kind: ReplicationDestination
 metadata:
-  name: data-restore
+    name: data-restore
 spec:
-  trigger:
-    manual: restore-2026-09-16
-  restic:
-    repository: data-backup-restic-secret
-    destinationPVC: data
-    copyMethod: Direct
-    storageClassName: ceph-block
+    trigger:
+        manual: restore-2026-09-16
+    restic:
+        repository: data-backup-restic-secret
+        destinationPVC: data
+        copyMethod: Direct
+        storageClassName: ceph-block
 ```
 
 ---

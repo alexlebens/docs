@@ -64,7 +64,6 @@
 - Rebase
   ([`be08f72`](https://gitea.alexlebens.dev/alexlebens/docs/commit/be08f72230472d5c0425f4d3f0d56adf0a5413ae))
 
-
 ## v1.37.0 (2026-09-09)
 
 ### Chores
@@ -138,7 +137,6 @@
 - Update schedules from script
   ([`4b443ff`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4b443ff4d1ddf60279e0f2ab3410c646842b4d09))
 
-
 ## v1.36.0 (2026-09-07)
 
 ### Chores
@@ -177,7 +175,6 @@
 - Update docs by script
   ([`dab94bc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dab94bc640e99b5f5131a6855945b19cecf7a779))
 
-
 ## v1.35.0 (2026-09-07)
 
 ### Documentation
@@ -195,7 +192,6 @@
 
 - Add n8n
   ([`be4f450`](https://gitea.alexlebens.dev/alexlebens/docs/commit/be4f450feecbc4a11389b4e9899e7040bef737a1))
-
 
 ## v1.34.0 (2026-09-06)
 
@@ -215,7 +211,6 @@
 - Update extensions
   ([`ab07807`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ab0780703c3a6f17fbc95d5b83948efc034b2b8d))
 
-
 ## v1.33.0 (2026-09-05)
 
 ### Documentation
@@ -230,7 +225,6 @@
 
 - Update name of ups
   ([`e1f78d1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e1f78d145449fe6be206cfcbda78817d3d82eeeb))
-
 
 ## v1.32.0 (2026-09-05)
 
@@ -324,7 +318,6 @@
 - Update docs on the eaton for new nut-server management
   ([`af32dff`](https://gitea.alexlebens.dev/alexlebens/docs/commit/af32dffd340a2aa13e56b727b23b5038555a2bff))
 
-
 ## v1.31.0 (2026-09-01)
 
 ### Bug Fixes
@@ -374,7 +367,6 @@
 - Merge
   ([`5bb484b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5bb484bb6df27019337f0859e2cd6f0033bddf99))
 
-
 ## v1.30.0 (2026-08-29)
 
 ### Documentation
@@ -386,7 +378,6 @@
 
 - Spell check pass
   ([`d978be0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d978be029f2bc2a5ef7e74948b03ab8102785912))
-
 
 ## v1.29.0 (2026-08-29)
 
@@ -409,7 +400,6 @@
 
 - Update deps
   ([`f9f2331`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f9f2331c35019c68cc5acff09dbc677839752813))
-
 
 ## v1.28.0 (2026-08-29)
 
@@ -630,7 +620,6 @@
 - Update yubal
   ([`9871c2d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9871c2df30f284a56ff4b865f7703a03a7769efd))
 
-
 ## v1.27.0 (2026-08-29)
 
 ### Bug Fixes
@@ -699,7 +688,6 @@
 
 - Use python 3.12 for guarddog
   ([`f535af2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f535af24c41efc579468a25ca31668f5d6eadfd7))
-
 
 ## v1.26.0 (2026-08-28)
 
@@ -778,7 +766,6 @@
 
 - Change domain
   ([`1a92ecb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1a92ecbb962e75fd1d9947c0ec2f96d93e8c9725))
-
 
 ## v1.25.0 (2026-08-26)
 

@@ -30,8 +30,8 @@ Beyond creating the `GarageBucket` and `GarageKey` resources, this chart package
 - **Declarative S3 Buckets:** Automates `GarageBucket`, `GarageKey`, and `GarageReferenceGrant` CRDs within the application's namespace.
 - **OpenBao Credential Integration:** Synchronizes bucket access keys directly with OpenBao using External Secrets Operator, allowing both importing existing keys or auto-generating new ones.
 - **Multi-Tier Rclone Backups:**
-  - **Primary Backup:** Replicates bucket data to a local or on-premises secondary Garage instance (e.g. over Tailscale to [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md)).
-  - **Secondary Backup:** Replicates bucket data to cloud offsite storage (e.g. Backblaze B2).
+    - **Primary Backup:** Replicates bucket data to a local or on-premises secondary Garage instance (e.g. over Tailscale to [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md)).
+    - **Secondary Backup:** Replicates bucket data to cloud offsite storage (e.g. Backblaze B2).
 - **Retention & Pruning:** Built-in pruning jobs to delete files exceeding a configured age (e.g. `90d`).
 - **Ntfy Alerts:** Dispatches instant notifications on backup successes or failures to your self-hosted [Ntfy](../Applications/ntfy.md) server.
 - **Lifecycle & Quota Management:** Enforces S3 multipart upload cleanup, optional object expiration, and storage limits.
@@ -76,48 +76,48 @@ Beyond creating the `GarageBucket` and `GarageKey` resources, this chart package
 
 ### Bucket & Garage Cluster
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `bucketName` | string | `""` | Name of bucket to create. Defaults to `.Release.Name`. |
-| `garageCluster.name` | string | `"garage-cluster-a"` | Name of target `GarageCluster` resource. |
-| `garageCluster.namespace` | string | `"garage-operator"` | Namespace where Garage Operator runs. |
-| `referenceGrant.enabled` | boolean | `true` | Creates a `GarageReferenceGrant` enabling cross-namespace access. |
+| Parameter                 | Type    | Default              | Description                                                       |
+| :------------------------ | :------ | :------------------- | :---------------------------------------------------------------- |
+| `bucketName`              | string  | `""`                 | Name of bucket to create. Defaults to `.Release.Name`.            |
+| `garageCluster.name`      | string  | `"garage-cluster-a"` | Name of target `GarageCluster` resource.                          |
+| `garageCluster.namespace` | string  | `"garage-operator"`  | Namespace where Garage Operator runs.                             |
+| `referenceGrant.enabled`  | boolean | `true`               | Creates a `GarageReferenceGrant` enabling cross-namespace access. |
 
 ### ExternalSecrets & OpenBao
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `externalSecret.enabled` | boolean | `true` | Sync credentials with OpenBao/Vault via ExternalSecrets. |
-| `externalSecret.storeName` | string | `"openbao"` | ClusterSecretStore name. |
-| `externalSecret.secretPathPrefix` | string | `"/garage/home-infra"` | Path prefix. Generates `<prefix>/<bucketName>`. |
-| `externalSecret.accessKeyIdProperty` | string | `"ACCESS_KEY_ID"` | Key for S3 Access Key ID. |
-| `externalSecret.secretAccessKeyProperty` | string | `"ACCESS_SECRET_KEY"` | Key for S3 Secret Access Key. |
+| Parameter                                | Type    | Default                | Description                                              |
+| :--------------------------------------- | :------ | :--------------------- | :------------------------------------------------------- |
+| `externalSecret.enabled`                 | boolean | `true`                 | Sync credentials with OpenBao/Vault via ExternalSecrets. |
+| `externalSecret.storeName`               | string  | `"openbao"`            | ClusterSecretStore name.                                 |
+| `externalSecret.secretPathPrefix`        | string  | `"/garage/home-infra"` | Path prefix. Generates `<prefix>/<bucketName>`.          |
+| `externalSecret.accessKeyIdProperty`     | string  | `"ACCESS_KEY_ID"`      | Key for S3 Access Key ID.                                |
+| `externalSecret.secretAccessKeyProperty` | string  | `"ACCESS_SECRET_KEY"`  | Key for S3 Secret Access Key.                            |
 
 ### Multi-Tier Rclone Backups
 
 The `backups` section supports two destinations: `primary` and `secondary`.
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `backups.primary.enabled` | boolean | `false` | Enable primary scheduled backup replication. |
-| `backups.primary.cronJob.schedule` | string | `"0 0 * * *"` | Cron schedule (defaults to midnight). |
-| `backups.primary.cronJob.timeZone` | string | `"America/Chicago"` | Timezone for CronJob execution. |
-| `backups.primary.destination.endpoint` | string | `"https://garage-ps10rp..."` | Primary destination S3 endpoint URL. |
-| `backups.primary.destination.bucketName` | string | `""` | Target bucket name at destination. |
-| `backups.primary.prune.enabled` | boolean | `false` | Enable age-based pruning job. |
-| `backups.primary.prune.ageToPrune` | string | `"90d"` | Maximum age of files to keep. |
-| `backups.secondary.enabled` | boolean | `false` | Enable secondary scheduled backup (e.g. Backblaze B2). |
-| `backups.secondary.destination.endpoint` | string | `"s3.us-east-005.backblazeb2.com"` | Secondary destination endpoint. |
-| `backups.secondary.destination.bucketName` | string | `""` | Target bucket name in Backblaze B2. |
+| Parameter                                  | Type    | Default                            | Description                                            |
+| :----------------------------------------- | :------ | :--------------------------------- | :----------------------------------------------------- |
+| `backups.primary.enabled`                  | boolean | `false`                            | Enable primary scheduled backup replication.           |
+| `backups.primary.cronJob.schedule`         | string  | `"0 0 * * *"`                      | Cron schedule (defaults to midnight).                  |
+| `backups.primary.cronJob.timeZone`         | string  | `"America/Chicago"`                | Timezone for CronJob execution.                        |
+| `backups.primary.destination.endpoint`     | string  | `"https://garage-ps10rp..."`       | Primary destination S3 endpoint URL.                   |
+| `backups.primary.destination.bucketName`   | string  | `""`                               | Target bucket name at destination.                     |
+| `backups.primary.prune.enabled`            | boolean | `false`                            | Enable age-based pruning job.                          |
+| `backups.primary.prune.ageToPrune`         | string  | `"90d"`                            | Maximum age of files to keep.                          |
+| `backups.secondary.enabled`                | boolean | `false`                            | Enable secondary scheduled backup (e.g. Backblaze B2). |
+| `backups.secondary.destination.endpoint`   | string  | `"s3.us-east-005.backblazeb2.com"` | Secondary destination endpoint.                        |
+| `backups.secondary.destination.bucketName` | string  | `""`                               | Target bucket name in Backblaze B2.                    |
 
 ### Lifecycle & Quotas
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `lifecycle.abortIncompleteMultipartUploadDays` | integer | `7` | Deletes failed multipart chunks after X days. |
-| `lifecycle.expirationDays` | integer | `0` | Delete all objects after X days (`0` = disabled). |
-| `quotas.maxSize` | string | `""` | Maximum total size (e.g., `100Gi`). |
-| `quotas.maxObjects` | string | `""` | Maximum number of objects. |
+| Parameter                                      | Type    | Default | Description                                       |
+| :--------------------------------------------- | :------ | :------ | :------------------------------------------------ |
+| `lifecycle.abortIncompleteMultipartUploadDays` | integer | `7`     | Deletes failed multipart chunks after X days.     |
+| `lifecycle.expirationDays`                     | integer | `0`     | Delete all objects after X days (`0` = disabled). |
+| `quotas.maxSize`                               | string  | `""`    | Maximum total size (e.g., `100Gi`).               |
+| `quotas.maxObjects`                            | string  | `""`    | Maximum number of objects.                        |
 
 ---
 
@@ -132,11 +132,11 @@ A lightweight bucket for an application (e.g. web assets or avatar storage) wher
 bucketName: outline-assets
 
 garageCluster:
-  name: garage-cluster-a
-  namespace: garage-operator
+    name: garage-cluster-a
+    namespace: garage-operator
 
 lifecycle:
-  abortIncompleteMultipartUploadDays: 7
+    abortIncompleteMultipartUploadDays: 7
 ```
 
 ### 2. Production Bucket with Dual-Tier Offsite Replication
@@ -148,39 +148,39 @@ Full disaster recovery configuration used for critical applications like [Gitea]
 bucketName: gitea-assets
 
 garageCluster:
-  name: garage-cluster-a
-  namespace: garage-operator
+    name: garage-cluster-a
+    namespace: garage-operator
 
 externalSecret:
-  enabled: true
-  secretPathPrefix: /garage/home-infra
+    enabled: true
+    secretPathPrefix: /garage/home-infra
 
 backups:
-  # Primary backup: replicated nightly to secondary Raspberry Pi Garage node
-  primary:
-    enabled: true
-    cronJob:
-      schedule: "0 2 * * *"
-      timeZone: "America/Chicago"
-    destination:
-      endpoint: "https://garage-ps10rp.boreal-beaufort.ts.net:3900"
-      bucketName: "gitea-assets-remote"
-    prune:
-      enabled: true
-      ageToPrune: "90d"
+    # Primary backup: replicated nightly to secondary Raspberry Pi Garage node
+    primary:
+        enabled: true
+        cronJob:
+            schedule: '0 2 * * *'
+            timeZone: 'America/Chicago'
+        destination:
+            endpoint: 'https://garage-ps10rp.boreal-beaufort.ts.net:3900'
+            bucketName: 'gitea-assets-remote'
+        prune:
+            enabled: true
+            ageToPrune: '90d'
 
-  # Secondary backup: replicated weekly to Backblaze B2
-  secondary:
-    enabled: true
-    cronJob:
-      schedule: "0 4 * * 0"
-      timeZone: "America/Chicago"
-    destination:
-      endpoint: "s3.us-east-005.backblazeb2.com"
-      bucketName: "alexlebens-b2-gitea-assets"
+    # Secondary backup: replicated weekly to Backblaze B2
+    secondary:
+        enabled: true
+        cronJob:
+            schedule: '0 4 * * 0'
+            timeZone: 'America/Chicago'
+        destination:
+            endpoint: 's3.us-east-005.backblazeb2.com'
+            bucketName: 'alexlebens-b2-gitea-assets'
 
 ntfy:
-  enabled: true
+    enabled: true
 ```
 
 ### 3. S3 Bucket with Static Website Hosting & CORS
@@ -192,23 +192,23 @@ Configure a bucket for public web assets or documentation hosting:
 bucketName: web-assets
 
 website:
-  enabled: true
-  indexDocument: index.html
-  errorDocument: 404.html
+    enabled: true
+    indexDocument: index.html
+    errorDocument: 404.html
 
 cors:
-  enabled: true
-  policy: |
-    {
-      "CORSRules": [
+    enabled: true
+    policy: |
         {
-          "AllowedHeaders": ["*"],
-          "AllowedMethods": ["GET", "HEAD"],
-          "AllowedOrigins": ["https://*.alexlebens.dev"],
-          "MaxAgeSeconds": 3600
+          "CORSRules": [
+            {
+              "AllowedHeaders": ["*"],
+              "AllowedMethods": ["GET", "HEAD"],
+              "AllowedOrigins": ["https://*.alexlebens.dev"],
+              "MaxAgeSeconds": 3600
+            }
+          ]
         }
-      ]
-    }
 ```
 
 ---

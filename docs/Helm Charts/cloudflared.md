@@ -58,40 +58,41 @@ Built on top of the [bjw-s common library chart](https://github.com/bjw-s-labs/h
 
 ### Core Parameters
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `replicas` | integer | `2` | Number of tunnel daemon replicas. Cloudflare recommends at least 2 for seamless updates. |
-| `protocol` | string | `"auto"` | Transport protocol to Cloudflare edge. Options: `auto`, `http2`, `quic`. |
-| `extraArgs` | list | `[]` | Additional command-line flags passed to `cloudflared tunnel run`. |
-| `affinity` | object | `{}` | Custom pod affinity/anti-affinity. Defaults to soft pod anti-affinity across node hostnames. |
-| `resources.requests.cpu` | string | `"1m"` | Minimum CPU request. |
-| `resources.requests.memory` | string | `"20Mi"` | Minimum RAM request. |
+| Parameter                   | Type    | Default  | Description                                                                                  |
+| :-------------------------- | :------ | :------- | :------------------------------------------------------------------------------------------- |
+| `replicas`                  | integer | `2`      | Number of tunnel daemon replicas. Cloudflare recommends at least 2 for seamless updates.     |
+| `protocol`                  | string  | `"auto"` | Transport protocol to Cloudflare edge. Options: `auto`, `http2`, `quic`.                     |
+| `extraArgs`                 | list    | `[]`     | Additional command-line flags passed to `cloudflared tunnel run`.                            |
+| `affinity`                  | object  | `{}`     | Custom pod affinity/anti-affinity. Defaults to soft pod anti-affinity across node hostnames. |
+| `resources.requests.cpu`    | string  | `"1m"`   | Minimum CPU request.                                                                         |
+| `resources.requests.memory` | string  | `"20Mi"` | Minimum RAM request.                                                                         |
 
 ### Secret Management
 
 The chart supports two methods for passing the tunnel run token:
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `secret.externalSecret.enabled` | boolean | `true` | Create an `ExternalSecret` resource to retrieve the tunnel token from OpenBao/Vault. |
-| `secret.externalSecret.store.name` | string | `"openbao"` | Target `ClusterSecretStore` name. |
-| `secret.externalSecret.store.path` | string | `"/cloudflare/tunnels"` | Vault/OpenBao secret engine path. |
-| `secret.externalSecret.store.property` | string | `"token"` | JSON property containing the tunnel run token. |
-| `secret.existingSecret.name` | string | `"cloudflared-secret"` | Name of pre-existing Kubernetes secret if `externalSecret.enabled: false`. |
-| `secret.existingSecret.key` | string | `"cf-tunnel-token"` | Secret key containing the token. |
+| Parameter                              | Type    | Default                 | Description                                                                          |
+| :------------------------------------- | :------ | :---------------------- | :----------------------------------------------------------------------------------- |
+| `secret.externalSecret.enabled`        | boolean | `true`                  | Create an `ExternalSecret` resource to retrieve the tunnel token from OpenBao/Vault. |
+| `secret.externalSecret.store.name`     | string  | `"openbao"`             | Target `ClusterSecretStore` name.                                                    |
+| `secret.externalSecret.store.path`     | string  | `"/cloudflare/tunnels"` | Vault/OpenBao secret engine path.                                                    |
+| `secret.externalSecret.store.property` | string  | `"token"`               | JSON property containing the tunnel run token.                                       |
+| `secret.existingSecret.name`           | string  | `"cloudflared-secret"`  | Name of pre-existing Kubernetes secret if `externalSecret.enabled: false`.           |
+| `secret.existingSecret.key`            | string  | `"cf-tunnel-token"`     | Secret key containing the token.                                                     |
 
 ### Monitoring & Alerts
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `metrics.enabled` | boolean | `true` | Expose metrics on port `2000` (`/metrics`). |
-| `metrics.prometheusRule.enabled` | boolean | `true` | Deploy a PrometheusRule alerting on tunnel downtime. |
-| `metrics.prometheusRule.rules` | list | *See below* | Alert definitions evaluated by Prometheus Operator. |
-| `probe.enabled` | boolean | `false` | Deploy a Prometheus Operator `Probe` CRD targeting a Blackbox Exporter. |
-| `probe.proberUrl` | string | `"blackbox-cloudflare..."` | URL of the Blackbox Exporter service. |
-| `probe.targetUrl` | string | `""` | External URL to probe via Cloudflare. |
+| Parameter                        | Type    | Default                    | Description                                                             |
+| :------------------------------- | :------ | :------------------------- | :---------------------------------------------------------------------- |
+| `metrics.enabled`                | boolean | `true`                     | Expose metrics on port `2000` (`/metrics`).                             |
+| `metrics.prometheusRule.enabled` | boolean | `true`                     | Deploy a PrometheusRule alerting on tunnel downtime.                    |
+| `metrics.prometheusRule.rules`   | list    | _See below_                | Alert definitions evaluated by Prometheus Operator.                     |
+| `probe.enabled`                  | boolean | `false`                    | Deploy a Prometheus Operator `Probe` CRD targeting a Blackbox Exporter. |
+| `probe.proberUrl`                | string  | `"blackbox-cloudflare..."` | URL of the Blackbox Exporter service.                                   |
+| `probe.targetUrl`                | string  | `""`                       | External URL to probe via Cloudflare.                                   |
 
 Default alerting rule included in the chart:
+
 - **`CloudflaredDown`**: Triggers with `severity: critical` when `cloudflared_tunnel_active == 0` for more than 1 minute.
 
 ---
@@ -108,26 +109,26 @@ replicas: 2
 protocol: auto
 
 secret:
-  externalSecret:
-    enabled: true
-    store:
-      name: openbao
-      path: /cloudflare/tunnels
-      property: token
+    externalSecret:
+        enabled: true
+        store:
+            name: openbao
+            path: /cloudflare/tunnels
+            property: token
 
 metrics:
-  enabled: true
-  prometheusRule:
     enabled: true
-    labels:
-      release: kube-prometheus-stack
+    prometheusRule:
+        enabled: true
+        labels:
+            release: kube-prometheus-stack
 
 resources:
-  requests:
-    cpu: 10m
-    memory: 32Mi
-  limits:
-    memory: 128Mi
+    requests:
+        cpu: 10m
+        memory: 32Mi
+    limits:
+        memory: 128Mi
 ```
 
 ### 2. Deployment with Blackbox Ingress Probing
@@ -139,22 +140,22 @@ Enable synthetic probing using an in-cluster Blackbox Exporter to monitor the in
 replicas: 2
 
 secret:
-  externalSecret:
-    enabled: true
-    store:
-      name: openbao
-      path: /cloudflare/tunnels
-      property: homelab-tunnel-token
+    externalSecret:
+        enabled: true
+        store:
+            name: openbao
+            path: /cloudflare/tunnels
+            property: homelab-tunnel-token
 
 probe:
-  enabled: true
-  interval: 60s
-  scrapeTimeout: 10s
-  module: http_2xx
-  proberUrl: blackbox-exporter.monitoring.svc.cluster.local:9115
-  targetUrl: https://health.alexlebens.dev/healthz
-  labels:
-    release: kube-prometheus-stack
+    enabled: true
+    interval: 60s
+    scrapeTimeout: 10s
+    module: http_2xx
+    proberUrl: blackbox-exporter.monitoring.svc.cluster.local:9115
+    targetUrl: https://health.alexlebens.dev/healthz
+    labels:
+        release: kube-prometheus-stack
 ```
 
 ### 3. Using Pre-Existing Secret (Without ExternalSecrets)
@@ -169,11 +170,11 @@ kubectl create secret generic cloudflared-token \
 ```yaml
 # values.yaml
 secret:
-  externalSecret:
-    enabled: false
-  existingSecret:
-    name: cloudflared-token
-    key: cf-tunnel-token
+    externalSecret:
+        enabled: false
+    existingSecret:
+        name: cloudflared-token
+        key: cf-tunnel-token
 ```
 
 ---

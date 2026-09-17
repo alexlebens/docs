@@ -37,18 +37,18 @@ Library values are inherited via Helm's `global` dictionary, allowing values set
 
 ```yaml
 global:
-  domain: ".alexlebens.dev"
-  tailscaleDomain: ".boreal-beaufort.ts.net"
-  iconUrl: "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/"
-  blackboxUrl: "blackbox.blackbox.svc.cluster.local:9115"
+    domain: '.alexlebens.dev'
+    tailscaleDomain: '.boreal-beaufort.ts.net'
+    iconUrl: 'https://cdn.jsdelivr.net/gh/selfhst/icons/webp/'
+    blackboxUrl: 'blackbox.blackbox.svc.cluster.local:9115'
 ```
 
-| Key | Type | Default | Purpose |
-| :--- | :--- | :--- | :--- |
-| `global.domain` | string | `".alexlebens.dev"` | Default public base domain suffix. |
-| `global.tailscaleDomain` | string | `".boreal-beaufort.ts.net"` | Base domain suffix for internal MagicDNS / Tailscale nodes. |
-| `global.iconUrl` | string | `"https://cdn.jsdelivr.net/gh/selfhst/icons/webp/"` | Selfh.st icons CDN base path for application dashboards (e.g. Homepage). |
-| `global.blackboxUrl` | string | `"blackbox.blackbox.svc.cluster.local:9115"` | In-cluster Blackbox Exporter service endpoint. |
+| Key                      | Type   | Default                                             | Purpose                                                                  |
+| :----------------------- | :----- | :-------------------------------------------------- | :----------------------------------------------------------------------- |
+| `global.domain`          | string | `".alexlebens.dev"`                                 | Default public base domain suffix.                                       |
+| `global.tailscaleDomain` | string | `".boreal-beaufort.ts.net"`                         | Base domain suffix for internal MagicDNS / Tailscale nodes.              |
+| `global.iconUrl`         | string | `"https://cdn.jsdelivr.net/gh/selfhst/icons/webp/"` | Selfh.st icons CDN base path for application dashboards (e.g. Homepage). |
+| `global.blackboxUrl`     | string | `"blackbox.blackbox.svc.cluster.local:9115"`        | In-cluster Blackbox Exporter service endpoint.                           |
 
 ---
 
@@ -59,64 +59,79 @@ The following named templates are defined in `_helpers.tpl`:
 ### 1. Label Helpers
 
 #### `custom.labels` / `custom.selectorLabels`
+
 Renders standard Kubernetes labels based on the release name:
 
 ```yaml
-app.kubernetes.io/instance: {{ .Release.Name }}
-app.kubernetes.io/part-of: {{ .Release.Name }}
+app.kubernetes.io/instance: { { .Release.Name } }
+app.kubernetes.io/part-of: { { .Release.Name } }
 ```
 
 ### 2. Domain & Routing Helpers
 
 #### `custom.domain`
+
 Resolves `.Values.global.domain`, falling back to `".alexlebens.dev"` if unset:
+
 ```yaml
 # Evaluates to: .alexlebens.dev
-{{ include "custom.domain" . }}
+{ { include "custom.domain" . } }
 ```
 
 #### `custom.tailscaleDomain`
+
 Resolves `.Values.global.tailscaleDomain`, falling back to `".boreal-beaufort.ts.net"`:
+
 ```yaml
 # Evaluates to: .boreal-beaufort.ts.net
-{{ include "custom.tailscaleDomain" . }}
+{ { include "custom.tailscaleDomain" . } }
 ```
 
 #### `custom.defaultHostname`
+
 Combines the release name with the resolved base domain:
+
 ```yaml
 # If .Release.Name is "bentopdf", evaluates to: bentopdf.alexlebens.dev
-{{ include "custom.defaultHostname" . }}
+{ { include "custom.defaultHostname" . } }
 ```
 
 ### 3. Secret Naming Helpers
 
 #### `custom.defaultOidcSecret`
+
 Returns standard OIDC credential secret name:
+
 ```yaml
 # If .Release.Name is "gitea", evaluates to: gitea-oidc-secret
-{{ include "custom.defaultOidcSecret" . }}
+{ { include "custom.defaultOidcSecret" . } }
 ```
 
 #### `custom.defaultOauthProxySecret`
+
 Returns standard OAuth2-Proxy cookie/client secret name:
+
 ```yaml
 # If .Release.Name is "donetick", evaluates to: donetick-oauth-proxy
-{{ include "custom.defaultOauthProxySecret" . }}
+{ { include "custom.defaultOauthProxySecret" . } }
 ```
 
 ### 4. Icon & Observability Helpers
 
 #### `custom.iconUrl`
+
 Returns the base CDN URL for dashboard webp icons:
+
 ```yaml
-{{ include "custom.iconUrl" . }}
+{ { include "custom.iconUrl" . } }
 ```
 
 #### `custom.blackboxUrl`
+
 Returns the internal Kubernetes DNS name of the Blackbox Exporter service:
+
 ```yaml
-{{ include "custom.blackboxUrl" . }}
+{ { include "custom.blackboxUrl" . } }
 ```
 
 ---
@@ -132,11 +147,11 @@ apiVersion: v2
 name: my-app
 version: 1.0.0
 dependencies:
-  - name: common-helpers
-    version: 0.6.0
-    repository: https://alexlebens.github.io/helm-charts/
-    # Or OCI registry:
-    # repository: oci://harbor.alexlebens.dev/helm-charts
+    - name: common-helpers
+      version: 0.6.0
+      repository: https://alexlebens.github.io/helm-charts/
+      # Or OCI registry:
+      # repository: oci://harbor.alexlebens.dev/helm-charts
 ```
 
 Run `helm dependency update` to vendor the library chart into `charts/`.

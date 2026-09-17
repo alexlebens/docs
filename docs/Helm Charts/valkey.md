@@ -38,24 +38,24 @@ All chart options are organized under the `valkey` root namespace to mirror upst
 
 ### Core & Storage
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `valkey.image.repository` | string | `"valkey/valkey"` | Valkey container image repository. |
-| `valkey.image.tag` | string | `"9.1.2@sha256:..."` | Pinned image version with digest SHA. |
-| `valkey.replica.replicas` | integer | `2` | Number of read replicas. Set to `0` for standalone. |
-| `valkey.dataStorage.enabled` | boolean | `false` | Enable persistent storage on primary node. |
-| `valkey.dataStorage.className` | string | `"ceph-block"` | StorageClass for primary PVC. |
-| `valkey.dataStorage.requestedSize` | string | `"1Gi"` | Size of primary data disk. |
-| `valkey.replica.persistence.storageClass` | string | `"ceph-block"` | StorageClass for replica PVCs. |
-| `valkey.replica.persistence.size` | string | `"1Gi"` | Size of replica data disks. |
+| Parameter                                 | Type    | Default              | Description                                         |
+| :---------------------------------------- | :------ | :------------------- | :-------------------------------------------------- |
+| `valkey.image.repository`                 | string  | `"valkey/valkey"`    | Valkey container image repository.                  |
+| `valkey.image.tag`                        | string  | `"9.1.2@sha256:..."` | Pinned image version with digest SHA.               |
+| `valkey.replica.replicas`                 | integer | `2`                  | Number of read replicas. Set to `0` for standalone. |
+| `valkey.dataStorage.enabled`              | boolean | `false`              | Enable persistent storage on primary node.          |
+| `valkey.dataStorage.className`            | string  | `"ceph-block"`       | StorageClass for primary PVC.                       |
+| `valkey.dataStorage.requestedSize`        | string  | `"1Gi"`              | Size of primary data disk.                          |
+| `valkey.replica.persistence.storageClass` | string  | `"ceph-block"`       | StorageClass for replica PVCs.                      |
+| `valkey.replica.persistence.size`         | string  | `"1Gi"`              | Size of replica data disks.                         |
 
 ### Metrics & Prometheus Operator
 
-| Parameter | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `valkey.metrics.enabled` | boolean | `true` | Enable metrics collection via `redis_exporter`. |
-| `valkey.metrics.serviceMonitor.enabled` | boolean | `true` | Create a Prometheus Operator `ServiceMonitor`. |
-| `valkey.metrics.prometheusRule.enabled` | boolean | `true` | Deploy preconfigured alerting rules. |
+| Parameter                               | Type    | Default | Description                                     |
+| :-------------------------------------- | :------ | :------ | :---------------------------------------------- |
+| `valkey.metrics.enabled`                | boolean | `true`  | Enable metrics collection via `redis_exporter`. |
+| `valkey.metrics.serviceMonitor.enabled` | boolean | `true`  | Create a Prometheus Operator `ServiceMonitor`.  |
+| `valkey.metrics.prometheusRule.enabled` | boolean | `true`  | Deploy preconfigured alerting rules.            |
 
 ### Included Prometheus Alerts
 
@@ -77,32 +77,32 @@ Production setup with Ceph block persistence, 2 read replicas, and Prometheus mo
 ```yaml
 # values.yaml
 valkey:
-  dataStorage:
-    enabled: true
-    className: ceph-block
-    requestedSize: 2Gi
+    dataStorage:
+        enabled: true
+        className: ceph-block
+        requestedSize: 2Gi
 
-  replica:
-    enabled: true
-    replicas: 2
-    persistence:
-      enabled: true
-      storageClass: ceph-block
-      size: 2Gi
+    replica:
+        enabled: true
+        replicas: 2
+        persistence:
+            enabled: true
+            storageClass: ceph-block
+            size: 2Gi
 
-  resources:
-    requests:
-      cpu: 10m
-      memory: 32Mi
-    limits:
-      memory: 256Mi
+    resources:
+        requests:
+            cpu: 10m
+            memory: 32Mi
+        limits:
+            memory: 256Mi
 
-  metrics:
-    enabled: true
-    serviceMonitor:
-      enabled: true
-    prometheusRule:
-      enabled: true
+    metrics:
+        enabled: true
+        serviceMonitor:
+            enabled: true
+        prometheusRule:
+            enabled: true
 ```
 
 ### 2. Lightweight Ephemeral Cache (Single Instance)
@@ -112,23 +112,23 @@ For non-critical session caching or temporary job queues (e.g., Nextcloud or Pap
 ```yaml
 # values.yaml
 valkey:
-  replica:
-    enabled: false # Single standalone node
+    replica:
+        enabled: false # Single standalone node
 
-  dataStorage:
-    enabled: false # In-memory only, no PVC allocated
+    dataStorage:
+        enabled: false # In-memory only, no PVC allocated
 
-  resources:
-    requests:
-      cpu: 5m
-      memory: 16Mi
-    limits:
-      memory: 128Mi
+    resources:
+        requests:
+            cpu: 5m
+            memory: 16Mi
+        limits:
+            memory: 128Mi
 
-  metrics:
-    enabled: true
-    serviceMonitor:
-      enabled: true
+    metrics:
+        enabled: true
+        serviceMonitor:
+            enabled: true
 ```
 
 ---
