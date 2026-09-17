@@ -8,7 +8,8 @@ icon: simple/tailscale
 <h1 align="center">Tailscale Operator</h1>
 
 <figure markdown="span">
-  ![Tailscale Operator](../images/logos/tailscale-dark.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Tailscale Operator](../images/logos/tailscale.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Tailscale Operator](../images/logos/tailscale-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Operator to manage Tailscale inside the cluster.</figcaption>
 </figure>
 
