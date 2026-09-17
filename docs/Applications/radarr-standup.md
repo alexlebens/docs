@@ -8,7 +8,8 @@ icon: simple/radarr
 <h1 align="center">Radarr Standup</h1>
 
 <figure markdown="span">
-  ![Radarr Standup](../images/logos/radarr.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Radarr Standup](../images/logos/radarr.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Radarr Standup](../images/logos/radarr-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Radarr Standup</figcaption>
 </figure>
 
