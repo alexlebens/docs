@@ -8,7 +8,8 @@ icon: simple/matrix
 <h1 align="center">Matrix Synapse</h1>
 
 <figure markdown="span">
-  ![Matrix Synapse](../images/logos/matrix-synapse.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Matrix Synapse](../images/logos/synapse.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Matrix Synapse](../images/logos/synapse-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }    
   <figcaption>The open standard for secure and interoperable real-time communications. Synapse is an open source Matrix homeserver implementation, written and maintained by Element.</figcaption>
 </figure>
 
@@ -34,7 +35,7 @@ Used mostly for bridging Discord and WhatsApp.
     - [github.com/mautrix/discord](https://github.com/mautrix/discord)
     - [github.com/mautrix/whatsapp](https://github.com/mautrix/whatsapp)
     - [github.com/rtsp/docker-lighttpd/pkgs/container/docker-lighttpd](https://github.com/rtsp/docker-lighttpd/pkgs/container/docker-lighttpd)
-    - [hub.docker.com/_/alpine](https://hub.docker.com/_/alpine)
+    - [hub.docker.com/\_/alpine](https://hub.docker.com/_/alpine)
     - [hub.docker.com/r/halfshot/matrix-hookshot](https://hub.docker.com/r/halfshot/matrix-hookshot)
     - [mau.dev/mautrix/discord/container_registry](https://mau.dev/mautrix/discord/container_registry)
     - [mau.dev/mautrix/whatsapp/container_registry](https://mau.dev/mautrix/whatsapp/container_registry)
