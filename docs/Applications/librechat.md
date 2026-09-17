@@ -9,7 +9,7 @@ icon: material/application
 
 <figure markdown="span">
   ![Librechat](../images/logos/librechat.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Librechat](../images/logos/librechat-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }      
+  ![Librechat](../images/logos/librechat-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Description for Librechat.</figcaption>
 </figure>
 

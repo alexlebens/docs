@@ -9,7 +9,7 @@ icon: simple/freshrss
 
 <figure markdown="span">
   ![FreshRSS](../images/logos/freshrss.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![FreshRSS](../images/logos/freshrss-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }      
+  ![FreshRSS](../images/logos/freshrss-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hosted RSS feed aggregator. It is lightweight, easy to work with, powerful, customizable, and has been translated into many languages.</figcaption>
 </figure>
 

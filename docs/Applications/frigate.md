@@ -9,7 +9,7 @@ icon: simple/frigate
 
 <figure markdown="span">
   ![Frigate](../images/logos/frigate.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Frigate](../images/logos/frigate-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }    
+  ![Frigate](../images/logos/frigate-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>NVR with realtime local object detection for IP cameras.</figcaption>
 </figure>
 

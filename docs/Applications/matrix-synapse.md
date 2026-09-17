@@ -9,7 +9,7 @@ icon: simple/matrix
 
 <figure markdown="span">
   ![Matrix Synapse](../images/logos/synapse.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Matrix Synapse](../images/logos/synapse-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }    
+  ![Matrix Synapse](../images/logos/synapse-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>The open standard for secure and interoperable real-time communications. Synapse is an open source Matrix homeserver implementation, written and maintained by Element.</figcaption>
 </figure>
 

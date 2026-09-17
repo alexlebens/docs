@@ -9,7 +9,7 @@ icon: simple/kiwix
 
 <figure markdown="span">
   ![Kiwix](../images/logos/kiwix.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Kiwix](../images/logos/kiwix-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }  
+  ![Kiwix](../images/logos/kiwix-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A open source software that allows you to have the whole Wikipedia at your fingertips.</figcaption>
 </figure>
 

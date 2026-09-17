@@ -9,7 +9,7 @@ icon: material/multimedia
 
 <figure markdown="span">
   ![MediaLyze](../images/logos/medialyze.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![MediaLyze](../images/logos/medialyze-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }     
+  ![MediaLyze](../images/logos/medialyze-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Self-hosted media library analysis for large video collections.</figcaption>
 </figure>
 

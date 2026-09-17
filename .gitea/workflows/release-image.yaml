@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron: '0 8 * * 0'
+    - cron: "0 8 * * 0"
 
 env:
-  SEMANTIC_VERSION: '10.6.1'
+  SEMANTIC_VERSION: "10.6.1"
 
 jobs:
   sync-scripts:
@@ -30,7 +30,7 @@ jobs:
         uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
         with:
           enable-cache: true
-          python-version: '3.14'
+          python-version: "3.14"
           cache-dependency-glob: |
             docs/uv.lock
             docs/pyproject.toml
@@ -83,14 +83,14 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '🚨 Docs - Scripts Failure'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "🚨 Docs - Scripts Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'Failed to synchronize infrastructure data in ${{ github.repository }}'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Failed to synchronize infrastructure data in ${{ github.repository }}"
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
           image: true
 
@@ -107,7 +107,7 @@ jobs:
         uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
         with:
           enable-cache: true
-          python-version: '3.14'
+          python-version: "3.14"
           cache-dependency-glob: |
             uv.lock
             pyproject.toml
@@ -124,14 +124,14 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '🚨 Docs - Test Failure'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "🚨 Docs - Test Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'During release tests failed for building ${{ github.repository }}'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "During release tests failed for building ${{ github.repository }}"
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
           image: true
 
@@ -147,7 +147,7 @@ jobs:
         uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
         with:
           enable-cache: true
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Run GuardDog
         run: uvx guarddog pypi scan ./
@@ -156,14 +156,14 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '🚨 Docs - Guarddog Failure'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "🚨 Docs - Guarddog Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'Guarddog scan failed for ${{ github.repository }} during release.'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Guarddog scan failed for ${{ github.repository }} during release."
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
           image: true
 
@@ -191,7 +191,7 @@ jobs:
         uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
         with:
           enable-cache: true
-          python-version: '3.14'
+          python-version: "3.14"
 
       - name: Install Semantic Release
         run: |
@@ -223,14 +223,14 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: ${{ steps.semver.outputs.released == 'false' }}
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '⏭️ Docs - Release Skipped'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "⏭️ Docs - Release Skipped"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,skipped
-          details: 'Semantic Release evaluated ${{ github.repository }} but no new version was required.'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Semantic Release evaluated ${{ github.repository }} but no new version was required."
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
@@ -238,14 +238,14 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '🚨 Docs - Semantic Release Failure'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "🚨 Docs - Semantic Release Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'Semantic Release has failed for ${{ github.repository }} on branch ${{ github.ref_name }}'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Semantic Release has failed for ${{ github.repository }} on branch ${{ github.ref_name }}"
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
@@ -328,26 +328,26 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: success()
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '✅ Docs - Release Success'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "✅ Docs - Release Success"
           priority: 3
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,successfully,completed
-          details: 'Harbor and Gitea Images for ${{ github.repository }} have been released!'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Harbor and Gitea Images for ${{ github.repository }} have been released!"
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '🚨 Docs - Release Failure'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "🚨 Docs - Release Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'Harbor and Gitea Images for ${{ github.repository }} have failed to be released.'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Harbor and Gitea Images for ${{ github.repository }} have failed to be released."
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=release-image.yaml", "clear": true}]'
           image: true

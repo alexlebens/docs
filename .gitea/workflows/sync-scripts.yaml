@@ -2,7 +2,7 @@ name: sync-scripts
 
 on:
   schedule:
-    - cron: '0 5 * * *'
+    - cron: "0 5 * * *"
 
   workflow_dispatch:
 
@@ -27,7 +27,7 @@ jobs:
         uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
         with:
           enable-cache: true
-          python-version: '3.14'
+          python-version: "3.14"
           cache-dependency-glob: |
             docs/uv.lock
             docs/pyproject.toml
@@ -83,14 +83,14 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure() && (steps.sync_docs.outcome == 'failure' || steps.sync_docs_build.outcome == 'failure')
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '🚨 Docs - Sync Docs Failure'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "🚨 Docs - Sync Docs Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'Failed to sync docs or build site in ${{ github.repository }}'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Failed to sync docs or build site in ${{ github.repository }}"
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=sync-scripts.yaml", "clear": true}]'
           image: true
 
@@ -98,14 +98,14 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure() && (steps.sync_schedules.outcome == 'failure' || steps.sync_schedules_build.outcome == 'failure')
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '🚨 Docs - Sync Schedules Failure'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "🚨 Docs - Sync Schedules Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'Failed to sync schedules or build site in ${{ github.repository }}'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Failed to sync schedules or build site in ${{ github.repository }}"
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=sync-scripts.yaml", "clear": true}]'
           image: true
 
@@ -118,13 +118,13 @@ jobs:
           steps.sync_schedules.outcome != 'failure' &&
           steps.sync_schedules_build.outcome != 'failure'
         with:
-          url: '${{ secrets.NTFY_URL }}'
-          topic: '${{ secrets.NTFY_TOPIC }}'
-          title: '🚨 Docs - Sync Pipeline Failure'
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "🚨 Docs - Sync Pipeline Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: 'Pipeline failure (checkout or commit/push) in ${{ github.repository }}'
-          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          details: "Pipeline failure (checkout or commit/push) in ${{ github.repository }}"
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=sync-scripts.yaml", "clear": true}]'
           image: true

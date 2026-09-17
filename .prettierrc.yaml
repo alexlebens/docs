@@ -1,13 +1,26 @@
+printWidth: 100
 tabWidth: 2
 useTabs: false
 semi: true
 singleQuote: true
-trailingComma: 'es5'
-printWidth: 100
+trailingComma: "all"
+bracketSpacing: true
+bracketSameLine: false
+arrowParens: "always"
+endOfLine: "lf"
 
 overrides:
   - files:
-      - '*.md'
+      - "*.md"
     options:
       tabWidth: 4
-      proseWrap: 'preserve'
+      proseWrap: "preserve"
+  - files:
+      - "*.yaml"
+      - "*.yml"
+    options:
+      singleQuote: false
+  - files:
+      - "*.json"
+    options:
+      singleQuote: false

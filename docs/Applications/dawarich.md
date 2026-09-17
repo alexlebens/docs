@@ -9,7 +9,7 @@ icon: material/earth
 
 <figure markdown="span">
   ![Dawarich](../images/logos/dawarich.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Dawarich](../images/logos/dawarich-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }    
+  ![Dawarich](../images/logos/dawarich-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hostable web app designed to replace Google Timeline (aka Google Location History).</figcaption>
 </figure>
 
