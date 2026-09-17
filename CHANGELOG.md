@@ -2,6 +2,22 @@
 
 <!-- version list -->
 
+## v1.39.1 (2026-09-17)
+
+### Bug Fixes
+
+- Hidden logo on dark mode
+  ([`d22db74`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d22db748644c2dc3bebb33b59284004c650a6baf))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`1889537`](https://gitea.alexlebens.dev/alexlebens/docs/commit/18895378e2c37aded6c0baeeb516956e8054e387))
+
+- Auto-sync documentation infrastructure
+  ([`56bf264`](https://gitea.alexlebens.dev/alexlebens/docs/commit/56bf264fa57ddfa7077451792437c5a671ee7a53))
+
+
 ## v1.39.0 (2026-09-17)
 
 ### Bug Fixes
