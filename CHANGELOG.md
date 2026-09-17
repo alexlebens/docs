@@ -2,6 +2,155 @@
 
 <!-- version list -->
 
+## v1.39.0 (2026-09-17)
+
+### Bug Fixes
+
+- Wrong ref
+  ([`406efbd`](https://gitea.alexlebens.dev/alexlebens/docs/commit/406efbd45df0471c338ffdf9f6b50e3ef11c753c))
+
+- Wrong ref
+  ([`64fdd08`](https://gitea.alexlebens.dev/alexlebens/docs/commit/64fdd08936ab123592400669b60da6cab917fc1a))
+
+### Chores
+
+- **deps**: Update dependency python-semantic-release to v10.6.2
+  ([`d65d186`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d65d186d52849e60bf3b5cd5b1abf421a3b13c80))
+
+- **deps**: Update dependency zensical to >=0.0.62
+  ([`f57a767`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f57a7676a78d2dde7dab8d05b42a3323ca59625b))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.62
+  ([`3a72b61`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3a72b61da78374945c3409f48fdfe3b7cb4131c1))
+
+- **deps**: Update docker/build-push-action action to v7.4.0
+  ([`e0c7aaf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e0c7aafe7c08a3a9f513b749aaacf187d097ecf4))
+
+- **deps**: Update docker/setup-buildx-action action to v4.4.1
+  ([`58c6f73`](https://gitea.alexlebens.dev/alexlebens/docs/commit/58c6f73583153baecd25c643da9c7548ff8ba1c5))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`802e73a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/802e73ad3a2f2b78b6bdf59d7bc11a5f8dad0a08))
+
+- Auto-sync documentation infrastructure
+  ([`41ba041`](https://gitea.alexlebens.dev/alexlebens/docs/commit/41ba04127a695ab33a60bc1f57fd5ae8e700d35c))
+
+- Auto-sync documentation infrastructure
+  ([`cf7aa8f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cf7aa8fe22d1819d7d91216250afcae81bbbc31f))
+
+- Auto-sync documentation infrastructure
+  ([`f09c6c7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f09c6c7015322081edaea03c5285778a1a824b07))
+
+### Features
+
+- Add dark mode logo
+  ([`5128421`](https://gitea.alexlebens.dev/alexlebens/docs/commit/512842114c4b3076772f06b32c0efcf39c275cce))
+
+- Add dark mode logo
+  ([`1a9c6d4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1a9c6d4c77b73c9718ce3f9680c8dbafddb79b61))
+
+- Add dark mode logo
+  ([`11582d4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/11582d42cd8e5136abc70d1045cf2b02c0ffc1a5))
+
+- Add dark mode logo
+  ([`26af143`](https://gitea.alexlebens.dev/alexlebens/docs/commit/26af1432e5b1246dcb983a825c400ca2ca4bea76))
+
+- Add dark mode logo
+  ([`74ad0c4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/74ad0c4910493f68fcd96f3627819e0776bdd676))
+
+- Add dark mode logo
+  ([`8a76e73`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8a76e73c7af62924a85166aedba78945d102afc3))
+
+- Add dark mode logo
+  ([`24a376f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/24a376f7cc8a6853deb79f17174bd389dd0e5a62))
+
+- Add dark mode logo
+  ([`eae93e8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/eae93e865fd9e8978113c85034df052b943f68ad))
+
+- Add dark mode logo
+  ([`a6add1a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a6add1a80eb9c146ba5e7e65b75313c9f2bdd7f5))
+
+- Add dark mode logo
+  ([`263419d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/263419d15fef4425f938b91b957cdb9608f4d2f4))
+
+- Add dark mode logo
+  ([`a26ad45`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a26ad4545f95cf1ac8b1bec3b75a14862e06bb64))
+
+- Add dark mode logo
+  ([`4544a87`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4544a87b992a03ce18f06b89c378e74222ac2c32))
+
+- Add dark mode logo
+  ([`30f5ab0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/30f5ab0c90045b83f8e05a614838520d4e330452))
+
+- Add dark mode logo
+  ([`2721bdc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2721bdccb8633abf4d74306bd118ae206c93d86b))
+
+- Add dark mode logo
+  ([`13446d4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/13446d48fb27b81eaf221c13b11aaf18fe4eec6a))
+
+- Add dark mode logo
+  ([`9061959`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9061959efa51844190651638f12276b8f9c30536))
+
+- Add dark mode logo
+  ([`4a1569f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4a1569f7faa8a1e65f934e58b5c5c755d65c5672))
+
+- Add dark mode logo
+  ([`934300a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/934300a4e52fcf71049dc8c2b707eea52aea9c95))
+
+- Add dark mode logo
+  ([`46d5950`](https://gitea.alexlebens.dev/alexlebens/docs/commit/46d5950f51160b489c5ffe8de41c73496f8c1458))
+
+- Add dark mode logo
+  ([`efb0cd3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/efb0cd34032b3ad82250fc9f63e73dd537c58e30))
+
+- Add docs for helm charts
+  ([`743d23a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/743d23afcaaadde1931236d41c9eca54d7903437))
+
+- Add donetick
+  ([`0bc5f42`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0bc5f42b568757fa0a767911b72d76dce934335a))
+
+- Fix naming
+  ([`3945628`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3945628e8361bb0755c8fe150a4032ed66cbf2d2))
+
+- Prettier format
+  ([`508987d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/508987ddaf631e832721ce14eab4cca233d2df5b))
+
+- Rebase
+  ([`5a4ebb8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5a4ebb86289e46ec387025827e55cfa5f2f66608))
+
+- Update blackbox
+  ([`ee45c26`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ee45c2657fed9f05cb872c2e8ca3644f7d239f10))
+
+- Update docs
+  ([`49d7b22`](https://gitea.alexlebens.dev/alexlebens/docs/commit/49d7b227e0590d929c75a40a826dcec732f74750))
+
+- Update docs
+  ([`790f314`](https://gitea.alexlebens.dev/alexlebens/docs/commit/790f3147910b35595539ff2e741205ded984684b))
+
+- Update docs
+  ([`6c8a376`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6c8a376116022771b9658be26c46c8d0aa5e77e2))
+
+- Update librechat docs
+  ([`1cfe3f0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1cfe3f020e027d37bb6235166f16164142b8a470))
+
+- Update lock
+  ([`4b86725`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4b86725f4b351001a09d1625dfc6c36b76035c72))
+
+- Update lock
+  ([`f859683`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f859683c43cedc1bb1ab57ea84e2e80721e9373e))
+
+- Update mongodb operator
+  ([`337ddfc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/337ddfce930747959caa0f354ae12908d8686ba3))
+
+- Update ollama to indicate litellm is now used to route
+  ([`310dec1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/310dec18156018b07fcff2a1e4987b5b1d256674))
+
+- Update prettier format
+  ([`140ef96`](https://gitea.alexlebens.dev/alexlebens/docs/commit/140ef967bba24c881d0f499845eb54458cc61081))
+
+
 ## v1.38.0 (2026-09-13)
 
 ### Chores
