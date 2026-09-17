@@ -8,7 +8,8 @@ icon: material/file-account
 <h1 align="center">Reactive Resume</h1>
 
 <figure markdown="span">
-  ![Reactive Resume](../images/logos/reactive-resume.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Reactive Resume](../images/logos/reactive-resume.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Reactive Resume](../images/logos/reactive-resume-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A free and open-source resume builder that simplifies the process of creating, updating, and sharing your resume.</figcaption>
 </figure>
 
