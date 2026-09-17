@@ -28,7 +28,7 @@ Kind of difficult to manage podcasts though, and the phone apps don't auto downl
 
 ## Sources
 
-- **Version:** `2.36.0`
+- **Version:** `2.36.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/audiobookshelf)
 - **App Sources:**
     - [github.com/advplyr/audiobookshelf](https://github.com/advplyr/audiobookshelf)

@@ -20,7 +20,7 @@ Used to give pods access to host GPUs. Primarily for video and the QuickSync fea
 
 ## Sources
 
-- **Version:** `0.36.0`
+- **Version:** `0.37.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/intel-device-plugin)
 - **App Sources:**
     - [github.com/intel/intel-device-plugins-for-kubernetes](https://github.com/intel/intel-device-plugins-for-kubernetes)

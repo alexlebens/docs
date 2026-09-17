@@ -37,4 +37,3 @@ The **Percona Server for MongoDB Operator** (PSMDB Operator) provides Kubernetes
     - [github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator)
     - [github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator-crds](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator-crds)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

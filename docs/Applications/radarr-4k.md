@@ -26,7 +26,7 @@ icon: simple/radarr
 
 ## Sources
 
-- **Version:** `6.3.0.10514-ls316`
+- **Version:** `6.4.4.10685-ls317`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr-4k)
 - **App Sources:**
     - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)
