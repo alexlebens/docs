@@ -8,7 +8,8 @@ icon: simple/languagetool
 <h1 align="center">LanguageTool</h1>
 
 <figure markdown="span">
-  ![LanguageTool](../images/logos/languagetool.webp){ width="300" loading=lazy .no-image-shadow }
+  ![LanguageTool](../images/logos/languagetool.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![LanguageTool](../images/logos/languagetool-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }    
   <figcaption>An open-source proofreading software for English, Spanish, French, German, Portuguese, Polish, Dutch, and more than 20 other languages. It finds many errors that a simple spell checker cannot detect.</figcaption>
 </figure>
 
