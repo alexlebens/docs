@@ -95,7 +95,7 @@ article {
 }
 
 /* Light / Dark image toggling */
-:root:not([data-md-color-scheme='slate']) img[src*='#only-dark'],
+body:not([data-md-color-scheme='slate']) img[src*='#only-dark'],
 [data-md-color-scheme='default'] img[src*='#only-dark'] {
   display: none !important;
 }
