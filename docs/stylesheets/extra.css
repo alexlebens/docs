@@ -90,6 +90,16 @@ article {
   box-shadow: none !important;
 }
 
+/* Light / Dark image toggling */
+:root:not([data-md-color-scheme='slate']) img[src*='#only-dark'],
+[data-md-color-scheme='default'] img[src*='#only-dark'] {
+  display: none !important;
+}
+
+[data-md-color-scheme='slate'] img[src*='#only-light'] {
+  display: none !important;
+}
+
 /* Customizations for buttons */
 .md-button {
   margin: 0.3rem;

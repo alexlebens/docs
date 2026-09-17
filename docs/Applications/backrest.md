@@ -8,7 +8,8 @@ icon: material/cloud-upload
 <h1 align="center">Backrest</h1>
 
 <figure markdown="span">
-  ![Backrest](../images/logos/backrest.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Backrest](../images/logos/backrest.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Backrest](../images/logos/backrest-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }  
   <figcaption>A web-accessible backup solution built on top of restic.</figcaption>
 </figure>
 
