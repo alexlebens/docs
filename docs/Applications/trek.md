@@ -8,7 +8,8 @@ icon: material/wallet-travel
 <h1 align="center">Trek</h1>
 
 <figure markdown="span">
-  ![Trek](../images/logos/trek.webp){ width="300" .no-image-shadow }
+  ![Trek](../images/logos/trek.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Trek](../images/logos/trek-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hosted travel/trip planner with real-time collaboration, interactive maps, PWA support, SSO, budgets, packing lists, and more.</figcaption>
 </figure>
 
