@@ -1,7 +1,7 @@
 ---
 title: valkey
 description: High-performance, open-source key-value datastore and cache with Ceph persistence and built-in alerts.
-icon: simple/valkey
+icon: simple/redis
 ---
 
 <h1 align="center">valkey</h1>

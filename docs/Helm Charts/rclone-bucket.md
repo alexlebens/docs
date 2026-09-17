@@ -14,7 +14,6 @@ icon: material/sync
 <div align="center">
   <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket" class="md-button md-button--primary">Chart Source</a>
   <a href="https://rclone.org/" class="md-button">Rclone Project</a>
-  <a href="../Applications/rclone.md" class="md-button">Rclone Doc</a>
 </div>
 
 </br>
