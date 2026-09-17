@@ -8,7 +8,8 @@ icon: simple/youtube
 <h1 align="center">Tube Archivist</h1>
 
 <figure markdown="span">
-  ![Tube Archivist](../images/logos/tubearchivist.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Tube Archivist](../images/logos/tube-archivist.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Tube Archivist](../images/logos/tube-archivist-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Your self hosted YouTube media server.</figcaption>
 </figure>
 
