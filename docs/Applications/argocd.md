@@ -21,9 +21,39 @@ icon: simple/argo
 
 ## Notes
 
-Syncs from templates defined in the [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/manifests/) repo, manifests branch. Deeply integrated with Gitea and the rendered manifests system. Enables fully GitOps management of the cluster, any changes to state must be made through this pipeline.
+The core declarative GitOps engine for the Kubernetes cluster, driving all application deployments and state synchronization.
 
-Also used as a dashboard for resources, mostly for logs and restarting deployments. This is also done in [Headlamp](./headlamp/), which is the full-featured dashboard.
+### GitOps Architecture
+
+- **Deployment Pipeline**: Helm charts in the `infrastructure` repository (`main` branch) are rendered into raw Kubernetes manifests by [Gitea Actions](./gitea/) on the `manifests` branch.
+- **Application Discovery**: A root `application-set-cl01tl` automatically monitors `clusters/cl01tl/manifests/*`, dynamically generating Argo CD Applications for each directory.
+- **Core Bootstrapping**: Core cluster services (`stack-cl01tl`, `cilium`, `coredns`, and `metrics-server`) are managed as static `Application` manifests with automated sync, retry backoff, and pruning.
+- **Operational Dashboard**: Also used alongside [Headlamp](./headlamp/) for day-to-day cluster workload visibility, live log streaming, and pod restarts.
+
+### Authentication & RBAC
+
+- **Single Sign-On**: Integrated with [Pocket ID](./pocket-id-operator/) via Dex (`auth.alexlebens.dev`) using OIDC, automatically granting `admin` access to the `platform-admin` user group.
+- **Service Accounts**: Configured with dedicated API tokens for automated workflows:
+    - [Gitea](./gitea/): Uses `role:ci-diff` to inspect and sync application diffs during CI pipelines.
+    - [Homepage](./homepage/): Uses `role:readonly` to power cluster status and deployment metrics on the dashboard.
+
+### High Availability & Caching
+
+- **HA Topology**: Running with 2 replicas and soft pod anti-affinity across `server`, `repoServer`, `dex`, and `applicationSet` controllers.
+- **Valkey Caching**: Employs an external Valkey instance (`argocd-valkey.argocd:6379`) for unified caching and state coordination rather than the bundled Redis.
+
+### Notifications & Alerting
+
+- **ntfy Integration**: Built-in notifications controller dispatches real-time webhooks to [ntfy](./ntfy/) on the `argocd` topic.
+- **Triggers**: Subscribed to 8 application lifecycle events: `on-created`, `on-deleted`, `on-deployed`, `on-health-degraded`, `on-sync-failed`, `on-sync-running`, `on-sync-status-unknown`, and `on-sync-succeeded`.
+- **Deep Links**: Notification payloads include direct click URLs back to the affected application in the Argo CD UI.
+- **Prometheus Rules**: Emits Prometheus alert rules for critical failures (`ArgoAppMissing` if no apps report for 15m) and drift warning (`ArgoAppNotSynced` if un-synchronized for over 12h).
+
+### Observability & Health Checks
+
+- **Metrics**: ServiceMonitors scrape all components (application controller, repo-server, API server, applicationset controller, notifications, dex, and valkey).
+- **Custom Health Checks**: Includes custom Lua health scripts for Grafana Operator CRDs (`GrafanaFolder`, `GrafanaDashboard`, `GrafanaDatasource`) to correctly report sync status.
+- **Probers**: Continuously checked by Blackbox probers internally within `cl01tl` and externally from remote nodes (`ps08rp`, `ps09rp`).
 
 ## Sources
 
