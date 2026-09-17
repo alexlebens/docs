@@ -9,7 +9,7 @@ icon: simple/karakeep
 
 <figure markdown="span">
   ![Karakeep](../images/logos/karakeep.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Karakeep](../images/logos/karakeep-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }       
+  ![Karakeep](../images/logos/karakeep-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hostable bookmark-everything app with a touch of AI for the data hoarders out there.</figcaption>
 </figure>
 
