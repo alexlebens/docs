@@ -8,7 +8,8 @@ icon: material/remote-desktop
 <h1 align="center">Headlamp</h1>
 
 <figure markdown="span">
-  ![Headlamp](../images/logos/headlamp.webp){ width="300" loading=lazy .no-image-shadow }
+  ![Headlamp](../images/logos/headlamp.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Headlamp](../images/logos/headlamp-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }     
   <figcaption>An easy-to-use and extensible Kubernetes web UI and was created to blend the traditional feature set of other web UIs/dashboards with added functionality.</figcaption>
 </figure>
 
