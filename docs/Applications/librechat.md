@@ -8,8 +8,8 @@ icon: material/application
 <h1 align="center">Librechat</h1>
 
 <figure markdown="span">
-  ![Librechat](../images/logos/Librechat.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Librechat](../images/logos/Librechat-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }      
+  ![Librechat](../images/logos/librechat.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Librechat](../images/logos/librechat-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }      
   <figcaption>Description for Librechat.</figcaption>
 </figure>
 
