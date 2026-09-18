@@ -50,7 +50,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 ## Sources
 
 - **Version:** `v1.7.1`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
 - **App Sources:**
     - [github.com/CodeWithCJ/SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness)
     - [github.com/CodeWithCJ/SparkyFitness/pkgs/container/sparkyfitness-server](https://github.com/CodeWithCJ/SparkyFitness/pkgs/container/sparkyfitness-server)

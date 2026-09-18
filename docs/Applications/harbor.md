@@ -51,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 ## Sources
 
 - **Version:** `v2.15.2`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/harbor)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/harbor)
 - **App Sources:**
     - [github.com/goharbor](https://github.com/goharbor)
     - [github.com/orgs/goharbor/packages](https://github.com/orgs/goharbor/packages)

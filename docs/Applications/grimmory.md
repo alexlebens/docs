@@ -47,7 +47,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 ## Sources
 
 - **Version:** `v3.4.1`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grimmory)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grimmory)
 - **App Sources:**
     - [github.com/grimmory-tools/grimmory](https://github.com/grimmory-tools/grimmory)
     - [github.com/grimmory-tools/grimmory/pkgs/container/grimmory](https://github.com/grimmory-tools/grimmory/pkgs/container/grimmory)

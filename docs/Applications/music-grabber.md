@@ -47,7 +47,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 ## Sources
 
 - **Version:** `4.2.2`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/music-grabber)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/music-grabber)
 - **App Sources:**
     - [gitlab.com/g33kphr33k/musicgrabber](https://gitlab.com/g33kphr33k/musicgrabber)
     - [hub.docker.com/r/g33kphr33k/musicgrabber](https://hub.docker.com/r/g33kphr33k/musicgrabber)

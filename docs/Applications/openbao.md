@@ -49,15 +49,10 @@ Very, _very_ important not to lose data. Very backed up and very tested to resto
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 
-## Guides
-
-- [OpenBao SSH Certificate Authority](../Guides/OpenBao/bao-ssh-ca.md)
-- [Using Secret Store CSI with OpenBao](../Guides/OpenBao/secret-store-csi.md)
-
 ## Sources
 
 - **Version:** `v2.6.2`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
 - **App Sources:**
     - [github.com/openbao/openbao](https://github.com/openbao/openbao)
     - [github.com/lrstanley/vault-unseal](https://github.com/lrstanley/vault-unseal)

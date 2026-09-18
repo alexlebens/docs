@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 ## Sources
 
 - **Version:** `v2.23.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postiz)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postiz)
 - **App Sources:**
     - [github.com/gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app)
     - [github.com/gitroomhq/postiz-app/pkgs/container/postiz-app](https://github.com/gitroomhq/postiz-app/pkgs/container/postiz-app)
