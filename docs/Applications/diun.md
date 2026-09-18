@@ -20,12 +20,30 @@ icon: material/docker
 
 ## Notes
 
-Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` provider, extracts their container images, and checks remote registries (Docker Hub, GHCR, etc.) for newer image digests or tags.
+Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` provider, extracts container images, and queries remote registries (Docker Hub, GHCR, Quay, Harbor) for newer image versions and tags.
 
-- Acts as a cluster-level runtime fallback for Renovate to catch any unmanaged, pinned, or out-of-date container images.
-- Scans run on a scheduled interval (`0 */6 * * *`) with persistent state stored on a Ceph block PVC to prevent duplicate alerts.
-- Configured with native Prometheus metrics on port `9090` scraped via `ServiceMonitor` into Grafana.
-- Notifications for updated images are delivered automatically to Ntfy (`cl01tl/ntfy/topics > diun`) with credentials stored in OpenBao.
+### Architecture & Workload Monitoring
+
+- **Runtime Image Discovery**: Inspects workloads across non-system namespaces using the Kubernetes provider, acting as an in-cluster runtime alert mechanism alongside Renovate GitOps PRs.
+- **Namespace Filtering**: Excludes low-level system and observability namespaces (`kube-system`, `rook-ceph`, `kube-prometheus-stack`, `talos`, `cilium-secrets`, `loki`, `blackbox`, `democratic-csi`) to focus monitoring on user applications.
+- **SemVer & Tag Tracking**: Configured with global repository watching (`DIUN_DEFAULTS_WATCHREPO=true`) and Semantic Version sorting (`DIUN_DEFAULTS_SORTTAGS=semver`, max 10 tags) to detect new semver release tags rather than just digest mutations on static tags.
+- **Rate Limit Management**: Paced with single-worker execution (`DIUN_WATCH_WORKERS=1`) and authenticated via Docker Hub personal access tokens mounted from OpenBao (`dockerhub/tokens/diun`) to avoid registry throttling.
+
+### Storage, Probes & Observability
+
+- **State Persistence (`/data`)**: 1Gi `ceph-block` PVC retaining historical image hashes and run states to prevent duplicate notifications across restarts.
+- **Subsystem Health Checking**: Utilizes Diun's built-in `diun healthcheck` CLI tool for liveness and readiness exec probes, verifying gRPC, scheduler, and metrics listeners without generating HTTP socket aborts.
+- **Metrics & Dashboards**: Emits Prometheus metrics on port `9090` scraped by a `ServiceMonitor` every minute, powering the custom Diun Grafana dashboard.
+- **ntfy Dispatch**: Real-time notifications for outdated images are published directly to the `diun` topic on [ntfy](./ntfy.md).
+
+## Deployed Resources
+
+| Component              | Details                              |
+| ---------------------- | ------------------------------------ |
+| **Compute (Requests)** | `10m` CPU / `50Mi` Memory            |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block) |
+| **Authentication**     | Docker Hub Token (OpenBao)           |
+| **Observability**      | ServiceMonitor, Grafana Dashboard    |
 
 ## Schedules & Backups
 
