@@ -8,16 +8,67 @@
 
 import os
 import re
-import yaml
 import subprocess
+import sys
+import tomllib
+import urllib.parse
 from pathlib import Path
 
+import yaml
 import zensical
 
-INFRA_DIR = Path(os.environ.get("INFRA_DIR", "../infrastructure"))
-DOCS_DIR = Path(os.environ.get("DOCS_DIR", "../docs"))
-HELM_DIR = INFRA_DIR / "clusters" / "cl01tl" / "helm"
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+try:
+    from extract_resources import extract_app_resources, format_resources_markdown
+except ImportError:
+    try:
+        from scripts.extract_resources import (
+            extract_app_resources,
+            format_resources_markdown,
+        )
+    except ImportError:
+        extract_app_resources = None
+        format_resources_markdown = None
+
+DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
+INFRA_DIR = Path(
+    os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")
+).resolve()
+CLUSTER = os.environ.get("CLUSTER", "cl01tl")
+HELM_DIR = INFRA_DIR / "clusters" / CLUSTER / "helm"
 APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
+MANIFESTS_DIR = Path(
+    os.environ.get("MANIFESTS_DIR", DOCS_DIR.parent / "infrastructure-manifests")
+).resolve()
+CLUSTERS_MANIFESTS = MANIFESTS_DIR / "clusters" / CLUSTER / "manifests"
+
+
+def get_gitea_url() -> str:
+    for env_var in ["GITEA_URL", "GITEA_SERVER_URL", "GITHUB_SERVER_URL"]:
+        val = os.environ.get(env_var)
+        if val:
+            return val.rstrip("/")
+
+    host = os.environ.get("GITEA_HOST") or os.environ.get("GIT_HOST")
+    if host:
+        return host if host.startswith("http") else f"https://{host.strip('/')}"
+
+    zensical_file = DOCS_DIR / "zensical.toml"
+    if zensical_file.exists():
+        try:
+            with open(zensical_file, "rb") as f:
+                config = tomllib.load(f)
+                repo_url = config.get("project", {}).get("repo_url")
+                if repo_url:
+                    parsed = urllib.parse.urlparse(repo_url)
+                    return f"{parsed.scheme}://{parsed.netloc}"
+        except Exception:
+            pass
+
+    return "https://gitea.alexlebens.dev"
 
 
 def parse_yaml(file_path):
@@ -37,10 +88,16 @@ def extract_info(app_name, app_dir):
     chart_data = parse_yaml(chart_yaml)
     values_data = parse_yaml(values_yaml)
 
+    gitea_url = get_gitea_url()
+    owner = os.environ.get("REPO_OWNER", "alexlebens")
+    infra_repo = os.environ.get("INFRA_REPO", "infrastructure")
+    branch = os.environ.get("INFRA_BRANCH", "main")
+    chart_link = f"{gitea_url}/{owner}/{infra_repo}/src/branch/{branch}/clusters/{CLUSTER}/helm/{app_name}"
+
     info = {
         "appVersion": chart_data.get("appVersion", "Unknown"),
         "sources": chart_data.get("sources", []),
-        "chart_link": f"https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/{app_name}",
+        "chart_link": chart_link,
         "endpoints": [],
     }
 
@@ -212,6 +269,34 @@ def update_docs():
             content = pattern.sub(replacement, content)
         else:
             content += f"\n\n{replacement}\n"
+
+        if (
+            extract_app_resources
+            and format_resources_markdown
+            and CLUSTERS_MANIFESTS.exists()
+        ):
+            res_info = extract_app_resources(app_name, CLUSTERS_MANIFESTS)
+            if res_info:
+                res_block = format_resources_markdown(res_info)
+                if res_block:
+                    res_pattern = re.compile(
+                        r"\n*## Deployed Resources.*?(?=\n## Schedules & Backups|\n## Sources|\Z)",
+                        re.DOTALL,
+                    )
+                    if res_pattern.search(content):
+                        content = res_pattern.sub(f"\n\n{res_block}", content)
+                    elif "## Schedules & Backups" in content:
+                        content = content.replace(
+                            "## Schedules & Backups",
+                            f"{res_block}\n\n## Schedules & Backups",
+                            1,
+                        )
+                    elif "## Sources" in content:
+                        content = content.replace(
+                            "## Sources", f"{res_block}\n\n## Sources", 1
+                        )
+                    else:
+                        content = content.rstrip() + f"\n\n{res_block}\n"
 
         endpoints_html = []
         seen_urls = set()
