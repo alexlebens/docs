@@ -20,11 +20,30 @@ icon: simple/audiobookshelf
 
 ## Notes
 
-Mostly for podcast archiving and listening to audiobooks.
+Audiobookshelf serves as the homelab's central platform for listening to audiobooks and maintaining an archive of subscribed podcast feeds. It also serves as a secondary backup library for ebooks, while [Grimmory](./grimmory.md) remains the primary ebook server.
 
-Backup for [Grimmory](./grimmory/) for books, but not primary.
+### Key Workloads & Architecture
 
-Kind of difficult to manage podcasts though, and the phone apps don't auto download to the phone. But works as a very effective archive.
+- **Audiobookshelf Server**: Deployed as the main container (`2.36.1`) managing audio streams, library metadata, and listening progress synchronization across web and mobile clients.
+- **Apprise Notification Sidecar**: Runs alongside the main server in a stateless, in-memory mode (`apprise:v1.5.4`) to dispatch library and system alert events to the homelab's `ntfy` service.
+- **Libation Audible Sync**: An automated CronJob running [Libation](https://github.com/rmcrackan/Libation) (`14.2.2`) that imports, decrypts, and catalogs purchased Audible audiobooks. Account configuration and tokens are mounted securely via the Kubernetes Secrets Store CSI driver (`secrets-store.csi.k8s.io`).
+- **Libation Debug Container**: A companion zero-replica (`replicas: 0`) Ubuntu pod sharing the Libation configuration volume, ready to scale up for interactive CLI debugging or re-authentication if Audible tokens expire.
+
+### Storage & Media Mounts
+
+- **Application State (`/config`)**: 2Gi `ceph-block` PVC hosting the internal SQLite database, user accounts, and listening history.
+- **Metadata Cache (`/metadata`)**: 10Gi `ceph-block` PVC storing transcoded audio chunks, author portraits, and book cover caches.
+- **Books Share (`/mnt/store/Books`)**: Attached via NFS in **read-only** mode to safeguard the primary book collection against accidental edits.
+- **Audiobooks & Podcasts (`/mnt/store/Audiobooks`, `/mnt/store/Podcasts`)**: Read-write NFS shares mapped directly to the NAS for audio ingestion and automated podcast episode downloads.
+
+### Authentication & Observability
+
+- **Single Sign-On**: Protected with native OpenID Connect (OIDC) through Pocket ID for seamless login across desktop and mobile devices.
+- **Monitoring**: Scraped by Prometheus via a `ServiceMonitor` on the Apprise metrics port (`8000`), with continuous HTTP 2xx Blackbox availability probes.
+
+### Operational Notes
+
+- Mobile apps do not reliably auto-download full podcast episodes in the background; the service functions best as a permanent centralized podcast archive and on-demand streaming backend.
 
 ## Deployed Resources
 
