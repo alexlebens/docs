@@ -18,6 +18,18 @@ icon: simple/intel
 
 Used to give pods access to host GPUs. Primarily for video and the QuickSync feature.
 
+## Deployed Resources
+
+| Component              | Details                   |
+| ---------------------- | ------------------------- |
+| **Compute (Requests)** | `10m` CPU / `50Mi` Memory |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.37.0`

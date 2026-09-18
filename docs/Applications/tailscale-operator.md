@@ -25,9 +25,21 @@ Manages the main subnet router, provides inter workload connections, allows acce
 
 Very useful and free service that, like Cloudflare, makes the homelab available outside the LAN.
 
+## Deployed Resources
+
+| Component         | Details           |
+| ----------------- | ----------------- |
+| **Observability** | Grafana Dashboard |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
-- **Version:** `v1.102.3`
+- **Version:** `v1.102.4`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tailscale-operator)
 - **App Sources:**
     - [github.com/tailscale/tailscale](https://github.com/tailscale/tailscale)

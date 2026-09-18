@@ -25,6 +25,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [psmdb-operator](../Applications/psmdb-operator.md) | Psmdb-operator Tasks | `0 0 * * *` |
     | 00:00 | [reactive-resume](../Applications/reactive-resume.md) | Reactive-resume Tasks | `0 0 * * *` |
     | 02:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 2 * * *` |
+    | 03:00 | [stack](../Applications/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 3 * * *` |
     | 04:00 | [openbao](../Applications/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 4 * * *` |
@@ -44,7 +45,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 10 6 * * *` |
     | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
-    | 06:20 | [pixelprobe](../Applications/pixelprobe.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 25 6 * * *` |
     | 06:30 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 30 6 * * *` |
     | 06:35 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 35 6 * * *` |
@@ -215,7 +215,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 10 6 * * *` |
     | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
-    | 06:20 | [pixelprobe](../Applications/pixelprobe.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 25 6 * * *` |
     | 06:30 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 30 6 * * *` |
     | 06:35 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 35 6 * * *` |
@@ -249,6 +248,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [psmdb-operator](../Applications/psmdb-operator.md) | Psmdb-operator Tasks | `0 0 * * *` |
     | 00:00 | [reactive-resume](../Applications/reactive-resume.md) | Reactive-resume Tasks | `0 0 * * *` |
     | 02:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 2 * * *` |
+    | 03:00 | [stack](../Applications/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 3 * * *` |
     | 04:00 | [openbao](../Applications/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 4 * * *` |

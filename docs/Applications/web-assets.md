@@ -33,6 +33,22 @@ Assets are automatically synchronized from Backblaze B2 using Rclone CronJobs:
 
 Weekly execution schedules can also be reviewed in [Weekly Schedules](../Infrastructure/weekly.md).
 
+## Deployed Resources
+
+| Component         | Details                                                     |
+| ----------------- | ----------------------------------------------------------- |
+| **Connectivity**  | HTTPRoute via traefik-gateway (`web-assets.alexlebens.dev`) |
+| **Observability** | Blackbox Probe, ServiceMonitor, Grafana Dashboard           |
+
+## Schedules & Backups
+
+| Job Type         | Schedule    |
+| ---------------- | ----------- |
+| Web-assets Tasks | `0 6 * * 5` |
+| Web-assets Tasks | `0 6 * * 6` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.75.1`

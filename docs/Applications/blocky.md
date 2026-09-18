@@ -26,6 +26,23 @@ Deployments in cluster, on RaspberryPis, and the [PiBox](../Hardware/Raspberry%2
 
 DNS over TLS to Cloudflare servers and somewhat aggressive blocking.
 
+## Deployed Resources
+
+| Component              | Details                                  |
+| ---------------------- | ---------------------------------------- |
+| **Compute (Requests)** | `31m` CPU / `229Mi` Memory               |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)     |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache |
+| **Observability**      | ServiceMonitor, Grafana Dashboard        |
+
+## Schedules & Backups
+
+| Job Type         | Schedule        |
+| ---------------- | --------------- |
+| Postgres Backups | `0 25 15 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.35.0`

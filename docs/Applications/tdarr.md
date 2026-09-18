@@ -25,6 +25,30 @@ Runs health checks on media files through ffmpeg on either CPU or GPU, but GPU g
 
 Need to check the error queue, sometimes there are false errors.
 
+## Deployed Resources
+
+| Component              | Details                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `511m` CPU / `2.1Gi` Memory                                                       |
+| **GPU / Acceleration** | intel/i915: 1                                                                     |
+| **Storage Requested**  | 121Gi Total &mdash; `100Gi` (ceph-block), `20Gi` (local-path), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`tdarr.alexlebens.dev`)                            |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                 |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `55 11 * * *` |
+| VolSync Backups | `5 11 * * 4`  |
+| VolSync Backups | `5 10 * * 4`  |
+| VolSync Backups | `0 12 * * *`  |
+| VolSync Backups | `5 11 * * 5`  |
+| VolSync Backups | `5 10 * * 5`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `2.58.02`

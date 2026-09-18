@@ -24,9 +24,23 @@ Provides links and status dots for all deployed apps.
 
 Do not set to RollingUpdate or use multiple replicas. Has some kind of loading issue when doing so.
 
+## Deployed Resources
+
+| Component              | Details                                               |
+| ---------------------- | ----------------------------------------------------- |
+| **Compute (Requests)** | `50m` CPU / `150Mi` Memory                            |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`home.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe                                        |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
-- **Version:** `v2.3.0`
+- **Version:** `v2.4.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/homepage)
 - **App Sources:**
     - [github.com/gethomepage/homepage](https://github.com/gethomepage/homepage)

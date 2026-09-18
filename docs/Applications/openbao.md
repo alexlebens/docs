@@ -29,6 +29,26 @@ And by 'secrets' this means passwords, keys, etc, that are confidential and non-
 
 Very, _very_ important not to lose data. Very backed up and very tested to restore.
 
+## Deployed Resources
+
+| Component              | Details                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| **Compute (Requests)** | `74m` CPU / `180Mi` Memory                                              |
+| **Storage Requested**  | 101Gi Total &mdash; `1Gi` (ceph-block), `100Gi` (synology-iscsi-delete) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`bao.alexlebens.dev`)                    |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                       |
+
+## Schedules & Backups
+
+| Job Type      | Schedule     |
+| ------------- | ------------ |
+| Openbao Tasks | `0 4 * * *`  |
+| Openbao Tasks | `30 6 * * 4` |
+| Openbao Tasks | `0 6 * * 4`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Guides
 
 - [OpenBao SSH Certificate Authority](../Guides/OpenBao/bao-ssh-ca.md)

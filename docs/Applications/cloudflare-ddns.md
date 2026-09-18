@@ -18,6 +18,18 @@ icon: simple/cloudflare
 
 Dynamic DNS updates the A record of the ddns.alexlebens.dev name to the public residential IP address of the homelab. This is useful for any direct connections that need to be made, such as Unifi's VPN service or Let's Encrypt certificates.
 
+## Deployed Resources
+
+| Component              | Details                   |
+| ---------------------- | ------------------------- |
+| **Compute (Requests)** | `10m` CPU / `20Mi` Memory |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.17.0`

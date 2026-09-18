@@ -22,6 +22,26 @@ Provides a simple, lightweight OpenID Connect (OIDC) authentication back end pow
 
 Oh, so much better for what I need over Authentik. Very lightweight and managed entirely by CRDs in each Chart.
 
+## Deployed Resources
+
+| Component              | Details                                           |
+| ---------------------- | ------------------------------------------------- |
+| **Compute (Requests)** | `11m` CPU / `84Mi` Memory                         |
+| **Connectivity**       | Cloudflare Tunnel (`cloudflared`)                 |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                        |
+| **Authentication**     | Pocket ID (OIDC SSO)                              |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
+
+## Schedules & Backups
+
+| Job Type                 | Schedule       |
+| ------------------------ | -------------- |
+| Postgres Backups         | `0 25 6 * * *` |
+| Pocket-id-operator Tasks | `30 6 * * 3`   |
+| Pocket-id-operator Tasks | `0 6 * * 3`    |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v2.14.0`

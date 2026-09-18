@@ -24,6 +24,26 @@ Uploads to [Grimmory](./grimmory/) and [Audiobookshelf](./audiobookshelf/)
 
 Gets help from [qBittorrent](./qbittorrent/)
 
+## Deployed Resources
+
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `140Mi` Memory                                 |
+| **Storage Requested**  | 4Gi Total &mdash; `1Gi` (ceph-block), `3Gi` (nfs-client)   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`shelfmark.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                       |
+| **Observability**      | Blackbox Probe                                             |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `30 11 * * *` |
+| VolSync Backups | `0 11 * * 6`  |
+| VolSync Backups | `0 10 * * 6`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.3.15`

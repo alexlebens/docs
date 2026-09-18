@@ -25,6 +25,31 @@ So dumb and complex to set up, has hard dependency on [Temporal](https://github.
 
 Haven't begun to use, but want to connect to automate posting of my blog.
 
+## Deployed Resources
+
+| Component              | Details                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `172m` CPU / `1.6Gi` Memory                                                                                                |
+| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (ceph-block)                                                                                     |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`postiz-temporal.alexlebens.dev, postiz.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                                   |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                                             |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 30 6 * * *` |
+| VolSync Backups  | `25 10 * * *`  |
+| VolSync Backups  | `55 10 * * 0`  |
+| VolSync Backups  | `55 9 * * 0`   |
+| VolSync Backups  | `30 10 * * *`  |
+| VolSync Backups  | `55 10 * * 1`  |
+| VolSync Backups  | `55 9 * * 1`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v2.23.0`

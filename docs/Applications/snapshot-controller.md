@@ -20,6 +20,19 @@ Snapshots are point in time "pictures" of storage volumes. They are not the same
 
 [Rook Ceph](./rook-ceph) supports snapshots and is used by [Volsync](./volsync) for creating backups.
 
+## Deployed Resources
+
+| Component              | Details                   |
+| ---------------------- | ------------------------- |
+| **Compute (Requests)** | `10m` CPU / `40Mi` Memory |
+| **Observability**      | ServiceMonitor            |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v8.6.0`

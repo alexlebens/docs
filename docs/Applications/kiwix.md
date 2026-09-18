@@ -25,6 +25,21 @@ Full collections, including images, of Wikipedia and other wiki type sites.
 
 [qBittorrent](./qbittorrent/) has a category that will download the Kiwix files into the directory it reads from.
 
+## Deployed Resources
+
+| Component              | Details                                                |
+| ---------------------- | ------------------------------------------------------ |
+| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                               |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (nfs-client)                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`kiwix.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe                                         |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `3.8.2`

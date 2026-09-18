@@ -22,6 +22,26 @@ icon: material/subtitles
 
 Downloads subtitle files for the Servarr apps. Slowly processing through the library.
 
+## Deployed Resources
+
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `250Mi` Memory                               |
+| **Storage Requested**  | 6Gi Total &mdash; `5Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`bazarr.alexlebens.dev`)  |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                           |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `0 8 * * *`   |
+| VolSync Backups | `30 10 * * 6` |
+| VolSync Backups | `30 9 * * 6`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `vv1.6.1-ls364`

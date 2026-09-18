@@ -29,6 +29,25 @@ Any of my own images also get stored here to deploy.
 
 Storage is saved in [Garage](./garage-operator.md) Cluster B, which is NVME backed.
 
+## Deployed Resources
+
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `216m` CPU / `571Mi` Memory                             |
+| **Storage Requested**  | 6Gi Total &mdash; `1Gi` (ceph-block), `5Gi` (default)   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`harbor.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
+| **Authentication**     | Pocket ID (OIDC SSO)                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard       |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 25 5 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v2.15.2`

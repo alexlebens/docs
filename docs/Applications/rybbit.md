@@ -25,6 +25,27 @@ Pretty dashboard to let me know that literally no one looks at my sites.
 
 Ironically people actually do for some reason.
 
+## Deployed Resources
+
+| Component              | Details                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `61m` CPU / `620Mi` Memory                                                                 |
+| **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                                                     |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`rybbit.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                 |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                             |
+
+## Schedules & Backups
+
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 0 7 * * *` |
+| VolSync Backups  | `15 11 * * *` |
+| VolSync Backups  | `0 11 * * 3`  |
+| VolSync Backups  | `0 10 * * 3`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v2.9.0`

@@ -24,6 +24,26 @@ Manages automatic upgrades for content in the Servarr apps.
 
 Set and forget, runs as a service in the background.
 
+## Deployed Resources
+
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `5m` CPU / `150Mi` Memory                                 |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                      |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`houndarr.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                            |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `50 8 * * *`  |
+| VolSync Backups | `40 10 * * 2` |
+| VolSync Backups | `40 9 * * 2`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.13.2`

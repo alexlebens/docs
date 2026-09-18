@@ -20,6 +20,19 @@ Core Kubernetes service that provides basic metrics on CPU, memory, and disk tha
 
 Like some other services, it happily runs in the background without trouble.
 
+## Deployed Resources
+
+| Component              | Details                   |
+| ---------------------- | ------------------------- |
+| **Compute (Requests)** | `10m` CPU / `60Mi` Memory |
+| **Observability**      | ServiceMonitor            |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.9.0`

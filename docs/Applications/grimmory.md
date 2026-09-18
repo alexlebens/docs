@@ -24,6 +24,26 @@ Used to be called 'Booklore'. Very good management for books. Can even email to 
 
 Only app that uses [MariaDB](./mariadb-operator/).
 
+## Deployed Resources
+
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `450Mi` Memory                                |
+| **Storage Requested**  | 7Gi Total &mdash; `5Gi` (ceph-block), `2Gi` (nfs-client)  |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`grimmory.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                      |
+| **Observability**      | Blackbox Probe                                            |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `40 8 * * *`  |
+| VolSync Backups | `40 10 * * 0` |
+| VolSync Backups | `40 9 * * 0`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v3.4.1`

@@ -23,6 +23,25 @@ icon: simple/languagetool
 
 Provides higher level grammar and spell checking service. Used by Zettlr and a web browser extension.
 
+## Deployed Resources
+
+| Component              | Details                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `800Mi` Memory                                     |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                          |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`languagetool.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe                                                |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `15 9 * * *`  |
+| VolSync Backups | `45 10 * * 0` |
+| VolSync Backups | `45 9 * * 0`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `6.7`

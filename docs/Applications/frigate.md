@@ -24,6 +24,27 @@ icon: simple/frigate
 
 Mostly just testing out features with a small cheap camera pointed at the server rack. Uses iSCSI storage for recordings.
 
+## Deployed Resources
+
+| Component              | Details                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| **Compute (Requests)** | `100m` CPU / `1Gi` Memory                                               |
+| **GPU / Acceleration** | intel/i915: 1                                                           |
+| **Storage Requested**  | 505Gi Total &mdash; `5Gi` (ceph-block), `500Gi` (synology-iscsi-delete) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`frigate.alexlebens.dev`)                |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                       |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `30 8 * * *`  |
+| VolSync Backups | `35 10 * * 5` |
+| VolSync Backups | `35 9 * * 5`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.18.0`

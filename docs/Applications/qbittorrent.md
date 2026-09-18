@@ -26,6 +26,32 @@ Runs behind [gluetun](https://github.com/qdm12/gluetun).
 
 Both [qbit-manage](https://github.com/StuffAnThings/qbit_manage) and [qui](https://github.com/autobrr/qui) running alongside to automate management of the files. Both of these have dramatically reduced time spent maintaining this.
 
+## Deployed Resources
+
+| Component              | Details                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `120m` CPU / `1.3Gi` Memory                                                                            |
+| **Storage Requested**  | 4.5Gi Total &mdash; `2.5Gi` (ceph-block), `1Gi` (ceph-filesystem), `1Gi` (nfs-client)                  |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`qbittorrent.alexlebens.dev, qui.alexlebens.dev`), Gluetun VPN (Airvpn) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                                     |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                      |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `40 10 * * *` |
+| VolSync Backups | `55 10 * * 3` |
+| VolSync Backups | `55 9 * * 3`  |
+| VolSync Backups | `45 10 * * *` |
+| VolSync Backups | `55 10 * * 4` |
+| VolSync Backups | `55 9 * * 4`  |
+| VolSync Backups | `50 10 * * *` |
+| VolSync Backups | `55 10 * * 5` |
+| VolSync Backups | `55 9 * * 5`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `5.2.1_v2.0.12-ls459`

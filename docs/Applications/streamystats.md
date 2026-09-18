@@ -28,6 +28,14 @@ Key features:
 - Vector search and watch recommendations based on watch history using VectorChord (`pgvector`).
 - Multi-user and client breakdown with session duration tracking.
 
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 35 7 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v2.20.0`

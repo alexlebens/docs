@@ -20,6 +20,18 @@ Operator to deploy and manage Elasticsearch instances.
 
 Easier to manage then just deploying Helm Charts. Mostly used for [TubeArchivist](./tubearchivist/).
 
+## Deployed Resources
+
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `5m` CPU / `50Mi` Memory |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v3.5.0`

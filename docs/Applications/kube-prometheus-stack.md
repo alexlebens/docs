@@ -37,6 +37,23 @@ Examples of external Scraping:
 - [AirGradient](../Hardware/IoT/airgradient-one)
 - [PiKVM](../Hardware/Raspberry%20Pi/pikvm)
 
+## Deployed Resources
+
+| Component              | Details                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `11m` CPU / `29Mi` Memory                                                                |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                     |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`alertmanager.alexlebens.dev, prometheus.alexlebens.dev`) |
+| **Database / Cache**   | Valkey Cache                                                                             |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                     |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.94.0`

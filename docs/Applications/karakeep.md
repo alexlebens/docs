@@ -26,6 +26,27 @@ Used to be called 'Hoarder', new name is better. It works as a much more feature
 
 Connect to [Ollama](./ollama/) for using AI to generate the tags.
 
+## Deployed Resources
+
+| Component              | Details                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `22m` CPU / `570Mi` Memory                                                                   |
+| **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                                                       |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`karakeep.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `5 9 * * *`   |
+| VolSync Backups | `40 10 * * 5` |
+| VolSync Backups | `40 9 * * 5`  |
+| Karakeep Tasks  | `0 0 * * *`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.33.2`

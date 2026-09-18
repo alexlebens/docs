@@ -24,6 +24,19 @@ Makes DNS entries of Kubernetes resources into an external DNS provider.
 
 [Blocky](./blocky) is configured to use PowerDNS which can be updated by this app for dynamic and automated updates. It does seem like a complex DNS chain where it goes CoreDNS > Blocky > PowerDNS just to automatically manage names. But it works.
 
+## Deployed Resources
+
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `4m` CPU / `320Mi` Memory         |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.22.0`

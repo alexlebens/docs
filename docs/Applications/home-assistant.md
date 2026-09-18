@@ -24,6 +24,25 @@ Home automation, connecting to various IoT devices through Zigbee, Matter, etc.
 
 Currently unused.
 
+## Deployed Resources
+
+| Component              | Details                                                         |
+| ---------------------- | --------------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `400Mi` Memory                                       |
+| **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                            |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`home-assistant.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                  |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `45 8 * * *`  |
+| VolSync Backups | `40 10 * * 1` |
+| VolSync Backups | `40 9 * * 1`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `2026.9.2`

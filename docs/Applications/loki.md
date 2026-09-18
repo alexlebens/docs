@@ -27,9 +27,24 @@ Generally unused as I inspect most logs in [ArgoCD](./argocd/) or [Headlamp](./h
 
 Maybe someday will integrate AI from [Ollama](./ollama/) to monitor and report on logs.
 
+## Deployed Resources
+
+| Component              | Details                                               |
+| ---------------------- | ----------------------------------------------------- |
+| **Compute (Requests)** | `320m` CPU / `3.7Gi` Memory                           |
+| **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`loki.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard     |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
-- **Version:** `3.7.7`
+- **Version:** `3.7.8`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/loki)
 - **App Sources:**
     - [github.com/grafana/loki](https://github.com/grafana/loki)

@@ -27,6 +27,37 @@ Based around tagging instead of folders.
 
 Has a decent community, but the UI feels a bit older.
 
+## Deployed Resources
+
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `31m` CPU / `757Mi` Memory                                     |
+| **Storage Requested**  | 17Gi Total &mdash; `17Gi` (ceph-block)                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`paperless-ngx.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
+| **Authentication**     | Pocket ID (OIDC SSO)                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                 |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 10 6 * * *` |
+| VolSync Backups  | `10 10 * * *`  |
+| VolSync Backups  | `50 10 * * 4`  |
+| VolSync Backups  | `50 9 * * 4`   |
+| VolSync Backups  | `20 10 * * *`  |
+| VolSync Backups  | `50 10 * * 6`  |
+| VolSync Backups  | `50 9 * * 6`   |
+| VolSync Backups  | `15 10 * * *`  |
+| VolSync Backups  | `50 10 * * 5`  |
+| VolSync Backups  | `50 9 * * 5`   |
+| VolSync Backups  | `5 10 * * *`   |
+| VolSync Backups  | `50 10 * * 3`  |
+| VolSync Backups  | `50 9 * * 3`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `3.1.3`

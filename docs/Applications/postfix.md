@@ -26,6 +26,18 @@ Authentication credentials and app passwords are synchronized from OpenBao into 
 
 Protected by a dedicated Kubernetes NetworkPolicy that restricts ingress access on ports 25 and 587 strictly to authorized client workloads (including Gitea, Vaultwarden, Immich, Audiobookshelf, Pocket-ID, Dawarich, Outline, Home Assistant, and Postiz).
 
+## Deployed Resources
+
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `5m` CPU / `32Mi` Memory |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v5.1.0`

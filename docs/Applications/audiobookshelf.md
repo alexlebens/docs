@@ -26,6 +26,33 @@ Backup for [Grimmory](./grimmory/) for books, but not primary.
 
 Kind of difficult to manage podcasts though, and the phone apps don't auto download to the phone. But works as a very effective archive.
 
+## Deployed Resources
+
+| Component              | Details                                                         |
+| ---------------------- | --------------------------------------------------------------- |
+| **Compute (Requests)** | `11m` CPU / `220Mi` Memory                                      |
+| **Storage Requested**  | 15.5Gi Total &mdash; `12.5Gi` (ceph-block), `3Gi` (nfs-client)  |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`audiobookshelf.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                            |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                  |
+
+## Schedules & Backups
+
+| Job Type             | Schedule      |
+| -------------------- | ------------- |
+| Audiobookshelf Tasks | `0 0 1 1 *`   |
+| VolSync Backups      | `35 7 * * *`  |
+| VolSync Backups      | `30 10 * * 1` |
+| VolSync Backups      | `30 9 * * 1`  |
+| VolSync Backups      | `45 7 * * *`  |
+| VolSync Backups      | `30 10 * * 3` |
+| VolSync Backups      | `30 9 * * 3`  |
+| VolSync Backups      | `40 7 * * *`  |
+| VolSync Backups      | `30 10 * * 2` |
+| VolSync Backups      | `30 9 * * 2`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `2.36.1`

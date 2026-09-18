@@ -34,6 +34,27 @@ One of the more important applications running in cluster.
 
 Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bucket, and on Ceph file system and preferably the recovery needs to be very consistent in point-in-time. Hopefully that never happens.
 
+## Deployed Resources
+
+| Component              | Details                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `1.1 cores` CPU / `2.1Gi` Memory                                                          |
+| **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                  |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                         |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 15 5 * * *` |
+| VolSync Backups  | `35 8 * * *`   |
+| Gitea Tasks      | `0 0 * * *`    |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.27.3`

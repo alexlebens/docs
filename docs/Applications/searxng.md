@@ -26,6 +26,26 @@ Also connected to Ollama for AI to conduct web search.
 
 Updates based on latest digest.
 
+## Deployed Resources
+
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `22m` CPU / `360Mi` Memory                               |
+| **Storage Requested**  | 15Gi Total &mdash; `15Gi` (ceph-block)                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`searxng.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                           |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `20 11 * * *` |
+| VolSync Backups | `0 11 * * 4`  |
+| VolSync Backups | `0 10 * * 4`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.0.0`

@@ -25,6 +25,26 @@ Collects and presents metadata on all media, shows graphs and such.
 
 Kind of neat to see the stats, but haven't found much purpose outside of curiosity.
 
+## Deployed Resources
+
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `5m` CPU / `100Mi` Memory                                  |
+| **Storage Requested**  | 2Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (nfs-client)   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`medialyze.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `45 9 * * *`  |
+| VolSync Backups | `45 10 * * 6` |
+| VolSync Backups | `45 9 * * 6`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.18.0`

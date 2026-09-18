@@ -27,6 +27,12 @@ Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` prov
 - Configured with native Prometheus metrics on port `9090` scraped via `ServiceMonitor` into Grafana.
 - Notifications for updated images are delivered automatically to Ntfy (`cl01tl/ntfy/topics > diun`) with credentials stored in OpenBao.
 
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `4.33.0`

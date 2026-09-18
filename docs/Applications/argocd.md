@@ -55,6 +55,23 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 - **Custom Health Checks**: Includes custom Lua health scripts for Grafana Operator CRDs (`GrafanaFolder`, `GrafanaDashboard`, `GrafanaDatasource`) to correctly report sync status.
 - **Probers**: Continuously checked by Blackbox probers internally within `cl01tl` and externally from remote nodes (`ps08rp`, `ps09rp`).
 
+## Deployed Resources
+
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `75m` CPU / `1.4Gi` Memory                              |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`argocd.alexlebens.dev`) |
+| **Database / Cache**   | Valkey Cache                                            |
+| **Authentication**     | Pocket ID (OIDC SSO)                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard       |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v3.5.3`

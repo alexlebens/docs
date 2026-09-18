@@ -24,6 +24,28 @@ Connects to [qbittorrent](./qbittorrent), [slskd](./slskd) with support from [Pr
 
 Runs on nightly branch to integrate plugins.
 
+## Deployed Resources
+
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `100m` CPU / `300Mi` Memory                                |
+| **Storage Requested**  | 11Gi Total &mdash; `10Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`lidarr.alexlebens.dev`)    |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 40 5 * * *` |
+| VolSync Backups  | `20 9 * * *`   |
+| VolSync Backups  | `45 10 * * 1`  |
+| VolSync Backups  | `45 9 * * 1`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `3.1.6-nightly`

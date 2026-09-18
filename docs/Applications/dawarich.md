@@ -23,6 +23,34 @@ icon: material/earth
 
 Requires the provided Android app for tracking. Imported historical data from Google timelines. Provides a history of places I've been.
 
+## Deployed Resources
+
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `31m` CPU / `729Mi` Memory                                |
+| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (ceph-block)                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`dawarich.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                  |
+| **Authentication**     | Pocket ID (OIDC SSO)                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor                            |
+
+## Schedules & Backups
+
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 0 5 * * *` |
+| VolSync Backups  | `10 8 * * *`  |
+| VolSync Backups  | `35 10 * * 1` |
+| VolSync Backups  | `35 9 * * 1`  |
+| VolSync Backups  | `5 8 * * *`   |
+| VolSync Backups  | `35 10 * * 0` |
+| VolSync Backups  | `35 9 * * 0`  |
+| VolSync Backups  | `15 8 * * *`  |
+| VolSync Backups  | `35 10 * * 2` |
+| VolSync Backups  | `35 9 * * 2`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.14.5`

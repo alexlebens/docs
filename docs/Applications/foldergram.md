@@ -23,6 +23,25 @@ icon: material/image-multiple
 
 Setup to provide all the collections of public domain images I have. Mostly from various art museums.
 
+## Deployed Resources
+
+| Component              | Details                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `2m` CPU / `220Mi` Memory                                                                    |
+| **Storage Requested**  | 512Gi Total &mdash; `10Gi` (ceph-block), `2Gi` (nfs-client), `500Gi` (synology-iscsi-delete) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`art.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)      |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `20 8 * * *`  |
+| VolSync Backups | `35 10 * * 3` |
+| VolSync Backups | `35 9 * * 3`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.2.2`

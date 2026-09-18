@@ -18,6 +18,19 @@ icon: simple/kubernetes
 
 Background service that adds labels to nodes based on detected hardware features. Used in conjunction with nodeAffinity and other scheduling configuration to assign pods to the capable nodes.
 
+## Deployed Resources
+
+| Component              | Details                   |
+| ---------------------- | ------------------------- |
+| **Compute (Requests)** | `12m` CPU / `60Mi` Memory |
+| **Observability**      | ServiceMonitor            |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.19.0`

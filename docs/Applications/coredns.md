@@ -24,6 +24,19 @@ Upstream to [Blocky](./blocky/) for external DNS queries and also to the [Tailsc
 
 Deploys as part of the [Talos](./talos) upgrades, but managed by Helm chart for the above custom configuration.
 
+## Deployed Resources
+
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `50m` CPU / `64Mi` Memory         |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.14.7`

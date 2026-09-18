@@ -24,6 +24,20 @@ Because the cluster runs on **Talos Linux**, the runner operates with `runner.is
 
 Internal communication between the sandbox API and runner is secured via mutual TLS (mTLS) using a local cert-manager self-signed Issuer. Ingress network policies restrict HTTP API access strictly to the `n8n` application and Prometheus scraping.
 
+## Deployed Resources
+
+| Component              | Details                                |
+| ---------------------- | -------------------------------------- |
+| **Compute (Requests)** | `70m` CPU / `640Mi` Memory             |
+| **Storage Requested**  | 21Gi Total &mdash; `21Gi` (ceph-block) |
+| **Observability**      | ServiceMonitor                         |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.3.4`

@@ -24,6 +24,26 @@ Manages and automates configuration of trackers for the Servarr instances.
 
 Setup once here and all the others work.
 
+## Deployed Resources
+
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `200Mi` Memory                                |
+| **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                      |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`prowlarr.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                            |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `35 10 * * *` |
+| VolSync Backups | `55 10 * * 2` |
+| VolSync Backups | `55 9 * * 2`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `2.6.5.5623-ls161`

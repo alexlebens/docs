@@ -26,6 +26,25 @@ Also where I keep my watch list for movies, tv, and even books I want to watch/r
 
 I really like the UI for some reason.
 
+## Deployed Resources
+
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `21m` CPU / `409Mi` Memory                                |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                      |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`yamtrack.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                  |
+| **Authentication**     | Pocket ID (OIDC SSO)                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor                            |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 30 7 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.26.3`

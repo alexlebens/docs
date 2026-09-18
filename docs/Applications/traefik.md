@@ -24,6 +24,18 @@ Gateway for the cluster, enables external access of the web pages for both host 
 
 Really want to swap it out for Cillium's built-in Gateway implementation. But it does work just fine.
 
+## Deployed Resources
+
+| Component         | Details                                           |
+| ----------------- | ------------------------------------------------- |
+| **Observability** | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v3.7.13`

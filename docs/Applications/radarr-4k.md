@@ -24,6 +24,28 @@ icon: simple/radarr
 
 4K instance of [Radarr](./radarr).
 
+## Deployed Resources
+
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `220Mi` Memory                                 |
+| **Storage Requested**  | 21Gi Total &mdash; `20Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`radarr-4k.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 40 6 * * *` |
+| VolSync Backups  | `0 11 * * *`   |
+| VolSync Backups  | `0 11 * * 0`   |
+| VolSync Backups  | `0 10 * * 0`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `6.4.4.10685-ls317`

@@ -25,6 +25,26 @@ Used to use Outline in before transitioning to this docs site. Works as a kind o
 
 Backup in case I want to migrate away from Capacities. I prefer the object types in Capacities, but can work too.
 
+## Deployed Resources
+
+| Component              | Details                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `22m` CPU / `549Mi` Memory                                                                  |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                        |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`outline.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                    |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                              |
+
+## Schedules & Backups
+
+| Job Type         | Schedule        |
+| ---------------- | --------------- |
+| Postgres Backups | `0 10 15 * * *` |
+| Outline Tasks    | `0 0 * * *`     |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.10.1`

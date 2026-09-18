@@ -22,6 +22,20 @@ icon: simple/element
 
 Provides front end for [Matrix-Synapse](./matrix-synapse/). Also available as a mobile app.
 
+## Deployed Resources
+
+| Component              | Details                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `2m` CPU / `30Mi` Memory                                                                 |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`chat.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                           |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.12.28`

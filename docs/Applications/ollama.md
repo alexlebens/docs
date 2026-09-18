@@ -28,6 +28,24 @@ Tailscale connection to the desktop GPU for larger model processing.
 
 Has a LiteLLM routing proxy to prioritize the desktop GPU, or fallback to local Ollama servers.
 
+## Deployed Resources
+
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `711m` CPU / `3.0Gi` Memory                             |
+| **Storage Requested**  | 41Gi Total &mdash; `41Gi` (ceph-block)                  |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`ollama.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
+| **Observability**      | Blackbox Probe, ServiceMonitor                          |
+
+## Schedules & Backups
+
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 5 6 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.34.1`

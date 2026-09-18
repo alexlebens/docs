@@ -24,6 +24,22 @@ Very easy to use, so kept running in case of sharing to others.
 
 Primarily migrated over to [Jellyfin](./jellyfin).
 
+## Deployed Resources
+
+| Component              | Details                                                      |
+| ---------------------- | ------------------------------------------------------------ |
+| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                   |
+| **GPU / Acceleration** | intel/i915: 1                                                |
+| **Storage Requested**  | 201Gi Total &mdash; `200Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`plex.alexlebens.dev`)        |
+| **Observability**      | Blackbox Probe                                               |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.43.4.10903-e5521bd8c-ls324`

@@ -29,6 +29,19 @@ Tests internet speed and generates metrics.
 
 Exports metrics to Prometheus.
 
+## Deployed Resources
+
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `30Mi` Memory         |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v3.5.4`

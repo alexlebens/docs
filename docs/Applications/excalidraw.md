@@ -20,6 +20,21 @@ icon: simple/excalidraw
 
 Used to make diagrams and other sketches, mostly in blog posts and documentation.
 
+## Deployed Resources
+
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`excalidraw.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor                              |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.18.1`

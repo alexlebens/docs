@@ -23,6 +23,29 @@ icon: simple/immich
 
 Photos are stored internally, though a full copy is also kept on the NAS. Publicly available if I ever want to share links. Generally I keep the photos here somewhat curated from the raw that is saved in Google Photos.
 
+## Deployed Resources
+
+| Component              | Details                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `32m` CPU / `1.0Gi` Memory                                                                 |
+| **GPU / Acceleration** | intel/i915: 1                                                                              |
+| **Storage Requested**  | 112Gi Total &mdash; `112Gi` (ceph-block)                                                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`immich.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                   |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                          |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 30 5 * * *` |
+| VolSync Backups  | `55 8 * * *`   |
+| VolSync Backups  | `40 10 * * 3`  |
+| VolSync Backups  | `40 9 * * 3`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v3.2.2`

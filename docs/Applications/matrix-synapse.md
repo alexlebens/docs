@@ -25,6 +25,37 @@ Very difficult to maintain, especially with encryption. Works as a kind of selfh
 
 Used mostly for bridging Discord and WhatsApp.
 
+## Deployed Resources
+
+| Component              | Details                                                                                                    |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `41m` CPU / `379Mi` Memory                                                                                 |
+| **Storage Requested**  | 13.5Gi Total &mdash; `13.5Gi` (ceph-block)                                                                 |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`alexlebens.dev, matrix.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                   |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                             |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 45 5 * * *` |
+| VolSync Backups  | `35 9 * * *`   |
+| VolSync Backups  | `45 10 * * 4`  |
+| VolSync Backups  | `45 9 * * 4`   |
+| VolSync Backups  | `30 9 * * *`   |
+| VolSync Backups  | `45 10 * * 3`  |
+| VolSync Backups  | `45 9 * * 3`   |
+| VolSync Backups  | `25 9 * * *`   |
+| VolSync Backups  | `45 10 * * 2`  |
+| VolSync Backups  | `45 9 * * 2`   |
+| VolSync Backups  | `40 9 * * *`   |
+| VolSync Backups  | `45 10 * * 5`  |
+| VolSync Backups  | `45 9 * * 5`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `vv1.161.0`

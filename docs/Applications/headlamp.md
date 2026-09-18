@@ -23,6 +23,21 @@ icon: material/remote-desktop
 
 I also use the desktop app which is identical. Logs in with OIDC configured on Talos. Very useful and often updated.
 
+## Deployed Resources
+
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `80Mi` Memory                                  |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                      |
+| **Observability**      | Blackbox Probe                                            |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `vv0.45.0`

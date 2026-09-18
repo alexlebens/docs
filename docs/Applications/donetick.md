@@ -33,6 +33,25 @@ Key features include:
 - **Authentication:** Single Sign-On via Pocket-ID OIDC with automatic client registration.
 - **Connectivity:** Publicly accessible via dedicated Cloudflare Tunnel and Traefik Gateway API.
 
+## Deployed Resources
+
+| Component              | Details                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `26m` CPU / `84Mi` Memory                                                                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`donetick.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                   |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
+
+## Schedules & Backups
+
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 5 5 * * *` |
+| Donetick Tasks   | `0 0 * * *`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.1.79`

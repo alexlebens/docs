@@ -28,6 +28,20 @@ The **Percona Server for MongoDB Operator** (PSMDB Operator) provides Kubernetes
 
 ---
 
+## Deployed Resources
+
+| Component         | Details           |
+| ----------------- | ----------------- |
+| **Observability** | Grafana Dashboard |
+
+## Schedules & Backups
+
+| Job Type             | Schedule    |
+| -------------------- | ----------- |
+| Psmdb-operator Tasks | `0 0 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.23.0`

@@ -28,6 +28,28 @@ Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr
 
 4 separate instances for different media types.
 
+## Deployed Resources
+
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `100m` CPU / `600Mi` Memory                                |
+| **Storage Requested**  | 21Gi Total &mdash; `20Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`radarr.alexlebens.dev`)    |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard          |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 35 6 * * *` |
+| VolSync Backups  | `55 10 * * *`  |
+| VolSync Backups  | `55 10 * * 6`  |
+| VolSync Backups  | `55 9 * * 6`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `6.4.4.10685-ls317`

@@ -23,6 +23,29 @@ icon: material/wallet-travel
 
 Testing out to see if it's useful to plan and organize trips. If it works then I'll share with family.
 
+## Deployed Resources
+
+| Component              | Details                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `26m` CPU / `120Mi` Memory                                                               |
+| **Storage Requested**  | 7Gi Total &mdash; `7Gi` (ceph-block)                                                     |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`trek.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                     |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                           |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `5 12 * * *`  |
+| VolSync Backups | `5 11 * * 6`  |
+| VolSync Backups | `5 10 * * 6`  |
+| VolSync Backups | `10 12 * * *` |
+| VolSync Backups | `10 11 * * 0` |
+| VolSync Backups | `10 10 * * 0` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v4.2.1`

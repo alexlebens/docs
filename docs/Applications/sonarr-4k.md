@@ -23,6 +23,28 @@ icon: simple/sonarr
 
 4K instance of [Sonarr](./sonarr).
 
+## Deployed Resources
+
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `200Mi` Memory                                 |
+| **Storage Requested**  | 21Gi Total &mdash; `20Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`sonarr-4k.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 10 7 * * *` |
+| VolSync Backups  | `40 11 * * *`  |
+| VolSync Backups  | `5 11 * * 1`   |
+| VolSync Backups  | `5 10 * * 1`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `4.0.20.3014-ls325`

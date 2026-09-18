@@ -27,9 +27,29 @@ Integrates with [PostgreSQL](./cloudnative-pg.md) for data storage, [Valkey](htt
 
 I want to explore options about automating some of this. Right now I keep data in my blog for career, but I would like a single source of truth for some of this.
 
+## Deployed Resources
+
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `21m` CPU / `179Mi` Memory                              |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
+| **Authentication**     | Pocket ID (OIDC SSO)                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor                          |
+
+## Schedules & Backups
+
+| Job Type              | Schedule       |
+| --------------------- | -------------- |
+| Postgres Backups      | `0 55 6 * * *` |
+| Reactive-resume Tasks | `0 0 * * *`    |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
-- **Version:** `v5.3.0`
+- **Version:** `v5.3.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
 - **App Sources:**
     - [github.com/amruthpillai/reactive-resume](https://github.com/amruthpillai/reactive-resume)

@@ -18,6 +18,12 @@ icon: material/harddisk
 
 Used for applications that need to store a lot of data, but not over the NFS connection. Examples include metrics and logging storage. Also used as backing storage for [Garage](./garage-operator.md) Cluster A.
 
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Guides
 
 - [Resizing An Erroring iSCSI Disk](../Guides/Democratic CSI/resize-disk.md)

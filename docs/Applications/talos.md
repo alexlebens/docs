@@ -25,6 +25,19 @@ Automated tooling for managing the host OS:
 - Runs backups of the etcd database for disaster recovery.
 - Runs regular defragmentation of etcd.
 
+## Schedules & Backups
+
+| Job Type    | Schedule     |
+| ----------- | ------------ |
+| Talos Tasks | `0 2 * * *`  |
+| Talos Tasks | `0 3 * * *`  |
+| Talos Tasks | `0 4 * * *`  |
+| Talos Tasks | `0 0 * * 0`  |
+| Talos Tasks | `10 0 * * 0` |
+| Talos Tasks | `20 0 * * 0` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Guides
 
 - [Talos Upgrade 1.12.0](../Guides/Talos/talos-upgrade-1-12-0.md)

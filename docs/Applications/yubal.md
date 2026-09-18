@@ -22,6 +22,26 @@ icon: material/music-box
 
 Places music into [Navidrome](./navidrome/)
 
+## Deployed Resources
+
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `200Mi` Memory                               |
+| **Storage Requested**  | 2Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`yubal.alexlebens.dev`)   |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                           |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `20 12 * * *` |
+| VolSync Backups | `10 11 * * 2` |
+| VolSync Backups | `10 10 * * 2` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.10.0`

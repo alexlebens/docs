@@ -25,6 +25,28 @@ I don't really use it over Google Health right now, but like [Dawarich](./dawari
 
 Features native Model Context Protocol (MCP) support exposed at `/mcp` (`streamable-http`) for AI agents such as LibreChat.
 
+## Deployed Resources
+
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `20m` CPU / `270Mi` Memory                                     |
+| **Storage Requested**  | 15Gi Total &mdash; `15Gi` (ceph-block)                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`sparkyfitness.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                     |
+| **Authentication**     | Pocket ID (OIDC SSO)                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                 |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 20 7 * * *` |
+| VolSync Backups  | `50 11 * * *`  |
+| VolSync Backups  | `5 11 * * 3`   |
+| VolSync Backups  | `5 10 * * 3`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.7.1`

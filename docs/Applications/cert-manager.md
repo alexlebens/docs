@@ -24,6 +24,19 @@ Manages certificates inside the Kubernetes cluster. Configured to issue certs fr
 
 Commonly used automatic background service used by other services.
 
+## Deployed Resources
+
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `40Mi` Memory          |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.21.2`

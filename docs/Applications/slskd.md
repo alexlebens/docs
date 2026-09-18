@@ -22,6 +22,22 @@ icon: material/table-arrow-right
 
 Works in collaboration with [Lidarr](./lidarr).
 
+## Deployed Resources
+
+| Component              | Details                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------- |
+| **Compute (Requests)** | `101m` CPU / `420Mi` Memory                                                  |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (nfs-client)                                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`slskd.alexlebens.dev`), Gluetun VPN (Airvpn) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                               |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.26.0`

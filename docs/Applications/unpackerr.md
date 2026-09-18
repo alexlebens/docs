@@ -22,6 +22,20 @@ icon: material/archive
 
 Some people like to make their files bundled in a zip or tar or something. This makes those not so.
 
+## Deployed Resources
+
+| Component              | Details                              |
+| ---------------------- | ------------------------------------ |
+| **Compute (Requests)** | `10m` CPU / `10Mi` Memory            |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (nfs-client) |
+| **Observability**      | ServiceMonitor                       |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.16.1`

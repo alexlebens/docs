@@ -26,6 +26,28 @@ RSS reader for various news sites as well as software releases.
 
 A little finicky to set up, predates popular use of containers, but still functions quite well. I mostly use it with an Android app.
 
+## Deployed Resources
+
+| Component              | Details                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `2m` CPU / `120Mi` Memory                                                               |
+| **Storage Requested**  | 6Gi Total &mdash; `6Gi` (ceph-block)                                                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`rss.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                              |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                          |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 10 5 * * *` |
+| VolSync Backups  | `25 8 * * *`   |
+| VolSync Backups  | `35 10 * * 4`  |
+| VolSync Backups  | `35 9 * * 4`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.30.0`

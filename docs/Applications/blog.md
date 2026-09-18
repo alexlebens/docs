@@ -27,9 +27,23 @@ icon: material/post
 
 Built with Astro. Migrated to using local Markdown instead of Directus. Contains blog, career with resume, and about me pages.
 
+## Deployed Resources
+
+| Component              | Details                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `11m` CPU / `70Mi` Memory                                                                                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`blog.alexlebens.dev, www.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
-- **Version:** `3.49.0`
+- **Version:** `3.49.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blog)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/blog](https://gitea.alexlebens.dev/alexlebens/blog)

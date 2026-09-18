@@ -24,6 +24,21 @@ Connects to PostgreSQL as a GUI for reviewing databases. Used if I need to see s
 
 Has AI features, but I don't know why.
 
+## Deployed Resources
+
+| Component              | Details                                                |
+| ---------------------- | ------------------------------------------------------ |
+| **Compute (Requests)** | `1m` CPU / `20Mi` Memory                               |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`whodb.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                     |
+| **Observability**      | Blackbox Probe, ServiceMonitor                         |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.127.0`

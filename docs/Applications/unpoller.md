@@ -24,6 +24,19 @@ Scrapes Unifi for metrics into a [Grafana](./grafana-operator.md) dashboard.
 
 I usually just go to the UniFi page, but this is useful for historical analysis.
 
+## Deployed Resources
+
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `20Mi` Memory         |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v5.2.6`

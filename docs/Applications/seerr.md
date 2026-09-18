@@ -26,6 +26,25 @@ Pending integration of [Lidarr](./lidarr/), currently just for the [Radarr](./ra
 
 Credentials are from [Jellyfin](./jellyfin/).
 
+## Deployed Resources
+
+| Component              | Details                                                |
+| ---------------------- | ------------------------------------------------------ |
+| **Compute (Requests)** | `50m` CPU / `550Mi` Memory                             |
+| **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`seerr.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe                                         |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `25 11 * * *` |
+| VolSync Backups | `0 11 * * 5`  |
+| VolSync Backups | `0 10 * * 5`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v3.4.1`

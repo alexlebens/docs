@@ -58,6 +58,19 @@ Probes are declared as Prometheus Operator `Probe` CRDs organized by functional 
 
 ---
 
+## Deployed Resources
+
+| Component              | Details                        |
+| ---------------------- | ------------------------------ |
+| **Compute (Requests)** | `40m` CPU / `100Mi` Memory     |
+| **Observability**      | Blackbox Probe, ServiceMonitor |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.28.0`

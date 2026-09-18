@@ -24,6 +24,21 @@ A variety of useful tools for random things. No need to search obscure websites 
 
 The hardest part is remembering the things it can do. Images, video, audio, text, math, etc.
 
+## Deployed Resources
+
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `10Mi` Memory                                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`omni-tools.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor                              |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `0.6.0`

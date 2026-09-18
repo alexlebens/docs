@@ -18,6 +18,19 @@ icon: simple/eraser
 
 Removes all non-running images. This does cause a startup delay, but [Harbor](./harbor/) is configured as a generic pull through cache, so pulls for new images should be quick.
 
+## Deployed Resources
+
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `1m` CPU / `20Mi` Memory |
+| **Observability**      | ServiceMonitor           |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.4.2`

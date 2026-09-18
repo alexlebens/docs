@@ -20,6 +20,18 @@ Very durable, survives and heals from several node outages.
 
 Only really used for [Grimmory](./grimmory) though.
 
+## Deployed Resources
+
+| Component         | Details        |
+| ----------------- | -------------- |
+| **Observability** | ServiceMonitor |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `26.6.0`

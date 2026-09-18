@@ -29,6 +29,21 @@ Key capabilities include:
 - **Security & Optimization:** Sanitize PDFs (strip scripts/metadata), password protect, decrypt, compress, and linearize for web optimization.
 - **Authentication:** Protected behind Pocket-ID OIDC via OAuth2-Proxy sidecar.
 
+## Deployed Resources
+
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `10Mi` Memory                                 |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`bentopdf.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                            |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `latest`

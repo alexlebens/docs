@@ -22,6 +22,24 @@ icon: simple/grafana
 
 Dashboards are provisioned by json in a "dashboards" folder in each chart that is added by a GrafanaDashboard CRD. Datasources are from [Prometheus](./kube-prometheus-stack.md) and [Loki](./loki.md).
 
+## Deployed Resources
+
+| Component              | Details                                           |
+| ---------------------- | ------------------------------------------------- |
+| **Compute (Requests)** | `23m` CPU / `109Mi` Memory                        |
+| **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)              |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache          |
+| **Authentication**     | Pocket ID (OIDC SSO)                              |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 20 5 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v5.25.0`

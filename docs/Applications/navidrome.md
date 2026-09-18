@@ -30,6 +30,28 @@ Chart also deploys a web client of [Feishin](https://github.com/jeffvli/feishin)
 
 While I can use [Jellyfin](./jellyfin) for music, I prefer separation for dedicated media types.
 
+## Deployed Resources
+
+| Component              | Details                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `82m` CPU / `399Mi` Memory                                                         |
+| **GPU / Acceleration** | intel/i915: 1                                                                      |
+| **Storage Requested**  | 15Gi Total &mdash; `11Gi` (ceph-block), `4Gi` (nfs-client)                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`feishin.alexlebens.dev, navidrome.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                  |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 55 5 * * *` |
+| VolSync Backups  | `0 10 * * *`   |
+| VolSync Backups  | `50 10 * * 2`  |
+| VolSync Backups  | `50 9 * * 2`   |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.42.2`

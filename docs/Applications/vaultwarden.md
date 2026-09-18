@@ -28,6 +28,28 @@ Very critical to keep backups of, just like OpenBao.
 
 Also make sure to have regular "hygiene" and maintenance of the login info and rotate passwords.
 
+## Deployed Resources
+
+| Component              | Details                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `11m` CPU / `50Mi` Memory                                                                     |
+| **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                                                          |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`passwords.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                    |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 25 7 * * *` |
+| VolSync Backups  | `15 12 * * *`  |
+| VolSync Backups  | `10 11 * * 1`  |
+| VolSync Backups  | `10 10 * * 1`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.37.3`

@@ -28,6 +28,27 @@ Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexle
 
 Strongly considering removing this. It requires MongoDB, but currently passed through a shim called FerretDB is use PostgreSQL. Very heavy for what I need. Would replace with podman and cron on each host instead.
 
+## Deployed Resources
+
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `90Mi` Memory                               |
+| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                  |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`komodo.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor                          |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| Komodo Tasks    | `0 0 * * *`   |
+| VolSync Backups | `10 9 * * *`  |
+| VolSync Backups | `40 10 * * 6` |
+| VolSync Backups | `40 9 * * 6`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Guides
 
 - [Update Komodo Hosts](../Guides/Komodo/update-hosts.md)

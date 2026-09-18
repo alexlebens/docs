@@ -20,6 +20,18 @@ Blocks and mutes YouTube ads.
 
 Connected to living room TV.
 
+## Deployed Resources
+
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `1m` CPU / `50Mi` Memory |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v2.11.0`

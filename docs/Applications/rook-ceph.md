@@ -30,6 +30,21 @@ Ensure this system is healthy before any upgrades and restarts.
 
 One of the main pressures to increase node count is to expand host and disk count of this cluster for more space as well as durability during node outages. Right now prioritizing migrating the control plan to something like N150 based mini PCs that have extra storage in them.
 
+## Deployed Resources
+
+| Component              | Details                                               |
+| ---------------------- | ----------------------------------------------------- |
+| **Compute (Requests)** | `211m` CPU / `202Mi` Memory                           |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`ceph.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard     |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.20.7`

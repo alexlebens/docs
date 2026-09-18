@@ -27,9 +27,32 @@ Connected to in-cluster Ollama for AI Assistant workflow generation and an isola
 
 Webhook endpoints are directly accessible for triggers, while the web UI and management API are protected behind Pocket-ID OIDC authentication via OAuth2-Proxy.
 
+## Deployed Resources
+
+| Component              | Details                                              |
+| ---------------------- | ---------------------------------------------------- |
+| **Compute (Requests)** | `421m` CPU / `1.0Gi` Memory                          |
+| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)               |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`n8n.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache             |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                   |
+| **Observability**      | Blackbox Probe, ServiceMonitor                       |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 50 5 * * *` |
+| VolSync Backups  | `55 9 * * *`   |
+| VolSync Backups  | `50 10 * * 1`  |
+| VolSync Backups  | `50 9 * * 1`   |
+| Postgres Backups | `0 15 6 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
-- **Version:** `2.40.1`
+- **Version:** `2.40.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
 - **App Sources:**
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)

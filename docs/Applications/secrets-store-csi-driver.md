@@ -22,6 +22,18 @@ Used with [OpenBao](./openbao/) to usually mount file secrets, such as json or y
 
 This is a lot more secure than using ENV, but most containers use ENV config.
 
+## Deployed Resources
+
+| Component              | Details                   |
+| ---------------------- | ------------------------- |
+| **Compute (Requests)** | `12m` CPU / `70Mi` Memory |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.6.1`

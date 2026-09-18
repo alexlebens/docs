@@ -23,6 +23,23 @@ icon: simple/youtube
 
 Mostly to ensure I get to keep videos that may be deleted or removed from YouTube. Also for videos I want to save to watch locally.
 
+## Deployed Resources
+
+| Component              | Details                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `63m` CPU / `959Mi` Memory                                                           |
+| **Storage Requested**  | 42Gi Total &mdash; `41Gi` (ceph-block), `1Gi` (nfs-client)                           |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`tubearchivist.alexlebens.dev`), Gluetun VPN (Airvpn) |
+| **Database / Cache**   | Valkey Cache                                                                         |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                   |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                       |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.5.12`

@@ -27,6 +27,29 @@ Mainly just for irreplaceable files.
 
 For size constraint reasons, does not back up most video content.
 
+## Deployed Resources
+
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `40Mi` Memory                                   |
+| **Storage Requested**  | 13Gi Total &mdash; `11Gi` (ceph-block), `2Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`backrest.alexlebens.dev`)  |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `55 7 * * *`  |
+| VolSync Backups | `30 10 * * 5` |
+| VolSync Backups | `30 9 * * 5`  |
+| VolSync Backups | `50 7 * * *`  |
+| VolSync Backups | `30 10 * * 4` |
+| VolSync Backups | `30 9 * * 4`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v1.14.1`

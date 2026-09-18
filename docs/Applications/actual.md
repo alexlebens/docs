@@ -22,6 +22,26 @@ icon: simple/actualbudget
 
 Currently unused, need to set up bank integration or some other for of automation.
 
+## Deployed Resources
+
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `25m` CPU / `50Mi` Memory                               |
+| **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`actual.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                    |
+| **Observability**      | Blackbox Probe                                          |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `30 7 * * *`  |
+| VolSync Backups | `30 10 * * 0` |
+| VolSync Backups | `30 9 * * 0`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `26.9.0`

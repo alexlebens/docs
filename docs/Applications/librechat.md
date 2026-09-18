@@ -42,6 +42,25 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 - **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
 - **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
 
+## Deployed Resources
+
+| Component              | Details                                             |
+| ---------------------- | --------------------------------------------------- |
+| **Compute (Requests)** | `82m` CPU / `463Mi` Memory                          |
+| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
+| **Database / Cache**   | Valkey Cache                                        |
+| **Authentication**     | Pocket ID (OIDC SSO)                                |
+| **Observability**      | ServiceMonitor                                      |
+
+## Schedules & Backups
+
+| Job Type        | Schedule    |
+| --------------- | ----------- |
+| Librechat Tasks | `0 0 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.7.7`

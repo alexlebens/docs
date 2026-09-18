@@ -24,9 +24,29 @@ Hooks into Gitea to merge issue tracking in both apps.
 
 Presents as a Kanban board and while a little more limited than Capacities, this seems better for homelab tracking.
 
+## Deployed Resources
+
+| Component              | Details                                                |
+| ---------------------- | ------------------------------------------------------ |
+| **Compute (Requests)** | `21m` CPU / `149Mi` Memory                             |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
+| **Authentication**     | Pocket ID (OIDC SSO)                                   |
+| **Observability**      | Blackbox Probe, ServiceMonitor                         |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 35 5 * * *` |
+| Kaneo Tasks      | `0 0 * * *`    |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
-- **Version:** `2.24.0`
+- **Version:** `2.25.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
 - **App Sources:**
     - [kaneo.app](https://kaneo.app)

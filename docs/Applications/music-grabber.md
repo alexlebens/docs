@@ -24,6 +24,26 @@ An alternative to [yubal](./yubal), it collects music as directed.
 
 Unused currently.
 
+## Deployed Resources
+
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `50Mi` Memory                                      |
+| **Storage Requested**  | 2Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (nfs-client)       |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`music-grabber.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                             |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                 |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `50 9 * * *`  |
+| VolSync Backups | `50 10 * * 0` |
+| VolSync Backups | `50 9 * * 0`  |
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `4.2.2`

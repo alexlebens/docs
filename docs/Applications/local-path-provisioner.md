@@ -20,6 +20,18 @@ Storage for paths on the local node's NVME drive. When high performance, but non
 
 Primarily used by [Garage](./garage-operator.md) and the databases, [PostgreSQL](./cloudnative-pg.md) and [MariaDB](./mariadb-operator.md), since they have internal clustering and increasing their read/write speeds is very beneficial.
 
+## Deployed Resources
+
+| Component              | Details                   |
+| ---------------------- | ------------------------- |
+| **Compute (Requests)** | `20m` CPU / `30Mi` Memory |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.0.37`

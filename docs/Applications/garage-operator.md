@@ -25,6 +25,21 @@ Backed by iSCSI storage via [Democratic CSI](./democratic-csi-synology-iscsi.md)
 
 There is also an instance running on [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md) for "remote" backups.
 
+## Deployed Resources
+
+| Component              | Details                                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `210m` CPU / `384Mi` Memory                                                                                                                                              |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`*.a.s3.alexlebens.dev, *.b.s3.alexlebens.dev, a-ui.s3.alexlebens.dev, a.s3.alexlebens.dev, b-ui.s3.alexlebens.dev, b.s3.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                                                                                     |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                                                                                        |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.7.10`
