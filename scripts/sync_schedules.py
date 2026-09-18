@@ -27,9 +27,11 @@ except ImportError:
     exit(1)
 
 
-INFRA_DIR = Path(os.environ.get("INFRA_DIR", "../infrastructure"))
-DOCS_DIR = Path(os.environ.get("DOCS_DIR", "."))
+SCRIPT_DIR = Path(__file__).resolve().parent
+DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
+INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
 OUT_DIR = DOCS_DIR / "docs" / "Infrastructure"
+APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
 
 
 def get_function_name(file_path, context):
@@ -418,8 +420,66 @@ def generate_grafana_json(schedules):
     return json.dumps(events, indent=2)
 
 
+def update_app_docs(schedules):
+    if not APPS_DOCS_DIR.exists():
+        return
+
+    app_schedules = defaultdict(list)
+    for item in schedules:
+        app_name = item.get("app")
+        if app_name and app_name != "unknown":
+            app_schedules[app_name].append(item)
+
+    updated_count = 0
+    for md_file in sorted(APPS_DOCS_DIR.glob("*.md")):
+        if md_file.stem == "index":
+            continue
+
+        app_name = md_file.stem
+        items = app_schedules.get(app_name, [])
+
+        lines = ["## Schedules & Backups", ""]
+        if items:
+            seen = set()
+            unique_items = []
+            for it in items:
+                key = (it["function"], it["cron"])
+                if key not in seen:
+                    seen.add(key)
+                    unique_items.append(it)
+
+            lines.append("| Job Type | Schedule |")
+            lines.append("|---|---|")
+            for it in unique_items:
+                lines.append(f"| {it['function']} | `{it['cron']}` |")
+            lines.append("")
+        else:
+            lines.append("*No automated backup schedules configured for this application.*")
+            lines.append("")
+
+        lines.append(
+            "*View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages.*"
+        )
+        section_content = "\n".join(lines)
+
+        content = md_file.read_text()
+        pattern = re.compile(r"\n*## Schedules & Backups.*?(?=\n## Sources|\Z)", re.DOTALL)
+        if pattern.search(content):
+            content = pattern.sub(f"\n\n{section_content}", content)
+        elif "## Sources" in content:
+            content = content.replace("## Sources", f"{section_content}\n\n## Sources", 1)
+        else:
+            content = content.rstrip() + f"\n\n{section_content}\n"
+
+        md_file.write_text(content.rstrip() + "\n")
+        updated_count += 1
+
+    print(f"Updated schedules across {updated_count} application docs.")
+
+
 if __name__ == "__main__":
     schedules = find_schedules()
+    update_app_docs(schedules)
 
     daily_md, weekly_md = generate_markdown(schedules)
     ics_out = generate_ics(schedules)
@@ -454,6 +514,7 @@ if __name__ == "__main__":
                 "--write",
                 str(OUT_DIR / "daily.md"),
                 str(OUT_DIR / "weekly.md"),
+                str(APPS_DOCS_DIR),
             ],
             check=True,
         )
