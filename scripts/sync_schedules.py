@@ -29,7 +29,9 @@ except ImportError:
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
-INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
+INFRA_DIR = Path(
+    os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")
+).resolve()
 OUT_DIR = DOCS_DIR / "docs" / "Infrastructure"
 APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
 
@@ -454,7 +456,9 @@ def update_app_docs(schedules):
                 lines.append(f"| {it['function']} | `{it['cron']}` |")
             lines.append("")
         else:
-            lines.append("*No automated backup schedules configured for this application.*")
+            lines.append(
+                "*No automated backup schedules configured for this application.*"
+            )
             lines.append("")
 
         lines.append(
@@ -463,11 +467,15 @@ def update_app_docs(schedules):
         section_content = "\n".join(lines)
 
         content = md_file.read_text()
-        pattern = re.compile(r"\n*## Schedules & Backups.*?(?=\n## Sources|\Z)", re.DOTALL)
+        pattern = re.compile(
+            r"\n*## Schedules & Backups.*?(?=\n## Sources|\Z)", re.DOTALL
+        )
         if pattern.search(content):
             content = pattern.sub(f"\n\n{section_content}", content)
         elif "## Sources" in content:
-            content = content.replace("## Sources", f"{section_content}\n\n## Sources", 1)
+            content = content.replace(
+                "## Sources", f"{section_content}\n\n## Sources", 1
+            )
         else:
             content = content.rstrip() + f"\n\n{section_content}\n"
 
