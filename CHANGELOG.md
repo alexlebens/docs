@@ -2,6 +2,72 @@
 
 <!-- version list -->
 
+## v1.40.0 (2026-09-19)
+
+### Continuous Integration
+
+- Add extract resources script
+  ([`97632de`](https://gitea.alexlebens.dev/alexlebens/docs/commit/97632de9f2a92fa865caecdeec09d1c3b4893516))
+
+- Add validate docs script
+  ([`044eb6b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/044eb6bc5a7a0f574483b1e9e0c7a394bcb020ca))
+
+- Formatting
+  ([`349ab36`](https://gitea.alexlebens.dev/alexlebens/docs/commit/349ab364c5552cef80ac153bc48198f4e390e34a))
+
+- Rename, add schedules to app docs
+  ([`285618c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/285618c4eb854ababa21095123b624cd68213004))
+
+- Rename, add validate script
+  ([`bbb1949`](https://gitea.alexlebens.dev/alexlebens/docs/commit/bbb19497a56b664b88fc37415a41116bd5b7a4dd))
+
+- Support callable
+  ([`19e4e6b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/19e4e6bc6508cc6ce5effce305461a214f2b7960))
+
+- Use scripts and test-build as prerelease workflows
+  ([`905da12`](https://gitea.alexlebens.dev/alexlebens/docs/commit/905da1263b0d679717da8922b3847874e2fb0237))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`ed77c4d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ed77c4d7ab9633c69c2d6e42a96ceb799b852eb9))
+
+- Auto-sync documentation infrastructure
+  ([`6b59dfb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6b59dfbe0e6d40275dde79b040859ed8ffdf255c))
+
+- Auto-sync documentation infrastructure
+  ([`1167853`](https://gitea.alexlebens.dev/alexlebens/docs/commit/116785377f9f849b825b694f9fbd6f118e95483a))
+
+### Features
+
+- Add diun
+  ([`32b8e17`](https://gitea.alexlebens.dev/alexlebens/docs/commit/32b8e17574def14d984fae31c2297dec961d03ff))
+
+- Add subwave
+  ([`6882f56`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6882f56a9d9ea42030b666742ad5b06ec511febc))
+
+- Update audiobookshelf
+  ([`f087093`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f087093d620841f43a969abbf3c8d5363367c2bd))
+
+- Update diun
+  ([`8b4ad20`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8b4ad20d1177791314bfe75039d2736b37a5fee9))
+
+- Update docs for argocd
+  ([`f5fea44`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f5fea441fb4832c5130b8664a9febd2c0826803d))
+
+- Update docs to latest scripting automation
+  ([`d2c2882`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d2c2882c9fdfae08afda45fcb866a32c5f0ec6a5))
+
+- Update external-dns
+  ([`ac223c0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ac223c0b509acb16e05a9e80debd267cafc83abb))
+
+- Update lock
+  ([`a73e502`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a73e50253187bebdff723a538f9ac4d561aab190))
+
+- Update n8n sandbox
+  ([`742d20e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/742d20ea6c3977dbf3fb6cea5db009118ec40b0b))
+
+
 ## v1.39.1 (2026-09-17)
 
 ### Bug Fixes
