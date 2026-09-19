@@ -29,7 +29,7 @@ Internal communication between the sandbox API and runner is secured via mutual 
 | Component              | Details                                |
 | ---------------------- | -------------------------------------- |
 | **Compute (Requests)** | `70m` CPU / `640Mi` Memory             |
-| **Storage Requested**  | 21Gi Total &mdash; `21Gi` (ceph-block) |
+| **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block) |
 | **Observability**      | ServiceMonitor                         |
 
 ## Schedules & Backups
