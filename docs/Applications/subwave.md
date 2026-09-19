@@ -36,16 +36,16 @@ icon: material/radio
 | **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`subwave.alexlebens.dev`) |
 | **Authentication**     | Built-in Admin Authentication (OpenBao Secrets)          |
-| **Integrations**       | Navidrome (Subsonic API), LiteLLM / Ollama-Router         |
+| **Integrations**       | Navidrome (Subsonic API), LiteLLM / Ollama-Router        |
 | **Observability**      | Blackbox Probe                                           |
 
 ## Schedules & Backups
 
-| Job Type        | Schedule       |
-| --------------- | -------------- |
-| VolSync Backups | `25 12 * * *`  |
-| VolSync Backups | `15 10 * * 0`  |
-| VolSync Backups | `15 9 * * 0`   |
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `25 12 * * *` |
+| VolSync Backups | `15 10 * * 0` |
+| VolSync Backups | `15 9 * * 0`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 
