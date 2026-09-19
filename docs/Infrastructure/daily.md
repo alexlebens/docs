@@ -127,6 +127,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:10 | [trek](../Applications/trek.md) | VolSync Backups | `10 12 * * *` |
     | 12:15 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `15 12 * * *` |
     | 12:20 | [yubal](../Applications/yubal.md) | VolSync Backups | `20 12 * * *` |
+    | 12:25 | [subwave](../Applications/subwave.md) | VolSync Backups | `25 12 * * *` |
     | 15:10 | [outline](../Applications/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../Applications/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
@@ -193,6 +194,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:10 | [trek](../Applications/trek.md) | VolSync Backups | `10 12 * * *` |
     | 12:15 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `15 12 * * *` |
     | 12:20 | [yubal](../Applications/yubal.md) | VolSync Backups | `20 12 * * *` |
+    | 12:25 | [subwave](../Applications/subwave.md) | VolSync Backups | `25 12 * * *` |
 
 === "Postgres Backups"
 

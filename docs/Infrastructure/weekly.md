@@ -15,6 +15,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 00:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 0 * * 0` |
     | 00:10 | [talos](../Applications/talos.md) | Talos Tasks | `10 0 * * 0` |
     | 00:20 | [talos](../Applications/talos.md) | Talos Tasks | `20 0 * * 0` |
+    | 09:15 | [subwave](../Applications/subwave.md) | VolSync Backups | `15 9 * * 0` |
     | 09:30 | [actual](../Applications/actual.md) | VolSync Backups | `30 9 * * 0` |
     | 09:35 | [dawarich](../Applications/dawarich.md) | VolSync Backups | `35 9 * * 0` |
     | 09:40 | [grimmory](../Applications/grimmory.md) | VolSync Backups | `40 9 * * 0` |
@@ -24,6 +25,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:00 | [radarr-4k](../Applications/radarr-4k.md) | VolSync Backups | `0 10 * * 0` |
     | 10:05 | [sonarr](../Applications/sonarr.md) | VolSync Backups | `5 10 * * 0` |
     | 10:10 | [trek](../Applications/trek.md) | VolSync Backups | `10 10 * * 0` |
+    | 10:15 | [subwave](../Applications/subwave.md) | VolSync Backups | `15 10 * * 0` |
     | 10:30 | [actual](../Applications/actual.md) | VolSync Backups | `30 10 * * 0` |
     | 10:35 | [dawarich](../Applications/dawarich.md) | VolSync Backups | `35 10 * * 0` |
     | 10:40 | [grimmory](../Applications/grimmory.md) | VolSync Backups | `40 10 * * 0` |
