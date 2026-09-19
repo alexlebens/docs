@@ -39,7 +39,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 
 ## Sources
 
-- **Version:** `v0.22.0`
+- **Version:** `v0.23.0`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-dns)
 - **App Sources:**
     - [github.com/kubernetes-sigs/external-dns](https://github.com/kubernetes-sigs/external-dns)
