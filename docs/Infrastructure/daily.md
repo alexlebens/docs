@@ -66,6 +66,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:30 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `35 7 * * *` |
     | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
+    | 07:40 | [affine](../Applications/affine.md) | Postgres Backups | `0 40 7 * * *` |
     | 07:40 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `40 7 * * *` |
     | 07:45 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `45 7 * * *` |
     | 07:50 | [backrest](../Applications/backrest.md) | VolSync Backups | `50 7 * * *` |
@@ -232,6 +233,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:25 | [vaultwarden](../Applications/vaultwarden.md) | Postgres Backups | `0 25 7 * * *` |
     | 07:30 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
+    | 07:40 | [affine](../Applications/affine.md) | Postgres Backups | `0 40 7 * * *` |
     | 15:10 | [outline](../Applications/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../Applications/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
