@@ -2,6 +2,25 @@
 
 <!-- version list -->
 
+## v1.41.0 (2026-09-20)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`78f5bf6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/78f5bf6b14b91794a60a39bc6dc702d55d44cc60))
+
+- Auto-sync documentation infrastructure
+  ([`d195f1c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d195f1cd7445739f820b9d4a0fb6ad2a5d8a1e22))
+
+### Features
+
+- Add affine
+  ([`6c64c4a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6c64c4a66d96f262b4d2129eac7786ed3da462ed))
+
+- Update sources
+  ([`7ff76d5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7ff76d52749bdd87fc8bfac1b4897ef13b8eb43c))
+
+
 ## v1.40.0 (2026-09-19)
 
 ### Continuous Integration
