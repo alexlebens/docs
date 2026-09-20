@@ -30,22 +30,23 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 3 * * *` |
     | 04:00 | [openbao](../Applications/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 4 * * *` |
-    | 05:00 | [dawarich](../Applications/dawarich.md) | Postgres Backups | `0 0 5 * * *` |
-    | 05:05 | [donetick](../Applications/donetick.md) | Postgres Backups | `0 5 5 * * *` |
-    | 05:10 | [freshrss](../Applications/freshrss.md) | Postgres Backups | `0 10 5 * * *` |
-    | 05:15 | [gitea](../Applications/gitea.md) | Postgres Backups | `0 15 5 * * *` |
-    | 05:20 | [grafana-operator](../Applications/grafana-operator.md) | Postgres Backups | `0 20 5 * * *` |
-    | 05:25 | [harbor](../Applications/harbor.md) | Postgres Backups | `0 25 5 * * *` |
-    | 05:30 | [immich](../Applications/immich.md) | Postgres Backups | `0 30 5 * * *` |
-    | 05:35 | [kaneo](../Applications/kaneo.md) | Postgres Backups | `0 35 5 * * *` |
-    | 05:40 | [lidarr](../Applications/lidarr.md) | Postgres Backups | `0 40 5 * * *` |
-    | 05:45 | [matrix-synapse](../Applications/matrix-synapse.md) | Postgres Backups | `0 45 5 * * *` |
-    | 05:50 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 50 5 * * *` |
-    | 05:55 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 55 5 * * *` |
-    | 06:00 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 0 6 * * *` |
-    | 06:05 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 5 6 * * *` |
-    | 06:10 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 10 6 * * *` |
-    | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
+    | 05:00 | [affine](../Applications/affine.md) | Postgres Backups | `0 0 5 * * *` |
+    | 05:05 | [dawarich](../Applications/dawarich.md) | Postgres Backups | `0 5 5 * * *` |
+    | 05:10 | [donetick](../Applications/donetick.md) | Postgres Backups | `0 10 5 * * *` |
+    | 05:15 | [freshrss](../Applications/freshrss.md) | Postgres Backups | `0 15 5 * * *` |
+    | 05:20 | [gitea](../Applications/gitea.md) | Postgres Backups | `0 20 5 * * *` |
+    | 05:25 | [grafana-operator](../Applications/grafana-operator.md) | Postgres Backups | `0 25 5 * * *` |
+    | 05:30 | [harbor](../Applications/harbor.md) | Postgres Backups | `0 30 5 * * *` |
+    | 05:35 | [immich](../Applications/immich.md) | Postgres Backups | `0 35 5 * * *` |
+    | 05:40 | [kaneo](../Applications/kaneo.md) | Postgres Backups | `0 40 5 * * *` |
+    | 05:45 | [lidarr](../Applications/lidarr.md) | Postgres Backups | `0 45 5 * * *` |
+    | 05:50 | [matrix-synapse](../Applications/matrix-synapse.md) | Postgres Backups | `0 50 5 * * *` |
+    | 05:55 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 55 5 * * *` |
+    | 06:00 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 0 6 * * *` |
+    | 06:05 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 5 6 * * *` |
+    | 06:10 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 10 6 * * *` |
+    | 06:15 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 15 6 * * *` |
+    | 06:20 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 25 6 * * *` |
     | 06:30 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 30 6 * * *` |
     | 06:35 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 35 6 * * *` |
@@ -67,7 +68,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:30 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `35 7 * * *` |
     | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
-    | 07:40 | [affine](../Applications/affine.md) | Postgres Backups | `0 40 7 * * *` |
     | 07:40 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `40 7 * * *` |
     | 07:45 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `45 7 * * *` |
     | 07:50 | [backrest](../Applications/backrest.md) | VolSync Backups | `50 7 * * *` |
@@ -119,17 +119,17 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 11:40 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `40 11 * * *` |
     | 11:45 | [sonarr-anime](../Applications/sonarr-anime.md) | VolSync Backups | `45 11 * * *` |
     | 11:50 | [sparkyfitness](../Applications/sparkyfitness.md) | VolSync Backups | `50 11 * * *` |
-    | 11:55 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `55 11 * * *` |
+    | 11:55 | [subwave](../Applications/subwave.md) | VolSync Backups | `55 11 * * *` |
 
     ### Afternoon & Evening (12:00 – 23:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 12:00 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `0 12 * * *` |
-    | 12:05 | [trek](../Applications/trek.md) | VolSync Backups | `5 12 * * *` |
+    | 12:05 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `5 12 * * *` |
     | 12:10 | [trek](../Applications/trek.md) | VolSync Backups | `10 12 * * *` |
-    | 12:15 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `15 12 * * *` |
-    | 12:20 | [yubal](../Applications/yubal.md) | VolSync Backups | `20 12 * * *` |
-    | 12:25 | [subwave](../Applications/subwave.md) | VolSync Backups | `25 12 * * *` |
+    | 12:15 | [trek](../Applications/trek.md) | VolSync Backups | `15 12 * * *` |
+    | 12:20 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `20 12 * * *` |
+    | 12:25 | [yubal](../Applications/yubal.md) | VolSync Backups | `25 12 * * *` |
     | 15:10 | [outline](../Applications/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../Applications/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
@@ -190,35 +190,36 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 11:40 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `40 11 * * *` |
     | 11:45 | [sonarr-anime](../Applications/sonarr-anime.md) | VolSync Backups | `45 11 * * *` |
     | 11:50 | [sparkyfitness](../Applications/sparkyfitness.md) | VolSync Backups | `50 11 * * *` |
-    | 11:55 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `55 11 * * *` |
+    | 11:55 | [subwave](../Applications/subwave.md) | VolSync Backups | `55 11 * * *` |
     | 12:00 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `0 12 * * *` |
-    | 12:05 | [trek](../Applications/trek.md) | VolSync Backups | `5 12 * * *` |
+    | 12:05 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `5 12 * * *` |
     | 12:10 | [trek](../Applications/trek.md) | VolSync Backups | `10 12 * * *` |
-    | 12:15 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `15 12 * * *` |
-    | 12:20 | [yubal](../Applications/yubal.md) | VolSync Backups | `20 12 * * *` |
-    | 12:25 | [subwave](../Applications/subwave.md) | VolSync Backups | `25 12 * * *` |
+    | 12:15 | [trek](../Applications/trek.md) | VolSync Backups | `15 12 * * *` |
+    | 12:20 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `20 12 * * *` |
+    | 12:25 | [yubal](../Applications/yubal.md) | VolSync Backups | `25 12 * * *` |
 
 === "Postgres Backups"
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 00:00 | [cloudnative-pg](../Applications/cloudnative-pg.md) | Postgres Backups | `0 0 * * *` |
-    | 05:00 | [dawarich](../Applications/dawarich.md) | Postgres Backups | `0 0 5 * * *` |
-    | 05:05 | [donetick](../Applications/donetick.md) | Postgres Backups | `0 5 5 * * *` |
-    | 05:10 | [freshrss](../Applications/freshrss.md) | Postgres Backups | `0 10 5 * * *` |
-    | 05:15 | [gitea](../Applications/gitea.md) | Postgres Backups | `0 15 5 * * *` |
-    | 05:20 | [grafana-operator](../Applications/grafana-operator.md) | Postgres Backups | `0 20 5 * * *` |
-    | 05:25 | [harbor](../Applications/harbor.md) | Postgres Backups | `0 25 5 * * *` |
-    | 05:30 | [immich](../Applications/immich.md) | Postgres Backups | `0 30 5 * * *` |
-    | 05:35 | [kaneo](../Applications/kaneo.md) | Postgres Backups | `0 35 5 * * *` |
-    | 05:40 | [lidarr](../Applications/lidarr.md) | Postgres Backups | `0 40 5 * * *` |
-    | 05:45 | [matrix-synapse](../Applications/matrix-synapse.md) | Postgres Backups | `0 45 5 * * *` |
-    | 05:50 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 50 5 * * *` |
-    | 05:55 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 55 5 * * *` |
-    | 06:00 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 0 6 * * *` |
-    | 06:05 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 5 6 * * *` |
-    | 06:10 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 10 6 * * *` |
-    | 06:15 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 15 6 * * *` |
+    | 05:00 | [affine](../Applications/affine.md) | Postgres Backups | `0 0 5 * * *` |
+    | 05:05 | [dawarich](../Applications/dawarich.md) | Postgres Backups | `0 5 5 * * *` |
+    | 05:10 | [donetick](../Applications/donetick.md) | Postgres Backups | `0 10 5 * * *` |
+    | 05:15 | [freshrss](../Applications/freshrss.md) | Postgres Backups | `0 15 5 * * *` |
+    | 05:20 | [gitea](../Applications/gitea.md) | Postgres Backups | `0 20 5 * * *` |
+    | 05:25 | [grafana-operator](../Applications/grafana-operator.md) | Postgres Backups | `0 25 5 * * *` |
+    | 05:30 | [harbor](../Applications/harbor.md) | Postgres Backups | `0 30 5 * * *` |
+    | 05:35 | [immich](../Applications/immich.md) | Postgres Backups | `0 35 5 * * *` |
+    | 05:40 | [kaneo](../Applications/kaneo.md) | Postgres Backups | `0 40 5 * * *` |
+    | 05:45 | [lidarr](../Applications/lidarr.md) | Postgres Backups | `0 45 5 * * *` |
+    | 05:50 | [matrix-synapse](../Applications/matrix-synapse.md) | Postgres Backups | `0 50 5 * * *` |
+    | 05:55 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 55 5 * * *` |
+    | 06:00 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 0 6 * * *` |
+    | 06:05 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 5 6 * * *` |
+    | 06:10 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 10 6 * * *` |
+    | 06:15 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 15 6 * * *` |
+    | 06:20 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 20 6 * * *` |
     | 06:25 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 25 6 * * *` |
     | 06:30 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 30 6 * * *` |
     | 06:35 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 35 6 * * *` |
@@ -234,7 +235,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:25 | [vaultwarden](../Applications/vaultwarden.md) | Postgres Backups | `0 25 7 * * *` |
     | 07:30 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
-    | 07:40 | [affine](../Applications/affine.md) | Postgres Backups | `0 40 7 * * *` |
     | 15:10 | [outline](../Applications/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../Applications/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 

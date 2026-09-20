@@ -39,7 +39,7 @@ Runs on nightly branch to integrate plugins.
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 40 5 * * *` |
+| Postgres Backups | `0 45 5 * * *` |
 | VolSync Backups  | `20 9 * * *`   |
 | VolSync Backups  | `45 10 * * 1`  |
 | VolSync Backups  | `45 9 * * 1`   |

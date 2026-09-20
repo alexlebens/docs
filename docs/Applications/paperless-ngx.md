@@ -42,7 +42,7 @@ Has a decent community, but the UI feels a bit older.
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 10 6 * * *` |
+| Postgres Backups | `0 20 6 * * *` |
 | VolSync Backups  | `10 10 * * *`  |
 | VolSync Backups  | `50 10 * * 4`  |
 | VolSync Backups  | `50 9 * * 4`   |

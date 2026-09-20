@@ -43,12 +43,12 @@ While I can use [Jellyfin](./jellyfin) for music, I prefer separation for dedica
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 55 5 * * *` |
-| VolSync Backups  | `0 10 * * *`   |
-| VolSync Backups  | `50 10 * * 2`  |
-| VolSync Backups  | `50 9 * * 2`   |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 5 6 * * *` |
+| VolSync Backups  | `0 10 * * *`  |
+| VolSync Backups  | `50 10 * * 2` |
+| VolSync Backups  | `50 9 * * 2`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

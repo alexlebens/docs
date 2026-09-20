@@ -39,7 +39,7 @@ Photos are stored internally, though a full copy is also kept on the NAS. Public
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 30 5 * * *` |
+| Postgres Backups | `0 35 5 * * *` |
 | VolSync Backups  | `55 8 * * *`   |
 | VolSync Backups  | `40 10 * * 3`  |
 | VolSync Backups  | `40 9 * * 3`   |

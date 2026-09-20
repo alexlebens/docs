@@ -37,12 +37,12 @@ Testing out to see if it's useful to plan and organize trips. If it works then I
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `5 12 * * *`  |
-| VolSync Backups | `5 11 * * 6`  |
-| VolSync Backups | `5 10 * * 6`  |
 | VolSync Backups | `10 12 * * *` |
 | VolSync Backups | `10 11 * * 0` |
 | VolSync Backups | `10 10 * * 0` |
+| VolSync Backups | `15 12 * * *` |
+| VolSync Backups | `10 11 * * 1` |
+| VolSync Backups | `10 10 * * 1` |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

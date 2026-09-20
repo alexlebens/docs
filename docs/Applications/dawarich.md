@@ -38,7 +38,7 @@ Requires the provided Android app for tracking. Imported historical data from Go
 
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
-| Postgres Backups | `0 0 5 * * *` |
+| Postgres Backups | `0 5 5 * * *` |
 | VolSync Backups  | `10 8 * * *`  |
 | VolSync Backups  | `35 10 * * 1` |
 | VolSync Backups  | `35 9 * * 1`  |

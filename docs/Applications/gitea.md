@@ -49,7 +49,7 @@ Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bu
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 15 5 * * *` |
+| Postgres Backups | `0 20 5 * * *` |
 | VolSync Backups  | `35 8 * * *`   |
 | Gitea Tasks      | `0 0 * * *`    |
 

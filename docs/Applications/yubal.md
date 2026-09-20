@@ -36,9 +36,9 @@ Places music into [Navidrome](./navidrome/)
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `20 12 * * *` |
-| VolSync Backups | `10 11 * * 2` |
-| VolSync Backups | `10 10 * * 2` |
+| VolSync Backups | `25 12 * * *` |
+| VolSync Backups | `10 11 * * 3` |
+| VolSync Backups | `10 10 * * 3` |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

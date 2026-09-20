@@ -41,7 +41,7 @@ A little finicky to set up, predates popular use of containers, but still functi
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 10 5 * * *` |
+| Postgres Backups | `0 15 5 * * *` |
 | VolSync Backups  | `25 8 * * *`   |
 | VolSync Backups  | `35 10 * * 4`  |
 | VolSync Backups  | `35 9 * * 4`   |

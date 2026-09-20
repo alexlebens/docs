@@ -44,7 +44,7 @@ Storage is saved in [Garage](./garage-operator.md) Cluster B, which is NVME back
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 25 5 * * *` |
+| Postgres Backups | `0 30 5 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 
