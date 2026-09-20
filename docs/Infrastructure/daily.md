@@ -13,6 +13,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     ### Overnight (00:00 – 06:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 00:00 | [affine](../Applications/affine.md) | Affine Tasks | `0 0 * * *` |
     | 00:00 | [cloudnative-pg](../Applications/cloudnative-pg.md) | Postgres Backups | `0 0 * * *` |
     | 00:00 | [donetick](../Applications/donetick.md) | Donetick Tasks | `0 0 * * *` |
     | 00:00 | [gitea](../Applications/gitea.md) | Gitea Tasks | `0 0 * * *` |
@@ -241,6 +242,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 00:00 | [affine](../Applications/affine.md) | Affine Tasks | `0 0 * * *` |
     | 00:00 | [donetick](../Applications/donetick.md) | Donetick Tasks | `0 0 * * *` |
     | 00:00 | [gitea](../Applications/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../Applications/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
