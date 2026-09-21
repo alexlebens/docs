@@ -8,7 +8,7 @@ icon: material/email-fast-outline
 <h1 align="center">OpenArchiver</h1>
 
 <div align="center">
-  <a href="https://open-archiver.alexlebens.dev" class="md-button md-button--app">OpenArchiver</a>
+  <a href="https://open-archiver.alexlebens.dev" class="md-button md-button--app">Open Archiver</a>
 </div>
 
 </br>
@@ -40,11 +40,10 @@ Key features and architecture:
 
 ## Schedules & Backups
 
-| Job Type              | Schedule       |
-| --------------------- | -------------- |
-| Email Synchronization | `0 * * * *`    |
-| Postgres Backups      | `0 25 5 * * *` |
-| Garage Bucket Backups | `0 0 * * *`    |
+| Job Type            | Schedule       |
+| ------------------- | -------------- |
+| Postgres Backups    | `0 20 6 * * *` |
+| Open-archiver Tasks | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

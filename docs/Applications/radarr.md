@@ -43,7 +43,7 @@ Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 35 6 * * *` |
+| Postgres Backups | `0 40 6 * * *` |
 | VolSync Backups  | `55 10 * * *`  |
 | VolSync Backups  | `55 10 * * 6`  |
 | VolSync Backups  | `55 9 * * 6`   |
@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 
 ## Sources
 
-- **Version:** `6.4.4.10685-ls317`
+- **Version:** `6.4.4.10685-ls318`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr)
 - **App Sources:**
     - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)

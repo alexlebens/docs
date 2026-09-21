@@ -36,7 +36,7 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 
 | Job Type                 | Schedule       |
 | ------------------------ | -------------- |
-| Postgres Backups         | `0 25 6 * * *` |
+| Postgres Backups         | `0 30 6 * * *` |
 | Pocket-id-operator Tasks | `30 6 * * 3`   |
 | Pocket-id-operator Tasks | `0 6 * * 3`    |
 
@@ -44,7 +44,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 
 ## Sources
 
-- **Version:** `v2.15.0`
+- **Version:** `v2.16.0`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pocket-id-operator)
 - **App Sources:**
     - [github.com/pocket-id/pocket-id](https://github.com/pocket-id/pocket-id)

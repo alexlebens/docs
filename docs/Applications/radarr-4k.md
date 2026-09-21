@@ -39,7 +39,7 @@ icon: simple/radarr
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 40 6 * * *` |
+| Postgres Backups | `0 45 6 * * *` |
 | VolSync Backups  | `0 11 * * *`   |
 | VolSync Backups  | `0 11 * * 0`   |
 | VolSync Backups  | `0 10 * * 0`   |
@@ -48,7 +48,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 
 ## Sources
 
-- **Version:** `6.4.4.10685-ls317`
+- **Version:** `6.4.4.10685-ls318`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr-4k)
 - **App Sources:**
     - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)
