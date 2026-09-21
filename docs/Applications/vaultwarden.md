@@ -43,7 +43,7 @@ Also make sure to have regular "hygiene" and maintenance of the login info and r
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 25 7 * * *` |
+| Postgres Backups | `0 30 7 * * *` |
 | VolSync Backups  | `20 12 * * *`  |
 | VolSync Backups  | `10 11 * * 2`  |
 | VolSync Backups  | `10 10 * * 2`  |

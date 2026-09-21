@@ -40,7 +40,7 @@ Features native Model Context Protocol (MCP) support exposed at `/mcp` (`streama
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 20 7 * * *` |
+| Postgres Backups | `0 25 7 * * *` |
 | VolSync Backups  | `50 11 * * *`  |
 | VolSync Backups  | `5 11 * * 3`   |
 | VolSync Backups  | `5 10 * * 3`   |
@@ -49,7 +49,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 
 ## Sources
 
-- **Version:** `v1.7.1`
+- **Version:** `v1.7.2`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
 - **App Sources:**
     - [github.com/CodeWithCJ/SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness)

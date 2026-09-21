@@ -42,7 +42,7 @@ Has a decent community, but the UI feels a bit older.
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 20 6 * * *` |
+| Postgres Backups | `0 25 6 * * *` |
 | VolSync Backups  | `10 10 * * *`  |
 | VolSync Backups  | `50 10 * * 4`  |
 | VolSync Backups  | `50 9 * * 4`   |
@@ -60,7 +60,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 
 ## Sources
 
-- **Version:** `3.2.0`
+- **Version:** `3.2.1`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
 - **App Sources:**
     - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)

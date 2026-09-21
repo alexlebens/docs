@@ -40,10 +40,10 @@ I want to explore options about automating some of this. Right now I keep data i
 
 ## Schedules & Backups
 
-| Job Type              | Schedule       |
-| --------------------- | -------------- |
-| Postgres Backups      | `0 55 6 * * *` |
-| Reactive-resume Tasks | `0 0 * * *`    |
+| Job Type              | Schedule      |
+| --------------------- | ------------- |
+| Postgres Backups      | `0 0 7 * * *` |
+| Reactive-resume Tasks | `0 0 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 
