@@ -20,7 +20,7 @@ icon: simple/shelly
 
 ## Notes
 
-Can provide historical wattage use of Shelly plugs (such as `it05sp` and `it07sp`) monitoring homelab devices and servers. Metrics are scraped by [Prometheus](./kube-prometheus-stack.md) with a neat dashboard in [Grafana](./grafana-operator.md).
+Can provide historical wattage use and dynamic electricity cost calculations for Shelly plugs (such as `it05sp` and `it07sp`) monitoring homelab devices and servers. Rates dynamically adjust according to Xcel Energy Minnesota Time-of-Use schedules (On-Peak vs. Off-Peak). Metrics are scraped and evaluated by [Prometheus](./kube-prometheus-stack.md) with a neat dashboard in [Grafana](./grafana-operator.md).
 
 Plugs are connected to the homelab UPS and desktop surge protector to monitor total power consumption of each set of devices.
 
@@ -30,8 +30,8 @@ Plugs are connected to the homelab UPS and desktop surge protector to monitor to
 | ---------------------- | --------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `2m` CPU / `40Mi` Memory (2 replicas)                                             |
 | **Storage Requested**  | _None_ (emptyDir)                                                                 |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`sp-server.alexlebens.dev`, `sp-desktop.alexlebens.dev`) |
-| **Observability**      | ServiceMonitor, Grafana Dashboard                                                 |
+| **Connectivity**       | IngressRoute via Traefik (`sp-server.alexlebens.dev`, `sp-desktop.alexlebens.dev`) |
+| **Observability**      | ServiceMonitor, PrometheusRule (Xcel Energy TOU rates), Grafana Dashboard         |
 
 ## Schedules & Backups
 
