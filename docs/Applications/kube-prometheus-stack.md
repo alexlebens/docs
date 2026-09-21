@@ -24,7 +24,7 @@ icon: simple/prometheus
 
 ## Notes
 
-Community managed and combined stack for Prometheus metrics, also includes alerting. Metrics are stored on iSCSI, retention is 45 days. Sends alert notifications through [ntfy](./ntfy).
+Community managed and combined stack for Prometheus metrics, also includes alerting. Long-term metric storage is shipped to Garage S3 (`garage-cluster-a`) via [Thanos](./thanos.md) sidecar. Sends alert notifications through [ntfy](./ntfy).
 
 Blackbox Exporter for monitoring endpoints for uptime.
 
