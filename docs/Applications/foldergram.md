@@ -21,24 +21,35 @@ icon: material/image-multiple
 
 ## Notes
 
-Setup to provide all the collections of public domain images I have. Mostly from various art museums.
+Foldergram is a local-only photo and video gallery application with an Instagram-inspired browsing pattern.
+
+In this homelab setup, Foldergram automatically syncs photos marked as "Favorites" in Immich on a weekly schedule using a dedicated Kubernetes CronJob, displaying them in a curated feed.
+
+Key features include:
+
+- **Immich Favorites Sync:** Automated weekly CronJob querying the Immich API to download new favorites and prune un-favorited items.
+- **Shared Gallery Storage:** CephFS volume (`ReadWriteMany`) allowing concurrent access between the web application and the sync CronJob.
+- **Local Cache:** High-performance Ceph Block volume for generated thumbnails and preview derivatives.
+- **Database:** SQLite database running on dedicated Ceph Block storage with VolSync scheduled replication.
+- **Connectivity:** Publicly accessible via Traefik Gateway API and Cloudflare Tunnel (`cloudflared`).
 
 ## Deployed Resources
 
 | Component              | Details                                                                                      |
 | ---------------------- | -------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `220Mi` Memory                                                                    |
-| **Storage Requested**  | 512Gi Total &mdash; `10Gi` (ceph-block), `2Gi` (nfs-client), `500Gi` (synology-iscsi-delete) |
+| **Compute (Requests)** | `12m` CPU / `252Mi` Memory                                                                   |
+| **Storage Requested**  | 80Gi Total &mdash; `10Gi` (ceph-block: db), `20Gi` (ceph-block: cache), `50Gi` (ceph-filesystem: gallery) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`art.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)      |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
-| VolSync Backups | `20 8 * * *`  |
-| VolSync Backups | `35 10 * * 3` |
-| VolSync Backups | `35 9 * * 3`  |
+| Job Type              | Schedule      |
+| --------------------- | ------------- |
+| Immich Favorites Sync | `0 4 * * 0`   |
+| VolSync Backups       | `20 8 * * *`  |
+| VolSync Backups       | `35 10 * * 3` |
+| VolSync Backups       | `35 9 * * 3`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

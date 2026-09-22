@@ -15,6 +15,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 00:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 0 * * 0` |
     | 00:10 | [talos](../Applications/talos.md) | Talos Tasks | `10 0 * * 0` |
     | 00:20 | [talos](../Applications/talos.md) | Talos Tasks | `20 0 * * 0` |
+    | 04:00 | [foldergram](../Applications/foldergram.md) | Immich Favorites Sync | `0 4 * * 0` |
     | 09:30 | [actual](../Applications/actual.md) | VolSync Backups | `30 9 * * 0` |
     | 09:35 | [dawarich](../Applications/dawarich.md) | VolSync Backups | `35 9 * * 0` |
     | 09:40 | [grimmory](../Applications/grimmory.md) | VolSync Backups | `40 9 * * 0` |
@@ -167,5 +168,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:45 | [medialyze](../Applications/medialyze.md) | VolSync Backups | `45 10 * * 6` |
     | 10:50 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `50 10 * * 6` |
     | 10:55 | [radarr](../Applications/radarr.md) | VolSync Backups | `55 10 * * 6` |
+    | 11:00 | [mealie](../Applications/mealie.md) | VolSync Backups | `0 11 * * 6` |
     | 11:00 | [shelfmark](../Applications/shelfmark.md) | VolSync Backups | `0 11 * * 6` |
     | 11:05 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `5 11 * * 6` |
