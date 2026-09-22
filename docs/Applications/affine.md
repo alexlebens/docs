@@ -35,7 +35,7 @@ Key features:
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
 | **Compute (Requests)** | `50m` CPU / `500Mi` Memory                               |
-| **Storage Requested**  | Garage S3 Object Storage (`affine-assets`)               |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block: storage), Garage S3 Object Storage (`affine-assets`) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`)  |
 | **Database / Cache**   | CloudNativePG (PostgreSQL with `pgvector`), Valkey Cache |
 | **Object Storage**     | Garage S3 (`affine-assets`)                              |
