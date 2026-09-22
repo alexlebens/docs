@@ -13,8 +13,8 @@ icon: material/image-multiple
 </figure>
 
 <div align="center">
-  <a href="https://art.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
-  <a href="https://art.alexlebens.dev" class="md-button md-button--app">Art</a>
+  <a href="https://photos.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://photos.alexlebens.dev" class="md-button md-button--app">Photos</a>
 </div>
 
 </br>
@@ -39,7 +39,7 @@ Key features include:
 | ---------------------- | -------------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `12m` CPU / `252Mi` Memory                                                                   |
 | **Storage Requested**  | 80Gi Total &mdash; `10Gi` (ceph-block: db), `20Gi` (ceph-block: cache), `50Gi` (ceph-filesystem: gallery) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`art.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)      |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`photos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)   |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
 
 ## Schedules & Backups
