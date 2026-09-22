@@ -7,7 +7,7 @@ on:
     - cron: "0 8 * * 0"
 
 env:
-  SEMANTIC_VERSION: "10.6.2"
+  SEMANTIC_VERSION: "10.7.0"
 
 jobs:
   scripts:
