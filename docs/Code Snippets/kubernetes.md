@@ -23,8 +23,7 @@ topk(10,
 )
 ```
 
-[:simple-prometheus: Open query in Prometheus](https://prometheus.alexlebens.dev/graph?g0.expr=topk(10%2C%20kubelet_volume_stats_used_bytes%20*%20on%20(namespace%2C%20persistentvolumeclaim)%20group_left(storageclass)%20kube_persistentvolumeclaim_info%7Bstorageclass%3D~%22ceph-.*%22%7D)&g0.tab=1){:target="_blank"}
-
+[:simple-prometheus: Open query in Prometheus](<https://prometheus.alexlebens.dev/graph?g0.expr=topk(10%2C%20kubelet_volume_stats_used_bytes%20*%20on%20(namespace%2C%20persistentvolumeclaim)%20group_left(storageclass)%20kube_persistentvolumeclaim_info%7Bstorageclass%3D~%22ceph-.*%22%7D)&g0.tab=1>){:target="\_blank"}
 
 ### PVC Usage Percentage
 
@@ -38,8 +37,7 @@ Calculate the percentage of capacity used across all mounted volumes:
 )
 ```
 
-[:simple-prometheus: Open query in Prometheus](https://prometheus.alexlebens.dev/graph?g0.expr=100%20*%20(kubelet_volume_stats_used_bytes%20%2F%20kubelet_volume_stats_capacity_bytes)&g0.tab=1){:target="_blank"}
-
+[:simple-prometheus: Open query in Prometheus](<https://prometheus.alexlebens.dev/graph?g0.expr=100%20*%20(kubelet_volume_stats_used_bytes%20%2F%20kubelet_volume_stats_capacity_bytes)&g0.tab=1>){:target="\_blank"}
 
 ### List All PVCs with Capacity and StorageClass
 
@@ -63,8 +61,7 @@ kubectl get pods -A --sort-by='.status.containerStatuses[0].restartCount'
 topk(10, sum by (namespace, pod) (increase(kube_pod_container_status_restarts_total[1h])) > 0)
 ```
 
-[:simple-prometheus: Open query in Prometheus](https://prometheus.alexlebens.dev/graph?g0.expr=topk(10%2C%20sum%20by%20(namespace%2C%20pod)%20(increase(kube_pod_container_status_restarts_total%5B1h%5D))%20%3E%200)&g0.tab=1){:target="_blank"}
-
+[:simple-prometheus: Open query in Prometheus](<https://prometheus.alexlebens.dev/graph?g0.expr=topk(10%2C%20sum%20by%20(namespace%2C%20pod)%20(increase(kube_pod_container_status_restarts_total%5B1h%5D))%20%3E%200)&g0.tab=1>){:target="\_blank"}
 
 ### Delete Evicted, Completed, or Failed Pods
 
@@ -114,8 +111,7 @@ kubectl get pods -A -o jsonpath="{.items[*].spec.containers[*].image}" | tr -s '
 topk(10, sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{container!=""}[5m])))
 ```
 
-[:simple-prometheus: Open query in Prometheus](https://prometheus.alexlebens.dev/graph?g0.expr=topk(10%2C%20sum%20by%20(namespace%2C%20pod)%20(rate(container_cpu_usage_seconds_total%7Bcontainer!%3D%22%22%7D%5B5m%5D)))&g0.tab=1){:target="_blank"}
-
+[:simple-prometheus: Open query in Prometheus](<https://prometheus.alexlebens.dev/graph?g0.expr=topk(10%2C%20sum%20by%20(namespace%2C%20pod)%20(rate(container_cpu_usage_seconds_total%7Bcontainer!%3D%22%22%7D%5B5m%5D)))&g0.tab=1>){:target="\_blank"}
 
 ### Top Pods by Memory (Working Set)
 
@@ -123,8 +119,7 @@ topk(10, sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{contain
 topk(10, sum by (namespace, pod) (container_memory_working_set_bytes{container!=""}))
 ```
 
-[:simple-prometheus: Open query in Prometheus](https://prometheus.alexlebens.dev/graph?g0.expr=topk(10%2C%20sum%20by%20(namespace%2C%20pod)%20(container_memory_working_set_bytes%7Bcontainer!%3D%22%22%7D))&g0.tab=1){:target="_blank"}
-
+[:simple-prometheus: Open query in Prometheus](<https://prometheus.alexlebens.dev/graph?g0.expr=topk(10%2C%20sum%20by%20(namespace%2C%20pod)%20(container_memory_working_set_bytes%7Bcontainer!%3D%22%22%7D))&g0.tab=1>){:target="\_blank"}
 
 ### Node Resource Allocation Summary
 
