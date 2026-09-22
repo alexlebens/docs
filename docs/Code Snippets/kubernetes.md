@@ -92,6 +92,18 @@ kubectl get secret <secret-name> -n <namespace> -o json | \
   jq -r '.data | to_entries[] | "\(.key): \(.value | @base64d)"'
 ```
 
+### List All Unique Container Images
+
+Extract and list all unique container images running in a namespace or across the entire cluster:
+
+```bash title="List unique container images"
+# In a specific namespace:
+kubectl get pods -n <namespace> -o jsonpath="{.items[*].spec.containers[*].image}" | tr -s '[[:space:]]' '\n' | sort | uniq
+
+# Across the entire cluster:
+kubectl get pods -A -o jsonpath="{.items[*].spec.containers[*].image}" | tr -s '[[:space:]]' '\n' | sort | uniq
+```
+
 ---
 
 ## Node & Resource Metrics
