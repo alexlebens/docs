@@ -8,7 +8,8 @@ icon: material/notebook-edit-outline
 <h1 align="center">AFFiNE</h1>
 
 <figure markdown="span">
-  ![AFFiNE](../images/logos/affine.webp){ width="300" loading=lazy .no-image-shadow }
+  ![AFFiNE](../images/logos/affine.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![AFFiNE](../images/logos/affine-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An open-source, all-in-one workspace for notes, whiteboards, docs, and knowledge management.</figcaption>
 </figure>
 
@@ -32,16 +33,16 @@ Key features:
 
 ## Deployed Resources
 
-| Component              | Details                                                  |
-| ---------------------- | -------------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `500Mi` Memory                               |
+| Component              | Details                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `50m` CPU / `500Mi` Memory                                                                |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block: storage), Garage S3 Object Storage (`affine-assets`) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`)  |
-| **Database / Cache**   | CloudNativePG (PostgreSQL with `pgvector`), Valkey Cache |
-| **Object Storage**     | Garage S3 (`affine-assets`)                              |
-| **Authentication**     | Pocket ID (OIDC SSO)                                     |
-| **AI / Copilot**       | LiteLLM Router (`http://ollama-router.ollama:11434/v1`)  |
-| **Observability**      | Blackbox Probe (`/api/health`)                           |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`)                                   |
+| **Database / Cache**   | CloudNativePG (PostgreSQL with `pgvector`), Valkey Cache                                  |
+| **Object Storage**     | Garage S3 (`affine-assets`)                                                               |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
+| **AI / Copilot**       | LiteLLM Router (`http://ollama-router.ollama:11434/v1`)                                   |
+| **Observability**      | Blackbox Probe (`/api/health`)                                                            |
 
 ## Schedules & Backups
 
@@ -60,7 +61,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
     - [affine.pro](https://affine.pro)
     - [github.com/toeverything/AFFiNE](https://github.com/toeverything/AFFiNE)
     - [github.com/tensorchord/VectorChord](https://github.com/tensorchord/VectorChord)
-    - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
+    - [hub.docker.com/\_/busybox](https://hub.docker.com/_/busybox)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
