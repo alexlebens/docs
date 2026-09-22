@@ -25,17 +25,17 @@ Provides long-term storage offloading for Prometheus metrics using local Garage 
 
 ## Deployed Resources
 
-| Component              | Details                                                |
-| ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `200m` CPU / `896Mi` Memory                            |
-| **Storage Requested**  | 30Gi Total &mdash; `30Gi` (ceph-block)                 |
+| Component              | Details                                                               |
+| ---------------------- | --------------------------------------------------------------------- |
+| **Compute (Requests)** | `200m` CPU / `896Mi` Memory                                           |
+| **Storage Requested**  | 30Gi Total &mdash; `30Gi` (ceph-block)                                |
 | **Connectivity**       | ClusterIP Services (`thanos-query`, `thanos-store`, `thanos-compact`) |
-| **Storage Backend**    | Garage S3 (`prometheus-data` bucket on `garage-cluster-a`) |
-| **Observability**      | ServiceMonitor                                         |
+| **Storage Backend**    | Garage S3 (`prometheus-data` bucket on `garage-cluster-a`)            |
+| **Observability**      | ServiceMonitor                                                        |
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application (metrics are redundant on Garage replication factor 3 + Synology RAID)._
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 
@@ -48,4 +48,3 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
-

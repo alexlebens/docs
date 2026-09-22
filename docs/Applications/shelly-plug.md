@@ -26,12 +26,12 @@ Plugs are connected to the homelab UPS and desktop surge protector to monitor to
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `40Mi` Memory (2 replicas)                                             |
-| **Storage Requested**  | _None_ (emptyDir)                                                                 |
+| Component              | Details                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `2m` CPU / `40Mi` Memory (2 replicas)                                              |
+| **Storage Requested**  | _None_ (emptyDir)                                                                  |
 | **Connectivity**       | IngressRoute via Traefik (`sp-server.alexlebens.dev`, `sp-desktop.alexlebens.dev`) |
-| **Observability**      | ServiceMonitor, PrometheusRule (Xcel Energy TOU rates), Grafana Dashboard         |
+| **Observability**      | ServiceMonitor, PrometheusRule (Xcel Energy TOU rates), Grafana Dashboard          |
 
 ## Schedules & Backups
 
@@ -46,6 +46,6 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 - **App Sources:**
     - [github.com/geerlingguy/shelly-plug-prometheus](https://github.com/geerlingguy/shelly-plug-prometheus)
     - [hub.docker.com/r/alpine/git](https://hub.docker.com/r/alpine/git)
-    - [hub.docker.com/\_/php](https://hub.docker.com/_/php)
+    - [hub.docker.com/_/php](https://hub.docker.com/_/php)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template/values.yaml](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template/values.yaml)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
