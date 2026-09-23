@@ -47,7 +47,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 
 ## Sources
 
-- **Version:** `1.41.0`
+- **Version:** `1.42.0`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/docs)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/docs](https://gitea.alexlebens.dev/alexlebens/docs)
