@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/images/documentation.svg" width="120" alt="Docs Logo" />
+  <img src="docs/images/favicon.svg" width="120" alt="Docs Logo" />
   <h1>Personal Documentation Site</h1>
   <p><em>Guides, configurations, reference architectures, and tooling for my infrastructure. Built with speed and automation in mind.</em></p>
 </div>
