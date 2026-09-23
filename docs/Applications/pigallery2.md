@@ -14,7 +14,7 @@ icon: material/image-multiple
 </figure>
 
 <div align="center">
-  <a href="https://gallery.alexlebens.dev" class="md-button md-button--app">PiGallery2</a>
+  <a href="https://gallery.alexlebens.dev" class="md-button md-button--app">Gallery</a>
 </div>
 
 </br>
@@ -32,26 +32,21 @@ Key features:
 - **Email Notifications:** Configured to relay emails through the internal Postfix SMTP relay (`postfix.postfix.svc.cluster.local:587`).
 - **OIDC Authentication:** Integrated with Pocket ID for Single Sign-On, with client credentials securely injected from OpenBao secrets at runtime.
 
-
 ## Deployed Resources
 
-| Component              | Details                                                                             |
-| ---------------------- | ----------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `256Mi` Memory                                                          |
-| **Storage Requested**  | `5Gi` (ceph-block: MariaDB), `1Gi` NFS (read-only: Pictures)                         |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`gallery.alexlebens.dev`)                            |
-| **Database**           | MariaDB (`pigallery2-mariadb-cluster`)                                             |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                |
-| **Email Relay**        | Postfix (`postfix.postfix.svc.cluster.local:587`)                                    |
-| **Observability**      | Blackbox Probe                                                                      |
+| Component              | Details                                                      |
+| ---------------------- | ------------------------------------------------------------ |
+| **Compute (Requests)** | `50m` CPU / `256Mi` Memory                                   |
+| **Storage Requested**  | `5Gi` (ceph-block: MariaDB), `1Gi` NFS (read-only: Pictures) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`gallery.alexlebens.dev`)     |
+| **Database**           | MariaDB (`pigallery2-mariadb-cluster`)                       |
+| **Authentication**     | Pocket ID (OIDC SSO)                                         |
+| **Email Relay**        | Postfix (`postfix.postfix.svc.cluster.local:587`)            |
+| **Observability**      | Blackbox Probe                                               |
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule      |
-| ------------------------- | ------------- |
-| MariaDB Backup (Local)    | `0 0 * * *`   |
-| MariaDB Backup (Remote)   | `0 0 * * 0`   |
-| MariaDB Backup (External) | `0 0 * * 6`   |
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

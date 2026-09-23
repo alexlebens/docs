@@ -15,7 +15,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 00:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 0 * * 0` |
     | 00:10 | [talos](../Applications/talos.md) | Talos Tasks | `10 0 * * 0` |
     | 00:20 | [talos](../Applications/talos.md) | Talos Tasks | `20 0 * * 0` |
-    | 04:00 | [foldergram](../Applications/foldergram.md) | Immich Favorites Sync | `0 4 * * 0` |
+    | 04:00 | [foldergram](../Applications/foldergram.md) | Foldergram Tasks | `0 4 * * 0` |
     | 09:30 | [actual](../Applications/actual.md) | VolSync Backups | `30 9 * * 0` |
     | 09:35 | [dawarich](../Applications/dawarich.md) | VolSync Backups | `35 9 * * 0` |
     | 09:40 | [grimmory](../Applications/grimmory.md) | VolSync Backups | `40 9 * * 0` |

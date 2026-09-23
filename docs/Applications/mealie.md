@@ -34,22 +34,22 @@ Key features include:
 
 ## Deployed Resources
 
-| Component              | Details                                                                                      |
-| ---------------------- | -------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `256Mi` Memory                                                                   |
-| **Storage Requested**  | `10Gi` (ceph-block)                                                                          |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`mealie.alexlebens.dev`)                                      |
-| **Database**           | CloudNativePG (PostgreSQL 18 with `pg_trgm`)                                                 |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
-| **Observability**      | Blackbox Probe                                                                               |
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `50m` CPU / `256Mi` Memory                              |
+| **Storage Requested**  | `10Gi` (ceph-block)                                     |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`mealie.alexlebens.dev`) |
+| **Database**           | CloudNativePG (PostgreSQL 18 with `pg_trgm`)            |
+| **Authentication**     | Pocket ID (OIDC SSO)                                    |
+| **Observability**      | Blackbox Probe                                          |
 
 ## Schedules & Backups
 
-| Job Type         | Schedule         |
-| ---------------- | ---------------- |
-| Postgres Backups | `0 20 4 * * *`   |
-| VolSync Backups  | `30 11 * * *`    |
-| VolSync Backups  | `0 11 * * 6`     |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 20 4 * * *` |
+| VolSync Backups  | `30 11 * * *`  |
+| VolSync Backups  | `0 11 * * 6`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

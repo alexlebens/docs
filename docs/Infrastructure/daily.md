@@ -189,6 +189,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 11:15 | [rybbit](../Applications/rybbit.md) | VolSync Backups | `15 11 * * *` |
     | 11:20 | [searxng](../Applications/searxng.md) | VolSync Backups | `20 11 * * *` |
     | 11:25 | [seerr](../Applications/seerr.md) | VolSync Backups | `25 11 * * *` |
+    | 11:30 | [mealie](../Applications/mealie.md) | VolSync Backups | `30 11 * * *` |
     | 11:30 | [shelfmark](../Applications/shelfmark.md) | VolSync Backups | `30 11 * * *` |
     | 11:35 | [sonarr](../Applications/sonarr.md) | VolSync Backups | `35 11 * * *` |
     | 11:40 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `40 11 * * *` |

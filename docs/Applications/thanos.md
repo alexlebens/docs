@@ -28,7 +28,7 @@ Provides long-term storage offloading for Prometheus metrics using local Garage 
 | Component              | Details                                                               |
 | ---------------------- | --------------------------------------------------------------------- |
 | **Compute (Requests)** | `200m` CPU / `896Mi` Memory                                           |
-| **Storage Requested**  | 100Gi Total &mdash; `100Gi` (ceph-block: compact)                      |
+| **Storage Requested**  | 100Gi Total &mdash; `100Gi` (ceph-block: compact)                     |
 | **Connectivity**       | ClusterIP Services (`thanos-query`, `thanos-store`, `thanos-compact`) |
 | **Storage Backend**    | Garage S3 (`prometheus-data` bucket on `garage-cluster-a`)            |
 | **Observability**      | ServiceMonitor                                                        |

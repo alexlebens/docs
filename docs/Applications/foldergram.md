@@ -35,21 +35,21 @@ Key features include:
 
 ## Deployed Resources
 
-| Component              | Details                                                                                      |
-| ---------------------- | -------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `12m` CPU / `252Mi` Memory                                                                   |
+| Component              | Details                                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `12m` CPU / `252Mi` Memory                                                                                |
 | **Storage Requested**  | 80Gi Total &mdash; `10Gi` (ceph-block: db), `20Gi` (ceph-block: cache), `50Gi` (ceph-filesystem: gallery) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`photos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)   |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`photos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                            |
 
 ## Schedules & Backups
 
-| Job Type              | Schedule      |
-| --------------------- | ------------- |
-| Immich Favorites Sync | `0 4 * * 0`   |
-| VolSync Backups       | `20 8 * * *`  |
-| VolSync Backups       | `35 10 * * 3` |
-| VolSync Backups       | `35 9 * * 3`  |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Foldergram Tasks | `0 4 * * 0`   |
+| VolSync Backups  | `20 8 * * *`  |
+| VolSync Backups  | `35 10 * * 3` |
+| VolSync Backups  | `35 9 * * 3`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 
