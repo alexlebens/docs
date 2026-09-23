@@ -2,6 +2,93 @@
 
 <!-- version list -->
 
+## v1.42.0 (2026-09-23)
+
+### Chores
+
+- **deps**: Update astral-sh/setup-uv action to v10.2.0
+  ([`9d4a97c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9d4a97c1ea75077e165c2e05a7e72e541e31fe56))
+
+- **deps**: Update dependency python-semantic-release to v10.7.0
+  ([`8e39630`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8e39630a08dd723949594e3bd8cc50ad6737ca66))
+
+- **deps**: Update dependency zensical to >=0.0.63
+  ([`049f822`](https://gitea.alexlebens.dev/alexlebens/docs/commit/049f8226a3a6bf31047f56f3ada6a845d6f81170))
+
+- **deps**: Update dependency zensical to >=0.0.64
+  ([`115c01c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/115c01c433128a52db6bde4e89ebde86236b50d9))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.63
+  ([`7446a12`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7446a127067e3f9944dbb7da5b7ef7b4d47dc43a))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.64
+  ([`db6a681`](https://gitea.alexlebens.dev/alexlebens/docs/commit/db6a681f0703dbef368965c18086b3015d394784))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`2c91da1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2c91da1ecea394513eeb6b54595c454b7acb4c72))
+
+- Auto-sync documentation infrastructure
+  ([`833fd37`](https://gitea.alexlebens.dev/alexlebens/docs/commit/833fd37e3d6c5083a99675944f75a452a7c57512))
+
+- Auto-sync documentation infrastructure
+  ([`fd1e56e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fd1e56e1484891499d345a90d3a26e37b8db75e0))
+
+- Auto-sync documentation infrastructure
+  ([`cf8fb27`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cf8fb275b9d88256af5c068ce54099660bb6ddba))
+
+- Auto-sync documentation infrastructure
+  ([`79a2293`](https://gitea.alexlebens.dev/alexlebens/docs/commit/79a22935bfdd0122bc25d05e93645cd4653ac546))
+
+- Auto-sync documentation infrastructure
+  ([`b17677d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b17677d45993be34160b3c0a81bea9cca3dc4ced))
+
+### Features
+
+- Add clean rook script
+  ([`8851a08`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8851a088bd17897d07621098514c9c85d973b9bf))
+
+- Add Code Snippets section
+  ([`0fe4332`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0fe4332b4483b3a6122c4ba3e7af8d5dced11065))
+
+- Add dark logo
+  ([`8983573`](https://gitea.alexlebens.dev/alexlebens/docs/commit/898357397501854c77ad6b9b81401bf810c589ad))
+
+- Add list all images
+  ([`ee160cd`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ee160cd3ff2fd2ff6152ccf2511698422d61f0a2))
+
+- Add mealie
+  ([`f7e1f50`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f7e1f502a11b974fd0cfd6b1beee865f5afaf52b))
+
+- Add open archiver
+  ([`df8c19c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/df8c19c8e8351d4491446add3556156feb04e593))
+
+- Add pigallery2
+  ([`e3b8f23`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e3b8f23d9711875b99eadaa4deda8a0d363be3b1))
+
+- Add thanos for metrics storage
+  ([`8b2107b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8b2107ba8e0f0a4f8ceebdc01dc222fd36b13629))
+
+- Change shelly plugs
+  ([`ac91b75`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ac91b75a089243a08e1dbc2ca6dd0bda1219fbdb))
+
+- Update foldergram
+  ([`eb855f6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/eb855f67523a2cd05d8084d3cf86851a9fd5b9da))
+
+- Update links
+  ([`00edff7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/00edff79ae147a36fdf06f3d862df44ad54d3275))
+
+- Update shelly plug
+  ([`f661f32`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f661f32758b187f7ed8a323aa9b10a358825ff13))
+
+- Update shelly plug
+  ([`69e5950`](https://gitea.alexlebens.dev/alexlebens/docs/commit/69e59503c769515578241084ac7a7a0015c2dd7e))
+
+- Update storage
+  ([`ad5274d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ad5274d42e8fe550f2dff8765d2cfe9c02f6531d))
+
+
 ## v1.41.0 (2026-09-20)
 
 ### Documentation
