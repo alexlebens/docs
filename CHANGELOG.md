@@ -2,6 +2,34 @@
 
 <!-- version list -->
 
+## v1.43.0 (2026-09-23)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`8d263b0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8d263b06592bfc0cb4d8a49dba052e0694b7757a))
+
+- Auto-sync documentation infrastructure
+  ([`fd73777`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fd73777ec71590b8699573eb0ad25bc5c6c0071d))
+
+- Auto-sync documentation infrastructure
+  ([`7e8f7fb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7e8f7fb468e1da506be36b6f70c5dc6e8a433e18))
+
+- Auto-sync documentation infrastructure
+  ([`1333ff6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1333ff6eb17aaf979f6ce6c5d590c7b99fb455ae))
+
+### Features
+
+- Add memos
+  ([`16b13d1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/16b13d1e8ab1e3c69ec3def14c0b8a3a41afc352))
+
+- Add webscrapbook
+  ([`2e11358`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2e11358648662c702734fb003800c7e0e1ebb2f2))
+
+- Update logo name
+  ([`9ac68d0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9ac68d008789fd7aad4b8855053e605f98895c5c))
+
+
 ## v1.42.0 (2026-09-23)
 
 ### Chores
