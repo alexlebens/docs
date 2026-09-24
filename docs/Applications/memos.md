@@ -29,6 +29,7 @@ Key features include:
 - **Tagging & Search:** Organize memos with inline `#tags` and full-text search across all notes.
 - **Database:** Dedicated CloudNative-PG Postgres 18 cluster with scheduled backups to Garage.
 - **Authentication:** Single Sign-On via Pocket ID OIDC, configured via a deployment-managed JSON identity provider file mounted at `/etc/secrets`.
+- **AI Integration:** OpenAI-compatible LLM endpoint configured via deployment-managed settings pointing to cluster Ollama router.
 - **Connectivity:** Publicly accessible via dedicated Cloudflare Tunnel and Traefik Gateway API.
 
 ## Deployed Resources
@@ -40,6 +41,7 @@ Key features include:
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                  |
 | **Object Storage**     | Garage S3 (`memos-assets`)                                                                  |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                        |
+| **AI / LLM**           | Ollama Router (`http://ollama-router.ollama:11434/v1`)                                       |
 | **Observability**      | Blackbox Probe (`/healthz`)                                                                 |
 
 ## Schedules & Backups
