@@ -38,9 +38,9 @@ Gets help from [qBittorrent](./qbittorrent/)
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `30 11 * * *` |
-| VolSync Backups | `0 11 * * 6`  |
-| VolSync Backups | `0 10 * * 6`  |
+| VolSync Backups | `35 11 * * *` |
+| VolSync Backups | `5 11 * * 0`  |
+| VolSync Backups | `5 10 * * 0`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

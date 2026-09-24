@@ -40,13 +40,13 @@ Haven't begun to use, but want to connect to automate posting of my blog.
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 35 6 * * *` |
-| VolSync Backups  | `25 10 * * *`  |
-| VolSync Backups  | `55 10 * * 0`  |
-| VolSync Backups  | `55 9 * * 0`   |
+| Postgres Backups | `0 40 6 * * *` |
 | VolSync Backups  | `30 10 * * *`  |
 | VolSync Backups  | `55 10 * * 1`  |
 | VolSync Backups  | `55 9 * * 1`   |
+| VolSync Backups  | `35 10 * * *`  |
+| VolSync Backups  | `55 10 * * 2`  |
+| VolSync Backups  | `55 9 * * 2`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

@@ -42,7 +42,7 @@ Key features and architecture:
 
 | Job Type            | Schedule       |
 | ------------------- | -------------- |
-| Postgres Backups    | `0 20 6 * * *` |
+| Postgres Backups    | `0 25 6 * * *` |
 | Open-archiver Tasks | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._

@@ -38,10 +38,10 @@ Anime instance of [Sonarr](./sonarr).
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 20 7 * * *` |
-| VolSync Backups  | `45 11 * * *`  |
-| VolSync Backups  | `5 11 * * 2`   |
-| VolSync Backups  | `5 10 * * 2`   |
+| Postgres Backups | `0 25 7 * * *` |
+| VolSync Backups  | `50 11 * * *`  |
+| VolSync Backups  | `5 11 * * 3`   |
+| VolSync Backups  | `5 10 * * 3`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

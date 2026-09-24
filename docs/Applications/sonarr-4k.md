@@ -38,10 +38,10 @@ icon: simple/sonarr
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 15 7 * * *` |
-| VolSync Backups  | `40 11 * * *`  |
-| VolSync Backups  | `5 11 * * 1`   |
-| VolSync Backups  | `5 10 * * 1`   |
+| Postgres Backups | `0 20 7 * * *` |
+| VolSync Backups  | `45 11 * * *`  |
+| VolSync Backups  | `5 11 * * 2`   |
+| VolSync Backups  | `5 10 * * 2`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

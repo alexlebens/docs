@@ -40,15 +40,15 @@ Both [qbit-manage](https://github.com/StuffAnThings/qbit_manage) and [qui](https
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `40 10 * * *` |
-| VolSync Backups | `55 10 * * 3` |
-| VolSync Backups | `55 9 * * 3`  |
 | VolSync Backups | `45 10 * * *` |
 | VolSync Backups | `55 10 * * 4` |
 | VolSync Backups | `55 9 * * 4`  |
 | VolSync Backups | `50 10 * * *` |
 | VolSync Backups | `55 10 * * 5` |
 | VolSync Backups | `55 9 * * 5`  |
+| VolSync Backups | `55 10 * * *` |
+| VolSync Backups | `55 10 * * 6` |
+| VolSync Backups | `55 9 * * 6`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

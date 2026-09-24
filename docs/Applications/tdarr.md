@@ -38,14 +38,14 @@ Need to check the error queue, sometimes there are false errors.
 
 ## Schedules & Backups
 
-| Job Type        | Schedule     |
-| --------------- | ------------ |
-| VolSync Backups | `0 12 * * *` |
-| VolSync Backups | `5 11 * * 5` |
-| VolSync Backups | `5 10 * * 5` |
-| VolSync Backups | `5 12 * * *` |
-| VolSync Backups | `5 11 * * 6` |
-| VolSync Backups | `5 10 * * 6` |
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `5 12 * * *`  |
+| VolSync Backups | `5 11 * * 6`  |
+| VolSync Backups | `5 10 * * 6`  |
+| VolSync Backups | `10 12 * * *` |
+| VolSync Backups | `10 11 * * 0` |
+| VolSync Backups | `10 10 * * 0` |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

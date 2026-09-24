@@ -37,12 +37,12 @@ Ironically people actually do for some reason.
 
 ## Schedules & Backups
 
-| Job Type         | Schedule      |
-| ---------------- | ------------- |
-| Postgres Backups | `0 5 7 * * *` |
-| VolSync Backups  | `15 11 * * *` |
-| VolSync Backups  | `0 11 * * 3`  |
-| VolSync Backups  | `0 10 * * 3`  |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 10 7 * * *` |
+| VolSync Backups  | `20 11 * * *`  |
+| VolSync Backups  | `0 11 * * 4`   |
+| VolSync Backups  | `0 10 * * 4`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

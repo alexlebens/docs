@@ -41,11 +41,11 @@ icon: material/radio
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
-| VolSync Backups | `55 11 * * *` |
-| VolSync Backups | `5 11 * * 4`  |
-| VolSync Backups | `5 10 * * 4`  |
+| Job Type        | Schedule     |
+| --------------- | ------------ |
+| VolSync Backups | `0 12 * * *` |
+| VolSync Backups | `5 11 * * 5` |
+| VolSync Backups | `5 10 * * 5` |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

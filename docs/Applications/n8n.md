@@ -40,13 +40,13 @@ Webhook endpoints are directly accessible for triggers, while the web UI and man
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 55 5 * * *` |
-| VolSync Backups  | `55 9 * * *`   |
-| VolSync Backups  | `50 10 * * 1`  |
-| VolSync Backups  | `50 9 * * 1`   |
-| Postgres Backups | `0 0 6 * * *`  |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 0 6 * * *` |
+| VolSync Backups  | `0 10 * * *`  |
+| VolSync Backups  | `50 10 * * 2` |
+| VolSync Backups  | `50 9 * * 2`  |
+| Postgres Backups | `0 5 6 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

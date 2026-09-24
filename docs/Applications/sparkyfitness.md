@@ -40,10 +40,10 @@ Features native Model Context Protocol (MCP) support exposed at `/mcp` (`streama
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 25 7 * * *` |
-| VolSync Backups  | `50 11 * * *`  |
-| VolSync Backups  | `5 11 * * 3`   |
-| VolSync Backups  | `5 10 * * 3`   |
+| Postgres Backups | `0 30 7 * * *` |
+| VolSync Backups  | `55 11 * * *`  |
+| VolSync Backups  | `5 11 * * 4`   |
+| VolSync Backups  | `5 10 * * 4`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

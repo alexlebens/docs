@@ -42,7 +42,7 @@ Has a LiteLLM routing proxy to prioritize the desktop GPU, or fallback to local 
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 15 6 * * *` |
+| Postgres Backups | `0 20 6 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

@@ -39,7 +39,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
 
 ## Sources
 
-- **Version:** `v5.2.7`
+- **Version:** `v5.2.8`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpoller)
 - **App Sources:**
     - [github.com/unpoller/unpoller](https://github.com/unpoller/unpoller)

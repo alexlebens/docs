@@ -41,7 +41,7 @@ I really like the UI for some reason.
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 35 7 * * *` |
+| Postgres Backups | `0 40 7 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

@@ -40,9 +40,9 @@ Updates based on latest digest.
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `20 11 * * *` |
-| VolSync Backups | `0 11 * * 4`  |
-| VolSync Backups | `0 10 * * 4`  |
+| VolSync Backups | `25 11 * * *` |
+| VolSync Backups | `0 11 * * 5`  |
+| VolSync Backups | `0 10 * * 5`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

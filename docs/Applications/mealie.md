@@ -47,9 +47,9 @@ Key features include:
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 20 4 * * *` |
-| VolSync Backups  | `30 11 * * *`  |
-| VolSync Backups  | `0 11 * * 6`   |
+| Postgres Backups | `0 55 5 * * *` |
+| VolSync Backups  | `45 9 * * *`   |
+| VolSync Backups  | `45 10 * * 6`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

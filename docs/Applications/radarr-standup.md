@@ -37,12 +37,12 @@ Standup instance of [Radarr](./radarr).
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 55 6 * * *` |
-| VolSync Backups  | `10 11 * * *`  |
-| VolSync Backups  | `0 11 * * 2`   |
-| VolSync Backups  | `0 10 * * 2`   |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 0 7 * * *` |
+| VolSync Backups  | `15 11 * * *` |
+| VolSync Backups  | `0 11 * * 3`  |
+| VolSync Backups  | `0 10 * * 3`  |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

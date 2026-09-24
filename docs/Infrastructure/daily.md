@@ -32,7 +32,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 3 * * *` |
     | 04:00 | [openbao](../Applications/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../Applications/talos.md) | Talos Tasks | `0 4 * * *` |
-    | 04:20 | [mealie](../Applications/mealie.md) | Postgres Backups | `0 20 4 * * *` |
     | 05:00 | [affine](../Applications/affine.md) | Postgres Backups | `0 0 5 * * *` |
     | 05:05 | [dawarich](../Applications/dawarich.md) | Postgres Backups | `0 5 5 * * *` |
     | 05:10 | [donetick](../Applications/donetick.md) | Postgres Backups | `0 10 5 * * *` |
@@ -44,35 +43,36 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:40 | [kaneo](../Applications/kaneo.md) | Postgres Backups | `0 40 5 * * *` |
     | 05:45 | [lidarr](../Applications/lidarr.md) | Postgres Backups | `0 45 5 * * *` |
     | 05:50 | [matrix-synapse](../Applications/matrix-synapse.md) | Postgres Backups | `0 50 5 * * *` |
-    | 05:55 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 55 5 * * *` |
+    | 05:55 | [mealie](../Applications/mealie.md) | Postgres Backups | `0 55 5 * * *` |
     | 06:00 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 0 6 * * *` |
-    | 06:05 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 5 6 * * *` |
-    | 06:10 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 10 6 * * *` |
-    | 06:15 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 15 6 * * *` |
-    | 06:20 | [open-archiver](../Applications/open-archiver.md) | Postgres Backups | `0 20 6 * * *` |
-    | 06:25 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 25 6 * * *` |
-    | 06:30 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 30 6 * * *` |
-    | 06:35 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 35 6 * * *` |
-    | 06:40 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 40 6 * * *` |
-    | 06:45 | [radarr-4k](../Applications/radarr-4k.md) | Postgres Backups | `0 45 6 * * *` |
-    | 06:50 | [radarr-anime](../Applications/radarr-anime.md) | Postgres Backups | `0 50 6 * * *` |
-    | 06:55 | [radarr-standup](../Applications/radarr-standup.md) | Postgres Backups | `0 55 6 * * *` |
+    | 06:05 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 5 6 * * *` |
+    | 06:10 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 10 6 * * *` |
+    | 06:15 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 15 6 * * *` |
+    | 06:20 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 20 6 * * *` |
+    | 06:25 | [open-archiver](../Applications/open-archiver.md) | Postgres Backups | `0 25 6 * * *` |
+    | 06:30 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 30 6 * * *` |
+    | 06:35 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 35 6 * * *` |
+    | 06:40 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 40 6 * * *` |
+    | 06:45 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 45 6 * * *` |
+    | 06:50 | [radarr-4k](../Applications/radarr-4k.md) | Postgres Backups | `0 50 6 * * *` |
+    | 06:55 | [radarr-anime](../Applications/radarr-anime.md) | Postgres Backups | `0 55 6 * * *` |
 
     ### Morning Backups (07:00 – 11:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 07:00 | [reactive-resume](../Applications/reactive-resume.md) | Postgres Backups | `0 0 7 * * *` |
-    | 07:05 | [rybbit](../Applications/rybbit.md) | Postgres Backups | `0 5 7 * * *` |
-    | 07:10 | [sonarr](../Applications/sonarr.md) | Postgres Backups | `0 10 7 * * *` |
-    | 07:15 | [sonarr-4k](../Applications/sonarr-4k.md) | Postgres Backups | `0 15 7 * * *` |
-    | 07:20 | [sonarr-anime](../Applications/sonarr-anime.md) | Postgres Backups | `0 20 7 * * *` |
-    | 07:25 | [sparkyfitness](../Applications/sparkyfitness.md) | Postgres Backups | `0 25 7 * * *` |
+    | 07:00 | [radarr-standup](../Applications/radarr-standup.md) | Postgres Backups | `0 0 7 * * *` |
+    | 07:05 | [reactive-resume](../Applications/reactive-resume.md) | Postgres Backups | `0 5 7 * * *` |
+    | 07:10 | [rybbit](../Applications/rybbit.md) | Postgres Backups | `0 10 7 * * *` |
+    | 07:15 | [sonarr](../Applications/sonarr.md) | Postgres Backups | `0 15 7 * * *` |
+    | 07:20 | [sonarr-4k](../Applications/sonarr-4k.md) | Postgres Backups | `0 20 7 * * *` |
+    | 07:25 | [sonarr-anime](../Applications/sonarr-anime.md) | Postgres Backups | `0 25 7 * * *` |
     | 07:30 | [actual](../Applications/actual.md) | VolSync Backups | `30 7 * * *` |
-    | 07:30 | [vaultwarden](../Applications/vaultwarden.md) | Postgres Backups | `0 30 7 * * *` |
+    | 07:30 | [sparkyfitness](../Applications/sparkyfitness.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `35 7 * * *` |
     | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
-    | 07:35 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 35 7 * * *` |
+    | 07:35 | [vaultwarden](../Applications/vaultwarden.md) | Postgres Backups | `0 35 7 * * *` |
     | 07:40 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `40 7 * * *` |
+    | 07:40 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 40 7 * * *` |
     | 07:45 | [audiobookshelf](../Applications/audiobookshelf.md) | VolSync Backups | `45 7 * * *` |
     | 07:50 | [backrest](../Applications/backrest.md) | VolSync Backups | `50 7 * * *` |
     | 07:55 | [backrest](../Applications/backrest.md) | VolSync Backups | `55 7 * * *` |
@@ -97,45 +97,45 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:30 | [matrix-synapse](../Applications/matrix-synapse.md) | VolSync Backups | `30 9 * * *` |
     | 09:35 | [matrix-synapse](../Applications/matrix-synapse.md) | VolSync Backups | `35 9 * * *` |
     | 09:40 | [matrix-synapse](../Applications/matrix-synapse.md) | VolSync Backups | `40 9 * * *` |
-    | 09:45 | [medialyze](../Applications/medialyze.md) | VolSync Backups | `45 9 * * *` |
-    | 09:50 | [music-grabber](../Applications/music-grabber.md) | VolSync Backups | `50 9 * * *` |
-    | 09:55 | [n8n](../Applications/n8n.md) | VolSync Backups | `55 9 * * *` |
-    | 10:00 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `0 10 * * *` |
-    | 10:05 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `5 10 * * *` |
+    | 09:45 | [mealie](../Applications/mealie.md) | VolSync Backups | `45 9 * * *` |
+    | 09:50 | [medialyze](../Applications/medialyze.md) | VolSync Backups | `50 9 * * *` |
+    | 09:55 | [music-grabber](../Applications/music-grabber.md) | VolSync Backups | `55 9 * * *` |
+    | 10:00 | [n8n](../Applications/n8n.md) | VolSync Backups | `0 10 * * *` |
+    | 10:05 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `5 10 * * *` |
     | 10:10 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `10 10 * * *` |
     | 10:15 | [memos](../Applications/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 10:15 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `15 10 * * *` |
     | 10:20 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `20 10 * * *` |
-    | 10:25 | [postiz](../Applications/postiz.md) | VolSync Backups | `25 10 * * *` |
+    | 10:25 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `25 10 * * *` |
     | 10:30 | [postiz](../Applications/postiz.md) | VolSync Backups | `30 10 * * *` |
-    | 10:35 | [prowlarr](../Applications/prowlarr.md) | VolSync Backups | `35 10 * * *` |
-    | 10:40 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `40 10 * * *` |
+    | 10:35 | [postiz](../Applications/postiz.md) | VolSync Backups | `35 10 * * *` |
+    | 10:40 | [prowlarr](../Applications/prowlarr.md) | VolSync Backups | `40 10 * * *` |
     | 10:45 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `45 10 * * *` |
     | 10:50 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `50 10 * * *` |
-    | 10:55 | [radarr](../Applications/radarr.md) | VolSync Backups | `55 10 * * *` |
-    | 11:00 | [radarr-4k](../Applications/radarr-4k.md) | VolSync Backups | `0 11 * * *` |
-    | 11:05 | [radarr-anime](../Applications/radarr-anime.md) | VolSync Backups | `5 11 * * *` |
-    | 11:10 | [radarr-standup](../Applications/radarr-standup.md) | VolSync Backups | `10 11 * * *` |
-    | 11:15 | [rybbit](../Applications/rybbit.md) | VolSync Backups | `15 11 * * *` |
-    | 11:20 | [searxng](../Applications/searxng.md) | VolSync Backups | `20 11 * * *` |
-    | 11:25 | [seerr](../Applications/seerr.md) | VolSync Backups | `25 11 * * *` |
-    | 11:30 | [mealie](../Applications/mealie.md) | VolSync Backups | `30 11 * * *` |
-    | 11:30 | [shelfmark](../Applications/shelfmark.md) | VolSync Backups | `30 11 * * *` |
-    | 11:35 | [sonarr](../Applications/sonarr.md) | VolSync Backups | `35 11 * * *` |
-    | 11:40 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `40 11 * * *` |
-    | 11:45 | [sonarr-anime](../Applications/sonarr-anime.md) | VolSync Backups | `45 11 * * *` |
-    | 11:50 | [sparkyfitness](../Applications/sparkyfitness.md) | VolSync Backups | `50 11 * * *` |
-    | 11:55 | [subwave](../Applications/subwave.md) | VolSync Backups | `55 11 * * *` |
+    | 10:55 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `55 10 * * *` |
+    | 11:00 | [radarr](../Applications/radarr.md) | VolSync Backups | `0 11 * * *` |
+    | 11:05 | [radarr-4k](../Applications/radarr-4k.md) | VolSync Backups | `5 11 * * *` |
+    | 11:10 | [radarr-anime](../Applications/radarr-anime.md) | VolSync Backups | `10 11 * * *` |
+    | 11:15 | [radarr-standup](../Applications/radarr-standup.md) | VolSync Backups | `15 11 * * *` |
+    | 11:20 | [rybbit](../Applications/rybbit.md) | VolSync Backups | `20 11 * * *` |
+    | 11:25 | [searxng](../Applications/searxng.md) | VolSync Backups | `25 11 * * *` |
+    | 11:30 | [seerr](../Applications/seerr.md) | VolSync Backups | `30 11 * * *` |
+    | 11:35 | [shelfmark](../Applications/shelfmark.md) | VolSync Backups | `35 11 * * *` |
+    | 11:40 | [sonarr](../Applications/sonarr.md) | VolSync Backups | `40 11 * * *` |
+    | 11:45 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `45 11 * * *` |
+    | 11:50 | [sonarr-anime](../Applications/sonarr-anime.md) | VolSync Backups | `50 11 * * *` |
+    | 11:55 | [sparkyfitness](../Applications/sparkyfitness.md) | VolSync Backups | `55 11 * * *` |
 
     ### Afternoon & Evening (12:00 – 23:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 12:00 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `0 12 * * *` |
+    | 12:00 | [subwave](../Applications/subwave.md) | VolSync Backups | `0 12 * * *` |
     | 12:05 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `5 12 * * *` |
-    | 12:10 | [trek](../Applications/trek.md) | VolSync Backups | `10 12 * * *` |
+    | 12:10 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `10 12 * * *` |
     | 12:15 | [trek](../Applications/trek.md) | VolSync Backups | `15 12 * * *` |
-    | 12:20 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `20 12 * * *` |
-    | 12:25 | [yubal](../Applications/yubal.md) | VolSync Backups | `25 12 * * *` |
+    | 12:20 | [trek](../Applications/trek.md) | VolSync Backups | `20 12 * * *` |
+    | 12:25 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `25 12 * * *` |
+    | 12:30 | [yubal](../Applications/yubal.md) | VolSync Backups | `30 12 * * *` |
     | 15:10 | [outline](../Applications/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../Applications/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
@@ -170,47 +170,46 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:30 | [matrix-synapse](../Applications/matrix-synapse.md) | VolSync Backups | `30 9 * * *` |
     | 09:35 | [matrix-synapse](../Applications/matrix-synapse.md) | VolSync Backups | `35 9 * * *` |
     | 09:40 | [matrix-synapse](../Applications/matrix-synapse.md) | VolSync Backups | `40 9 * * *` |
-    | 09:45 | [medialyze](../Applications/medialyze.md) | VolSync Backups | `45 9 * * *` |
-    | 09:50 | [music-grabber](../Applications/music-grabber.md) | VolSync Backups | `50 9 * * *` |
-    | 09:55 | [n8n](../Applications/n8n.md) | VolSync Backups | `55 9 * * *` |
-    | 10:00 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `0 10 * * *` |
-    | 10:05 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `5 10 * * *` |
+    | 09:45 | [mealie](../Applications/mealie.md) | VolSync Backups | `45 9 * * *` |
+    | 09:50 | [medialyze](../Applications/medialyze.md) | VolSync Backups | `50 9 * * *` |
+    | 09:55 | [music-grabber](../Applications/music-grabber.md) | VolSync Backups | `55 9 * * *` |
+    | 10:00 | [n8n](../Applications/n8n.md) | VolSync Backups | `0 10 * * *` |
+    | 10:05 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `5 10 * * *` |
     | 10:10 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `10 10 * * *` |
     | 10:15 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `15 10 * * *` |
     | 10:20 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `20 10 * * *` |
-    | 10:25 | [postiz](../Applications/postiz.md) | VolSync Backups | `25 10 * * *` |
+    | 10:25 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `25 10 * * *` |
     | 10:30 | [postiz](../Applications/postiz.md) | VolSync Backups | `30 10 * * *` |
-    | 10:35 | [prowlarr](../Applications/prowlarr.md) | VolSync Backups | `35 10 * * *` |
-    | 10:40 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `40 10 * * *` |
+    | 10:35 | [postiz](../Applications/postiz.md) | VolSync Backups | `35 10 * * *` |
+    | 10:40 | [prowlarr](../Applications/prowlarr.md) | VolSync Backups | `40 10 * * *` |
     | 10:45 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `45 10 * * *` |
     | 10:50 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `50 10 * * *` |
-    | 10:55 | [radarr](../Applications/radarr.md) | VolSync Backups | `55 10 * * *` |
-    | 11:00 | [radarr-4k](../Applications/radarr-4k.md) | VolSync Backups | `0 11 * * *` |
-    | 11:05 | [radarr-anime](../Applications/radarr-anime.md) | VolSync Backups | `5 11 * * *` |
-    | 11:10 | [radarr-standup](../Applications/radarr-standup.md) | VolSync Backups | `10 11 * * *` |
-    | 11:15 | [rybbit](../Applications/rybbit.md) | VolSync Backups | `15 11 * * *` |
-    | 11:20 | [searxng](../Applications/searxng.md) | VolSync Backups | `20 11 * * *` |
-    | 11:25 | [seerr](../Applications/seerr.md) | VolSync Backups | `25 11 * * *` |
-    | 11:30 | [mealie](../Applications/mealie.md) | VolSync Backups | `30 11 * * *` |
-    | 11:30 | [shelfmark](../Applications/shelfmark.md) | VolSync Backups | `30 11 * * *` |
-    | 11:35 | [sonarr](../Applications/sonarr.md) | VolSync Backups | `35 11 * * *` |
-    | 11:40 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `40 11 * * *` |
-    | 11:45 | [sonarr-anime](../Applications/sonarr-anime.md) | VolSync Backups | `45 11 * * *` |
-    | 11:50 | [sparkyfitness](../Applications/sparkyfitness.md) | VolSync Backups | `50 11 * * *` |
-    | 11:55 | [subwave](../Applications/subwave.md) | VolSync Backups | `55 11 * * *` |
-    | 12:00 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `0 12 * * *` |
+    | 10:55 | [qbittorrent](../Applications/qbittorrent.md) | VolSync Backups | `55 10 * * *` |
+    | 11:00 | [radarr](../Applications/radarr.md) | VolSync Backups | `0 11 * * *` |
+    | 11:05 | [radarr-4k](../Applications/radarr-4k.md) | VolSync Backups | `5 11 * * *` |
+    | 11:10 | [radarr-anime](../Applications/radarr-anime.md) | VolSync Backups | `10 11 * * *` |
+    | 11:15 | [radarr-standup](../Applications/radarr-standup.md) | VolSync Backups | `15 11 * * *` |
+    | 11:20 | [rybbit](../Applications/rybbit.md) | VolSync Backups | `20 11 * * *` |
+    | 11:25 | [searxng](../Applications/searxng.md) | VolSync Backups | `25 11 * * *` |
+    | 11:30 | [seerr](../Applications/seerr.md) | VolSync Backups | `30 11 * * *` |
+    | 11:35 | [shelfmark](../Applications/shelfmark.md) | VolSync Backups | `35 11 * * *` |
+    | 11:40 | [sonarr](../Applications/sonarr.md) | VolSync Backups | `40 11 * * *` |
+    | 11:45 | [sonarr-4k](../Applications/sonarr-4k.md) | VolSync Backups | `45 11 * * *` |
+    | 11:50 | [sonarr-anime](../Applications/sonarr-anime.md) | VolSync Backups | `50 11 * * *` |
+    | 11:55 | [sparkyfitness](../Applications/sparkyfitness.md) | VolSync Backups | `55 11 * * *` |
+    | 12:00 | [subwave](../Applications/subwave.md) | VolSync Backups | `0 12 * * *` |
     | 12:05 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `5 12 * * *` |
-    | 12:10 | [trek](../Applications/trek.md) | VolSync Backups | `10 12 * * *` |
+    | 12:10 | [tdarr](../Applications/tdarr.md) | VolSync Backups | `10 12 * * *` |
     | 12:15 | [trek](../Applications/trek.md) | VolSync Backups | `15 12 * * *` |
-    | 12:20 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `20 12 * * *` |
-    | 12:25 | [yubal](../Applications/yubal.md) | VolSync Backups | `25 12 * * *` |
+    | 12:20 | [trek](../Applications/trek.md) | VolSync Backups | `20 12 * * *` |
+    | 12:25 | [vaultwarden](../Applications/vaultwarden.md) | VolSync Backups | `25 12 * * *` |
+    | 12:30 | [yubal](../Applications/yubal.md) | VolSync Backups | `30 12 * * *` |
 
 === "Postgres Backups"
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 00:00 | [cloudnative-pg](../Applications/cloudnative-pg.md) | Postgres Backups | `0 0 * * *` |
-    | 04:20 | [mealie](../Applications/mealie.md) | Postgres Backups | `0 20 4 * * *` |
     | 05:00 | [affine](../Applications/affine.md) | Postgres Backups | `0 0 5 * * *` |
     | 05:05 | [dawarich](../Applications/dawarich.md) | Postgres Backups | `0 5 5 * * *` |
     | 05:10 | [donetick](../Applications/donetick.md) | Postgres Backups | `0 10 5 * * *` |
@@ -222,28 +221,29 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:40 | [kaneo](../Applications/kaneo.md) | Postgres Backups | `0 40 5 * * *` |
     | 05:45 | [lidarr](../Applications/lidarr.md) | Postgres Backups | `0 45 5 * * *` |
     | 05:50 | [matrix-synapse](../Applications/matrix-synapse.md) | Postgres Backups | `0 50 5 * * *` |
-    | 05:55 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 55 5 * * *` |
+    | 05:55 | [mealie](../Applications/mealie.md) | Postgres Backups | `0 55 5 * * *` |
     | 06:00 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 0 6 * * *` |
-    | 06:05 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 5 6 * * *` |
-    | 06:10 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 10 6 * * *` |
-    | 06:15 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 15 6 * * *` |
-    | 06:20 | [open-archiver](../Applications/open-archiver.md) | Postgres Backups | `0 20 6 * * *` |
-    | 06:25 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 25 6 * * *` |
-    | 06:30 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 30 6 * * *` |
-    | 06:35 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 35 6 * * *` |
-    | 06:40 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 40 6 * * *` |
-    | 06:45 | [radarr-4k](../Applications/radarr-4k.md) | Postgres Backups | `0 45 6 * * *` |
-    | 06:50 | [radarr-anime](../Applications/radarr-anime.md) | Postgres Backups | `0 50 6 * * *` |
-    | 06:55 | [radarr-standup](../Applications/radarr-standup.md) | Postgres Backups | `0 55 6 * * *` |
-    | 07:00 | [reactive-resume](../Applications/reactive-resume.md) | Postgres Backups | `0 0 7 * * *` |
-    | 07:05 | [rybbit](../Applications/rybbit.md) | Postgres Backups | `0 5 7 * * *` |
-    | 07:10 | [sonarr](../Applications/sonarr.md) | Postgres Backups | `0 10 7 * * *` |
-    | 07:15 | [sonarr-4k](../Applications/sonarr-4k.md) | Postgres Backups | `0 15 7 * * *` |
-    | 07:20 | [sonarr-anime](../Applications/sonarr-anime.md) | Postgres Backups | `0 20 7 * * *` |
-    | 07:25 | [sparkyfitness](../Applications/sparkyfitness.md) | Postgres Backups | `0 25 7 * * *` |
-    | 07:30 | [vaultwarden](../Applications/vaultwarden.md) | Postgres Backups | `0 30 7 * * *` |
+    | 06:05 | [n8n](../Applications/n8n.md) | Postgres Backups | `0 5 6 * * *` |
+    | 06:10 | [navidrome](../Applications/navidrome.md) | Postgres Backups | `0 10 6 * * *` |
+    | 06:15 | [ntfy](../Applications/ntfy.md) | Postgres Backups | `0 15 6 * * *` |
+    | 06:20 | [ollama](../Applications/ollama.md) | Postgres Backups | `0 20 6 * * *` |
+    | 06:25 | [open-archiver](../Applications/open-archiver.md) | Postgres Backups | `0 25 6 * * *` |
+    | 06:30 | [paperless-ngx](../Applications/paperless-ngx.md) | Postgres Backups | `0 30 6 * * *` |
+    | 06:35 | [pocket-id-operator](../Applications/pocket-id-operator.md) | Postgres Backups | `0 35 6 * * *` |
+    | 06:40 | [postiz](../Applications/postiz.md) | Postgres Backups | `0 40 6 * * *` |
+    | 06:45 | [radarr](../Applications/radarr.md) | Postgres Backups | `0 45 6 * * *` |
+    | 06:50 | [radarr-4k](../Applications/radarr-4k.md) | Postgres Backups | `0 50 6 * * *` |
+    | 06:55 | [radarr-anime](../Applications/radarr-anime.md) | Postgres Backups | `0 55 6 * * *` |
+    | 07:00 | [radarr-standup](../Applications/radarr-standup.md) | Postgres Backups | `0 0 7 * * *` |
+    | 07:05 | [reactive-resume](../Applications/reactive-resume.md) | Postgres Backups | `0 5 7 * * *` |
+    | 07:10 | [rybbit](../Applications/rybbit.md) | Postgres Backups | `0 10 7 * * *` |
+    | 07:15 | [sonarr](../Applications/sonarr.md) | Postgres Backups | `0 15 7 * * *` |
+    | 07:20 | [sonarr-4k](../Applications/sonarr-4k.md) | Postgres Backups | `0 20 7 * * *` |
+    | 07:25 | [sonarr-anime](../Applications/sonarr-anime.md) | Postgres Backups | `0 25 7 * * *` |
+    | 07:30 | [sparkyfitness](../Applications/sparkyfitness.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
-    | 07:35 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 35 7 * * *` |
+    | 07:35 | [vaultwarden](../Applications/vaultwarden.md) | Postgres Backups | `0 35 7 * * *` |
+    | 07:40 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 40 7 * * *` |
     | 10:15 | [memos](../Applications/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 15:10 | [outline](../Applications/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../Applications/blocky.md) | Postgres Backups | `0 25 15 * * *` |

@@ -39,10 +39,10 @@ Anime instance of [Radarr](./radarr).
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 50 6 * * *` |
-| VolSync Backups  | `5 11 * * *`   |
-| VolSync Backups  | `0 11 * * 1`   |
-| VolSync Backups  | `0 10 * * 1`   |
+| Postgres Backups | `0 55 6 * * *` |
+| VolSync Backups  | `10 11 * * *`  |
+| VolSync Backups  | `0 11 * * 2`   |
+| VolSync Backups  | `0 10 * * 2`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

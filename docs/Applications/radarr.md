@@ -43,10 +43,10 @@ Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 40 6 * * *` |
-| VolSync Backups  | `55 10 * * *`  |
-| VolSync Backups  | `55 10 * * 6`  |
-| VolSync Backups  | `55 9 * * 6`   |
+| Postgres Backups | `0 45 6 * * *` |
+| VolSync Backups  | `0 11 * * *`   |
+| VolSync Backups  | `0 11 * * 0`   |
+| VolSync Backups  | `0 10 * * 0`   |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 

@@ -36,7 +36,7 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 
 | Job Type                 | Schedule       |
 | ------------------------ | -------------- |
-| Postgres Backups         | `0 30 6 * * *` |
+| Postgres Backups         | `0 35 6 * * *` |
 | Pocket-id-operator Tasks | `30 6 * * 3`   |
 | Pocket-id-operator Tasks | `0 6 * * 3`    |
 
