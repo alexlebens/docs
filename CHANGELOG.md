@@ -2,6 +2,34 @@
 
 <!-- version list -->
 
+## v1.44.0 (2026-09-24)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`192d1c3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/192d1c38859744fe4375daeaad53eaa64cc6a857))
+
+- Auto-sync documentation infrastructure
+  ([`86c91d7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/86c91d7e0788a0882da2045a6f2f48f124e7817f))
+
+- Auto-sync documentation infrastructure
+  ([`09bd4a0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/09bd4a066a4bb40600cf43618765f9b95aa1df8c))
+
+- Auto-sync documentation infrastructure
+  ([`af11a62`](https://gitea.alexlebens.dev/alexlebens/docs/commit/af11a62601f1ddb2698868b47c55efa185f49488))
+
+### Features
+
+- Add webscrapbook
+  ([`3d59d63`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3d59d63aabf18ef5f4903c1cf34a318a422df49d))
+
+- Move memeos to docs
+  ([`09ab231`](https://gitea.alexlebens.dev/alexlebens/docs/commit/09ab231c9c4a4156ecdaa063ee548c6ceb5b7f7d))
+
+- Update memos
+  ([`52ad3c3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/52ad3c3a57216415c4ab911aebaee3cd8a57b6e2))
+
+
 ## v1.43.0 (2026-09-23)
 
 ### Documentation
