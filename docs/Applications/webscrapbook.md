@@ -22,7 +22,7 @@ icon: material/book-open-page-variant
 
 [WebScrapBook](https://github.com/danny0838/webscrapbook) is a browser extension and backend server ([PyWebScrapBook](https://github.com/danny0838/PyWebScrapBook)) that allows you to capture web pages and organize them in scrapbooks.
 
-Captured files and scrapbooks are stored directly onto the Synology NAS Share NFS mount (`/volume2/Share/WebScrapBook`), mounted into the container at `/data/share`, with application configuration and working state persisting on Ceph block storage at `/data`.
+Captured files and scrapbooks are stored directly onto the Synology NAS Share NFS mount (`/volume2/Share`), mounted into the container at `/data/store/share`, with application configuration and working state persisting on Ceph block storage at `/data`.
 
 ### Browser Extension Setup
 
