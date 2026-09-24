@@ -21,6 +21,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [karakeep](../Applications/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
     | 00:00 | [komodo](../Applications/komodo.md) | Komodo Tasks | `0 0 * * *` |
     | 00:00 | [librechat](../Applications/librechat.md) | Librechat Tasks | `0 0 * * *` |
+    | 00:00 | [memos](../Applications/memos.md) | Memos Tasks | `0 0 * * *` |
     | 00:00 | [ntfy](../Applications/ntfy.md) | Ntfy Tasks | `0 0 * * *` |
     | 00:00 | [open-archiver](../Applications/open-archiver.md) | Open-archiver Tasks | `0 0 * * *` |
     | 00:00 | [outline](../Applications/outline.md) | Outline Tasks | `0 0 * * *` |
@@ -102,6 +103,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:00 | [navidrome](../Applications/navidrome.md) | VolSync Backups | `0 10 * * *` |
     | 10:05 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `5 10 * * *` |
     | 10:10 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `10 10 * * *` |
+    | 10:15 | [memos](../Applications/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 10:15 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `15 10 * * *` |
     | 10:20 | [paperless-ngx](../Applications/paperless-ngx.md) | VolSync Backups | `20 10 * * *` |
     | 10:25 | [postiz](../Applications/postiz.md) | VolSync Backups | `25 10 * * *` |
@@ -242,6 +244,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:30 | [vaultwarden](../Applications/vaultwarden.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [streamystats](../Applications/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
     | 07:35 | [yamtrack](../Applications/yamtrack.md) | Postgres Backups | `0 35 7 * * *` |
+    | 10:15 | [memos](../Applications/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 15:10 | [outline](../Applications/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../Applications/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
@@ -256,6 +259,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [karakeep](../Applications/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
     | 00:00 | [komodo](../Applications/komodo.md) | Komodo Tasks | `0 0 * * *` |
     | 00:00 | [librechat](../Applications/librechat.md) | Librechat Tasks | `0 0 * * *` |
+    | 00:00 | [memos](../Applications/memos.md) | Memos Tasks | `0 0 * * *` |
     | 00:00 | [ntfy](../Applications/ntfy.md) | Ntfy Tasks | `0 0 * * *` |
     | 00:00 | [open-archiver](../Applications/open-archiver.md) | Open-archiver Tasks | `0 0 * * *` |
     | 00:00 | [outline](../Applications/outline.md) | Outline Tasks | `0 0 * * *` |

@@ -34,22 +34,22 @@ Key features include:
 
 ## Deployed Resources
 
-| Component              | Details                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                                                  |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)   |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                  |
-| **Object Storage**     | Garage S3 (`memos-assets`)                                                                  |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                        |
-| **AI / LLM**           | Ollama Router (`http://ollama-router.ollama:11434/v1`)                                       |
-| **Observability**      | Blackbox Probe (`/healthz`)                                                                 |
+| Component              | Details                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                                                |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                |
+| **Object Storage**     | Garage S3 (`memos-assets`)                                                                |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
+| **AI / LLM**           | Ollama Router (`http://ollama-router.ollama:11434/v1`)                                    |
+| **Observability**      | Blackbox Probe (`/healthz`)                                                               |
 
 ## Schedules & Backups
 
 | Job Type         | Schedule        |
 | ---------------- | --------------- |
 | Postgres Backups | `0 15 10 * * *` |
-| Memos Assets     | `0 0 * * *`     |
+| Memos Tasks      | `0 0 * * *`     |
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 
@@ -61,6 +61,7 @@ _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md)
     - [github.com/usememos/memos](https://github.com/usememos/memos)
     - [hub.docker.com/r/neosmemo/memos](https://hub.docker.com/r/neosmemo/memos)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)

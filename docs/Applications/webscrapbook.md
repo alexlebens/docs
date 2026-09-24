@@ -13,7 +13,7 @@ icon: material/book-open-page-variant
 </figure>
 
 <div align="center">
-  <a href="https://webscrapbook.alexlebens.dev" class="md-button md-button--app">WebScrapBook</a>
+  <a href="https://webscrapbook.alexlebens.dev" class="md-button md-button--app">Webscrapbook</a>
 </div>
 
 </br>
@@ -47,14 +47,14 @@ To connect your browser extension to the self-hosted backend:
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application (data resides directly on NFS Share)._
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `2.10.2`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/webscrapbook)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/webscrapbook)
 - **App Sources:**
     - [github.com/danny0838/webscrapbook](https://github.com/danny0838/webscrapbook)
     - [github.com/danny0838/PyWebScrapBook](https://github.com/danny0838/PyWebScrapBook)
