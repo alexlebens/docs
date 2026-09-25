@@ -139,9 +139,9 @@ def is_daily(cron_expr):
 def format_app_link(app_name):
     if not app_name or app_name == "unknown":
         return "System"
-    app_file = DOCS_DIR / "docs" / "Applications" / f"{app_name}.md"
-    if app_file.exists():
-        return f"[{app_name}](../../Applications/{app_name}.md)"
+    for candidate in APPS_DOCS_DIR.rglob(f"{app_name}.md"):
+        rel = os.path.relpath(candidate, OUT_DIR)
+        return f"[{app_name}]({rel})"
     return app_name
 
 
@@ -433,12 +433,15 @@ def update_app_docs(schedules):
             app_schedules[app_name].append(item)
 
     updated_count = 0
-    for md_file in sorted(APPS_DOCS_DIR.glob("*.md")):
+    for md_file in sorted(APPS_DOCS_DIR.rglob("*.md")):
         if md_file.stem == "index":
             continue
 
         app_name = md_file.stem
         items = app_schedules.get(app_name, [])
+
+        daily_rel = os.path.relpath(OUT_DIR / "daily.md", md_file.parent)
+        weekly_rel = os.path.relpath(OUT_DIR / "weekly.md", md_file.parent)
 
         lines = ["## Schedules & Backups", ""]
         if items:
@@ -462,7 +465,7 @@ def update_app_docs(schedules):
             lines.append("")
 
         lines.append(
-            "*View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages.*"
+            f"*View all homelab schedules on the [Daily Schedules]({daily_rel}) and [Weekly Schedules]({weekly_rel}) pages.*"
         )
         section_content = "\n".join(lines)
 

@@ -17,8 +17,9 @@ DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
 INFRA_DIR = Path(
     os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")
 ).resolve()
-HELM_DIR = INFRA_DIR / "clusters" / "cl01tl" / "helm"
-APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
+CLUSTER = os.environ.get("CLUSTER", "cl01tl")
+HELM_DIR = INFRA_DIR / "clusters" / CLUSTER / "helm"
+APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications" / CLUSTER
 
 
 def get_base_url() -> str:
@@ -78,7 +79,7 @@ def validate_docs():
         # Check doc parity
         if app not in doc_files:
             errors.append(
-                f"[{app}] Missing documentation file: docs/docs/Applications/{app}.md"
+                f"[{app}] Missing documentation file: docs/docs/Applications/{CLUSTER}/{app}.md"
             )
 
         # Check Chart.yaml home link
@@ -88,7 +89,7 @@ def validate_docs():
                     chart_data = yaml.safe_load(f) or {}
 
                 home_url = chart_data.get("home", "")
-                expected_home = f"{base_url}/Applications/{app}/"
+                expected_home = f"{base_url}/Applications/{CLUSTER}/{app}/"
 
                 if not home_url:
                     warnings.append(

@@ -39,7 +39,7 @@ INFRA_DIR = Path(
 ).resolve()
 CLUSTER = os.environ.get("CLUSTER", "cl01tl")
 HELM_DIR = INFRA_DIR / "clusters" / CLUSTER / "helm"
-APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
+APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications" / CLUSTER
 MANIFESTS_DIR = Path(
     os.environ.get("MANIFESTS_DIR", DOCS_DIR.parent / "infrastructure-manifests")
 ).resolve()
@@ -135,7 +135,7 @@ def archive_orphaned_docs():
     active_apps = {
         d.name for d in HELM_DIR.iterdir() if d.is_dir() and not d.name.startswith(".")
     }
-    archive_dir = DOCS_DIR / "archive" / "Applications"
+    archive_dir = DOCS_DIR / "archive" / "Applications" / CLUSTER
 
     for md_file in APPS_DOCS_DIR.iterdir():
         if md_file.is_file() and md_file.suffix == ".md" and md_file.stem != "index":
