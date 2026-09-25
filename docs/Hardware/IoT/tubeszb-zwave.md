@@ -7,7 +7,7 @@ icon: material/z-wave
 <h1 align="center">TubesZB Z-Wave PoE Kit</h1>
 
 <figure markdown="span">
-  ![TubesZB Z-Wave PoE Kit](../../images/devices/tubeszb-zigbee.png){ width="300" loading=lazy .no-image-shadow }
+  ![TubesZB Z-Wave PoE Kit](/images/devices/tubeszb-zigbee.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A modular solution that allows Z-Wave radio modules to communicate over the network via Power over Ethernet (PoE).</figcaption>
 </figure>
 
@@ -15,7 +15,7 @@ icon: material/z-wave
 
 ## Notes
 
-It runs ESPHome to act as a TCP serial port. It avoids issues with USB passthrough in virtualized environments like Proxmox. Works with Z-Wave JS UI in [Home Assistant](../../Applications/home-assistant).
+It runs ESPHome to act as a TCP serial port. It avoids issues with USB passthrough in virtualized environments like Proxmox. Works with Z-Wave JS UI in [Home Assistant](../../Applications/cl01tl/home-assistant).
 
 The big advantage is being able to bridge Z-Wave devices into the network so I don't need to manage passing a USB device into the cluster.
 

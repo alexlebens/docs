@@ -7,7 +7,7 @@ icon: material/hvac
 <h1 align="center">AirGradient ONE</h1>
 
 <figure markdown="span">
-  ![AirGradient ONE](../../images/devices/airgradient-one.png){ width="300" loading=lazy .no-image-shadow }
+  ![AirGradient ONE](/images/devices/airgradient-one.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An indoor air quality monitor that measures CO₂, particulate matter, temperature, humidity, and volatile organic compounds.</figcaption>
 </figure>
 

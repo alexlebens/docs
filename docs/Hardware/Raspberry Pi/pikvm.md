@@ -7,7 +7,7 @@ icon: material/monitor-share
 <h1 align="center">PiKVM v3.3</h1>
 
 <figure markdown="span">
-  ![PiKVM v3.3](../../images/devices/pikvm-v3.jpg){ width="300" loading=lazy }
+  ![PiKVM v3.3](/images/devices/pikvm-v3.jpg){ width="300" loading=lazy }
   <figcaption>IP KVM that allows for remote connection and control of PCs as directly connected with a keyboard and mouse.</figcaption>
 </figure>
 

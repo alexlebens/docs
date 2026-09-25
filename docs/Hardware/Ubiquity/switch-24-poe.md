@@ -7,7 +7,7 @@ icon: simple/ubiquiti
 <h1 align="center">USW-24-POE (95W)</h1>
 
 <figure markdown="span">
-  ![Switch 24 PoE](../../images/devices/switch-24-poe.png){ width="300" loading=lazy .no-image-shadow }
+  ![Switch 24 PoE](/images/devices/switch-24-poe.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A 24-port, Layer 2 PoE switch with a fanless cooling system.</figcaption>
 </figure>
 

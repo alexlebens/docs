@@ -7,7 +7,7 @@ icon: material/webcam
 <h1 align="center">Tapo C200</h1>
 
 <figure markdown="span">
-  ![Tapo C200](../../images/devices/tapo-c200.png){ width="300" loading=lazy .no-image-shadow }
+  ![Tapo C200](/images/devices/tapo-c200.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A pan/tilt home security Wi-Fi camera. Useful for indoor surveillance with motion detection, 2-way audio, and night vision capabilities.</figcaption>
 </figure>
 
@@ -21,7 +21,7 @@ icon: material/webcam
 
 Bought on Amazon on May 26, 2026, [here's the order link](https://www.amazon.com/dp/B0829KDY9X).
 
-Generally just pointing at the server rack, mostly testing [Frigate](../../Applications/frigate) and [Home Assistant](../../Applications/home-assistant) integration. Will investigate AI capabilities too.
+Generally just pointing at the server rack, mostly testing [Frigate](../../Applications/cl01tl/frigate) and [Home Assistant](../../Applications/cl01tl/home-assistant) integration. Will investigate AI capabilities too.
 
 ## Vendor Information
 

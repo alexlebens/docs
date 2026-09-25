@@ -7,7 +7,7 @@ icon: simple/ubiquiti
 <h1 align="center">Dream Machine Pro</h1>
 
 <figure markdown="span">
-  ![Dream Machine Pro](../../images/devices/dream-machine-pro.png){ width="300" loading=lazy .no-image-shadow }
+  ![Dream Machine Pro](/images/devices/dream-machine-pro.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Enterprise-grade rackmount security gateway and network appliance.</figcaption>
 </figure>
 

@@ -7,7 +7,7 @@ icon: material/server-network-outline
 <h1 align="center">Synology RS2418RP+</h1>
 
 <figure markdown="span">
-  ![Synology RS2418RP+](../images/devices/synology-RS2418RP.png){ width="300" loading=lazy .no-image-shadow }
+  ![Synology RS2418RP+](/images/devices/synology-RS2418RP.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Business level 2U, 12 bay, Networked Attached Storage device that provides primary storage for both the homelab and personal storage.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ Primary backing storage device. All 12 bays are filled with 8TB and 12TB HDDs. A
 
 Set to SHR-1, which I am disappointed with. I wish it was SHR-2 which has 2 parity drives. This is effectively RAID5.
 
-I do not really use any of the extra features of the NAS. Its primary purpose is to provide NFS and [iSCSI](../Applications/democratic-csi-synology-iscsi) endpoints as well as Time Machine backups.
+I do not really use any of the extra features of the NAS. Its primary purpose is to provide NFS and [iSCSI](../Applications/cl01tl/democratic-csi-synology-iscsi) endpoints as well as Time Machine backups.
 
 The synology-bond.alexlebens.dev address is a bond of 2 10GBe ports to provide theoretically 20GBe and redundant access and should be used for any storage access.
 

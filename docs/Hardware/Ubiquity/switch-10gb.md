@@ -7,7 +7,7 @@ icon: simple/ubiquiti
 <h1 align="center">US-16-XG</h1>
 
 <figure markdown="span">
-  ![US-16-XG](../../images/devices/us-16-xg.png){ width="300" loading=lazy .no-image-shadow }
+  ![US-16-XG](/images/devices/us-16-xg.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>10G 16-Port Managed Aggregation Switch.</figcaption>
 </figure>
 

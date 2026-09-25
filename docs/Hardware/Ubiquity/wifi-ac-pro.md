@@ -7,7 +7,7 @@ icon: simple/ubiquiti
 <h1 align="center">UAP-AC-PRO</h1>
 
 <figure markdown="span">
-  ![WiFi AC Pro](../../images/devices/wifi-ac-pro.png){ width="300" loading=lazy .no-image-shadow }
+  ![WiFi AC Pro](/images/devices/wifi-ac-pro.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Ceiling-mounted WiFi 5 AP with 6 spatial streams designed for large offices.</figcaption>
 </figure>
 

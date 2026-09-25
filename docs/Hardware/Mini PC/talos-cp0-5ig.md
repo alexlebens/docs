@@ -7,7 +7,7 @@ icon: lucide/hard-drive
 <h1 align="center">talos-cp0-5ig</h1>
 
 <figure markdown="span">
-  ![talos-cp0-5ig](../../images/devices/intel-nuc-10.png){ width="300" loading=lazy .no-image-shadow }
+  ![talos-cp0-5ig](/images/devices/intel-nuc-10.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Intel NUC mini pc used as a Talos worker.</figcaption>
 </figure>
 
@@ -19,9 +19,9 @@ Intel NUC 10 Performance NUC10i7FNHN Barebone System. Used as a node in the Talo
 
 [PiKVM](../Raspberry%20Pi/pikvm) is used for IP KVM access.
 
-The SATA disk is used by [Rook](../../Applications/rook-ceph) for the storage cluster.
+The SATA disk is used by [Rook](../../Applications/cl01tl/rook-ceph) for the storage cluster.
 
-The NVME is used by the OS, Ephemeral storage, and fast [Local Storage](../../Applications/local-path-provisioner.md).
+The NVME is used by the OS, Ephemeral storage, and fast [Local Storage](../../Applications/cl01tl/local-path-provisioner.md).
 
 ### Installed Components
 

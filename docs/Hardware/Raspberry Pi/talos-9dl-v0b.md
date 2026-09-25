@@ -7,7 +7,7 @@ icon: simple/raspberrypi
 <h1 align="center">talos-9dl-v0b</h1>
 
 <figure markdown="span">
-  ![Raspberry Pi 4](../../images/devices/raspberry-pi-4.png){ width="300" loading=lazy .no-image-shadow }
+  ![Raspberry Pi 4](/images/devices/raspberry-pi-4.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Raspberry Pi 4 Model B (8GB).</figcaption>
 </figure>
 

@@ -7,7 +7,7 @@ icon: simple/zigbee
 <h1 align="center">TubesZB EFR32 MGM21</h1>
 
 <figure markdown="span">
-  ![TubesZB EFR32 MGM21](../../images/devices/tubeszb-zigbee.png){ width="300" loading=lazy .no-image-shadow }
+  ![TubesZB EFR32 MGM21](/images/devices/tubeszb-zigbee.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A Zigbee coordinator designed to connect to the network via Power over Ethernet (PoE).</figcaption>
 </figure>
 
@@ -15,7 +15,7 @@ icon: simple/zigbee
 
 ## Notes
 
-By using PoE, it can be placed anywhere in the home to maximize Zigbee coverage while avoiding the USB interference issues commonly found when coordinators are plugged directly into a server. Works great with [Home Assistant](../../Applications/home-assistant).
+By using PoE, it can be placed anywhere in the home to maximize Zigbee coverage while avoiding the USB interference issues commonly found when coordinators are plugged directly into a server. Works great with [Home Assistant](../../Applications/cl01tl/home-assistant).
 
 The big advantage is being able to bridge Zigbee devices into the network so I don't need to manage passing a USB device into the cluster.
 

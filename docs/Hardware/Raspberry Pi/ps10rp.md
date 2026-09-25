@@ -7,7 +7,7 @@ icon: simple/raspberrypi
 <h1 align="center">ps10rp</h1>
 
 <figure markdown="span">
-  ![PiBox](../../images/devices/pibox.png){ width="300" loading=lazy .no-image-shadow }
+  ![PiBox](/images/devices/pibox.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A mini NAS enclosure powered by KubeSail PiBox, used for remote backups.</figcaption>
 </figure>
 

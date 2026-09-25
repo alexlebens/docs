@@ -7,7 +7,7 @@ icon: material/power-plug-battery-outline
 <h1 align="center">Eaton 5PX1500RTG2</h1>
 
 <figure markdown="span">
-  ![Eaton 5PX1500RTG2](../images/devices/eaton-5PX1500RTG2.png){ width="300" loading=lazy .no-image-shadow }
+  ![Eaton 5PX1500RTG2](/images/devices/eaton-5PX1500RTG2.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>An uninterruptible power supply is a battery backup to endure power outages and allow for graceful shutdown of hardware.</figcaption>
 </figure>
 

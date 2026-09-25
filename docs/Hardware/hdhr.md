@@ -7,7 +7,7 @@ icon: material/television-classic
 <h1 align="center">HDHomeRun Flex 4K</h1>
 
 <figure markdown="span">
-  ![HDHomeRun Flex 4K](../images/devices/hdhomerun-flex.png){ width="300" loading=lazy .no-image-shadow }
+  ![HDHomeRun Flex 4K](/images/devices/hdhomerun-flex.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>TV tuner device that can recieve 4K channels with 4 different streams and can transcode to H.264 in realtime.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Bought on Amazon on Oct 7, 2024, [here's the order link](https://www.amazon.com/
 
 Needs to be plugged into a TV antenna, though these days they are compact and stick to a window.
 
-Integration with both [Plex](../Applications/plex) and [Jellyfin](../Applications/jellyfin) and serves a TV guide. Supports 4K and can view and record 4 channels at once.
+Integration with both [Plex](../Applications/cl01tl/plex) and [Jellyfin](../Applications/cl01tl/jellyfin) and serves a TV guide. Supports 4K and can view and record 4 channels at once.
 
 ## Vendor Information
 

@@ -7,7 +7,7 @@ icon: simple/raspberrypi
 <h1 align="center">ps08rp</h1>
 
 <figure markdown="span">
-  ![Raspberry Pi 4](../../images/devices/raspberry-pi-4.png){ width="300" loading=lazy .no-image-shadow }
+  ![Raspberry Pi 4](/images/devices/raspberry-pi-4.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Raspberry Pi 4 Model B (8GB).</figcaption>
 </figure>
 
@@ -15,7 +15,7 @@ icon: simple/raspberrypi
 
 ## Notes
 
-Raspberry Pi 4 Model B (8GB) used as a single node for DNS using [Blocky](../../Applications//blocky).
+Raspberry Pi 4 Model B (8GB) used as a single node for DNS using [Blocky](../../Applications/cl01tl/blocky).
 
 Powered using the POE Hat and the [POE switch](../Ubiquity/switch-24-poe.md).
 
