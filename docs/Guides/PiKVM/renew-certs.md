@@ -30,7 +30,7 @@ Next is to create the configuration file that certbot will use.
 
 !!! note
 
-    [Here's a link to the Cloudflare dashboard](https://dash.cloudflare.com/) to get the API token. Reference the [certbot docs here](https://certbot-dns-cloudflare.readthedocs.io/en/stable/#credentials). The API token from Cloudflare only needs `Zone:DNS:Edit` permissions. Store it in [OpenBao](../../Applications/openbao).
+    [Here's a link to the Cloudflare dashboard](https://dash.cloudflare.com/) to get the API token. Reference the [certbot docs here](https://certbot-dns-cloudflare.readthedocs.io/en/stable/#credentials). The API token from Cloudflare only needs `Zone:DNS:Edit` permissions. Store it in [OpenBao](../../Applications/cl01tl/openbao).
 
 1.  First make the directory for the configuration files.
 

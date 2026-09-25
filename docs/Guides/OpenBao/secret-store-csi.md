@@ -4,7 +4,7 @@ description: Mounting secrets inside pods using Secret Store CSI driver and Open
 icon: simple/openbao
 ---
 
-[OpenBao's Documentation ](https://openbao.org/docs/secrets/kubernetes/){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Application Docs](../../Applications/openbao){ .md-button }
+[OpenBao's Documentation ](https://openbao.org/docs/secrets/kubernetes/){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Application Docs](../../Applications/cl01tl/openbao){ .md-button }
 
 !!! note
 

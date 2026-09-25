@@ -4,7 +4,7 @@ description: Steps followed for the standard upgrade process
 icon: simple/talos
 ---
 
-[Application Docs](../../Applications/talos){ .md-button }
+[Application Docs](../../Applications/cl01tl/talos){ .md-button }
 
 This is the standard upgrade process for Talos. Relatively simple, just verify, run commands, and verify.
 

@@ -4,7 +4,7 @@ description: Steps followed to resize iSCSI disks
 icon: lucide/server
 ---
 
-[Application Docs](../../Applications/democratic-csi-synology-iscsi){ .md-button }
+[Application Docs](../../Applications/cl01tl/democratic-csi-synology-iscsi){ .md-button }
 
 ## Resizing the Disk
 
@@ -14,7 +14,7 @@ There is an issue resizing iSCSI disks. The following GitHub issue has instructi
 
 ### Steps
 
-1.  Exec into the iSCSI node pod for the node where the volume is being attached. This can be done either through [Headlamp](../../Applications/headlamp) or the following command.
+1.  Exec into the iSCSI node pod for the node where the volume is being attached. This can be done either through [Headlamp](../../Applications/cl01tl/headlamp) or the following command.
 
     ```bash
     kubectl -n democratic-csi-synology-iscsi -it <pod name> -- bash

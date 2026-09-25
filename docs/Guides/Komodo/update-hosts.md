@@ -5,7 +5,7 @@ icon: lucide/server
 ---
 
 [Komodo's Documentation](https://komo.do/docs/setup/connect-servers){ .md-button .md-button--primary }
-&nbsp;&nbsp;&nbsp;[Application Docs](../../Applications/komodo){ .md-button }
+&nbsp;&nbsp;&nbsp;[Application Docs](../../Applications/cl01tl/komodo){ .md-button }
 
 === "Systemd Managed Hosts"
 
