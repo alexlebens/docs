@@ -5,7 +5,7 @@ title: 3D Printer
 <h1 align="center">3D Printer</h1>
 
 <figure markdown="span">
-  ![Actual](../images/devices/k1c.png){ width="300" loading=lazy .no-image-shadow }
+  ![Actual](/images/devices/k1c.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Specifications and basic information about the 3D printer.</figcaption>
   [Printer Webpage](http://printer.lebens-home.net/){ .md-button .md-button--primary }
 </figure>
