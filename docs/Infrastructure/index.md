@@ -5,7 +5,7 @@ title: Infrastructure
 <h1 align="center">Infrastructure</h1>
 
 <figure markdown="span">
-  ![Infrastructure](../images/server.png){ width="300" loading=lazy .no-image-shadow }
+  ![Infrastructure](/images/server.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Overview of information for software defined infrastructure of the homelab.</figcaption>
 </figure>
 

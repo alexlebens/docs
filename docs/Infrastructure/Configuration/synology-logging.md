@@ -7,7 +7,7 @@ icon: material/server-network-outline
 <h1 align="center">Synology Logging Suppression</h1>
 
 <figure markdown="span">
-  ![Synology RS2418RP+](../../images/devices/synology-RS2418RP.png){ width="300" loading=lazy .no-image-shadow }
+  ![Synology RS2418RP+](/images/devices/synology-RS2418RP.png){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Logging configuration and hardware interrupt suppression on ps02sn (Synology RS2418RP+).</figcaption>
 </figure>
 
