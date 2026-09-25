@@ -37,11 +37,11 @@ Key features include:
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
 | **Compute (Requests)** | `50m` CPU / `256Mi` Memory                              |
-| **Storage Requested**  | `10Gi` (ceph-block)                                     |
+| **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`mealie.alexlebens.dev`) |
-| **Database**           | CloudNativePG (PostgreSQL 18 with `pg_trgm`)            |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                              |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |
-| **Observability**      | Blackbox Probe                                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor                          |
 
 ## Schedules & Backups
 
@@ -51,12 +51,12 @@ Key features include:
 | VolSync Backups  | `45 9 * * *`   |
 | VolSync Backups  | `45 10 * * 6`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v3.28.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/mealie)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/mealie)
 - **App Sources:**
     - [github.com/mealie-recipes/mealie](https://github.com/mealie-recipes/mealie)
     - [github.com/mealie-recipes/mealie/pkgs/container/mealie](https://github.com/mealie-recipes/mealie/pkgs/container/mealie)

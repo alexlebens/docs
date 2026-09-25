@@ -43,12 +43,12 @@ Credentials are from [Jellyfin](./jellyfin/).
 | VolSync Backups | `0 11 * * 6`  |
 | VolSync Backups | `0 10 * * 6`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v3.4.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/seerr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/seerr)
 - **App Sources:**
     - [github.com/seerr-team/seerr](https://github.com/seerr-team/seerr)
     - [github.com/seerr-team/seerr/pkgs/container/seerr](https://github.com/seerr-team/seerr/pkgs/container/seerr)

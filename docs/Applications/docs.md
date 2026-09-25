@@ -43,12 +43,12 @@ Documentation is written in Markdown with a little HTML. Working on creating scr
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `1.44.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/docs)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/docs)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/docs](https://gitea.alexlebens.dev/alexlebens/docs)
     - [zensical.org/](https://zensical.org/)

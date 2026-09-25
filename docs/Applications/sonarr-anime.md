@@ -43,12 +43,12 @@ Anime instance of [Sonarr](./sonarr).
 | VolSync Backups  | `5 11 * * 3`   |
 | VolSync Backups  | `5 10 * * 3`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `4.0.20.3014-ls325`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr-anime)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr-anime)
 - **App Sources:**
     - [github.com/Sonarr/Sonarr](https://github.com/Sonarr/Sonarr)
     - [github.com/linuxserver/docker-sonarr](https://github.com/linuxserver/docker-sonarr)

@@ -39,12 +39,12 @@ Built with Astro. Migrated to using local Markdown instead of Directus. Contains
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `3.49.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blog)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blog)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/blog](https://gitea.alexlebens.dev/alexlebens/blog)
     - [github.com/withastro/astro](https://github.com/withastro/astro)

@@ -36,13 +36,11 @@ Key features include:
 
 | Component              | Details                                                                                   |
 | ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                                                |
+| **Compute (Requests)** | `11m` CPU / `120Mi` Memory                                                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                |
-| **Object Storage**     | Garage S3 (`memos-assets`)                                                                |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
-| **AI / LLM**           | Ollama Router (`http://ollama-router.ollama:11434/v1`)                                    |
-| **Observability**      | Blackbox Probe (`/healthz`)                                                               |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                            |
 
 ## Schedules & Backups
 
@@ -51,12 +49,12 @@ Key features include:
 | Postgres Backups | `0 15 10 * * *` |
 | Memos Tasks      | `0 0 * * *`     |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `0.31.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/memos)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/memos)
 - **App Sources:**
     - [github.com/usememos/memos](https://github.com/usememos/memos)
     - [hub.docker.com/r/neosmemo/memos](https://hub.docker.com/r/neosmemo/memos)

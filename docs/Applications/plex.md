@@ -38,12 +38,12 @@ Primarily migrated over to [Jellyfin](./jellyfin).
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `1.43.4.10903-e5521bd8c-ls325`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/plex)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/plex)
 - **App Sources:**
     - [www.plex.tv/](https://www.plex.tv/)
     - [github.com/linuxserver/docker-plex](https://github.com/linuxserver/docker-plex)

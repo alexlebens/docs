@@ -45,12 +45,12 @@ Features native Model Context Protocol (MCP) support exposed at `/mcp` (`streama
 | VolSync Backups  | `5 11 * * 4`   |
 | VolSync Backups  | `5 10 * * 4`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v1.7.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sparkyfitness)
 - **App Sources:**
     - [github.com/CodeWithCJ/SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness)
     - [github.com/CodeWithCJ/SparkyFitness/pkgs/container/sparkyfitness-server](https://github.com/CodeWithCJ/SparkyFitness/pkgs/container/sparkyfitness-server)

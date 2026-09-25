@@ -44,12 +44,12 @@ Photos are stored internally, though a full copy is also kept on the NAS. Public
 | VolSync Backups  | `40 10 * * 3`  |
 | VolSync Backups  | `40 9 * * 3`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v3.2.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/immich)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/immich)
 - **App Sources:**
     - [github.com/immich-app/immich](https://github.com/immich-app/immich)
     - [github.com/ismaildakrory/immich-memories-notify](https://github.com/ismaildakrory/immich-memories-notify)

@@ -47,12 +47,12 @@ Need to check the error queue, sometimes there are false errors.
 | VolSync Backups | `10 11 * * 0` |
 | VolSync Backups | `10 10 * * 0` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `2.58.02`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tdarr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tdarr)
 - **App Sources:**
     - [github.com/HaveAGitGat/Tdarr](https://github.com/HaveAGitGat/Tdarr)
     - [github.com/homeylab/tdarr-exporter](https://github.com/homeylab/tdarr-exporter)

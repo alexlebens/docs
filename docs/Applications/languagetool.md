@@ -40,12 +40,12 @@ Provides higher level grammar and spell checking service. Used by Zettlr and a w
 | VolSync Backups | `45 10 * * 0` |
 | VolSync Backups | `45 9 * * 0`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `6.7`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/languagetool)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/languagetool)
 - **App Sources:**
     - [github.com/languagetool-org/languagetool](https://github.com/languagetool-org/languagetool)
     - [github.com/Erikvl87/docker-languagetool](https://github.com/Erikvl87/docker-languagetool)

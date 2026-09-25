@@ -31,7 +31,7 @@ Both [qbit-manage](https://github.com/StuffAnThings/qbit_manage) and [qui](https
 | Component              | Details                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Compute (Requests)** | `120m` CPU / `1.3Gi` Memory                                                                            |
-| **Storage Requested**  | 4.5Gi Total &mdash; `2.5Gi` (ceph-block), `1Gi` (ceph-filesystem), `1Gi` (nfs-client)                  |
+| **Storage Requested**  | 5.5Gi Total &mdash; `2.5Gi` (ceph-block), `1Gi` (ceph-filesystem), `2Gi` (nfs-client)                  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`qbittorrent.alexlebens.dev, qui.alexlebens.dev`), Gluetun VPN (Airvpn) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                                     |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                      |
@@ -50,12 +50,12 @@ Both [qbit-manage](https://github.com/StuffAnThings/qbit_manage) and [qui](https
 | VolSync Backups | `55 10 * * 6` |
 | VolSync Backups | `55 9 * * 6`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `5.2.1_v2.0.12-ls459`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/qbittorrent)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/qbittorrent)
 - **App Sources:**
     - [github.com/qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent)
     - [github.com/qdm12/gluetun](https://github.com/qdm12/gluetun)

@@ -38,23 +38,23 @@ To connect your browser extension to the self-hosted backend:
 
 ## Deployed Resources
 
-| Component              | Details                                                                          |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `50Mi` Memory                                                        |
-| **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block: data), NFS Share (`webscrapbook-nfs-share`) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`webscrapbook.alexlebens.dev`)                    |
-| **Observability**      | Blackbox Probe                                                                   |
+| Component              | Details                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `50Mi` Memory                                     |
+| **Storage Requested**  | 6Gi Total &mdash; `5Gi` (ceph-block), `1Gi` (nfs-client)      |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`webscrapbook.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe                                                |
 
 ## Schedules & Backups
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `2.10.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/webscrapbook)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/webscrapbook)
 - **App Sources:**
     - [github.com/danny0838/webscrapbook](https://github.com/danny0838/webscrapbook)
     - [github.com/danny0838/PyWebScrapBook](https://github.com/danny0838/PyWebScrapBook)

@@ -36,12 +36,12 @@ Internal communication between the sandbox API and runner is secured via mutual 
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `1.4.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n-sandbox)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n-sandbox)
 - **App Sources:**
     - [github.com/n8n-io/n8n-sandbox-service](https://github.com/n8n-io/n8n-sandbox-service)
     - [hub.docker.com/r/n8nio/n8n-sandbox-service-api](https://hub.docker.com/r/n8nio/n8n-sandbox-service-api)

@@ -26,23 +26,21 @@ Plugs are connected to the homelab UPS and desktop surge protector to monitor to
 
 ## Deployed Resources
 
-| Component              | Details                                                                            |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `40Mi` Memory (2 replicas)                                              |
-| **Storage Requested**  | _None_ (emptyDir)                                                                  |
-| **Connectivity**       | IngressRoute via Traefik (`sp-server.alexlebens.dev`, `sp-desktop.alexlebens.dev`) |
-| **Observability**      | ServiceMonitor, PrometheusRule (Xcel Energy TOU rates), Grafana Dashboard          |
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `2m` CPU / `40Mi` Memory          |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `1.0.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/shelly-plug)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/shelly-plug)
 - **App Sources:**
     - [github.com/geerlingguy/shelly-plug-prometheus](https://github.com/geerlingguy/shelly-plug-prometheus)
     - [hub.docker.com/r/alpine/git](https://hub.docker.com/r/alpine/git)

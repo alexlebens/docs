@@ -43,12 +43,12 @@ Mostly just testing out features with a small cheap camera pointed at the server
 | VolSync Backups | `35 10 * * 5` |
 | VolSync Backups | `35 9 * * 5`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `0.18.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/frigate)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/frigate)
 - **App Sources:**
     - [frigate.video/](https://frigate.video/)
     - [github.com/blakeblackshear/frigate](https://github.com/blakeblackshear/frigate)

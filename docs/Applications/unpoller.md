@@ -35,12 +35,12 @@ I usually just go to the UniFi page, but this is useful for historical analysis.
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v5.2.8`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpoller)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpoller)
 - **App Sources:**
     - [github.com/unpoller/unpoller](https://github.com/unpoller/unpoller)
     - [github.com/unpoller/unpoller/pkgs/container/unpoller](https://github.com/unpoller/unpoller/pkgs/container/unpoller)

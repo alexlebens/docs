@@ -38,12 +38,12 @@ Full collections, including images, of Wikipedia and other wiki type sites.
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `3.8.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kiwix)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kiwix)
 - **App Sources:**
     - [github.com/kiwix](https://github.com/kiwix)
     - [github.com/kiwix/kiwix-tools/pkgs/container/kiwix-serve](https://github.com/kiwix/kiwix-tools/pkgs/container/kiwix-serve)

@@ -44,12 +44,12 @@ Has a LiteLLM routing proxy to prioritize the desktop GPU, or fallback to local 
 | ---------------- | -------------- |
 | Postgres Backups | `0 20 6 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `0.34.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
 - **App Sources:**
     - [github.com/ollama/ollama](https://github.com/ollama/ollama)
     - [hub.docker.com/r/ollama/ollama](https://hub.docker.com/r/ollama/ollama)

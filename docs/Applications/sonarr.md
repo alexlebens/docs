@@ -47,12 +47,12 @@ Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr
 | VolSync Backups  | `5 11 * * 1`   |
 | VolSync Backups  | `5 10 * * 1`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `4.0.20.3014-ls325`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr)
 - **App Sources:**
     - [github.com/Sonarr/Sonarr](https://github.com/Sonarr/Sonarr)
     - [github.com/linuxserver/docker-sonarr](https://github.com/linuxserver/docker-sonarr)

@@ -34,12 +34,12 @@ Provides front end for [Matrix-Synapse](./matrix-synapse/). Also available as a 
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v1.12.29`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/element-web)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/element-web)
 - **App Sources:**
     - [github.com/element-hq/element-web](https://github.com/element-hq/element-web)
     - [github.com/element-hq/element-web/pkgs/container/element-web](https://github.com/element-hq/element-web/pkgs/container/element-web)

@@ -29,12 +29,12 @@ Removes all non-running images. This does cause a startup delay, but [Harbor](./
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v1.4.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/eraser)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/eraser)
 - **App Sources:**
     - [github.com/eraser-dev/eraser](https://github.com/eraser-dev/eraser)
     - [github.com/eraser-dev/eraser/pkgs/container/eraser-manager](https://github.com/eraser-dev/eraser/pkgs/container/eraser-manager)

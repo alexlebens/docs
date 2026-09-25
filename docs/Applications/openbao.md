@@ -47,12 +47,12 @@ Very, _very_ important not to lose data. Very backed up and very tested to resto
 | Openbao Tasks | `30 6 * * 4` |
 | Openbao Tasks | `0 6 * * 4`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v2.7.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
 - **App Sources:**
     - [github.com/openbao/openbao](https://github.com/openbao/openbao)
     - [github.com/lrstanley/vault-unseal](https://github.com/lrstanley/vault-unseal)

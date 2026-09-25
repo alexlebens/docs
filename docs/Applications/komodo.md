@@ -47,12 +47,12 @@ Strongly considering removing this. It requires MongoDB, but currently passed th
 | VolSync Backups | `40 10 * * 6` |
 | VolSync Backups | `40 9 * * 6`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v2.3.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo)
 - **App Sources:**
     - [github.com/moghtech/komodo](https://github.com/moghtech/komodo)
     - [github.com/moghtech/komodo/pkgs/container/komodo-core](https://github.com/moghtech/komodo/pkgs/container/komodo-core)

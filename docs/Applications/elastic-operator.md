@@ -30,12 +30,12 @@ Easier to manage then just deploying Helm Charts. Mostly used for [TubeArchivist
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v3.5.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/elastic-operator)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/elastic-operator)
 - **App Sources:**
     - [github.com/elastic/cloud-on-k8s](https://github.com/elastic/cloud-on-k8s)
     - [github.com/elastic/cloud-on-k8s/tree/main/deploy/eck-operator](https://github.com/elastic/cloud-on-k8s/tree/main/deploy/eck-operator)

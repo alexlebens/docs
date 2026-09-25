@@ -43,12 +43,12 @@ Kind of neat to see the stats, but haven't found much purpose outside of curiosi
 | VolSync Backups | `50 10 * * 0` |
 | VolSync Backups | `50 9 * * 0`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `0.18.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/medialyze)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/medialyze)
 - **App Sources:**
     - [github.com/frederikemmer/MediaLyze](https://github.com/frederikemmer/MediaLyze)
     - [github.com/frederikemmer/MediaLyze/pkgs/container/medialyze](https://github.com/frederikemmer/MediaLyze/pkgs/container/medialyze)

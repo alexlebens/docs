@@ -34,12 +34,12 @@ Some people like to make their files bundled in a zip or tar or something. This 
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `0.16.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpackerr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpackerr)
 - **App Sources:**
     - [github.com/Unpackerr/unpackerr](https://github.com/Unpackerr/unpackerr)
     - [hub.docker.com/r/golift/unpackerr](https://hub.docker.com/r/golift/unpackerr)

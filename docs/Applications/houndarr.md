@@ -42,12 +42,12 @@ Set and forget, runs as a service in the background.
 | VolSync Backups | `40 10 * * 2` |
 | VolSync Backups | `40 9 * * 2`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v1.13.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/houndarr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/houndarr)
 - **App Sources:**
     - [github.com/av1155/houndarr](https://github.com/av1155/houndarr)
     - [github.com/av1155/houndarr/pkgs/container/houndarr](https://github.com/av1155/houndarr/pkgs/container/houndarr)

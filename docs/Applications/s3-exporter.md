@@ -35,12 +35,12 @@ Metrics are scraped by [Prometheus](./kube-prometheus-stack.md) with a neat dash
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `1.0.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/s3-exporter)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/s3-exporter)
 - **App Sources:**
     - [github.com/molu8bits/s3bucket_exporter](https://github.com/molu8bits/s3bucket_exporter)
     - [hub.docker.com/r/molu8bits/s3bucket_exporter](https://hub.docker.com/r/molu8bits/s3bucket_exporter)

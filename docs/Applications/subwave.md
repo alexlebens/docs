@@ -35,8 +35,6 @@ icon: material/radio
 | **Compute (Requests)** | `50m` CPU / `300Mi` Memory                               |
 | **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`subwave.alexlebens.dev`) |
-| **Authentication**     | Built-in Admin Authentication (OpenBao Secrets)          |
-| **Integrations**       | Navidrome (Subsonic API), LiteLLM / Ollama-Router        |
 | **Observability**      | Blackbox Probe                                           |
 
 ## Schedules & Backups
@@ -47,12 +45,12 @@ icon: material/radio
 | VolSync Backups | `5 11 * * 5` |
 | VolSync Backups | `5 10 * * 5` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `1.16.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/subwave)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/subwave)
 - **App Sources:**
     - [github.com/perminder-klair/subwave](https://github.com/perminder-klair/subwave)
     - [github.com/perminder-klair/subwave/pkgs/container/subwave-aio](https://github.com/perminder-klair/subwave/pkgs/container/subwave-aio)

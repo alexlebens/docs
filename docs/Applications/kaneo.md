@@ -42,12 +42,12 @@ Presents as a Kanban board and while a little more limited than Capacities, this
 | Postgres Backups | `0 40 5 * * *` |
 | Kaneo Tasks      | `0 0 * * *`    |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `2.27.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
 - **App Sources:**
     - [kaneo.app](https://kaneo.app)
     - [github.com/usekaneo/kaneo](https://github.com/usekaneo/kaneo)

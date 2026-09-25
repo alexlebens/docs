@@ -34,26 +34,24 @@ Key features:
 
 ## Deployed Resources
 
-| Component              | Details                                                      |
-| ---------------------- | ------------------------------------------------------------ |
-| **Compute (Requests)** | `50m` CPU / `256Mi` Memory                                   |
-| **Storage Requested**  | `5Gi` (ceph-block: MariaDB), `1Gi` NFS (read-only: Pictures) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`gallery.alexlebens.dev`)     |
-| **Database**           | MariaDB (`pigallery2-mariadb-cluster`)                       |
-| **Authentication**     | Pocket ID (OIDC SSO)                                         |
-| **Email Relay**        | Postfix (`postfix.postfix.svc.cluster.local:587`)            |
-| **Observability**      | Blackbox Probe                                               |
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `50m` CPU / `256Mi` Memory                               |
+| **Storage Requested**  | 2Gi Total &mdash; `2Gi` (nfs-client)                     |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`gallery.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                     |
+| **Observability**      | Blackbox Probe                                           |
 
 ## Schedules & Backups
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `3.5.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pigallery2)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pigallery2)
 - **App Sources:**
     - [github.com/bpatrik/pigallery2](https://github.com/bpatrik/pigallery2)
     - [hub.docker.com/r/bpatrik/pigallery2](https://hub.docker.com/r/bpatrik/pigallery2)

@@ -70,12 +70,12 @@ Audiobookshelf serves as the homelab's central platform for listening to audiobo
 | VolSync Backups      | `30 10 * * 2` |
 | VolSync Backups      | `30 9 * * 2`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `2.36.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/audiobookshelf)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/audiobookshelf)
 - **App Sources:**
     - [github.com/advplyr/audiobookshelf](https://github.com/advplyr/audiobookshelf)
     - [github.com/rmcrackan/Libation](https://github.com/rmcrackan/Libation)

@@ -54,12 +54,12 @@ Used mostly for bridging Discord and WhatsApp.
 | VolSync Backups  | `45 10 * * 5`  |
 | VolSync Backups  | `45 9 * * 5`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `vv1.161.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/matrix-synapse)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/matrix-synapse)
 - **App Sources:**
     - [github.com/element-hq/synapse](https://github.com/element-hq/synapse)
     - [github.com/matrix-org/matrix-hookshot](https://github.com/matrix-org/matrix-hookshot)

@@ -35,12 +35,12 @@ Used in conjunction with [this chart](https://gitea.alexlebens.dev/alexlebens/he
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `0.16.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/volsync)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/volsync)
 - **App Sources:**
     - [github.com/backube/volsync](https://github.com/backube/volsync)
     - [quay.io/repository/backube/volsync?tab=tags](https://quay.io/repository/backube/volsync?tab=tags)

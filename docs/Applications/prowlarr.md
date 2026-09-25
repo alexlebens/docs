@@ -42,12 +42,12 @@ Setup once here and all the others work.
 | VolSync Backups | `55 10 * * 3` |
 | VolSync Backups | `55 9 * * 3`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `2.6.5.5623-ls162`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/prowlarr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/prowlarr)
 - **App Sources:**
     - [github.com/Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr)
     - [github.com/linuxserver/docker-prowlarr](https://github.com/linuxserver/docker-prowlarr)

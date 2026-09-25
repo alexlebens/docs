@@ -35,12 +35,12 @@ Mostly used to balance number of pods. Current limit is set to 200 which is near
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v0.36.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/descheduler)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/descheduler)
 - **App Sources:**
     - [github.com/kubernetes-sigs/descheduler](https://github.com/kubernetes-sigs/descheduler)
     - [explore.ggcr.dev/?repo=registry.k8s.io%2Fdescheduler%2Fdescheduler](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fdescheduler%2Fdescheduler)

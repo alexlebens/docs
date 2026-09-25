@@ -50,12 +50,12 @@ While I can use [Jellyfin](./jellyfin) for music, I prefer separation for dedica
 | VolSync Backups  | `50 10 * * 3`  |
 | VolSync Backups  | `50 9 * * 3`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `1.42.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/navidrome)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/navidrome)
 - **App Sources:**
     - [github.com/navidrome/navidrome](https://github.com/navidrome/navidrome)
     - [github.com/jeffvli/feishin](https://github.com/jeffvli/feishin)

@@ -43,12 +43,12 @@ I really like the UI for some reason.
 | ---------------- | -------------- |
 | Postgres Backups | `0 40 7 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `0.26.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/yamtrack)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/yamtrack)
 - **App Sources:**
     - [github.com/FuzzyGrim/Yamtrack](https://github.com/FuzzyGrim/Yamtrack)
     - [github.com/FuzzyGrim/Yamtrack/pkgs/container/yamtrack](https://github.com/FuzzyGrim/Yamtrack/pkgs/container/yamtrack)

@@ -35,12 +35,12 @@ Key features include:
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                   |
-| ---------------------- | --------------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `12m` CPU / `252Mi` Memory                                                                                |
-| **Storage Requested**  | 80Gi Total &mdash; `10Gi` (ceph-block: db), `20Gi` (ceph-block: cache), `50Gi` (ceph-filesystem: gallery) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`photos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                                            |
+| Component              | Details                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `2m` CPU / `220Mi` Memory                                                                  |
+| **Storage Requested**  | 80Gi Total &mdash; `30Gi` (ceph-block), `50Gi` (ceph-filesystem)                           |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`photos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                             |
 
 ## Schedules & Backups
 
@@ -51,12 +51,12 @@ Key features include:
 | VolSync Backups  | `35 10 * * 3` |
 | VolSync Backups  | `35 9 * * 3`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v1.2.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/foldergram)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/foldergram)
 - **App Sources:**
     - [github.com/foldergram/foldergram](https://github.com/foldergram/foldergram)
     - [github.com/foldergram/foldergram/pkgs/container/foldergram](https://github.com/foldergram/foldergram/pkgs/container/foldergram)

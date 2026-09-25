@@ -31,7 +31,7 @@ Has a decent community, but the UI feels a bit older.
 
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `31m` CPU / `757Mi` Memory                                     |
+| **Compute (Requests)** | `21m` CPU / `629Mi` Memory                                     |
 | **Storage Requested**  | 17Gi Total &mdash; `17Gi` (ceph-block)                         |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`paperless-ngx.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
@@ -56,12 +56,12 @@ Has a decent community, but the UI feels a bit older.
 | VolSync Backups  | `50 10 * * 4`  |
 | VolSync Backups  | `50 9 * * 4`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `3.2.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
 - **App Sources:**
     - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
     - [github.com/gotenberg/gotenberg](https://github.com/gotenberg/gotenberg)

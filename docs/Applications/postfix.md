@@ -36,12 +36,12 @@ Protected by a dedicated Kubernetes NetworkPolicy that restricts ingress access 
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v5.1.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postfix)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postfix)
 - **App Sources:**
     - [github.com/bokysan/docker-postfix](https://github.com/bokysan/docker-postfix)
     - [hub.docker.com/r/boky/postfix/](https://hub.docker.com/r/boky/postfix/)

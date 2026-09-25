@@ -42,19 +42,18 @@ Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` prov
 | ---------------------- | ------------------------------------ |
 | **Compute (Requests)** | `10m` CPU / `50Mi` Memory            |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block) |
-| **Authentication**     | Docker Hub Token (OpenBao)           |
 | **Observability**      | ServiceMonitor, Grafana Dashboard    |
 
 ## Schedules & Backups
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `4.33.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/diun)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/diun)
 - **App Sources:**
     - [github.com/crazy-max/diun](https://github.com/crazy-max/diun)
     - [hub.docker.com/r/crazymax/diun](https://hub.docker.com/r/crazymax/diun)

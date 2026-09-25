@@ -40,12 +40,12 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 | Pocket-id-operator Tasks | `30 6 * * 3`   |
 | Pocket-id-operator Tasks | `0 6 * * 3`    |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v2.16.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pocket-id-operator)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pocket-id-operator)
 - **App Sources:**
     - [github.com/pocket-id/pocket-id](https://github.com/pocket-id/pocket-id)
     - [github.com/aclerici38/pocket-id-operator](https://github.com/aclerici38/pocket-id-operator)

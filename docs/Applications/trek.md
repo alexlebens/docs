@@ -44,12 +44,12 @@ Testing out to see if it's useful to plan and organize trips. If it works then I
 | VolSync Backups | `10 11 * * 2` |
 | VolSync Backups | `10 10 * * 2` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v4.3.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/trek)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/trek)
 - **App Sources:**
     - [github.com/liketrek/TREK](https://github.com/liketrek/TREK)
     - [hub.docker.com/r/mauriceboe/TREK](https://hub.docker.com/r/mauriceboe/TREK)

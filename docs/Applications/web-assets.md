@@ -31,7 +31,7 @@ Assets are automatically synchronized from Backblaze B2 using Rclone CronJobs:
 - **Local Sync (`web-assets-local-rclone`)**: Syncs from Backblaze B2 to the local cluster Garage bucket every Friday at 06:00 UTC (`0 6 * * 5`).
 - **Remote Sync (`web-assets-remote-rclone`)**: Syncs from Backblaze B2 to the remote Garage instance on [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md) every Saturday at 06:00 UTC (`0 6 * * 6`).
 
-Weekly execution schedules can also be reviewed in [Weekly Schedules](../Infrastructure/weekly.md).
+Weekly execution schedules can also be reviewed in [Weekly Schedules](../Infrastructure/Schedule/weekly.md).
 
 ## Deployed Resources
 
@@ -47,12 +47,12 @@ Weekly execution schedules can also be reviewed in [Weekly Schedules](../Infrast
 | Web-assets Tasks | `0 6 * * 5` |
 | Web-assets Tasks | `0 6 * * 6` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v1.75.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/web-assets)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/web-assets)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket)

@@ -45,12 +45,12 @@ Connect to [Ollama](./ollama/) for using AI to generate the tags.
 | VolSync Backups | `40 9 * * 5`  |
 | Karakeep Tasks  | `0 0 * * *`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `0.33.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
 - **App Sources:**
     - [github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep)
     - [github.com/jlandure/alpine-chrome](https://github.com/jlandure/alpine-chrome)

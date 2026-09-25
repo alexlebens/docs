@@ -46,7 +46,7 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 
 | Component              | Details                                             |
 | ---------------------- | --------------------------------------------------- |
-| **Compute (Requests)** | `82m` CPU / `463Mi` Memory                          |
+| **Compute (Requests)** | `132m` CPU / `719Mi` Memory                         |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                        |
@@ -59,12 +59,12 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 | --------------- | ----------- |
 | Librechat Tasks | `0 0 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v0.7.7`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
 - **App Sources:**
     - [github.com/danny-avila/LibreChat](https://github.com/danny-avila/LibreChat)
     - [github.com/BerriAI/litellm](https://github.com/BerriAI/litellm)

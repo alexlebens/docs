@@ -25,24 +25,22 @@ Provides long-term storage offloading for Prometheus metrics using local Garage 
 
 ## Deployed Resources
 
-| Component              | Details                                                               |
-| ---------------------- | --------------------------------------------------------------------- |
-| **Compute (Requests)** | `200m` CPU / `896Mi` Memory                                           |
-| **Storage Requested**  | 100Gi Total &mdash; `100Gi` (ceph-block: compact)                     |
-| **Connectivity**       | ClusterIP Services (`thanos-query`, `thanos-store`, `thanos-compact`) |
-| **Storage Backend**    | Garage S3 (`prometheus-data` bucket on `garage-cluster-a`)            |
-| **Observability**      | ServiceMonitor                                                        |
+| Component              | Details                                  |
+| ---------------------- | ---------------------------------------- |
+| **Compute (Requests)** | `200m` CPU / `896Mi` Memory              |
+| **Storage Requested**  | 100Gi Total &mdash; `100Gi` (ceph-block) |
+| **Observability**      | ServiceMonitor                           |
 
 ## Schedules & Backups
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v0.42.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thanos)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thanos)
 - **App Sources:**
     - [github.com/thanos-io/thanos](https://github.com/thanos-io/thanos)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

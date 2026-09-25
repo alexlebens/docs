@@ -35,12 +35,12 @@ Deploys as part of the [Talos](./talos) upgrades, but managed by Helm chart for 
 
 _No automated backup schedules configured for this application._
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v1.14.7`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/coredns)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/coredns)
 - **App Sources:**
     - [github.com/coredns/coredns](https://github.com/coredns/coredns)
     - [hub.docker.com/r/coredns/coredns](https://hub.docker.com/r/coredns/coredns)

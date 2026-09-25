@@ -48,12 +48,12 @@ Also make sure to have regular "hygiene" and maintenance of the login info and r
 | VolSync Backups  | `10 11 * * 3`  |
 | VolSync Backups  | `10 10 * * 3`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `1.37.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/vaultwarden)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/vaultwarden)
 - **App Sources:**
     - [github.com/dani-garcia/vaultwarden](https://github.com/dani-garcia/vaultwarden)
     - [github.com/dani-garcia/vaultwarden/pkgs/container/vaultwarden](https://github.com/dani-garcia/vaultwarden/pkgs/container/vaultwarden)

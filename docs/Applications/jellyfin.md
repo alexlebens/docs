@@ -31,7 +31,7 @@ Connects to [TubeArchivist](./tubearchivist.md) for YouTube videos, [Yamtrack](.
 
 | Component              | Details                                                      |
 | ---------------------- | ------------------------------------------------------------ |
-| **Compute (Requests)** | `111m` CPU / `1.1Gi` Memory                                  |
+| **Compute (Requests)** | `111m` CPU / `2.0Gi` Memory                                  |
 | **GPU / Acceleration** | intel/i915: 1                                                |
 | **Storage Requested**  | 207Gi Total &mdash; `205Gi` (ceph-block), `2Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`jellyfin.alexlebens.dev`)    |
@@ -45,12 +45,12 @@ Connects to [TubeArchivist](./tubearchivist.md) for YouTube videos, [Yamtrack](.
 | VolSync Backups | `40 10 * * 4` |
 | VolSync Backups | `40 9 * * 4`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `12.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellyfin)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellyfin)
 - **App Sources:**
     - [github.com/jellyfin/jellyfin](https://github.com/jellyfin/jellyfin)
     - [github.com/jellyfin/jellyfin/pkgs/container/jellyfin](https://github.com/jellyfin/jellyfin/pkgs/container/jellyfin)

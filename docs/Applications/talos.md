@@ -36,12 +36,12 @@ Automated tooling for managing the host OS:
 | Talos Tasks | `10 0 * * 0` |
 | Talos Tasks | `20 0 * * 0` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v0.1.0-beta.3-7-ge8e193c`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/talos)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/talos)
 - **App Sources:**
     - [github.com/siderolabs/talos](https://github.com/siderolabs/talos)
     - [github.com/siderolabs/talos-backup](https://github.com/siderolabs/talos-backup)

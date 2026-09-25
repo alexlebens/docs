@@ -40,12 +40,12 @@ Downloads subtitle files for the Servarr apps. Slowly processing through the lib
 | VolSync Backups | `30 10 * * 6` |
 | VolSync Backups | `30 9 * * 6`  |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `vv1.6.1-ls364`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/bazarr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/bazarr)
 - **App Sources:**
     - [github.com/morpheus65535/bazarr](https://github.com/morpheus65535/bazarr)
     - [github.com/linuxserver/docker-bazarr](https://github.com/linuxserver/docker-bazarr)

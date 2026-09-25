@@ -28,18 +28,27 @@ Key features:
 - Vector search and watch recommendations based on watch history using VectorChord (`pgvector`).
 - Multi-user and client breakdown with session duration tracking.
 
+## Deployed Resources
+
+| Component              | Details                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| **Compute (Requests)** | `30m` CPU / `400Mi` Memory                                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`streamystats.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                |
+
 ## Schedules & Backups
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
 | Postgres Backups | `0 35 7 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v2.20.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/streamystats)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/streamystats)
 - **App Sources:**
     - [github.com/fredrikburmester/streamystats](https://github.com/fredrikburmester/streamystats)
     - [github.com/tensorchord/VectorChord](https://github.com/tensorchord/VectorChord)

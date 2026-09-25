@@ -28,15 +28,13 @@ Key features and architecture:
 
 ## Deployed Resources
 
-| Component                      | Details                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| **Compute (Requests)**         | `21m` CPU / `800Mi` Memory                                               |
-| **Storage Requested**          | `10Gi` (ceph-block for Meilisearch) + Garage S3 (`open-archiver-assets`) |
-| **Connectivity**               | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`)           |
-| **Database / Cache**           | CloudNativePG (PostgreSQL), Valkey Cache                                 |
-| **Object Storage**             | Garage S3 (`open-archiver-assets`)                                       |
-| **Search / Binary Extraction** | Meilisearch (`0.39.0`), Apache Tika sidecar (`3.3.1.0`)                  |
-| **Observability**              | Blackbox Probe (`http_2xx`), Meilisearch ServiceMonitor                  |
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `32m` CPU / `829Mi` Memory                                     |
+| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                 |
 
 ## Schedules & Backups
 
@@ -45,12 +43,12 @@ Key features and architecture:
 | Postgres Backups    | `0 25 6 * * *` |
 | Open-archiver Tasks | `0 0 * * *`    |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v0.6.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/open-archiver)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/open-archiver)
 - **App Sources:**
     - [github.com/LogicLabs-OU/OpenArchiver](https://github.com/LogicLabs-OU/OpenArchiver)
     - [hub.docker.com/r/logiclabshq/open-archiver](https://hub.docker.com/r/logiclabshq/open-archiver)

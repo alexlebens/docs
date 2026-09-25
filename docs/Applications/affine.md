@@ -33,16 +33,14 @@ Key features:
 
 ## Deployed Resources
 
-| Component              | Details                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `500Mi` Memory                                                                |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block: storage), Garage S3 Object Storage (`affine-assets`) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`)                                   |
-| **Database / Cache**   | CloudNativePG (PostgreSQL with `pgvector`), Valkey Cache                                  |
-| **Object Storage**     | Garage S3 (`affine-assets`)                                                               |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
-| **AI / Copilot**       | LiteLLM Router (`http://ollama-router.ollama:11434/v1`)                                   |
-| **Observability**      | Blackbox Probe (`/api/health`)                                                            |
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `61m` CPU / `529Mi` Memory                              |
+| **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
+| **Authentication**     | Pocket ID (OIDC SSO)                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor                          |
 
 ## Schedules & Backups
 
@@ -51,12 +49,12 @@ Key features:
 | Postgres Backups | `0 0 5 * * *` |
 | Affine Tasks     | `0 0 * * *`   |
 
-_View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages._
+_View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
 - **Version:** `v0.27.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/affine)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/affine)
 - **App Sources:**
     - [affine.pro](https://affine.pro)
     - [github.com/toeverything/AFFiNE](https://github.com/toeverything/AFFiNE)
