@@ -6,6 +6,7 @@
   ],
   "settings": {
     "editor.tabSize": 2,
+    "python.analysis.extraPaths": ["scripts"],
     "yaml.schemas": {
       "https://squidfunk.github.io/mkdocs-material/schema.json": "mkdocs.yml",
     },
