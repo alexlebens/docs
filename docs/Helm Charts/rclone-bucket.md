@@ -7,7 +7,7 @@ icon: material/sync
 <h1 align="center">rclone-bucket</h1>
 
 <figure markdown="span">
-  ![Rclone Logo](../images/logos/rclone.webp){ width="200" loading=lazy .no-image-shadow }
+  ![Rclone Logo](/images/logos/rclone.webp){ width="200" loading=lazy .no-image-shadow }
   <figcaption>Scheduled S3 bucket-to-bucket synchronization CronJob powered by Rclone.</figcaption>
 </figure>
 
@@ -28,7 +28,7 @@ While the `garage-bucket` chart includes an embedded backup mechanism for Garage
 
 - **Scheduled Synchronization:** Executes `rclone sync` or `rclone copy` on a user-defined cron schedule with configurable time zones and backoff limits.
 - **Dual ExternalSecrets Integration:** Dynamically pulls both source and destination endpoints, access keys, and regions from OpenBao/Vault.
-- **Automated Failure Alerting:** Integrates with [Ntfy](../Applications/ntfy.md) to send push notifications on job outcomes and provides a `PrometheusRule` to alert if replication fails.
+- **Automated Failure Alerting:** Integrates with [Ntfy](../Applications/cl01tl/ntfy.md) to send push notifications on job outcomes and provides a `PrometheusRule` to alert if replication fails.
 - **Age-Based Pruning:** Includes an optional pruning job to enforce data retention limits (e.g. deleting files older than 90 days) on the destination bucket.
 
 ---

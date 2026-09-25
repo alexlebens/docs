@@ -7,7 +7,7 @@ icon: material/code-braces
 <h1 align="center">common-helpers</h1>
 
 <figure markdown="span">
-  ![Kubernetes Logo](../images/logos/kubernetes.webp){ width="180" loading=lazy .no-image-shadow }
+  ![Kubernetes Logo](/images/logos/kubernetes.webp){ width="180" loading=lazy .no-image-shadow }
   <figcaption>Reusable Helm library chart providing standardized labels, domain helpers, and secret naming.</figcaption>
 </figure>
 

@@ -7,7 +7,7 @@ icon: simple/cloudflare
 <h1 align="center">cloudflared</h1>
 
 <figure markdown="span">
-  ![Cloudflare Logo](../images/logos/cloudflare.webp){ width="200" loading=lazy .no-image-shadow }
+  ![Cloudflare Logo](/images/logos/cloudflare.webp){ width="200" loading=lazy .no-image-shadow }
   <figcaption>High-availability Cloudflare Tunnel daemon connecting Kubernetes services to Cloudflare Edge.</figcaption>
 </figure>
 

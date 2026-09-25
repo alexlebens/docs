@@ -7,14 +7,14 @@ icon: simple/postgresql
 <h1 align="center">postgres-cluster</h1>
 
 <figure markdown="span">
-  ![CloudNativePG Logo](../images/logos/cloudnative-pg.webp){ width="200" loading=lazy .no-image-shadow }
+  ![CloudNativePG Logo](/images/logos/cloudnative-pg.webp){ width="200" loading=lazy .no-image-shadow }
   <figcaption>Enterprise-grade PostgreSQL cluster management on Kubernetes using CloudNativePG.</figcaption>
 </figure>
 
 <div align="center">
   <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster" class="md-button md-button--primary">Chart Source</a>
   <a href="https://cloudnative-pg.io/" class="md-button">CloudNativePG Project</a>
-  <a href="../Applications/cloudnative-pg.md" class="md-button">CNPG Operator Doc</a>
+  <a href="../Applications/cl01tl/cloudnative-pg.md" class="md-button">CNPG Operator Doc</a>
 </div>
 
 </br>
@@ -26,7 +26,7 @@ The `postgres-cluster` chart is a high-level wrapper chart designed to deploy pr
 Deploying a stateful database in Kubernetes requires addressing backups, continuous write-ahead log (WAL) archiving, automated failover, connection pooling, and credential lifecycle management. This chart packages all of these concerns into a unified, GitOps-friendly interface:
 
 - **High Availability (HA):** Deploys a 3-node primary/standby topology with streaming replication, automated quorum switchovers, pod anti-affinity, and Pod Disruption Budgets (`PodDisruptionBudget`).
-- **Automated S3 Backups & WAL Archiving:** Native integration with [Barman Cloud](https://cloudnative-pg.io/documentation/current/backup_recovery/) streaming WALs continuously to [Garage S3](../Applications/garage-operator.md) with daily base backups and snappy compression.
+- **Automated S3 Backups & WAL Archiving:** Native integration with [Barman Cloud](https://cloudnative-pg.io/documentation/current/backup_recovery/) streaming WALs continuously to [Garage S3](../Applications/cl01tl/garage-operator.md) with daily base backups and snappy compression.
 - **Disaster Recovery & PITR:** Built-in support for Point-In-Time-Recovery (PITR) to restore clusters from S3 object storage backups or live database instances.
 - **PgBouncer Connection Pooling:** Deploys CNPG `Pooler` resources for transaction pooling, separating traffic across dedicated read-write and read-only endpoints.
 - **Declarative Database & Extension Provisioning:** Manages schemas, roles, and PostgreSQL extensions (e.g. `vector`, `pg_search`, `postgis`) directly within values.

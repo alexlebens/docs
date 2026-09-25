@@ -7,14 +7,14 @@ icon: material/database-sync
 <h1 align="center">volsync-target</h1>
 
 <figure markdown="span">
-  ![VolSync Logo](../images/logos/volsync.webp){ width="200" loading=lazy .no-image-shadow }
+  ![VolSync Logo](/images/logos/volsync.webp){ width="200" loading=lazy .no-image-shadow }
   <figcaption>Declarative PersistentVolumeClaim (PVC) disaster recovery using VolSync and Restic snapshots.</figcaption>
 </figure>
 
 <div align="center">
   <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target" class="md-button md-button--primary">Chart Source</a>
   <a href="https://volsync.readthedocs.io" class="md-button">VolSync Docs</a>
-  <a href="../Applications/volsync.md" class="md-button">VolSync Operator Doc</a>
+  <a href="../Applications/cl01tl/volsync.md" class="md-button">VolSync Operator Doc</a>
 </div>
 
 </br>
@@ -30,7 +30,7 @@ Using the battle-tested [Restic](https://restic.net/) mover, `volsync-target` ta
 - **PVC Targeted Backups:** Point the chart directly at an existing PVC (`pvcTarget: data`) to orchestrate backups without modifying application deployment manifests.
 - **Consistent Volume Snapshots:** Leverages CSI VolumeSnapshots (`ceph-blockpool-snapshot`) via the `Snapshot` copy method to ensure data consistency during active database or file writes.
 - **Multi-Destination Backup Tiers:**
-    - **Local Tier:** High-frequency snapshots to in-cluster [Garage S3](../Applications/garage-operator.md) for fast recoveries.
+    - **Local Tier:** High-frequency snapshots to in-cluster [Garage S3](../Applications/cl01tl/garage-operator.md) for fast recoveries.
     - **Remote Tier:** Secondary copies replicated to a separate node (e.g. Raspberry Pi cluster [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md) via Tailscale).
     - **External Tier:** Weekly offsite archives encrypted and replicated directly to Backblaze B2.
 - **Grandfather-Father-Son Retention:** Built-in pruning policies preserving hourly, daily, weekly, and monthly snapshots.
@@ -126,7 +126,7 @@ Designed for cross-site replication to another homelab node:
 
 ### 1. Standard Application PVC Backup (Backblaze B2)
 
-The standard configuration deployed alongside stateful applications (such as [Audiobookshelf](../Applications/audiobookshelf.md) or [Paperless-ngx](../Applications/paperless-ngx.md)):
+The standard configuration deployed alongside stateful applications (such as [Audiobookshelf](../Applications/cl01tl/audiobookshelf.md) or [Paperless-ngx](../Applications/cl01tl/paperless-ngx.md):
 
 ```yaml
 # values.yaml
@@ -150,7 +150,7 @@ prometheusRule:
 
 ### 2. Multi-Tier Strategy (Local Daily + Offsite Weekly)
 
-High-value PVC (such as [Gitea](../Applications/gitea.md) repositories or database data directories):
+High-value PVC (such as [Gitea](../Applications/cl01tl/gitea.md) repositories or database data directories):
 
 ```yaml
 # values.yaml

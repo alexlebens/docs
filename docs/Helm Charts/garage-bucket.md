@@ -7,14 +7,14 @@ icon: material/server-network
 <h1 align="center">garage-bucket</h1>
 
 <figure markdown="span">
-  ![Garage Logo](../images/logos/garage.webp){ width="220" loading=lazy .no-image-shadow }
+  ![Garage Logo](/images/logos/garage.webp){ width="220" loading=lazy .no-image-shadow }
   <figcaption>Declarative S3 bucket provisioning via Garage Operator with integrated offsite Rclone replication.</figcaption>
 </figure>
 
 <div align="center">
   <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket" class="md-button md-button--primary">Chart Source</a>
   <a href="https://garagehq.deuxfleurs.fr/" class="md-button">Garage Object Store</a>
-  <a href="../Applications/garage-operator.md" class="md-button">Garage Operator Doc</a>
+  <a href="../Applications/cl01tl/garage-operator.md" class="md-button">Garage Operator Doc</a>
 </div>
 
 </br>
@@ -33,7 +33,7 @@ Beyond creating the `GarageBucket` and `GarageKey` resources, this chart package
     - **Primary Backup:** Replicates bucket data to a local or on-premises secondary Garage instance (e.g. over Tailscale to [ps10rp](../Hardware/Raspberry%20Pi/ps10rp.md)).
     - **Secondary Backup:** Replicates bucket data to cloud offsite storage (e.g. Backblaze B2).
 - **Retention & Pruning:** Built-in pruning jobs to delete files exceeding a configured age (e.g. `90d`).
-- **Ntfy Alerts:** Dispatches instant notifications on backup successes or failures to your self-hosted [Ntfy](../Applications/ntfy.md) server.
+- **Ntfy Alerts:** Dispatches instant notifications on backup successes or failures to your self-hosted [Ntfy](../Applications/cl01tl/ntfy.md) server.
 - **Lifecycle & Quota Management:** Enforces S3 multipart upload cleanup, optional object expiration, and storage limits.
 - **Optional CORS & Static Web Hosting:** Applies S3 CORS policies via a post-install AWS CLI hook and configures static web endpoints.
 
@@ -141,7 +141,7 @@ lifecycle:
 
 ### 2. Production Bucket with Dual-Tier Offsite Replication
 
-Full disaster recovery configuration used for critical applications like [Gitea](../Applications/gitea.md) and [Volsync](../Applications/volsync.md):
+Full disaster recovery configuration used for critical applications like [Gitea](../Applications/cl01tl/gitea.md) and [Volsync](../Applications/cl01tl/volsync.md):
 
 ```yaml
 # values.yaml

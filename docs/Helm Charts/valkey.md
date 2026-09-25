@@ -25,7 +25,7 @@ The `valkey` chart packages [Valkey](https://valkey.io)—the Linux Foundation's
 
 Rather than running an unmonitored single-instance cache without persistence, this chart wraps the upstream `valkey-helm` dependency with opinionated infrastructure configurations:
 
-- **Persistent Storage:** Configured for [Rook-Ceph](../Applications/rook-ceph.md) block storage (`ceph-block`) to preserve dataset state across restarts and node maintenance.
+- **Persistent Storage:** Configured for [Rook-Ceph](../Applications/cl01tl/rook-ceph.md) block storage (`ceph-block`) to preserve dataset state across restarts and node maintenance.
 - **High Availability Topology:** Deploys a primary node with 2 read replicas by default for failover resilience.
 - **Embedded Metrics Exporter:** Runs `oliver006/redis_exporter` as a lightweight sidecar, exporting detailed engine metrics to Prometheus via `ServiceMonitor`.
 - **Preconfigured PrometheusRule Alerts:** Catches critical memory pressure, key evictions, node outages, and background RDB save failures before applications crash.

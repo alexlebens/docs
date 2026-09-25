@@ -7,14 +7,14 @@ icon: material/account-key
 <h1 align="center">pocket-id-client</h1>
 
 <figure markdown="span">
-  ![Pocket ID Logo](../images/logos/auth.svg){ width="200" loading=lazy .no-image-shadow }
+  ![Pocket ID Logo](/images/logos/auth.svg){ width="200" loading=lazy .no-image-shadow }
   <figcaption>Declarative OIDC client management for Pocket ID via Kubernetes Custom Resources.</figcaption>
 </figure>
 
 <div align="center">
   <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client" class="md-button md-button--primary">Chart Source</a>
   <a href="https://pocket-id.org" class="md-button">Pocket ID</a>
-  <a href="../Applications/pocket-id-operator.md" class="md-button">Pocket ID Operator Doc</a>
+  <a href="../Applications/cl01tl/pocket-id-operator.md" class="md-button">Pocket ID Operator Doc</a>
 </div>
 
 </br>
@@ -94,7 +94,7 @@ Designed for modern web applications that natively implement OIDC authentication
 
 ### 1. OAuth2-Proxy Sidecar Application (`mode: oauth`)
 
-Standard configuration for securing an application like [BentoPDF](../Applications/bentopdf.md) or [DoneTick](../Applications/donetick.md) behind OAuth2-Proxy:
+Standard configuration for securing an application like [BentoPDF](../Applications/cl01tl/bentopdf.md) or [DoneTick](../Applications/cl01tl/donetick.md) behind OAuth2-Proxy:
 
 ```yaml
 # values.yaml

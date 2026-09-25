@@ -7,7 +7,8 @@ icon: simple/helm
 <h1 align="center">Helm Charts</h1>
 
 <figure markdown="span">
-  <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/helm.png" width="160" alt="Helm Logo" class="no-image-shadow" />
+  ![Helm](/images/logos/helm.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Helm](/images/logos/helm-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Custom Helm charts designed for declarative GitOps deployments in Kubernetes.</figcaption>
 </figure>
 
