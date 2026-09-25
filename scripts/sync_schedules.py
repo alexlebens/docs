@@ -32,7 +32,7 @@ DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
 INFRA_DIR = Path(
     os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")
 ).resolve()
-OUT_DIR = DOCS_DIR / "docs" / "Infrastructure"
+OUT_DIR = DOCS_DIR / "docs" / "Infrastructure" / "Schedule"
 APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
 
 
@@ -141,7 +141,7 @@ def format_app_link(app_name):
         return "System"
     app_file = DOCS_DIR / "docs" / "Applications" / f"{app_name}.md"
     if app_file.exists():
-        return f"[{app_name}](../Applications/{app_name}.md)"
+        return f"[{app_name}](../../Applications/{app_name}.md)"
     return app_name
 
 
@@ -462,7 +462,7 @@ def update_app_docs(schedules):
             lines.append("")
 
         lines.append(
-            "*View all homelab schedules on the [Daily Schedules](../Infrastructure/daily.md) and [Weekly Schedules](../Infrastructure/weekly.md) pages.*"
+            "*View all homelab schedules on the [Daily Schedules](../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../Infrastructure/Schedule/weekly.md) pages.*"
         )
         section_content = "\n".join(lines)
 
