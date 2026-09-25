@@ -104,22 +104,25 @@ chmod 0644 /etc/syslog-ng/syno.d/drop-buzzer.conf
 ### Verification and Reloading
 
 1. **Verify configuration syntax**:
-   ```bash
-   /var/packages/LogCenter/target/usr/bin/syslog-ng -s --cfgfile=/var/packages/LogCenter/target/etc/syslog-ng/syslog-ng.conf
-   ```
-   *Should exit cleanly with return code `0`.*
+
+    ```bash
+    /var/packages/LogCenter/target/usr/bin/syslog-ng -s --cfgfile=/var/packages/LogCenter/target/etc/syslog-ng/syslog-ng.conf
+    ```
+
+    _Should exit cleanly with return code `0`._
 
 2. **Reload system syslog and restart Log Center**:
-   ```bash
-   synopkg restart LogCenter
-   killall -HUP syslog-ng
-   ```
+
+    ```bash
+    synopkg restart LogCenter
+    killall -HUP syslog-ng
+    ```
 
 3. **Confirm log suppression**:
-   ```bash
-   tail -f /var/log/messages
-   ```
-   No `CLEAR BUZZER BUTTON PRESS` or `synobios: buzzer stop button pressed` entries should appear in `/var/log/messages` or in the DSM Log Center Web UI.
+    ```bash
+    tail -f /var/log/messages
+    ```
+    No `CLEAR BUZZER BUTTON PRESS` or `synobios: buzzer stop button pressed` entries should appear in `/var/log/messages` or in the DSM Log Center Web UI.
 
 ---
 
