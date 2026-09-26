@@ -1,0 +1,65 @@
+---
+title: Tdarr
+description: >-
+    Tdarr - Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking.
+icon: material/play-network
+---
+
+<h1 align="center">Tdarr</h1>
+
+<figure markdown="span">
+  ![Tdarr](/images/logos/tdarr.webp){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Distributed transcode automation using FFmpeg/HandBrake + Audio/Video library analytics + video health checking.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.dev/goto/efoyfu82ddxj4c?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://tdarr.alexlebens.dev" class="md-button md-button--app">Tdarr</a>
+</div>
+
+</br>
+
+## Notes
+
+Runs health checks on media files through ffmpeg on either CPU or GPU, but GPU generates more false errors.
+
+Need to check the error queue, sometimes there are false errors.
+
+## Deployed Resources
+
+| Component              | Details                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `511m` CPU / `2.1Gi` Memory                                                       |
+| **GPU / Acceleration** | intel/i915: 1                                                                     |
+| **Storage Requested**  | 121Gi Total &mdash; `100Gi` (ceph-block), `20Gi` (local-path), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`tdarr.alexlebens.dev`)                            |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                 |
+
+## Schedules & Backups
+
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `5 12 * * *`  |
+| VolSync Backups | `5 11 * * 6`  |
+| VolSync Backups | `5 10 * * 6`  |
+| VolSync Backups | `10 12 * * *` |
+| VolSync Backups | `10 11 * * 0` |
+| VolSync Backups | `10 10 * * 0` |
+
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+
+## Sources
+
+- **Version:** `2.58.02`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tdarr)
+- **App Sources:**
+    - [github.com/HaveAGitGat/Tdarr](https://github.com/HaveAGitGat/Tdarr)
+    - [github.com/homeylab/tdarr-exporter](https://github.com/homeylab/tdarr-exporter)
+    - [github.com/haveagitgat/Tdarr/pkgs/container/tdarr](https://github.com/haveagitgat/Tdarr/pkgs/container/tdarr)
+    - [github.com/users/haveagitgat/packages/container/package/tdarr_node](https://github.com/users/haveagitgat/packages/container/package/tdarr_node)
+    - [hub.docker.com/r/homeylab/tdarr-exporter](https://hub.docker.com/r/homeylab/tdarr-exporter)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [github.com/homeylab/helm-charts/tree/main/charts/tdarr-exporter](https://github.com/homeylab/helm-charts/tree/main/charts/tdarr-exporter)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

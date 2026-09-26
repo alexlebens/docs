@@ -1,0 +1,76 @@
+---
+title: Librechat
+description: >-
+    Description for Librechat.
+icon: material/application
+---
+
+<h1 align="center">Librechat</h1>
+
+<figure markdown="span">
+  ![Librechat](/images/logos/librechat.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![Librechat](/images/logos/librechat-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Description for Librechat.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://ai.alexlebens.dev" class="md-button md-button--app">Ai</a>
+</div>
+
+</br>
+
+## Notes
+
+LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSearch, and Garage S3 persistence.
+
+### Integrations
+
+- **Authentication:** OIDC via Pocket-ID (`AlexAuth`).
+- **Endpoints:**
+    - **LiteLLM:** Proxies Google Gemini models (`gemini-3.5-flash-lite`, `gemini-3.7-flash`, `gemini-3.8-flash`).
+    - **Ollama:** Remote Ollama host via Tailscale (`pd05wd`).
+- **Image Generation:** Stable Diffusion WebUI Forge on `pd05wd`.
+- **Web Search:** In-cluster [SearXNG](./searxng.md) (`searxng-api:8080`) with Tavily for markdown result extraction and scraping.
+- **Search:** Conversation and message full-text search backed by Meilisearch.
+
+### Model Context Protocol (MCP) Servers
+
+- **Trek:** Connected via Streamable HTTP with OAuth (`https://trek.alexlebens.dev/mcp`).
+- **Karakeep:** Stdio execution via `@karakeep/mcp`.
+- **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
+- **SparkyFitness:** Connected via Streamable HTTP (`http://sparkyfitness-server.sparkyfitness.svc.cluster.local:3010/mcp`) using an API key stored in OpenBao at `/cl01tl/sparkyfitness/api` (property: `librechat`).
+- **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
+- **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
+
+## Deployed Resources
+
+| Component              | Details                                             |
+| ---------------------- | --------------------------------------------------- |
+| **Compute (Requests)** | `132m` CPU / `719Mi` Memory                         |
+| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
+| **Database / Cache**   | Valkey Cache                                        |
+| **Authentication**     | Pocket ID (OIDC SSO)                                |
+| **Observability**      | ServiceMonitor                                      |
+
+## Schedules & Backups
+
+| Job Type        | Schedule    |
+| --------------- | ----------- |
+| Librechat Tasks | `0 0 * * *` |
+
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+
+## Sources
+
+- **Version:** `v0.7.7`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
+- **App Sources:**
+    - [github.com/danny-avila/LibreChat](https://github.com/danny-avila/LibreChat)
+    - [github.com/BerriAI/litellm](https://github.com/BerriAI/litellm)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
+    - [github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

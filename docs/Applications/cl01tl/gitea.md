@@ -1,0 +1,80 @@
+---
+title: Gitea
+description: >-
+    Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD
+icon: simple/gitea
+---
+
+<h1 align="center">Gitea</h1>
+
+<figure markdown="span">
+  ![Gitea](/images/logos/gitea.webp){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD.</figcaption>
+</figure>
+
+<div align="center">
+  <a href="https://grafana.alexlebens.dev/goto/bfoyetklktmo0d?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://gitea.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://gitea.alexlebens.dev" class="md-button md-button--app">Gitea</a>
+</div>
+
+</br>
+
+!!! note "Tracking With Rybbit"
+
+    This collects analytics and sent to Rybbit at [rybbit.alexlebens.dev](https://rybbit.alexlebens.dev/)
+
+## Notes
+
+Primary code repo, repositories set to replicate to a PiBox as well as GitHub for a layer of backup.
+
+Runs Actions for workflows for testing, rendering, and releasing images/charts.
+
+One of the more important applications running in cluster.
+
+Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bucket, and on Ceph file system and preferably the recovery needs to be very consistent in point-in-time. Hopefully that never happens.
+
+## Deployed Resources
+
+| Component              | Details                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `1.1 cores` CPU / `2.1Gi` Memory                                                          |
+| **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                  |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                         |
+
+## Schedules & Backups
+
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 20 5 * * *` |
+| VolSync Backups  | `35 8 * * *`   |
+| Gitea Tasks      | `0 0 * * *`    |
+
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+
+## Sources
+
+- **Version:** `1.27.3`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitea)
+- **App Sources:**
+    - [github.com/go-gitea/gitea](https://github.com/go-gitea/gitea)
+    - [github.com/renovatebot/renovate](https://github.com/renovatebot/renovate)
+    - [github.com/Angatar/s3cmd](https://github.com/Angatar/s3cmd)
+    - [github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch)
+    - [hub.docker.com/r/gitea/gitea](https://hub.docker.com/r/gitea/gitea)
+    - [hub.docker.com/r/renovate/renovate](https://hub.docker.com/r/renovate/renovate)
+    - [hub.docker.com/r/d3fk/s3cmd/](https://hub.docker.com/r/d3fk/s3cmd/)
+    - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
+    - [gitea.com/gitea/helm-chart](https://gitea.com/gitea/helm-chart)
+    - [gitea.com/gitea/helm-actions](https://gitea.com/gitea/helm-actions)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
