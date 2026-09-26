@@ -20,7 +20,7 @@ In your application's `Chart.yaml` (under `clusters/cl01tl/helm/<app>/Chart.yaml
 dependencies:
   - name: s3-bucket
     repository: oci://harbor.alexlebens.dev/helm-charts
-    version: 1.0.0
+    version: 0.2.0
 ```
 
 #### Step 2: Configure Values
@@ -31,14 +31,17 @@ In your `values.yaml` (under `clusters/cl01tl/helm/<app>/values.yaml`), enable a
 s3-bucket:
   enabled: true
   bucketName: "my-app-assets"  # Defaults to .Release.Name if omitted
-  target: "cluster-b"          # "cluster-b" (lightweight assets) or "synology-a" (bulk stores)
+  target: "b"                  # Preferred single-letter: "b" (cluster) or "a" (Synology NAS)
 
-  # Optional: Offsite DR backup to Backblaze B2
+  # Optional: Offsite DR backup to Backblaze B2 (Tier D)
   backups:
-    backblaze:
+    d:
       enabled: true
       schedule: "0 2 * * *"
 ```
+
+> [!TIP]
+> Both single-letter shorthands (`a`, `b`, `c`, `d`) and full location identifiers (`a_ps02sn`, `b_cl01tl`, `c_ps10rp`, `d_cs01bb`) are supported interchangeably. Prefer single letters in `values.yaml` for concise configuration.
 
 #### Step 3: Reference the Injected Secret in Your Application
 
@@ -77,10 +80,12 @@ env:
 
 ### Choosing the Right Target Tier
 
-| Target Tier | Placement | Intended Workloads | Storage Engine |
-|---|---|---|---|
-| `cluster-b` | In-Cluster (`cl01tl`) | Interactive web app assets, avatars, small uploads, attachments | 3x NVMe/SSD replicated Ceph/Local-Path |
-| `synology-a` | On-Prem NAS (`ps02sn`) | Databases, Loki logs, Thanos metrics, VolSync restic repositories | Synology Btrfs RAID |
+| Target Tier | Full ID | Placement | Intended Workloads | Storage Engine |
+|---|---|---|---|---|
+| `b` | `b_cl01tl` | In-Cluster (`cl01tl`) | Interactive web app assets, avatars, small uploads, attachments | 3x NVMe/SSD replicated Ceph/Local-Path |
+| `a` | `a_ps02sn` | On-Prem NAS (`ps02sn`) | Databases, Loki logs, Thanos metrics, VolSync restic repositories | Synology Btrfs RAID |
+| `c` | `c_ps10rp` | Raspberry Pi (`ps10rp`) | Secondary on-prem replication, isolated mirrors | Dedicated Pi SSD |
+| `d` | `d_cs01bb` | Cloud B2 (`cs01bb`) | Offsite disaster recovery, remote archival | Backblaze B2 (`us-east-005`) |
 
 ---
 
@@ -92,7 +97,7 @@ If your application requires browser-based direct uploads or serves static HTML/
 s3-bucket:
   enabled: true
   bucketName: "web-assets"
-  target: "synology-a"
+  target: "a"
 
   website:
     enabled: true
@@ -118,13 +123,13 @@ OpenTofu will automatically apply `aws_s3_bucket_cors_configuration` and `aws_s3
 
 ---
 
-### Migrating a Bucket Between Tiers (`synology-a` → `cluster-b`)
+### Migrating a Bucket Between Tiers (`a` → `b`)
 
 To migrate an application bucket from Synology A to Cluster B:
 
-1. **Update Target**: In the application's `values.yaml`, change `target: "synology-a"` to `target: "cluster-b"`.
+1. **Update Target**: In the application's `values.yaml`, change `target: "a"` to `target: "b"`.
 2. **OpenTofu Provisioning**: On merge, OpenTofu provisions the new bucket and access keys on Cluster B and updates the OpenBao credentials.
-3. **Data Replication**: Run a temporary one-off `rclone sync` job to copy existing objects from Synology A to Cluster B:
+3. **Data Replication**: Run a temporary one-off `rclone sync` job to copy existing objects from Tier A to Tier B:
    ```bash
    rclone sync "src:<bucket-name>" "dest:<bucket-name>" --verbose
    ```

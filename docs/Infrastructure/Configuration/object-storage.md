@@ -10,11 +10,12 @@ icon: material/database-outline
 
 ### Overview & Topology
 
-Object storage across the homelab infrastructure is unified into a tiered architecture designed to isolate heavy I/O workloads from latency-sensitive application traffic. The environment consists of three primary storage domains:
+Object storage across the homelab infrastructure is unified into a standardized multi-tier architecture designed to isolate heavy I/O workloads from latency-sensitive application traffic. Each tier is named with a letter prefix and location/host identifier:
 
-1. **Synology A (`synology-a`)**: Primary on-premise bulk S3 storage powered by native Garage v2 running directly on DSM (`ps02sn`). Backed by Synology SHR-1 disk pools.
-2. **Cluster B (`cluster-b`)**: In-cluster Kubernetes 3-node Garage cluster running across Talos worker nodes in `cl01tl`. Backed by local SSD storage for ultra-low latency.
-3. **Offsite Disaster Recovery (`backblaze`)**: Cloud object storage in Backblaze B2 for offsite archival and disaster recovery.
+1. **Tier A (`a_ps02sn` / `a`)**: Primary on-premise bulk S3 storage powered by native Garage v2 running directly on DSM (`ps02sn`). Backed by Synology SHR-1 disk pools.
+2. **Tier B (`b_cl01tl` / `b`)**: In-cluster Kubernetes 3-node Garage cluster running across Talos worker nodes in `cl01tl`. Backed by local SSD storage for ultra-low latency.
+3. **Tier C (`c_ps10rp` / `c`)**: Secondary on-premise storage powered by Garage v2 on Raspberry Pi (`ps10rp`).
+4. **Tier D (`d_cs01bb` / `d`)**: Offsite Disaster Recovery cloud storage in Backblaze B2 (`cs01bb`, region `us-east-005`).
 
 ```mermaid
 flowchart TD
@@ -24,31 +25,40 @@ flowchart TD
     end
 
     subgraph Tiers["Storage Tiers"]
-        SynA["Synology A (ps02sn)\nGarage v2 Native\nhttp://synology.alexlebens.dev:3900"]
-        ClB["Cluster B (cl01tl)\nGarage 3-Node Cluster\nhttp://garage-cluster-b.garage-operator:3900"]
-        B2["Cloud DR\nBackblaze B2 (us-east-005)"]
+        SynA["Tier A: a_ps02sn\nSynology RS2418RP+\nhttp://synology.alexlebens.dev:3900"]
+        ClB["Tier B: b_cl01tl\nTalos K8s 3-Node Cluster\nhttp://garage-cluster-b.garage-operator:3900"]
+        PiC["Tier C: c_ps10rp\nRaspberry Pi Storage Node\nhttp://ps10rp.alexlebens.dev:3900"]
+        B2["Tier D: d_cs01bb\nCloud DR Backblaze B2\nus-east-005"]
     end
 
     HeavyApps -->|High Throughput / Bulk I/O| SynA
     LightApps -->|Low Latency / Single-Digit ms| ClB
     SynA -.->|Scheduled rclone sync| B2
     ClB -.->|Scheduled rclone sync| B2
+    SynA -.->|Secondary sync| PiC
 ```
 
 ---
 
-### Storage Tiering Policy
+### Storage Tiering & Naming Convention
 
-To prevent heavy operations (such as multi-gigabyte VolSync restic repo maintenance and heavy Loki chunk compaction) from saturating disk I/O and causing latency spikes on interactive user applications, workloads are strictly bifurcated:
+Storage targets and backup destinations support **both single-letter shorthands and full location identifiers interchangeably**:
 
-| Storage Target | Role | Workload Types | Examples |
-|---|---|---|---|
-| **Synology A (`synology-a`)** | **Heavy Data Stores & Bulk Backups** | High-capacity, continuous streaming, heavy disk I/O, cluster backups | `volsync-backups`, `postgres-backups`, `mariadb-backups`, `loki-data`, `prometheus-data` / `thanos` |
-| **Cluster B (`cluster-b`)** | **Lightweight Application Assets** | In-cluster, low-latency, small individual object storage, user avatars, markdown assets | `reactive-resume-assets`, `memos-assets`, `librechat-assets`, `donetick-assets`, `karakeep-assets`, `pocket-id-assets`, `web-assets` |
+| Tier | Full Identifier | Shorthand | Role | Workload Types | Examples |
+|---|---|---|---|---|---|
+| **A** | `a_ps02sn` | `a` | **Heavy Data Stores & Bulk Backups** | High-capacity, continuous streaming, heavy disk I/O, cluster backups | `volsync-backups`, `postgres-backups`, `mariadb-backups`, `loki-data`, `prometheus-data` / `thanos` |
+| **B** | `b_cl01tl` | `b` | **Lightweight Application Assets** | In-cluster, low-latency, small individual object storage, user avatars, markdown assets | `reactive-resume-assets`, `memos-assets`, `librechat-assets`, `donetick-assets`, `karakeep-assets`, `pocket-id-assets`, `web-assets` |
+| **C** | `c_ps10rp` | `c` | **Secondary On-Prem Target** | Distributed on-prem replica, secondary node | Secondary mirrors, isolated off-cluster staging |
+| **D** | `d_cs01bb` | `d` | **Cloud DR Storage** | Offsite cloud replica, disaster recovery, long-term retention | Offsite encrypted copies of all app assets |
+
+> [!NOTE]
+> **Underscores & RFC 1123 DNS Compliance:**
+> Underscores are valid in YAML keys and Terraform HCL identifiers (`a_ps02sn`, `d_cs01bb`), but **strictly forbidden in Kubernetes resource names** (`metadata.name`).
+> In Helm charts and application `values.yaml`, single-letter shorthands (`target: b`, `backups: d: ...`) are preferred for concise configuration. When full underscore names are used, the Helm templates automatically sanitize underscores to hyphens (`| replace "_" "-"`) to guarantee strict RFC 1123 compliance.
 
 > [!TIP]
-> **Why this separation matters:**
-> Interactive web apps (like Reactive Resume and Memos) perform S3 healthchecks and avatar fetches on page load. Serving these from the in-cluster `cluster-b` tier ensures sub-10ms response times without interference from background backup streaming on the NAS.
+> **Why Tier Separation Matters:**
+> Interactive web apps (like Reactive Resume and Memos) perform S3 healthchecks and avatar fetches on page load. Serving these from the in-cluster `b` tier ensures sub-10ms response times without interference from background backup streaming on the NAS.
 
 ---
 
@@ -64,14 +74,14 @@ OpenTofu automatically inspects all application Helm charts in `clusters/cl01tl/
 s3-bucket:
   enabled: true
   bucketName: "my-app-assets"
-  target: "cluster-b" # "cluster-b" or "synology-a"
+  target: "b" # Single-letter "b" or full "b_cl01tl"
   website:
     enabled: false
   cors:
     enabled: true
     allowedOrigins: ["https://alexlebens.dev"]
   backups:
-    backblaze:
+    d: # Single-letter "d" or full "d_cs01bb"
       enabled: true
       schedule: "0 2 * * *"
 ```
@@ -82,16 +92,14 @@ OpenTofu state is securely hosted directly in Gitea's built-in HTTP Terraform st
 ```hcl
 terraform {
   backend "http" {
-    address        = "https://gitea.alexlebens.dev/api/packages/alexlebens/terraform/state/s3-buckets"
-    lock_address   = "https://gitea.alexlebens.dev/api/packages/alexlebens/terraform/state/s3-buckets/lock"
-    unlock_address = "https://gitea.alexlebens.dev/api/packages/alexlebens/terraform/state/s3-buckets/lock"
-    username       = "alexlebens"
+    address  = "https://gitea.alexlebens.dev/api/packages/alexlebens/terraform/state/s3-buckets"
+    username = "alexlebens"
   }
 }
 ```
 
 #### 3. Continuous Delivery Workflows
-- **Pull Requests (`tofu-plan.yaml`)**: Runs `tofu plan` and automatically posts an advisory markdown diff comment to the PR with collapsible details and status badges (mirroring ArgoCD diff and Trivy scans).
+- **Pull Requests (`tofu-plan.yaml`)**: Runs `tofu plan -lock=false` and automatically posts an advisory markdown diff comment to the PR with collapsible details and status badges.
 - **Merge to Main (`tofu-buckets.yaml`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
 
 ---
@@ -100,9 +108,10 @@ terraform {
 
 OpenTofu writes generated S3 credentials directly to OpenBao (Vault KV v2):
 
-- **Synology A Credentials**: Stored at `/garage/home-infra/<bucket-name>`.
-- **Cluster B Credentials**: Stored at `/garage/home-infra/<bucket-name>`.
-- **Backblaze DR Credentials**: Stored at `/backblaze/home-infra/<bucket-name>`.
+- **Tier A Credentials (`a_ps02sn`)**: Stored at `/garage/home-infra/<bucket-name>`.
+- **Tier B Credentials (`b_cl01tl`)**: Stored at `/garage/home-infra/<bucket-name>`.
+- **Tier C Credentials (`c_ps10rp`)**: Stored at `/garage/home-infra/<bucket-name>`.
+- **Tier D Credentials (`d_cs01bb`)**: Stored at `/backblaze/home-infra/<bucket-name>`.
 
 Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that connects to the cluster secret store `openbao`. The rendered Kubernetes Secret automatically provides both uppercase and kebab-case environment variables:
 
@@ -110,7 +119,7 @@ Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that con
 |---|---|---|
 | `AWS_ACCESS_KEY_ID` / `access-key-id` | S3 Access Key ID | `GK2c0630ba0e4e1ddc6a333133` |
 | `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************` |
-| `AWS_REGION` / `region` | S3 Region Identifier | `garage` |
+| `AWS_REGION` / `region` | S3 Region Identifier | `garage` / `us-east-005` |
 | `endpoint` | Cluster-internal S3 Endpoint | `http://garage-cluster-b.garage-operator:3900` |
 
 ---
