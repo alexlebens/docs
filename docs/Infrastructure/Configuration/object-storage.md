@@ -1,0 +1,125 @@
+---
+title: Object Storage Architecture
+description: Unified S3 Object Storage topology, storage tiering, OpenTofu GitOps control plane, and OpenBao secret management
+icon: material/database-outline
+---
+
+<h1 align="center">Object Storage Architecture</h1>
+
+</br>
+
+### Overview & Topology
+
+Object storage across the homelab infrastructure is unified into a tiered architecture designed to isolate heavy I/O workloads from latency-sensitive application traffic. The environment consists of three primary storage domains:
+
+1. **Synology A (`synology-a`)**: Primary on-premise bulk S3 storage powered by native Garage v2 running directly on DSM (`ps02sn`). Backed by Synology SHR-1 disk pools.
+2. **Cluster B (`cluster-b`)**: In-cluster Kubernetes 3-node Garage cluster running across Talos worker nodes in `cl01tl`. Backed by local SSD storage for ultra-low latency.
+3. **Offsite Disaster Recovery (`backblaze`)**: Cloud object storage in Backblaze B2 for offsite archival and disaster recovery.
+
+```mermaid
+flowchart TD
+    subgraph Clients["Applications & Workloads"]
+        HeavyApps["Heavy Storage Clients\n(Volsync, Thanos, Loki, PostgreSQL)"]
+        LightApps["Lightweight App Clients\n(Reactive Resume, Memos, LibreChat)"]
+    end
+
+    subgraph Tiers["Storage Tiers"]
+        SynA["Synology A (ps02sn)\nGarage v2 Native\nhttp://synology.alexlebens.dev:3900"]
+        ClB["Cluster B (cl01tl)\nGarage 3-Node Cluster\nhttp://garage-cluster-b.garage-operator:3900"]
+        B2["Cloud DR\nBackblaze B2 (us-east-005)"]
+    end
+
+    HeavyApps -->|High Throughput / Bulk I/O| SynA
+    LightApps -->|Low Latency / Single-Digit ms| ClB
+    SynA -.->|Scheduled rclone sync| B2
+    ClB -.->|Scheduled rclone sync| B2
+```
+
+---
+
+### Storage Tiering Policy
+
+To prevent heavy operations (such as multi-gigabyte VolSync restic repo maintenance and heavy Loki chunk compaction) from saturating disk I/O and causing latency spikes on interactive user applications, workloads are strictly bifurcated:
+
+| Storage Target | Role | Workload Types | Examples |
+|---|---|---|---|
+| **Synology A (`synology-a`)** | **Heavy Data Stores & Bulk Backups** | High-capacity, continuous streaming, heavy disk I/O, cluster backups | `volsync-backups`, `postgres-backups`, `mariadb-backups`, `loki-data`, `prometheus-data` / `thanos` |
+| **Cluster B (`cluster-b`)** | **Lightweight Application Assets** | In-cluster, low-latency, small individual object storage, user avatars, markdown assets | `reactive-resume-assets`, `memos-assets`, `librechat-assets`, `donetick-assets`, `karakeep-assets`, `pocket-id-assets`, `web-assets` |
+
+> [!TIP]
+> **Why this separation matters:**
+> Interactive web apps (like Reactive Resume and Memos) perform S3 healthchecks and avatar fetches on page load. Serving these from the in-cluster `cluster-b` tier ensures sub-10ms response times without interference from background backup streaming on the NAS.
+
+---
+
+### GitOps Control Plane (OpenTofu & Gitea Actions)
+
+Bucket provisioning, S3 API permissions, CORS rules, and static website hosting are declared in code and managed through OpenTofu running in Gitea Actions.
+
+#### 1. Automatic Discovery
+OpenTofu automatically inspects all application Helm charts in `clusters/cl01tl/helm/*/values.yaml`. When an application specifies `s3-bucket.enabled: true`, OpenTofu provisions the required resources without requiring manual registry entries:
+
+```yaml
+# clusters/cl01tl/helm/<app>/values.yaml
+s3-bucket:
+  enabled: true
+  bucketName: "my-app-assets"
+  target: "cluster-b" # "cluster-b" or "synology-a"
+  website:
+    enabled: false
+  cors:
+    enabled: true
+    allowedOrigins: ["https://alexlebens.dev"]
+  backups:
+    backblaze:
+      enabled: true
+      schedule: "0 2 * * *"
+```
+
+#### 2. Gitea State Backend
+OpenTofu state is securely hosted directly in Gitea's built-in HTTP Terraform state backend:
+
+```hcl
+terraform {
+  backend "http" {
+    address        = "https://gitea.alexlebens.dev/api/packages/alexlebens/terraform/state/s3-buckets"
+    lock_address   = "https://gitea.alexlebens.dev/api/packages/alexlebens/terraform/state/s3-buckets/lock"
+    unlock_address = "https://gitea.alexlebens.dev/api/packages/alexlebens/terraform/state/s3-buckets/lock"
+    username       = "alexlebens"
+  }
+}
+```
+
+#### 3. Continuous Delivery Workflow (`tofu-buckets.yaml`)
+- **Pull Requests**: Runs `tofu plan` to validate schema and preview infrastructure changes.
+- **Merge to Main**: Executes `tofu apply -auto-approve` to provision buckets, configure CORS/website settings, and synchronize credentials.
+
+---
+
+### Secrets Management with OpenBao
+
+OpenTofu writes generated S3 credentials directly to OpenBao (Vault KV v2):
+
+- **Synology A Credentials**: Stored at `/garage/home-infra/<bucket-name>`.
+- **Cluster B Credentials**: Stored at `/garage/home-infra/<bucket-name>`.
+- **Backblaze DR Credentials**: Stored at `/backblaze/home-infra/<bucket-name>`.
+
+Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that connects to the cluster secret store `openbao`. The rendered Kubernetes Secret automatically provides both uppercase and kebab-case environment variables:
+
+| Secret Key | Description | Example Value |
+|---|---|---|
+| `AWS_ACCESS_KEY_ID` / `access-key-id` | S3 Access Key ID | `GK2c0630ba0e4e1ddc6a333133` |
+| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************` |
+| `AWS_REGION` / `region` | S3 Region Identifier | `garage` |
+| `endpoint` | Cluster-internal S3 Endpoint | `http://garage-cluster-b.garage-operator:3900` |
+
+---
+
+### Backup Replication & Disaster Recovery
+
+Disaster recovery is decoupled from the storage daemons and handled via scheduled `CronJob` pods running `rclone`:
+
+1. **Source & Destination Secrets**: The `CronJob` mounts both the source S3 credentials and destination credentials via `ExternalSecret`.
+2. **Scheduled Sync**: Replicates objects incrementally from primary storage (`src:<bucket>`) to destination (`dest:<bucket>`).
+3. **Automated Pruning**: Optional retention rules run `rclone delete --min-age <duration>` to clean up old offsite archives.
+4. **Monitoring & Alerts**: Results (bytes transferred, error logs) are automatically dispatched to the internal `ntfy` topic (`rclone`).
