@@ -1,0 +1,33 @@
+---
+title: pd05wd
+description: Windows workstation with dedicated GPU compute for local AI
+icon: material/microsoft-windows
+---
+
+# pd05wd
+
+## Overview
+
+`pd05wd` is a high-performance Windows workstation with dedicated NVIDIA GPU compute passthrough. It hosts local AI synthesis and inference services accessible across the homelab network via Tailscale sidecars.
+
+## Applications
+
+<div class="grid cards" markdown>
+
+- :material-image-multiple:{ .lg .middle } **[Stable Diffusion WebUI Forge](forge.md)**
+
+    ***
+
+    Optimized Stable Diffusion inference platform leveraging full GPU passthrough for fast image generation and batch rendering.
+
+    [:octicons-arrow-right-24: View Forge Documentation](forge.md)
+
+- :simple-ollama:{ .lg .middle } **[Ollama](ollama.md)**
+
+    ***
+
+    Local large language model (LLM) inference engine serving models directly to homelab tools and agents.
+
+    [:octicons-arrow-right-24: View Ollama Documentation](ollama.md)
+
+</div>
