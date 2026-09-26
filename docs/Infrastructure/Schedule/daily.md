@@ -137,7 +137,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:25 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [yubal](../../Applications/cl01tl/yubal.md) | VolSync Backups | `30 12 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
-    | 15:25 | [blocky](../../Applications/ps10rp/blocky.md) | Postgres Backups | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps08rp/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
 === "VolSync Backups"
 
@@ -246,7 +246,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:40 | [yamtrack](../../Applications/cl01tl/yamtrack.md) | Postgres Backups | `0 40 7 * * *` |
     | 10:15 | [memos](../../Applications/cl01tl/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
-    | 15:25 | [blocky](../../Applications/ps10rp/blocky.md) | Postgres Backups | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps08rp/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
 === "System & App Tasks"
 
