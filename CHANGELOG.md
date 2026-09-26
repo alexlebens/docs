@@ -2,6 +2,98 @@
 
 <!-- version list -->
 
+## v1.45.0 (2026-09-26)
+
+### Bug Fixes
+
+- Wrong image path
+  ([`a52de56`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a52de5644ff57dad4ce8e4408c95b0a8c6281085))
+
+### Chores
+
+- **deps**: Update dependency zensical to >=0.0.65
+  ([`709a485`](https://gitea.alexlebens.dev/alexlebens/docs/commit/709a48596d8a7bb55352e9301e9507af5c2bf947))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.65
+  ([`f2036e2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f2036e2c880c3361f42b1b57e7a628f611cf3871))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`a28470b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a28470ba12a83858167bf6cd04d98e1fdf4af474))
+
+- Auto-sync documentation infrastructure
+  ([`66dfce8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/66dfce853530fac4f439b0587431be9e099f2f74))
+
+- Auto-sync documentation infrastructure
+  ([`71f64ab`](https://gitea.alexlebens.dev/alexlebens/docs/commit/71f64ab14f0d442046512c6da20763439a148b0b))
+
+### Features
+
+- Add cards to index for better navigation
+  ([`349eb00`](https://gitea.alexlebens.dev/alexlebens/docs/commit/349eb0063f57e193882a3f739c228ed9a06eebd1))
+
+- Add config docs for the synology
+  ([`3c4758e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3c4758e0fc9ef29d32674d95b7e22f6156786129))
+
+- Add logos
+  ([`97f14fd`](https://gitea.alexlebens.dev/alexlebens/docs/commit/97f14fdd2465e6e7c3b5d789b23e2419f1e91771))
+
+- Add pd05wd applications
+  ([`20cd85c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/20cd85c6844dfec72f3c811980bf17901938aee5))
+
+- Add ps02sn applications
+  ([`e3aefde`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e3aefde4c5b76c1eb596c8e0de56f11d4ee08fd6))
+
+- Add ps08rp and ps09rp applications
+  ([`09311c1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/09311c1571d28d3172052e94eca79deaf0b6f6e1))
+
+- Add ps10rp applications
+  ([`a3ed0d2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a3ed0d25566c435ad07e96ff25e34885a8568b0b))
+
+- Adjust scripts to nested application folders
+  ([`223ee97`](https://gitea.alexlebens.dev/alexlebens/docs/commit/223ee9790434dda3a74d477608a7056b2f35569b))
+
+- Create config section of infrastrucutre
+  ([`b6b479e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b6b479e6da78bd17cc2bae8461935cac1ef6492b))
+
+- Handle scripts folder
+  ([`3f124a7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3f124a798248b652b0e93f494daec773e475dbd2))
+
+- Move apps to cl01tl subfolder
+  ([`8552561`](https://gitea.alexlebens.dev/alexlebens/docs/commit/855256153c2c17419107da99c1a15d9dbf5ec9ff))
+
+- Move schedules to subfolder of infra
+  ([`868970b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/868970bba201526fc0bc2b18ac06744c25f2fac0))
+
+- Update app docs with new schedule script
+  ([`28cafe6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/28cafe6941c81232c0b5a159bb541102e298edfe))
+
+- Update lock
+  ([`58f6b86`](https://gitea.alexlebens.dev/alexlebens/docs/commit/58f6b8659f66e952b4247c91e0c4ebe03ec4fa79))
+
+- Update schedules from script
+  ([`3892b01`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3892b0196c948221322d768dc611006ffaa80f18))
+
+- Update webcrapbook
+  ([`28fa6b4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/28fa6b405028de2581d3f7d7e6d5c5f426ccd38a))
+
+- Use root path for image
+  ([`8e9373b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8e9373bb7b99150c5b400ec7d9cdeaca18aa8306))
+
+- Use root path for image
+  ([`c16719b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c16719b9a5b64e0a907f003d7c83861468b362a1))
+
+- Use root path for image
+  ([`89522cc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/89522cc72304d38d3c89689af27cc5ce4b68e8f7))
+
+- Use root path for image
+  ([`d3540bf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d3540bfbf14d8b580a627837aa928d7e528dd6f5))
+
+- Use root path for image
+  ([`36d9294`](https://gitea.alexlebens.dev/alexlebens/docs/commit/36d929429c3820e562d50531e1737dcd3c7a624c))
+
+
 ## v1.44.0 (2026-09-24)
 
 ### Documentation
