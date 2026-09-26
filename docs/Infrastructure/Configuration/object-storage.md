@@ -90,9 +90,9 @@ terraform {
 }
 ```
 
-#### 3. Continuous Delivery Workflow (`tofu-buckets.yaml`)
-- **Pull Requests**: Runs `tofu plan` to validate schema and preview infrastructure changes.
-- **Merge to Main**: Executes `tofu apply -auto-approve` to provision buckets, configure CORS/website settings, and synchronize credentials.
+#### 3. Continuous Delivery Workflows
+- **Pull Requests (`tofu-plan.yaml`)**: Runs `tofu plan` and automatically posts an advisory markdown diff comment to the PR with collapsible details and status badges (mirroring ArgoCD diff and Trivy scans).
+- **Merge to Main (`tofu-buckets.yaml`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
 
 ---
 
