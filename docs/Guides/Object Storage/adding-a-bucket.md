@@ -125,15 +125,15 @@ OpenTofu will automatically apply `aws_s3_bucket_cors_configuration` and `aws_s3
 
 ### Migrating a Bucket Between Tiers (`a` → `b`)
 
+> [!TIP]
+> For a complete walkthrough including pre-migration data replication, built-in CronJob syncing, and legacy operator CRD cleanup, see the [Migrating an S3 Bucket Target](migrating-a-bucket.md) guide.
+
 To migrate an application bucket from Synology A to Cluster B:
 
-1. **Update Target**: In the application's `values.yaml`, change `target: "a"` to `target: "b"`.
-2. **OpenTofu Provisioning**: On merge, OpenTofu provisions the new bucket and access keys on Cluster B and updates the OpenBao credentials.
-3. **Data Replication**: Run a temporary one-off `rclone sync` job to copy existing objects from Tier A to Tier B:
-   ```bash
-   rclone sync "src:<bucket-name>" "dest:<bucket-name>" --verbose
-   ```
-4. **App Restart**: Restart the application deployment to pick up the updated in-cluster endpoint.
+1. **Replicate Data**: Sync existing objects to the destination tier prior to switching (e.g. via temporary backup CronJob or `rclone sync`).
+2. **Update Target**: In the application's `values.yaml`, change `target: "a"` to `target: "b"`.
+3. **OpenTofu Provisioning**: On merge, OpenTofu provisions the new bucket and access keys on Cluster B and updates OpenBao credentials.
+4. **App Restart**: Restart the application deployment to pick up the updated endpoint and keys.
 
 ---
 
