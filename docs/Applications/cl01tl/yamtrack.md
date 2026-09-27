@@ -39,9 +39,9 @@ I really like the UI for some reason.
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 40 7 * * *` |
+| Job Type       | Schedule       |
+| -------------- | -------------- |
+| Yamtrack Tasks | `0 40 7 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

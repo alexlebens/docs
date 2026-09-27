@@ -37,12 +37,12 @@ Runs on nightly branch to integrate plugins.
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 45 5 * * *` |
-| VolSync Backups  | `20 9 * * *`   |
-| VolSync Backups  | `45 10 * * 1`  |
-| VolSync Backups  | `45 9 * * 1`   |
+| Job Type        | Schedule       |
+| --------------- | -------------- |
+| Lidarr Tasks    | `0 45 5 * * *` |
+| VolSync Backups | `20 9 * * *`   |
+| VolSync Backups | `45 10 * * 1`  |
+| VolSync Backups | `45 9 * * 1`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

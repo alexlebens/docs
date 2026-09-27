@@ -36,9 +36,9 @@ Blocky runs on `ps10rp` (PiBox) as an edge DNS proxy and ad-blocker with a Power
 
 ## Schedules & Backups
 
-| Job Type         | Schedule        |
-| ---------------- | --------------- |
-| Postgres Backups | `0 25 15 * * *` |
+| Job Type     | Schedule        |
+| ------------ | --------------- |
+| Blocky Tasks | `0 25 15 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

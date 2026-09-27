@@ -37,16 +37,16 @@ Presents as a Kanban board and while a little more limited than Capacities, this
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 40 5 * * *` |
-| Kaneo Tasks      | `0 0 * * *`    |
+| Job Type    | Schedule       |
+| ----------- | -------------- |
+| Kaneo Tasks | `0 40 5 * * *` |
+| Kaneo Tasks | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `2.27.0`
+- **Version:** `2.28.3`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
 - **App Sources:**
     - [kaneo.app](https://kaneo.app)

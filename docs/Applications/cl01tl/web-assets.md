@@ -42,10 +42,9 @@ Weekly execution schedules can also be reviewed in [Weekly Schedules](../../Infr
 
 ## Schedules & Backups
 
-| Job Type         | Schedule    |
-| ---------------- | ----------- |
-| Web-assets Tasks | `0 6 * * 5` |
-| Web-assets Tasks | `0 6 * * 6` |
+| Job Type                  | Schedule    |
+| ------------------------- | ----------- |
+| S3 Backups (Backblaze B2) | `0 6 * * 6` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -54,6 +53,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Version:** `v1.75.1`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/web-assets)
 - **App Sources:**
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/rclone-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -37,12 +37,12 @@ Photos are stored internally, though a full copy is also kept on the NAS. Public
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 35 5 * * *` |
-| VolSync Backups  | `55 8 * * *`   |
-| VolSync Backups  | `40 10 * * 3`  |
-| VolSync Backups  | `40 9 * * 3`   |
+| Job Type        | Schedule       |
+| --------------- | -------------- |
+| Immich Tasks    | `0 35 5 * * *` |
+| VolSync Backups | `55 8 * * *`   |
+| VolSync Backups | `40 10 * * 3`  |
+| VolSync Backups | `40 9 * * 3`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

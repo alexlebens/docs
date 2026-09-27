@@ -45,10 +45,10 @@ Key features include:
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 10 5 * * *` |
-| Donetick Tasks   | `0 0 * * *`    |
+| Job Type       | Schedule       |
+| -------------- | -------------- |
+| Donetick Tasks | `0 10 5 * * *` |
+| Donetick Tasks | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

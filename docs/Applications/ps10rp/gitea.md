@@ -38,11 +38,11 @@ Accessible through Traefik ingress at `gitea.lebens-home.net` and through Tailsc
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 20 5 * * *` |
-| VolSync Backups  | `35 8 * * *`   |
-| Gitea Tasks      | `0 0 * * *`    |
+| Job Type        | Schedule       |
+| --------------- | -------------- |
+| Gitea Tasks     | `0 20 5 * * *` |
+| VolSync Backups | `35 8 * * *`   |
+| Gitea Tasks     | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

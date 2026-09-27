@@ -37,12 +37,12 @@ icon: simple/radarr
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 50 6 * * *` |
-| VolSync Backups  | `5 11 * * *`   |
-| VolSync Backups  | `0 11 * * 1`   |
-| VolSync Backups  | `0 10 * * 1`   |
+| Job Type        | Schedule       |
+| --------------- | -------------- |
+| Radarr-4k Tasks | `0 50 6 * * *` |
+| VolSync Backups | `5 11 * * *`   |
+| VolSync Backups | `0 11 * * 1`   |
+| VolSync Backups | `0 10 * * 1`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

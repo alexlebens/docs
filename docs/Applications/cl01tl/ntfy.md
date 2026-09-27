@@ -36,10 +36,10 @@ Very useful service that sends notifications to my phone and is widely adopted b
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 15 6 * * *` |
-| Ntfy Tasks       | `0 0 * * *`    |
+| Job Type   | Schedule       |
+| ---------- | -------------- |
+| Ntfy Tasks | `0 15 6 * * *` |
+| Ntfy Tasks | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

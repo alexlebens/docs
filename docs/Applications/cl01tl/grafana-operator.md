@@ -34,9 +34,9 @@ Dashboards are provisioned by json in a "dashboards" folder in each chart that i
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 25 5 * * *` |
+| Job Type               | Schedule       |
+| ---------------------- | -------------- |
+| Grafana-operator Tasks | `0 25 5 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

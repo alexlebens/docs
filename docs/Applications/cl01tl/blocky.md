@@ -37,9 +37,9 @@ DNS over TLS to Cloudflare servers and somewhat aggressive blocking.
 
 ## Schedules & Backups
 
-| Job Type         | Schedule        |
-| ---------------- | --------------- |
-| Postgres Backups | `0 25 15 * * *` |
+| Job Type     | Schedule        |
+| ------------ | --------------- |
+| Blocky Tasks | `0 25 15 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

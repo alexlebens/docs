@@ -41,12 +41,12 @@ Also make sure to have regular "hygiene" and maintenance of the login info and r
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 35 7 * * *` |
-| VolSync Backups  | `25 12 * * *`  |
-| VolSync Backups  | `10 11 * * 3`  |
-| VolSync Backups  | `10 10 * * 3`  |
+| Job Type          | Schedule       |
+| ----------------- | -------------- |
+| Vaultwarden Tasks | `0 35 7 * * *` |
+| VolSync Backups   | `25 12 * * *`  |
+| VolSync Backups   | `10 11 * * 3`  |
+| VolSync Backups   | `10 10 * * 3`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
