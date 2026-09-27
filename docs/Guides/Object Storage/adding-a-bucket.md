@@ -37,10 +37,19 @@ s3-bucket:
   backups:
     d:
       enabled: true
+      immediate: true          # Runs an immediate backup Job on install/upgrade
       schedule: "0 2 * * *"
 ```
 
 > [!TIP]
+> **Minimal "Just Works" Setup:**
+> If you only require standard in-cluster storage for your application, all you need in `values.yaml` is:
+> ```yaml
+> s3-bucket:
+>   enabled: true
+> ```
+> OpenTofu automatically creates the bucket on Tier B (`b_cl01tl`), generates dedicated access keys, grants full bucket permissions, and synchronizes credentials to OpenBao (`cl01tl/garage/keys/<bucket>`), which the subchart injects directly into `<release-name>-secret`.
+>
 > Both single-letter shorthands (`a`, `b`, `c`, `d`) and full location identifiers (`a_ps02sn`, `b_cl01tl`, `c_ps10rp`, `d_cs01bb`) are supported interchangeably. Prefer single letters in `values.yaml` for concise configuration.
 
 #### Step 3: Reference the Injected Secret in Your Application

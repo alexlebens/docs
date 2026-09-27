@@ -102,18 +102,79 @@ terraform {
 - **Pull Requests (`tofu-plan.yaml`)**: Runs `tofu plan -lock=false` and automatically posts an advisory markdown diff comment to the PR with collapsible details and status badges.
 - **Merge to Main (`tofu-buckets.yaml`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
 
+#### 4. Dynamic OpenBao Bootstrap & Zero CI Secrets
+OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, credentials and endpoints are loaded dynamically from OpenBao at runtime via [.gitea/scripts/tofu-fetch-secrets.sh](file:///Users/alexlebens/projects/infrastructure/.gitea/scripts/tofu-fetch-secrets.sh):
+
+1. **ServiceAccount Token Authentication**:
+   The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `buildx-runner` role. No `kubectl` commands, kubeconfig setups, or root tokens are required.
+2. **Dynamic Endpoint Discovery**:
+   - `ps02sn/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_a_ps02sn_endpoint`
+   - `cl01tl/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_b_cl01tl_endpoint`
+   - `cs01bb/s3/config` (`ENDPOINT`) &rarr; `TF_VAR_backblaze_d_cs01bb_endpoint`
+3. **Dynamic Administrative Tokens**:
+   - `ps02sn/garage/token` (`admin`) &rarr; `TF_VAR_garage_a_ps02sn_admin_token`
+   - `cl01tl/garage/token` (`admin`) &rarr; `TF_VAR_garage_b_cl01tl_admin_token`
+4. **Cloud Master Credentials**:
+   - `cs01bb/s3/keys/master` &rarr; `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` for Backblaze B2 bucket management.
+
+#### 5. Fail-Fast Pipeline & Plugin Caching
+- **Fail-Fast Ordering**: Secrets are retrieved immediately after the checkout step, ensuring that invalid auth or network issues fail within seconds before any tool installations or setups run.
+- **Plugin Directory Caching**: The pipeline automatically pre-creates the plugin cache directory (`mkdir -p "${TF_PLUGIN_CACHE_DIR:-/tmp/terraform-plugin-cache}"`) before running `tofu init`, preventing cache directory stat failures while reusing cached providers across CI runs.
+
+---
+
+### Minimal "Just Works" Application Setup
+
+For any standard application requiring S3 object storage, configuration in `values.yaml` is completely turnkey:
+
+```yaml
+# clusters/cl01tl/helm/<app>/values.yaml
+s3-bucket:
+  enabled: true
+```
+
+With this minimal two-line declaration, the GitOps control plane and Helm charts handle the rest automatically:
+1. **Target Selection**: Defaults to Tier B (`b_cl01tl` in-cluster NVMe Garage storage) for lowest latency.
+2. **Bucket Naming**: Automatically infers the bucket name from the Helm release name (e.g., `reactive-resume-assets`).
+3. **Key Provisioning**: Generates a dedicated S3 access key pair.
+4. **Permissions Binding**: Binds `read`, `write`, and `owner` permissions on the bucket exclusively to that key.
+5. **OpenBao Secrets**: Programmatically stores credentials under `cl01tl/garage/keys/<bucket>` (and dual-writes to the legacy path for seamless backwards compatibility).
+6. **Kubernetes Injection**: The `s3-bucket` subchart renders an `ExternalSecret` that materializes a Kubernetes Secret named `<bucket-name>-secret`, ready for pod mounting.
+
 ---
 
 ### Secrets Management with OpenBao
 
-OpenTofu writes generated S3 credentials directly to OpenBao (Vault KV v2):
+Secrets in OpenBao are structured according to a strict, predictable hierarchy: `/<id>/<service>/keys/<key-name>`, `/<id>/<service>/config`, and `/<id>/<service>/token`.
 
-- **Tier A Credentials (`a_ps02sn`)**: Stored at `/garage/home-infra/<bucket-name>`.
-- **Tier B Credentials (`b_cl01tl`)**: Stored at `/garage/home-infra/<bucket-name>`.
-- **Tier C Credentials (`c_ps10rp`)**: Stored at `/garage/home-infra/<bucket-name>`.
-- **Tier D Credentials (`d_cs01bb`)**: Stored at `/backblaze/home-infra/<bucket-name>`.
+#### 1. Standardized Paths & Key Structure
 
-Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that connects to the cluster secret store `openbao`. The rendered Kubernetes Secret automatically provides both uppercase and kebab-case environment variables:
+| Path | Purpose | Key Attributes |
+|---|---|---|
+| `ps02sn/garage/config` | Synology NAS S3 service configuration | `ENDPOINT` |
+| `ps02sn/garage/token` | Synology NAS admin & telemetry tokens | `admin`, `metric`, `rpc` |
+| `ps02sn/garage/keys/<bucket>` | Synology NAS Tier A bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `cl01tl/garage/config` | In-Cluster Talos S3 service configuration | `ENDPOINT` |
+| `cl01tl/garage/token` | In-Cluster Talos admin & telemetry tokens | `admin`, `metric`, `rpc` |
+| `cl01tl/garage/keys/<bucket>` | In-Cluster Talos Tier B bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `ps10rp/garage/keys/<bucket>` | Raspberry Pi Tier C bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `cs01bb/s3/config` | Backblaze B2 Tier D service configuration | `ENDPOINT` |
+| `cs01bb/s3/keys/master` | Backblaze B2 Tier D master management key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
+| `cs01bb/s3/keys/<bucket>` | Backblaze B2 Tier D replica credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+
+> [!NOTE]
+> Every bucket secret under `/<id>/<service>/keys/<bucket>` explicitly includes `BUCKET_NAME` along with S3 credentials and region, as well as legacy alias keys (`ACCESS_KEY_ID`, `ACCESS_SECRET_KEY`) to ensure compatibility with varied client libraries.
+
+#### 2. Dual-Write Migration Strategy
+
+To support gradual, per-bucket migrations without breaking active workloads:
+- **OpenTofu automatically dual-writes** S3 credentials to both the standardized path (`/<id>/<service>/keys/<bucket>`) and the legacy paths (`/garage/home-infra/<bucket>` and `/backblaze/home-infra/<bucket>`).
+- Existing applications continue reading from their current secret paths until migrated.
+- To migrate an application to the standardized path, update `externalSecret.secretPathPrefix: /<id>/<service>/keys` in the application's `values.yaml`.
+
+#### 3. Kubernetes Secret Injection
+
+Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that connects to the cluster secret store `openbao`. The rendered Kubernetes Secret provides both standard uppercase and kebab-case environment variables:
 
 | Secret Key | Description | Example Value |
 |---|---|---|
@@ -121,14 +182,24 @@ Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that con
 | `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************` |
 | `AWS_REGION` / `region` | S3 Region Identifier | `garage` / `us-east-005` |
 | `endpoint` | Cluster-internal S3 Endpoint | `http://garage-cluster-b.garage-operator:3900` |
+| `bucket-name` / `BUCKET_NAME` | S3 Bucket Name | `my-app-assets` |
 
 ---
 
 ### Backup Replication & Disaster Recovery
 
-Disaster recovery is decoupled from the storage daemons and handled via scheduled `CronJob` pods running `rclone`:
+Disaster recovery is decoupled from the storage daemons and handled via `CronJob` and `Job` pods running `rclone`:
 
-1. **Source & Destination Secrets**: The `CronJob` mounts both the source S3 credentials and destination credentials via `ExternalSecret`.
+1. **Source & Destination Secrets**: The backup pod mounts both the source S3 credentials and destination credentials via `ExternalSecret`.
 2. **Scheduled Sync**: Replicates objects incrementally from primary storage (`src:<bucket>`) to destination (`dest:<bucket>`).
-3. **Automated Pruning**: Optional retention rules run `rclone delete --min-age <duration>` to clean up old offsite archives.
-4. **Monitoring & Alerts**: Results (bytes transferred, error logs) are automatically dispatched to the internal `ntfy` topic (`rclone`).
+3. **Immediate Backup Option (`immediate: true`)**:
+   In addition to regular cron schedules, setting `immediate: true` under `s3-bucket.backups.<tier>` or `s3-bucket.backupConfig` deploys a Kubernetes `Job` annotated with `helm.sh/hook: post-install,post-upgrade` and `ttlSecondsAfterFinished: 300`. This triggers an instant backup sync whenever the chart is installed or upgraded, ensuring new or updated buckets have immediate disaster recovery replication without waiting for the nightly cron schedule.
+4. **Automated Schedule Rebalancing**:
+   Backup schedules are automatically balanced across clusters using [.gitea/scripts/rebalance-backup-schedules.py](file:///Users/alexlebens/projects/infrastructure/.gitea/scripts/rebalance-backup-schedules.py):
+   - **On-Prem S3 Backups (Tiers A/B/C)**: Scheduled at `03:00 UTC` (`09:00 PM CST`), staggered by 5 minutes.
+   - **Cloud DR S3 Backups (Tier D Backblaze B2)**: Scheduled at `02:00 UTC` (`08:00 PM CST`), staggered by 5 minutes.
+   - S3 backup windows are cleanly separated from database backups (01:00 UTC) and VolSync storage snapshots (00:00 UTC).
+5. **Schedule Documentation Sync**:
+   The centralized backup matrix in documentation is automatically kept up to date using [docs/scripts/sync_schedules.py](file:///Users/alexlebens/projects/docs/scripts/sync_schedules.py), which discovers `s3-bucket` targets and indexes them by storage tier.
+6. **Automated Pruning**: Optional retention rules run `rclone delete --min-age <duration>` to clean up old offsite archives.
+7. **Monitoring & Alerts**: Results (bytes transferred, error logs) are automatically dispatched to the internal `ntfy` topic (`rclone`).
