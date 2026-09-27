@@ -48,6 +48,16 @@ def get_function_name(file_path, context):
         return "Postgres Backups"
     elif "volsync" in path_lower or "volsync" in context_lower:
         return "VolSync Backups"
+    elif "s3" in context_lower or "s3-bucket" in path_lower:
+        if "tier d" in context_lower or "backblaze" in context_lower:
+            return "S3 Backups (Backblaze B2)"
+        elif "tier a" in context_lower or "synology" in context_lower:
+            return "S3 Backups (Synology NAS)"
+        elif "tier b" in context_lower:
+            return "S3 Backups (Talos K8s)"
+        elif "tier c" in context_lower:
+            return "S3 Backups (Raspberry Pi)"
+        return "S3 Bucket Backups"
     else:
         parts = file_path.split(os.sep)
         if "helm" in parts:
@@ -76,6 +86,8 @@ def find_schedules():
                         lines = f.readlines()
 
                     context = ""
+                    top_section = ""
+                    sub_context = ""
                     for i, line in enumerate(lines):
                         line_stripped = line.strip()
                         if (
@@ -83,12 +95,33 @@ def find_schedules():
                             and not line.startswith(" ")
                             and not line.startswith("-")
                         ):
-                            context = line_stripped[:-1]
+                            top_section = line_stripped[:-1]
+                            context = top_section
+                            sub_context = ""
                         elif (
                             line_stripped.endswith(":")
-                            and "volsync" in line_stripped.lower()
+                            and (
+                                "volsync" in line_stripped.lower()
+                                or "s3" in line_stripped.lower()
+                                or "backups" in line_stripped.lower()
+                                or top_section == "s3-bucket"
+                            )
                         ):
-                            context = line_stripped[:-1]
+                            sub_context = line_stripped[:-1]
+                            if top_section == "s3-bucket":
+                                tier = sub_context.lower()
+                                if tier in ("d", "d_cs01bb", "backblaze"):
+                                    context = "s3-bucket (Tier D Backblaze)"
+                                elif tier in ("a", "a_ps02sn", "synology"):
+                                    context = "s3-bucket (Tier A Synology)"
+                                elif tier in ("b", "b_cl01tl"):
+                                    context = "s3-bucket (Tier B Talos)"
+                                elif tier in ("c", "c_ps10rp"):
+                                    context = "s3-bucket (Tier C Pi)"
+                                else:
+                                    context = f"s3-bucket {sub_context}"
+                            else:
+                                context = sub_context
 
                         m = re.search(r'schedule:\s*["\']?([^"\']+)["\']?', line)
                         if m:
