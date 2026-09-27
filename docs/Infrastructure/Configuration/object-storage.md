@@ -103,7 +103,7 @@ terraform {
 - **Merge to Main (`tofu-buckets.yaml`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
 
 #### 4. Dynamic OpenBao Bootstrap & Zero CI Secrets
-OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, credentials and endpoints are loaded dynamically from OpenBao at runtime via [.gitea/scripts/tofu-fetch-secrets.sh](file:///Users/alexlebens/projects/infrastructure/.gitea/scripts/tofu-fetch-secrets.sh):
+OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, credentials and endpoints are loaded dynamically from OpenBao at runtime via `.gitea/scripts/tofu-fetch-secrets.sh`:
 
 1. **ServiceAccount Token Authentication**:
    The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `buildx-runner` role. No `kubectl` commands, kubeconfig setups, or root tokens are required.
@@ -195,11 +195,11 @@ Disaster recovery is decoupled from the storage daemons and handled via `CronJob
 3. **Immediate Backup Option (`immediate: true`)**:
    In addition to regular cron schedules, setting `immediate: true` under `s3-bucket.backups.<tier>` or `s3-bucket.backupConfig` deploys a Kubernetes `Job` annotated with `helm.sh/hook: post-install,post-upgrade` and `ttlSecondsAfterFinished: 300`. This triggers an instant backup sync whenever the chart is installed or upgraded, ensuring new or updated buckets have immediate disaster recovery replication without waiting for the nightly cron schedule.
 4. **Automated Schedule Rebalancing**:
-   Backup schedules are automatically balanced across clusters using [.gitea/scripts/rebalance-backup-schedules.py](file:///Users/alexlebens/projects/infrastructure/.gitea/scripts/rebalance-backup-schedules.py):
+   Backup schedules are automatically balanced across clusters using `.gitea/scripts/rebalance-backup-schedules.py`:
    - **On-Prem S3 Backups (Tiers A/B/C)**: Scheduled at `03:00 UTC` (`09:00 PM CST`), staggered by 5 minutes.
    - **Cloud DR S3 Backups (Tier D Backblaze B2)**: Scheduled at `02:00 UTC` (`08:00 PM CST`), staggered by 5 minutes.
    - S3 backup windows are cleanly separated from database backups (01:00 UTC) and VolSync storage snapshots (00:00 UTC).
 5. **Schedule Documentation Sync**:
-   The centralized backup matrix in documentation is automatically kept up to date using [docs/scripts/sync_schedules.py](file:///Users/alexlebens/projects/docs/scripts/sync_schedules.py), which discovers `s3-bucket` targets and indexes them by storage tier.
+   The centralized backup matrix in documentation is automatically kept up to date using `scripts/sync_schedules.py`, which discovers `s3-bucket` targets and indexes them by storage tier.
 6. **Automated Pruning**: Optional retention rules run `rclone delete --min-age <duration>` to clean up old offsite archives.
 7. **Monitoring & Alerts**: Results (bytes transferred, error logs) are automatically dispatched to the internal `ntfy` topic (`rclone`).
