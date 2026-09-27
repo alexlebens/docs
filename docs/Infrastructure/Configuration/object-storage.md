@@ -106,7 +106,7 @@ terraform {
 OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, credentials and endpoints are loaded dynamically from OpenBao at runtime via `.gitea/scripts/tofu-fetch-secrets.sh`:
 
 1. **ServiceAccount Token Authentication**:
-   The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `buildx-runner` role. No `kubectl` commands, kubeconfig setups, or root tokens are required.
+   The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `gitea-runner` role. No `kubectl` commands, kubeconfig setups, or root tokens are required.
 2. **Dynamic Endpoint Discovery**:
    - `ps02sn/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_a_ps02sn_endpoint`
    - `cl01tl/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_b_cl01tl_endpoint`
