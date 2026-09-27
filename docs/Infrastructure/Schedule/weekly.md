@@ -157,6 +157,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 06:00 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Backblaze B2) | `0 6 * * 6` |
+    | 06:00 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Talos K8s) | `0 6 * * 6` |
     | 09:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 9 * * 6` |
     | 09:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 9 * * 6` |
     | 09:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 9 * * 6` |
