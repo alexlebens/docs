@@ -2,6 +2,45 @@
 
 <!-- version list -->
 
+## v1.46.0 (2026-09-27)
+
+### Bug Fixes
+
+- Wrong catch on links
+  ([`13949cb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/13949cbc5a3457b4c0ae78766403b1c9223bea26))
+
+- Wrong refer to auth role
+  ([`11389f1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/11389f19f2c2d85884e333b0f8b131acc98fcb45))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`79b7661`](https://gitea.alexlebens.dev/alexlebens/docs/commit/79b7661b6e184ebca8e5029cd93b940e9e0cc5d7))
+
+- Auto-sync documentation infrastructure
+  ([`5e6bcb4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5e6bcb46ffd33915a76f0d3177ad9836f705842f))
+
+### Features
+
+- Add comment about tofu plan script
+  ([`4bad04a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4bad04a23c2a1b321a9291fba72164c9090cedc2))
+
+- Add migration guide
+  ([`87c8a1c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/87c8a1cae15c4c448e56dc0c536460fbca21b25b))
+
+- Add new s3 bucket provisioning guide and config docs
+  ([`4294053`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4294053b30c8ff43790576b41cea646f009c8979))
+
+- Refactor for tier names
+  ([`7918327`](https://gitea.alexlebens.dev/alexlebens/docs/commit/79183277adf0b399791e06edee80875186b04bb5))
+
+- Update object storage docs for standardized secret generation
+  ([`a97738d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a97738d46be869bf9054fa3bb616a2424ddf2dfd))
+
+- Update schedule script for new s3 type scheudle
+  ([`619b521`](https://gitea.alexlebens.dev/alexlebens/docs/commit/619b521bc3ac63b36db0fb154e8fe3b458e90672))
+
+
 ## v1.45.0 (2026-09-26)
 
 ### Bug Fixes
