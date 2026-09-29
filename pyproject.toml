@@ -13,6 +13,9 @@ dev = ["zensical>=0.0.66", "croniter", "ics", "pyyaml"]
 version_toml = ["pyproject.toml:project.version"]
 commit_parser = "conventional"
 
+[tool.semantic_release.commit_parser_options]
+patch_tags = ["fix", "perf", "chore"]
+
 [tool.semantic_release.branches.main]
 match = "main"
 
