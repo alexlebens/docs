@@ -13,7 +13,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     ### Overnight (00:00 – 06:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [affine](../../Applications/cl01tl/affine.md) | Affine Tasks | `0 0 * * *` |
+    | 00:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `0 0 * * *` |
     | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 0 * * *` |
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 0 * * *` |
@@ -49,7 +49,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [n8n](../../Applications/cl01tl/n8n.md) | N8n Tasks | `0 5 6 * * *` |
     | 06:10 | [navidrome](../../Applications/cl01tl/navidrome.md) | Navidrome Tasks | `0 10 6 * * *` |
     | 06:15 | [ntfy](../../Applications/cl01tl/ntfy.md) | Ntfy Tasks | `0 15 6 * * *` |
-    | 06:20 | [ollama](../../Applications/pd05wd/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
+    | 06:20 | [ollama](../../Applications/cl01tl/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
     | 06:25 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | Open-archiver Tasks | `0 25 6 * * *` |
     | 06:30 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | Paperless-ngx Tasks | `0 30 6 * * *` |
     | 06:35 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Pocket-id-operator Tasks | `0 35 6 * * *` |
@@ -219,7 +219,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [affine](../../Applications/cl01tl/affine.md) | Affine Tasks | `0 0 * * *` |
+    | 00:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 0 * * *` |
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
@@ -254,7 +254,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [n8n](../../Applications/cl01tl/n8n.md) | N8n Tasks | `0 5 6 * * *` |
     | 06:10 | [navidrome](../../Applications/cl01tl/navidrome.md) | Navidrome Tasks | `0 10 6 * * *` |
     | 06:15 | [ntfy](../../Applications/cl01tl/ntfy.md) | Ntfy Tasks | `0 15 6 * * *` |
-    | 06:20 | [ollama](../../Applications/pd05wd/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
+    | 06:20 | [ollama](../../Applications/cl01tl/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
     | 06:25 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | Open-archiver Tasks | `0 25 6 * * *` |
     | 06:30 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | Paperless-ngx Tasks | `0 30 6 * * *` |
     | 06:35 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Pocket-id-operator Tasks | `0 35 6 * * *` |

@@ -48,7 +48,10 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/actual)
 - **App Sources:**
     - [github.com/actualbudget/actual](https://github.com/actualbudget/actual)
+    - [github.com/sakowicz/actual-budget-prometheus-exporter](https://github.com/sakowicz/actual-budget-prometheus-exporter)
     - [github.com/actualbudget/actual/pkgs/container/actual](https://github.com/actualbudget/actual/pkgs/container/actual)
+    - [hub.docker.com/r/sakowicz/actual-budget-prometheus-exporter](https://hub.docker.com/r/sakowicz/actual-budget-prometheus-exporter)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

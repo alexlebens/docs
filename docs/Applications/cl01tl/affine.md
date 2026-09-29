@@ -44,10 +44,10 @@ Key features:
 
 ## Schedules & Backups
 
-| Job Type     | Schedule      |
-| ------------ | ------------- |
-| Affine Tasks | `0 0 5 * * *` |
-| Affine Tasks | `0 0 * * *`   |
+| Job Type          | Schedule      |
+| ----------------- | ------------- |
+| Affine Tasks      | `0 0 5 * * *` |
+| S3 Bucket Backups | `0 0 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -59,10 +59,9 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [affine.pro](https://affine.pro)
     - [github.com/toeverything/AFFiNE](https://github.com/toeverything/AFFiNE)
     - [github.com/tensorchord/VectorChord](https://github.com/tensorchord/VectorChord)
-    - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
