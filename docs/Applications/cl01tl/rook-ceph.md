@@ -47,7 +47,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.20.7`
+- **Version:** `v1.20.8`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/rook-ceph)
 - **App Sources:**
     - [github.com/ceph/ceph-csi-operator](https://github.com/ceph/ceph-csi-operator)
