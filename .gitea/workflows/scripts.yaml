@@ -107,7 +107,7 @@ jobs:
         if: failure() && (steps.validate_docs.outcome == 'failure' || steps.validate_docs_build.outcome == 'failure')
         with:
           url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ secrets.NTFY_TOPIC }}"
+          topic: "${{ vars.NTFY_TOPIC }}"
           title: "🚨 Docs - Validation Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
@@ -122,7 +122,7 @@ jobs:
         if: failure() && (steps.sync_docs.outcome == 'failure' || steps.sync_docs_build.outcome == 'failure')
         with:
           url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ secrets.NTFY_TOPIC }}"
+          topic: "${{ vars.NTFY_TOPIC }}"
           title: "🚨 Docs - Sync Docs Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
@@ -137,7 +137,7 @@ jobs:
         if: failure() && (steps.sync_schedules.outcome == 'failure' || steps.sync_schedules_build.outcome == 'failure')
         with:
           url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ secrets.NTFY_TOPIC }}"
+          topic: "${{ vars.NTFY_TOPIC }}"
           title: "🚨 Docs - Sync Schedules Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
@@ -159,7 +159,7 @@ jobs:
           steps.sync_schedules_build.outcome != 'failure'
         with:
           url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ secrets.NTFY_TOPIC }}"
+          topic: "${{ vars.NTFY_TOPIC }}"
           title: "🚨 Docs - Sync Pipeline Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
