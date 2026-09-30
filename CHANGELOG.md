@@ -2,6 +2,51 @@
 
 <!-- version list -->
 
+## v1.47.0 (2026-09-30)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`8387eb7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8387eb71f942312efbc2dfebf6ae89cae3367b0c))
+
+- **deps**: Update dependency zensical to >=0.0.66
+  ([`ea87942`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ea8794206158bb8af82e00e5261128ba6d5562fe))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.66
+  ([`65d0241`](https://gitea.alexlebens.dev/alexlebens/docs/commit/65d024148461a225474477dafd54e71a7341f493))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`69d59c0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/69d59c03f163d843de2627ee8de42e562da9d62f))
+
+- Auto-sync documentation infrastructure
+  ([`63bfb07`](https://gitea.alexlebens.dev/alexlebens/docs/commit/63bfb07dcab3bb865b4956fad5b8ba04840fb033))
+
+- Auto-sync documentation infrastructure
+  ([`8aa7304`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8aa7304e1974337a2222fbea0fbc00e8cc2f6bd6))
+
+- Auto-sync documentation infrastructure
+  ([`bfcd68b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/bfcd68be3ad7ce99d42c916952ba06d6e685e245))
+
+- Auto-sync documentation infrastructure
+  ([`8ac1a29`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8ac1a292a2589f29e0eca9d9f170e7ec3f6d52bb))
+
+- Auto-sync documentation infrastructure
+  ([`44dc281`](https://gitea.alexlebens.dev/alexlebens/docs/commit/44dc2817f7830212e3a7a1803f176319a25f7875))
+
+- Auto-sync documentation infrastructure
+  ([`04937bf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/04937bf5475bf7535385a601140b17a355549c0c))
+
+- Auto-sync documentation infrastructure
+  ([`79e7343`](https://gitea.alexlebens.dev/alexlebens/docs/commit/79e734387ffa8e63f3bba21b2e1e276bf2e18842))
+
+### Features
+
+- Allow patch release on just chore commits
+  ([`9ffa658`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9ffa658f32a877868f5988658350eb83ad575d00))
+
+
 ## v1.46.0 (2026-09-27)
 
 ### Bug Fixes
