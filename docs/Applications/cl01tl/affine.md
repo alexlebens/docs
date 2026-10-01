@@ -48,8 +48,8 @@ Key features:
 | ----------------- | ------------- |
 | Affine Tasks      | `0 0 5 * * *` |
 | S3 Bucket Backups | `0 3 * * *`   |
-| S3 Bucket Backups | `5 3 * * *`   |
-| S3 Bucket Backups | `0 2 * * *`   |
+| S3 Bucket Backups | `30 2 * * 0`  |
+| S3 Bucket Backups | `0 2 * * 0`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

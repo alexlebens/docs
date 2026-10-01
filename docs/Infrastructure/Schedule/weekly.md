@@ -15,6 +15,8 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 00:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 0 * * 0` |
     | 00:10 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `10 0 * * 0` |
     | 00:20 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `20 0 * * 0` |
+    | 02:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 2 * * 0` |
+    | 02:30 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `30 2 * * 0` |
     | 04:00 | [foldergram](../../Applications/cl01tl/foldergram.md) | Foldergram Tasks | `0 4 * * 0` |
     | 09:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 9 * * 0` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 0` |
@@ -39,6 +41,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 02:00 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | S3 Backups (Backblaze B2) | `0 2 * * 1` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 1` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 1` |
     | 09:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 9 * * 1` |
@@ -62,6 +65,8 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 02:00 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Backblaze B2) | `0 2 * * 2` |
+    | 02:30 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Raspberry Pi) | `30 2 * * 2` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 2` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 2` |
     | 09:40 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `40 9 * * 2` |
@@ -156,7 +161,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 02:10 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Backblaze B2) | `10 2 * * 6` |
     | 09:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 9 * * 6` |
     | 09:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 9 * * 6` |
     | 09:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 9 * * 6` |

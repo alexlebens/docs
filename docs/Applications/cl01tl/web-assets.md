@@ -44,9 +44,9 @@ Weekly execution schedules can also be reviewed in [Weekly Schedules](../../Infr
 
 | Job Type                  | Schedule     |
 | ------------------------- | ------------ |
-| S3 Backups (Synology NAS) | `10 3 * * *` |
-| S3 Backups (Raspberry Pi) | `15 3 * * *` |
-| S3 Backups (Backblaze B2) | `10 2 * * 6` |
+| S3 Backups (Synology NAS) | `5 3 * * *`  |
+| S3 Backups (Raspberry Pi) | `30 2 * * 2` |
+| S3 Backups (Backblaze B2) | `0 2 * * 2`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
