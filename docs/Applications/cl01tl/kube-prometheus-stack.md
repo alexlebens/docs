@@ -42,7 +42,7 @@ Examples of external Scraping:
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `11m` CPU / `29Mi` Memory                                                                |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                     |
+| **Storage Requested**  | 80Gi Total &mdash; `80Gi` (ceph-block)                                                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`alertmanager.alexlebens.dev, prometheus.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                                                             |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                     |
