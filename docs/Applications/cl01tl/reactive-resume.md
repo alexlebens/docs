@@ -43,7 +43,7 @@ I want to explore options about automating some of this. Right now I keep data i
 | Job Type                  | Schedule      |
 | ------------------------- | ------------- |
 | Reactive-resume Tasks     | `0 5 7 * * *` |
-| S3 Backups (Backblaze B2) | `0 0 * * *`   |
+| S3 Backups (Backblaze B2) | `5 2 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

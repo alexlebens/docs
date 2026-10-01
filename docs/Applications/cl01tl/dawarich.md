@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.15.2`
+- **Version:** `1.15.3`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/dawarich)
 - **App Sources:**
     - [github.com/Freika/dawarich](https://github.com/Freika/dawarich)

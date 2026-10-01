@@ -50,30 +50,33 @@ Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bu
 | Job Type        | Schedule       |
 | --------------- | -------------- |
 | Gitea Tasks     | `0 20 5 * * *` |
-| VolSync Backups | `35 8 * * *`   |
 | Gitea Tasks     | `0 0 * * *`    |
+| VolSync Backups | `35 8 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `1.27.3`
+- **Version:** `28.0.0`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitea)
 - **App Sources:**
     - [github.com/go-gitea/gitea](https://github.com/go-gitea/gitea)
     - [github.com/renovatebot/renovate](https://github.com/renovatebot/renovate)
-    - [github.com/Angatar/s3cmd](https://github.com/Angatar/s3cmd)
-    - [github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch)
+    - [github.com/TecharoHQ/anubis](https://github.com/TecharoHQ/anubis)
+    - [gitea.com/gitea/gitea-mcp](https://gitea.com/gitea/gitea-mcp)
     - [hub.docker.com/r/gitea/gitea](https://hub.docker.com/r/gitea/gitea)
-    - [hub.docker.com/r/renovate/renovate](https://hub.docker.com/r/renovate/renovate)
-    - [hub.docker.com/r/d3fk/s3cmd/](https://hub.docker.com/r/d3fk/s3cmd/)
+    - [hub.docker.com/r/gitea/runner](https://hub.docker.com/r/gitea/runner)
+    - [hub.docker.com/_/docker](https://hub.docker.com/_/docker)
     - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
+    - [github.com/techarohq/anubis/pkgs/container/anubis](https://github.com/techarohq/anubis/pkgs/container/anubis)
+    - [hub.docker.com/r/gitea/gitea-mcp-server/tags](https://hub.docker.com/r/gitea/gitea-mcp-server/tags)
     - [gitea.com/gitea/helm-chart](https://gitea.com/gitea/helm-chart)
     - [gitea.com/gitea/helm-actions](https://gitea.com/gitea/helm-actions)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
-    - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)

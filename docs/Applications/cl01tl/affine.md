@@ -47,7 +47,9 @@ Key features:
 | Job Type          | Schedule      |
 | ----------------- | ------------- |
 | Affine Tasks      | `0 0 5 * * *` |
-| S3 Bucket Backups | `0 0 * * *`   |
+| S3 Bucket Backups | `0 3 * * *`   |
+| S3 Bucket Backups | `5 3 * * *`   |
+| S3 Bucket Backups | `0 2 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
