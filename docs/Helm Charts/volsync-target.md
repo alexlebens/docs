@@ -71,54 +71,89 @@ Using the battle-tested [Restic](https://restic.net/) mover, `volsync-target` ta
 
 ## Configuration Reference
 
-### Target & Volume Settings
+### Global & Operational Settings
 
-| Parameter                | Type    | Default    | Description                                            |
-| :----------------------- | :------ | :--------- | :----------------------------------------------------- |
-| `pvcTarget`              | string  | `"data"`   | Name of the target PersistentVolumeClaim to back up.   |
-| `nameOverride`           | string  | `""`       | Name override. Defaults to `<pvcTarget>-backup`.       |
-| `kubernetesClusterName`  | string  | `"cl01tl"` | Source cluster identifier included in backup metadata. |
-| `prometheusRule.enabled` | boolean | `true`     | Deploy Prometheus alerts for replication failures.     |
+| Parameter                                | Type    | Default    | Description                                                                     |
+| :--------------------------------------- | :------ | :--------- | :------------------------------------------------------------------------------ |
+| `pvcTarget`                              | string  | `"data"`   | Name of the target PersistentVolumeClaim to back up.                            |
+| `nameOverride`                           | string  | `""`       | Name override. Defaults to `<pvcTarget>-backup`.                                |
+| `kubernetesClusterName`                  | string  | `"cl01tl"` | Source cluster identifier included in backup metadata.                          |
+| `paused`                                 | boolean | `false`    | Pause all backups globally across all tiers without deleting resources.        |
+| `manual`                                 | string  | `""`       | Trigger ad-hoc backup across all tiers by setting an arbitrary token.          |
+| `unlock`                                 | string  | `""`       | Global unlock token to clear stale restic locks across all tiers.               |
+| `moverSecurityContext`                   | object  | `{}`       | Global security context applied to restic mover pods.                           |
+| `prometheusRule.enabled`                 | boolean | `true`     | Deploy Prometheus alerts for replication failures and delayed syncs.            |
+| `prometheusRule.backupDelayed.enabled`   | boolean | `true`     | Enable `VolSyncBackupDelayed` alerts automatically tuned to each tier's cron.  |
+| `prometheusRule.backupDelayed.maxSyncLag`| string  | `""`       | Global override for max sync lag threshold in seconds (auto-computed if empty). |
 
 ### Destination Tiers
 
-The chart provides three preconfigured destination tiers:
+The chart provides four preconfigured destination tiers corresponding to the homelab storage topology:
 
-#### 1. `external` (Backblaze B2 - Offsite)
+#### Common Tier Configuration Options
 
-Enabled by default (`external.enabled: true`):
+Every tier (`a`, `b`, `c`, `d`) supports the following common operational and tuning parameters:
 
-| Parameter                                 | Type    | Default                                   | Description                                                   |
-| :---------------------------------------- | :------ | :---------------------------------------- | :------------------------------------------------------------ |
-| `external.schedule`                       | string  | `"0 9 * * 0"`                             | Runs weekly on Sunday at 9:00 AM.                             |
-| `external.restic.copyMethod`              | string  | `"Snapshot"`                              | Snapshot method (`Snapshot`, `Direct`, `Clone`).              |
-| `external.restic.storageClassName`        | string  | `"ceph-block"`                            | StorageClass used for temporary mover pods.                   |
-| `external.restic.volumeSnapshotClassName` | string  | `"ceph-blockpool-snapshot"`               | CSI snapshot class.                                           |
-| `external.restic.retain.weekly`           | integer | `12`                                      | Keep 12 weekly snapshots.                                     |
-| `external.restic.pruneIntervalDays`       | integer | `35`                                      | Reclaim storage by purging unreferenced blocks every 35 days. |
-| `external.externalSecret.credentialPath`  | string  | `"/backblaze/home-infra/volsync-backups"` | OpenBao path for credentials.                                 |
+| Parameter                             | Type    | Default    | Description                                                                     |
+| :------------------------------------ | :------ | :--------- | :------------------------------------------------------------------------------ |
+| `<tier>.enabled`                      | boolean | -          | Enable or disable this replication tier.                                        |
+| `<tier>.schedule`                     | string  | -          | 5-field cron expression for backup trigger.                                     |
+| `<tier>.paused`                       | boolean | `false`    | Pause backups for this tier without modifying resources.                       |
+| `<tier>.manual`                       | string  | `""`       | Trigger an ad-hoc sync for this tier by setting an arbitrary token.             |
+| `<tier>.maxSyncLag`                   | string  | `""`       | Override max sync lag alert threshold in seconds (auto-computed from cron).     |
+| `<tier>.moverSecurityContext`         | object  | `{}`       | Tier-specific security context override for mover pods.                         |
+| `<tier>.restic.unlock`                | string  | `""`       | Unlock token to clear stale restic repository locks.                            |
+| `<tier>.restic.cacheCapacity`         | string  | `"1Gi"`    | Size of the persistent volume used for restic metadata cache.                   |
+| `<tier>.restic.cacheStorageClassName` | string  | `""`       | StorageClass for restic cache (e.g. `openebs-hostpath` for fast local NVMe).   |
+| `<tier>.restic.cacheAccessModes`      | list    | `[]`       | Access modes for the cache PVC.                                                 |
 
-#### 2. `local` (In-Cluster Garage S3)
+#### 1. `d` (Tier D: Backblaze B2 - Offsite DR)
+
+Enabled by default (`d.enabled: true`):
+
+| Parameter                              | Type    | Default                                | Description                                                   |
+| :------------------------------------- | :------ | :------------------------------------- | :------------------------------------------------------------ |
+| `d.schedule`                           | string  | `"0 9 * * 0"`                          | Runs weekly on Sunday at 9:00 AM.                             |
+| `d.restic.copyMethod`                  | string  | `"Snapshot"`                           | Snapshot method (`Snapshot`, `Direct`, `Clone`).              |
+| `d.restic.storageClassName`             | string  | `"ceph-block"`                         | StorageClass used for temporary mover pods.                   |
+| `d.restic.volumeSnapshotClassName`      | string  | `"ceph-blockpool-snapshot"`            | CSI snapshot class.                                           |
+| `d.restic.retain.weekly`                | integer | `12`                                   | Keep 12 weekly snapshots.                                     |
+| `d.restic.pruneIntervalDays`            | integer | `35`                                   | Reclaim storage by purging unreferenced blocks every 35 days. |
+| `d.externalSecret.credentialPath`       | string  | `"/cs01bb/s3/keys/volsync-backups"`    | OpenBao path for credentials.                                 |
+
+#### 2. `a` (Tier A: Synology NAS Garage S3)
 
 Designed for fast local restores:
 
-| Parameter                             | Type    | Default                                | Description                     |
-| :------------------------------------ | :------ | :------------------------------------- | :------------------------------ |
-| `local.enabled`                       | boolean | `false`                                | Enable daily local S3 backup.   |
-| `local.schedule`                      | string  | `"0 8 * * *"`                          | Runs daily at 8:00 AM.          |
-| `local.restic.retain.daily`           | integer | `7`                                    | Retain 7 daily snapshots.       |
-| `local.restic.retain.weekly`          | integer | `4`                                    | Retain 4 weekly snapshots.      |
-| `local.externalSecret.credentialPath` | string  | `"/garage/home-infra/volsync-backups"` | OpenBao path for local S3 keys. |
+| Parameter                          | Type    | Default                                 | Description                     |
+| :--------------------------------- | :------ | :-------------------------------------- | :------------------------------ |
+| `a.enabled`                        | boolean | `false`                                 | Enable daily local S3 backup.   |
+| `a.schedule`                       | string  | `"0 8 * * *"`                           | Runs daily at 8:00 AM.          |
+| `a.restic.retain.daily`            | integer | `7`                                     | Retain 7 daily snapshots.       |
+| `a.restic.retain.weekly`           | integer | `4`                                     | Retain 4 weekly snapshots.      |
+| `a.externalSecret.credentialPath`  | string  | `"/ps02sn/garage/keys/volsync-backups"` | OpenBao path for local S3 keys. |
 
-#### 3. `remote` (Remote Node / Secondary Cluster)
+#### 3. `b` (Tier B: In-Cluster Talos Garage S3)
+
+Designed for fast in-cluster recovery:
+
+| Parameter                          | Type    | Default                                 | Description                        |
+| :--------------------------------- | :------ | :-------------------------------------- | :--------------------------------- |
+| `b.enabled`                        | boolean | `false`                                 | Enable in-cluster S3 backup.       |
+| `b.schedule`                       | string  | `"0 7 * * *"`                           | Runs daily at 7:00 AM.             |
+| `b.restic.retain.daily`            | integer | `7`                                     | Retain 7 daily snapshots.          |
+| `b.externalSecret.credentialPath`  | string  | `"/cl01tl/garage/keys/volsync-backups"` | OpenBao path for in-cluster keys.  |
+
+#### 4. `c` (Tier C: Remote Raspberry Pi Garage S3)
 
 Designed for cross-site replication to another homelab node:
 
-| Parameter                     | Type    | Default        | Description                        |
-| :---------------------------- | :------ | :------------- | :--------------------------------- |
-| `remote.enabled`              | boolean | `false`        | Enable remote node backup.         |
-| `remote.schedule`             | string  | `"0 10 * * 0"` | Runs weekly on Sunday at 10:00 AM. |
-| `remote.restic.retain.weekly` | integer | `12`           | Retain 12 weekly snapshots.        |
+| Parameter                          | Type    | Default                                 | Description                        |
+| :--------------------------------- | :------ | :-------------------------------------- | :--------------------------------- |
+| `c.enabled`                        | boolean | `false`                                 | Enable remote node backup.         |
+| `c.schedule`                       | string  | `"0 10 * * 0"`                          | Runs weekly on Sunday at 10:00 AM. |
+| `c.restic.retain.weekly`           | integer | `12`                                    | Retain 12 weekly snapshots.        |
+| `c.externalSecret.credentialPath`  | string  | `"/ps10rp/garage/keys/volsync-backups"` | OpenBao path for remote S3 keys.   |
 
 ---
 
@@ -126,13 +161,13 @@ Designed for cross-site replication to another homelab node:
 
 ### 1. Standard Application PVC Backup (Backblaze B2)
 
-The standard configuration deployed alongside stateful applications (such as [Audiobookshelf](../Applications/cl01tl/audiobookshelf.md) or [Paperless-ngx](../Applications/cl01tl/paperless-ngx.md):
+The standard configuration deployed alongside stateful applications:
 
 ```yaml
 # values.yaml
 pvcTarget: config
 
-external:
+d:
     enabled: true
     schedule: '0 4 * * 0' # Weekly Sunday at 4:00 AM
     restic:
@@ -150,14 +185,14 @@ prometheusRule:
 
 ### 2. Multi-Tier Strategy (Local Daily + Offsite Weekly)
 
-High-value PVC (such as [Gitea](../Applications/cl01tl/gitea.md) repositories or database data directories):
+High-value PVC (such as Gitea repositories or database data directories):
 
 ```yaml
 # values.yaml
 pvcTarget: data
 
-# Tier 1: Fast daily local recovery
-local:
+# Tier A: Fast daily local recovery on Synology NAS
+a:
     enabled: true
     schedule: '0 3 * * *' # Daily at 3:00 AM
     restic:
@@ -168,8 +203,8 @@ local:
             daily: 14
             weekly: 4
 
-# Tier 2: Cold offsite disaster recovery
-external:
+# Tier D: Cold offsite disaster recovery on Backblaze B2
+d:
     enabled: true
     schedule: '0 5 * * 0' # Weekly on Sunday at 5:00 AM
     restic:
