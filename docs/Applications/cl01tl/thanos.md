@@ -29,7 +29,7 @@ Provides long-term storage offloading for Prometheus metrics using local Garage 
 | ---------------------- | ---------------------------------------- |
 | **Compute (Requests)** | `200m` CPU / `896Mi` Memory              |
 | **Storage Requested**  | 100Gi Total &mdash; `100Gi` (ceph-block) |
-| **Observability**      | ServiceMonitor                           |
+| **Observability**      | ServiceMonitor, PrometheusRule           |
 
 ## Schedules & Backups
 
