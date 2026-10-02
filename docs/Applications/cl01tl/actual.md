@@ -20,17 +20,27 @@ icon: simple/actualbudget
 
 ## Notes
 
-Currently unused, need to set up bank integration or some other for of automation.
+Actual Budget provides a private, self-hosted financial management and envelope budgeting platform for tracking accounts, balances, and transactions.
+
+I'm using [SimpleFIN](https://beta-bridge.simplefin.org/) to setup bank sync. While not as pretty as something like Quicken, it is selfhosted and cheaper to pay SimpleFIN. Plus I have metrics and maybe setup alerts or other kinds of connections with that.
+
+### Key Architecture & Features
+
+- **Envelope Budgeting & Account Tracking**: Manages personal financial accounts across checking, savings, and investment accounts with zero-based envelope budgeting.
+- **Authentication & SSO**: Integrated with [Pocket ID](./pocket-id-operator/) via OpenID Connect (OIDC) for single sign-on.
+- **State Storage**: Persistent application data stored on a 2Gi `ceph-block` PVC mounted at `/data`.
+- **Multi-Tier Backups**: Automated VolSync snapshot pipeline replicating budget files to local storage (Tier A daily), Synology NAS (Tier C weekly), and Backblaze B2 (Tier D weekly).
+- **Observability & Metrics**: Runs a companion [actual-budget-prometheus-exporter](https://github.com/sakowicz/actual-budget-prometheus-exporter) sidecar scraped every 6h by Prometheus via a `ServiceMonitor`, powering a custom Grafana dashboard tracking account balances, transaction volume, and category breakdowns.
 
 ## Deployed Resources
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `25m` CPU / `50Mi` Memory                               |
+| **Compute (Requests)** | `26m` CPU / `140Mi` Memory                              |
 | **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`actual.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |
-| **Observability**      | Blackbox Probe                                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor                          |
 
 ## Schedules & Backups
 

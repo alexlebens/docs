@@ -24,7 +24,7 @@ Audiobookshelf serves as the homelab's central platform for listening to audiobo
 
 ### Key Workloads & Architecture
 
-- **Audiobookshelf Server**: Deployed as the main container (`2.36.1`) managing audio streams, library metadata, and listening progress synchronization across web and mobile clients.
+- **Audiobookshelf Server**: Deployed as the main container (`2.37.1`) managing audio streams, library metadata, and listening progress synchronization across web and mobile clients.
 - **Apprise Notification Sidecar**: Runs alongside the main server in a stateless, in-memory mode (`apprise:v1.5.4`) to dispatch library and system alert events to the homelab's `ntfy` service.
 - **Libation Audible Sync**: An automated CronJob running [Libation](https://github.com/rmcrackan/Libation) (`14.2.2`) that imports, decrypts, and catalogs purchased Audible audiobooks. Account configuration and tokens are mounted securely via the Kubernetes Secrets Store CSI driver (`secrets-store.csi.k8s.io`).
 - **Libation Debug Container**: A companion zero-replica (`replicas: 0`) Ubuntu pod sharing the Libation configuration volume, ready to scale up for interactive CLI debugging or re-authentication if Audible tokens expire.
@@ -39,7 +39,7 @@ Audiobookshelf serves as the homelab's central platform for listening to audiobo
 ### Authentication & Observability
 
 - **Single Sign-On**: Protected with native OpenID Connect (OIDC) through Pocket ID for seamless login across desktop and mobile devices.
-- **Monitoring**: Scraped by Prometheus via a `ServiceMonitor` on the Apprise metrics port (`8000`), with continuous HTTP 2xx Blackbox availability probes.
+- **Monitoring**: Scraped by Prometheus via a `ServiceMonitor` on both the Apprise metrics port (`8000`) and the `audiobookshelf-exporter` metrics port (`9860`), with continuous HTTP 2xx Blackbox availability probes.
 
 ### Operational Notes
 
@@ -49,7 +49,7 @@ Audiobookshelf serves as the homelab's central platform for listening to audiobo
 
 | Component              | Details                                                         |
 | ---------------------- | --------------------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `220Mi` Memory                                      |
+| **Compute (Requests)** | `20m` CPU / `220Mi` Memory                                      |
 | **Storage Requested**  | 15.5Gi Total &mdash; `12.5Gi` (ceph-block), `3Gi` (nfs-client)  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`audiobookshelf.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                            |

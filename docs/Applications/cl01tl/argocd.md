@@ -36,6 +36,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 - **Service Accounts**: Configured with dedicated API tokens for automated workflows:
     - [Gitea](./gitea/): Uses `role:ci-diff` to inspect and sync application diffs during CI pipelines.
     - [Homepage](./homepage/): Uses `role:readonly` to power cluster status and deployment metrics on the dashboard.
+    - [LibreChat](./librechat/): Connects via the companion `argocd-mcp` (Model Context Protocol) service using dedicated API and MCP auth tokens.
 
 ### High Availability & Caching
 
@@ -59,7 +60,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `75m` CPU / `1.4Gi` Memory                              |
+| **Compute (Requests)** | `100m` CPU / `1.5Gi` Memory                             |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`argocd.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                            |

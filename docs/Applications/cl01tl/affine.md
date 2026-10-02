@@ -23,7 +23,9 @@ icon: material/notebook-edit-outline
 
 AFFiNE combines docs, whiteboards, and database views into an integrated, offline-first, privacy-focused workspace.
 
-Key features:
+I've migrated to this from Capactiies to store long term notes and planning docs for personal use.
+
+### Key Architecture & Features
 
 - True canvas and document duality: switch between linear writing and infinite whiteboard canvas seamlessly.
 - S3 Object Storage backed by in-cluster Garage S3 (`garage-bucket-affine-assets`) with replication to Backblaze.
@@ -35,7 +37,7 @@ Key features:
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `61m` CPU / `529Mi` Memory                              |
+| **Compute (Requests)** | `61m` CPU / `329Mi` Memory                              |
 | **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
