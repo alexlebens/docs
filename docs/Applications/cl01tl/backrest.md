@@ -42,7 +42,7 @@ The backup plans are configured primarily for protecting irreplaceable files, pe
 | **Storage Requested**  | 13Gi Total &mdash; `11Gi` (ceph-block), `2Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`backrest.alexlebens.dev`)  |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
-| **Observability**      | Blackbox Probe, Grafana Dashboard, ServiceMonitor         |
+| **Observability**      | Blackbox Probe, Grafana Dashboard, ServiceMonitor          |
 
 ## Schedules & Backups
 
