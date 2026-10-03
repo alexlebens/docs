@@ -43,9 +43,9 @@ Probes are declared as Prometheus Operator `Probe` CRDs organized by functional 
 
 - **Hardware:** UniFi network controller, PiKVM (`dv02kv`), Synology NAS web interfaces (`synology`, `synology-bond`, `ps02sn-bond`), and HDHomeRun TV tuners (`hdhr`, `dv01hr`).
 - **IoT & Sensors:** AirGradient air quality monitors (`it01ag`), Philips Hue Bridge (`it02ph`), and smart plugs/switches.
-- **Host Daemons:** Node Exporters, UPS Exporters, and Grafana Alloy agents across bare-metal Raspberry Pi nodes.
+- **Host Daemons:** Node Exporters, UPS Exporters, Garage S3/health, and Grafana Alloy agents across bare-metal Raspberry Pi and Synology NAS (`ps02sn`) nodes.
 - **Cluster Control Plane:** Talos Kubernetes API endpoints (`cl01tl:6443`, VIP `cl01tl-api:6443`) and worker node Kubelet health endpoints (`:10250/healthz`).
-- **TCP & TLS Services:** Blocky DNS (`:53`), NUT UPS server (`:3493`), MediaMTX RTSP video streaming (`:8554`), Talos API (`:50000`), and Syncthing TLS (`:4460`).
+- **TCP & TLS Services:** Blocky DNS (`:53`), NUT UPS server (`:3493`), MediaMTX RTSP video streaming (`:8554`), Garage RPC (`:3901`), Talos API (`:50000`), and Chrony NTS TLS (`:4460`).
 - **Remote Home Services:** Offsite services reached via `ps10rp` including Gitea, Garage UI, Home Web, 3D printer, and remote Blocky DNS.
 
 ### Secret Management & Alerting
@@ -60,10 +60,10 @@ Probes are declared as Prometheus Operator `Probe` CRDs organized by functional 
 
 ## Deployed Resources
 
-| Component              | Details                        |
-| ---------------------- | ------------------------------ |
-| **Compute (Requests)** | `40m` CPU / `100Mi` Memory     |
-| **Observability**      | Blackbox Probe, ServiceMonitor |
+| Component              | Details                                           |
+| ---------------------- | ------------------------------------------------- |
+| **Compute (Requests)** | `6m` CPU / `60Mi` Memory                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 
@@ -75,3 +75,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 - **Version:** `v0.28.0`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blackbox)
+- **App Sources:**
+    - [github.com/prometheus/blackbox_exporter](https://github.com/prometheus/blackbox_exporter)
+    - [quay.io/repository/prometheus/blackbox-exporter](https://quay.io/repository/prometheus/blackbox-exporter)
+    - [github.com/prometheus-community/helm-charts](https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-blackbox-exporter)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

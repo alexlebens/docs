@@ -24,16 +24,16 @@ Very fast and declarative config DNS with built-in ad blocking. Forward's alexle
 
 Deployments in cluster, on RaspberryPis, and the [PiBox](../../Hardware/Raspberry%20Pi/ps10rp). Cluster and Tailscale use the cluster endpoint, clients use the RaspberyPis, and home network used the PiBox.
 
-DNS over TLS to Cloudflare servers and somewhat aggressive blocking.
+Serves standard DNS (port 53), DNS-over-TLS (port 853), and DNS-over-HTTPS (port 443) using automated Let's Encrypt TLS certificates. Upstream queries use DNS over TLS to Cloudflare with aggressive ad and tracking blocking.
 
 ## Deployed Resources
 
 | Component              | Details                                  |
 | ---------------------- | ---------------------------------------- |
-| **Compute (Requests)** | `31m` CPU / `229Mi` Memory               |
+| **Compute (Requests)** | `86m` CPU / `715Mi` Memory               |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)     |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache |
-| **Observability**      | ServiceMonitor, Grafana Dashboard        |
+| **Observability**      | ServiceMonitor, Grafana Dashboards (Blocky & PowerDNS) |
 
 ## Schedules & Backups
 
@@ -51,7 +51,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/0xERR0R/blocky](https://github.com/0xERR0R/blocky)
     - [github.com/PowerDNS/pdns](https://github.com/PowerDNS/pdns)
     - [github.com/0xERR0R/blocky/pkgs/container/blocky](https://github.com/0xERR0R/blocky/pkgs/container/blocky)
-    - [hub.docker.com/r/powerdns/pdns-auth-48](https://hub.docker.com/r/powerdns/pdns-auth-48)
+    - [hub.docker.com/r/powerdns/pdns-auth-51](https://hub.docker.com/r/powerdns/pdns-auth-51)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

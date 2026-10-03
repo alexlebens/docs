@@ -36,6 +36,7 @@ Examples of external Scraping:
 - Tailscale Garage
 - [AirGradient](../../Hardware/IoT/airgradient-one)
 - [PiKVM](../../Hardware/Raspberry%20Pi/pikvm)
+- PowerDNS (`ps08rp`, `ps09rp`)
 
 ## Deployed Resources
 
