@@ -32,13 +32,13 @@ Bazarr manages and automates subtitle downloads for media indexed across the hom
 
 ## Deployed Resources
 
-| Component              | Details                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `250Mi` Memory                                 |
-| **Storage Requested**  | 6Gi Total &mdash; `5Gi` (ceph-block), `1Gi` (nfs-client)   |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`bazarr.alexlebens.dev`)    |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
-| **Observability**      | Blackbox Probe, Grafana Dashboard, ServiceMonitor          |
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `250Mi` Memory                               |
+| **Storage Requested**  | 6Gi Total &mdash; `5Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`bazarr.alexlebens.dev`)  |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                       |
+| **Observability**      | Blackbox Probe, Grafana Dashboard, ServiceMonitor        |
 
 ## Schedules & Backups
 

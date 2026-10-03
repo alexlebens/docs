@@ -51,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v2.7.0`
+- **Version:** `v2.7.1`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
 - **App Sources:**
     - [github.com/openbao/openbao](https://github.com/openbao/openbao)

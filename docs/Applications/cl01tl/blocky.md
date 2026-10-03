@@ -28,11 +28,11 @@ Serves standard DNS (port 53), DNS-over-TLS (port 853), and DNS-over-HTTPS (port
 
 ## Deployed Resources
 
-| Component              | Details                                  |
-| ---------------------- | ---------------------------------------- |
-| **Compute (Requests)** | `86m` CPU / `715Mi` Memory               |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)     |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache |
+| Component              | Details                                                |
+| ---------------------- | ------------------------------------------------------ |
+| **Compute (Requests)** | `86m` CPU / `715Mi` Memory                             |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                   |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
 | **Observability**      | ServiceMonitor, Grafana Dashboards (Blocky & PowerDNS) |
 
 ## Schedules & Backups
