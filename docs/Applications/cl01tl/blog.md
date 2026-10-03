@@ -25,13 +25,22 @@ icon: material/post
 
 ## Notes
 
-Built with Astro. Migrated to using local Markdown instead of Directus. Contains blog, career with resume, and about me pages.
+Personal portfolio, photography gallery, and technical blog built with [Astro](https://astro.build) and served via a standalone [Bun](https://bun.sh) container runtime. Content is authored directly in local [MDX](https://mdxjs.com) (migrated away from headless CMS Directus) with fully automated CI/CD and container delivery.
+
+### Key Architecture & Features
+
+- **Frontend & Styling:** Built on Astro with **Tailwind CSS v4** (`@tailwindcss/vite`), Fontsource Inter, and **Swup** (`@swup/astro`) enabling smooth, animated client-side page transitions, route prefetching, and asset caching.
+- **Content Pipeline:** Local MDX collections with automated reading time estimation, Shiki syntax highlighting, and dynamic RSS/sitemap feeds.
+- **Media & Gallery:** Sharp image processing pipeline paired with **PhotoSwipe** for full-screen photo reels and responsive image delivery.
+- **Runtime & Deployment:** Containerized with a multi-stage `Dockerfile` using the lightweight Alpine Bun runtime, listening on port `4321` behind Traefik gateway and a companion Cloudflare Tunnel.
+- **CI/CD:** Pushes to the `main` branch trigger **Gitea Actions** workflows (`test-build.yaml`), with versioning managed via `semantic-release` and production images published to Harbor (`harbor.alexlebens.dev/images/blog`).
+- **Privacy Analytics:** Client-side privacy-first web analytics delivered directly to self-hosted [Rybbit](./rybbit.md).
 
 ## Deployed Resources
 
 | Component              | Details                                                                                                      |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `11m` CPU / `70Mi` Memory                                                                                    |
+| **Compute (Requests)** | `6m` CPU / `370Mi` Memory                                                                                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`blog.alexlebens.dev, www.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
 
@@ -51,3 +60,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [harbor.alexlebens.dev/harbor/projects/11/repositories/blog](https://harbor.alexlebens.dev/harbor/projects/11/repositories/blog)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
