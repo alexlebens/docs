@@ -37,7 +37,7 @@ Commonly used automatic background service used by other services.
 
 | Component              | Details                                           |
 | ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `40Mi` Memory                          |
+| **Compute (Requests)** | `4m` CPU / `130Mi` Memory                         |
 | **Observability**      | ServiceMonitor, PrometheusRule, Grafana Dashboard |
 
 ## Schedules & Backups
