@@ -22,7 +22,7 @@ icon: material/file-pdf-box
 
 BentoPDF provides a comprehensive set of utilities for manipulating PDF files entirely client-side. Files are never uploaded to a backend server, ensuring privacy and fast in-browser processing.
 
-Key capabilities include:
+### Key Features
 
 - **Organize & Edit:** Merge, split, rotate, reorder, and remove pages.
 - **Convert:** Convert between PDF and image formats (PNG/JPEG), HTML to PDF, Markdown to PDF, and archival PDF/A formatting.

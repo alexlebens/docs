@@ -24,12 +24,21 @@ Manages certificates inside the Kubernetes cluster. Configured to issue certs fr
 
 Commonly used automatic background service used by other services.
 
+### Key Architecture & Features
+
+- **Core Controllers:** Runs the main `cert-manager` controller (certificate lifecycle and renewal orchestration), `cainjector` (injecting CA bundles into webhooks and CRDs), and admission `webhook` (CRD validation and mutation).
+- **ACME DNS-01 Solver:** Uses Let's Encrypt ACME v2 production directory with Cloudflare DNS-01 challenge solving, allowing automated issuance and renewal for both internal and external cluster hostnames without opening inbound HTTP ports.
+- **Secrets Management:** Cloudflare DNS API tokens are dynamically synced from [OpenBao](./openbao) via an `ExternalSecret` and consumed by the cluster-wide `ClusterIssuer`.
+- **Split-Brain DNS Bypass:** Enforces recursive upstream nameservers (`1.1.1.1:53`, `8.8.8.8:53`) for DNS-01 propagation checks to prevent local DNS resolver caches from prematurely failing ACME challenges.
+- **Gateway API Integration:** Native Gateway API support enabled (`gatewayAPI.enabled`), allowing certificates to attach directly to Gateway listeners and HTTPRoutes.
+- **Proactive Observability:** Scraped via `ServiceMonitor` with automated `PrometheusRule` alerts for certs expiring within 21 days, unready states, and ACME rate limits, backed by a dedicated Grafana dashboard.
+
 ## Deployed Resources
 
-| Component              | Details                           |
-| ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `40Mi` Memory          |
-| **Observability**      | ServiceMonitor, Grafana Dashboard |
+| Component              | Details                                           |
+| ---------------------- | ------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `40Mi` Memory                          |
+| **Observability**      | ServiceMonitor, PrometheusRule, Grafana Dashboard |
 
 ## Schedules & Backups
 
@@ -43,5 +52,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cert-manager)
 - **App Sources:**
     - [github.com/cert-manager/cert-manager](https://github.com/cert-manager/cert-manager)
+    - [quay.io/repository/jetstack/cert-manager-controller](https://quay.io/repository/jetstack/cert-manager-controller)
     - [github.com/cert-manager/cert-manager/tree/master/deploy/charts/cert-manager](https://github.com/cert-manager/cert-manager/tree/master/deploy/charts/cert-manager)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
