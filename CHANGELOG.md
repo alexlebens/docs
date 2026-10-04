@@ -2,6 +2,81 @@
 
 <!-- version list -->
 
+## v1.48.0 (2026-10-04)
+
+### Continuous Integration
+
+- Use var instead of secret for topic
+  ([`1fafe1b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1fafe1b203a108f7a8ec0269ad858eac95f7b6d1))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`e8a508d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e8a508dea0e36e0745dabb28e19cd1dbe5eb34fd))
+
+- Auto-sync documentation infrastructure
+  ([`b2a12bf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b2a12bf1ff5376e97de3aba18eb3c5db978a607d))
+
+- Auto-sync documentation infrastructure
+  ([`8140e14`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8140e14e83c9126ea45055ff61e5699f8b402432))
+
+- Auto-sync documentation infrastructure
+  ([`c37df55`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c37df556d0d3fb32259ec164dee3d2b85eaad269))
+
+- Auto-sync documentation infrastructure
+  ([`af8dfbc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/af8dfbc5aac6316cd5e37e7906bea0eed6472b25))
+
+- Auto-sync documentation infrastructure
+  ([`3beeacc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3beeacc41188fc03c5eff1dbff781626b2777994))
+
+### Features
+
+- Update blog
+  ([`ec1d2f7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ec1d2f783460725609adf11cd91dcb462d443c5c))
+
+- Update cert-manager
+  ([`6187711`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6187711d0b476675c28897ec904cb6082189c81c))
+
+- Update docs
+  ([`5e500d9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5e500d9932e148456a48591cca69430af750a257))
+
+- Update docs
+  ([`1dc8041`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1dc804187f562b9afff0407cd9a26b4a688b52d7))
+
+- Update docs
+  ([`1ba1e28`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1ba1e2882771847d329b57a323863be140c641f2))
+
+- Update docs
+  ([`f17271d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f17271d0c6d71559d32d076f848aa57a272f689a))
+
+- Update docs
+  ([`1aecf99`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1aecf9932a53d31c188a3bc59d27662f16764603))
+
+- Update for trivy scan
+  ([`e5bb555`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e5bb5558c67b351ca0c7614d6c23fc14dfbfcbd1))
+
+- Update mediamtx
+  ([`c16998a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c16998afdc3b945bcae0e5999bc08bf8bc768a96))
+
+- Update mediamtx
+  ([`261e3d2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/261e3d2718ab434a82411faf8754eb6f5007fda2))
+
+- Update prometheus
+  ([`c9d3aab`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c9d3aabb1d8ef8e34021f3a1648aaf9bf7aa6836))
+
+- Update schedules
+  ([`582f8a5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/582f8a5e3d152ab306f6a324e4dd5829b824cda3))
+
+- Update thanos
+  ([`7c9ecb8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7c9ecb8f28bef34e37aec41d2006d13f65c768f9))
+
+- Update to lastest standard
+  ([`310e322`](https://gitea.alexlebens.dev/alexlebens/docs/commit/310e3220ca0a0335b72f6b9a552af32ec78dba4d))
+
+- Update volsync
+  ([`8859896`](https://gitea.alexlebens.dev/alexlebens/docs/commit/885989606a4a9393dc46bf66ff56b696216cb241))
+
+
 ## v1.47.0 (2026-09-30)
 
 ### Chores
