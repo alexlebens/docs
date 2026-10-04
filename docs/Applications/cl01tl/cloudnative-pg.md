@@ -32,7 +32,7 @@ Used in conjunction with [this](https://gitea.alexlebens.dev/alexlebens/helm-cha
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
 | **Compute (Requests)** | `6m` CPU / `130Mi` Memory         |
-| **Observability**      | ServiceMonitor, Grafana Dashboard |
+| **Observability**      | PodMonitor, Grafana Dashboard     |
 
 ## Schedules & Backups
 
@@ -49,6 +49,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **App Sources:**
     - [github.com/cloudnative-pg/cloudnative-pg](https://github.com/cloudnative-pg/cloudnative-pg)
     - [github.com/cloudnative-pg/plugin-barman-cloud](https://github.com/cloudnative-pg/plugin-barman-cloud)
+    - [github.com/cloudnative-pg/cloudnative-pg/pkgs/container/cloudnative-pg](https://github.com/cloudnative-pg/cloudnative-pg/pkgs/container/cloudnative-pg)
+    - [github.com/cloudnative-pg/plugin-barman-cloud/pkgs/container/plugin-barman-cloud](https://github.com/cloudnative-pg/plugin-barman-cloud/pkgs/container/plugin-barman-cloud)
     - [github.com/cloudnative-pg/postgres-containers/pkgs/container/postgresql](https://github.com/cloudnative-pg/postgres-containers/pkgs/container/postgresql)
     - [github.com/cloudnative-pg/charts/tree/main/charts/cloudnative-pg](https://github.com/cloudnative-pg/charts/tree/main/charts/cloudnative-pg)
     - [github.com/cloudnative-pg/charts/tree/main/charts/plugin-barman-cloud](https://github.com/cloudnative-pg/charts/tree/main/charts/plugin-barman-cloud)

@@ -59,7 +59,7 @@ Audiobookshelf serves as the homelab's central platform for listening to audiobo
 
 | Job Type             | Schedule      |
 | -------------------- | ------------- |
-| Audiobookshelf Tasks | `0 0 1 1 *`   |
+| Audiobookshelf Tasks | `0 0 1 * *`   |
 | VolSync Backups      | `35 7 * * *`  |
 | VolSync Backups      | `30 10 * * 1` |
 | VolSync Backups      | `30 9 * * 1`  |
