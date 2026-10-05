@@ -25,7 +25,7 @@ Donetick is an open-source task and chore manager designed for collaborative tra
 ### Key Architecture & Features
 
 - **Collaborative Circles:** Organize tasks into dedicated circles with role-based member assignments (admin, manager, member) and shared chore tracking.
-- **Natural Language Parsing:** Automatically parses dates, recurrences, and priorities from phrases (e.g., *"Take out the recycling every Tuesday at 7pm"*).
+- **Natural Language Parsing:** Automatically parses dates, recurrences, and priorities from phrases (e.g., _"Take out the recycling every Tuesday at 7pm"_).
 - **Gamification & Habit Tracking:** Earn points and track progress streaks to incentivize regular completion of household responsibilities.
 - **Multi-Tier S3 Object Storage:** Task attachments and photos stored on in-cluster Tier B Garage S3 (`donetick-assets`) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
 - **Dedicated Database:** CloudNative-PG Postgres 18 cluster with scheduled daily backups to S3 object storage.
@@ -47,12 +47,10 @@ Donetick is an open-source task and chore manager designed for collaborative tra
 
 ## Schedules & Backups
 
-| Job Type                 | Schedule       |
-| ------------------------ | -------------- |
-| PostgreSQL Backup        | `0 10 5 * * *` |
-| S3 Replication (Tier A)  | `0 0 * * *`    |
-| S3 Replication (Tier C)  | `0 0 * * *`    |
-| S3 Offsite (Backblaze D) | `0 0 * * *`    |
+| Job Type          | Schedule       |
+| ----------------- | -------------- |
+| Donetick Tasks    | `0 10 5 * * *` |
+| S3 Bucket Backups | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

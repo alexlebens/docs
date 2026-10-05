@@ -27,13 +27,13 @@ Descheduler continuously evaluates running workloads in the cluster to identify 
 The descheduler runs as a long-running deployment utilizing the `default` profile with dual operational plugin pipelines:
 
 - **Topology & Workload Balancing (`balance`)**:
-  - `RemoveDuplicates`: Ensures nodes do not run multiple pods belonging to the same replica set or replication controller when other nodes have capacity.
-  - `RemovePodsViolatingTopologySpreadConstraint`: Identifies and evicts pods that violate zone or hostname topology spread constraints after node membership or workload scale events change.
-  - `LowNodeUtilization`: Rebalances workloads based on actual utilization thresholds (warning thresholds at 60% CPU / 60% Memory / 60% Pods, target thresholds at 90% CPU / 70% Memory / 80% Pods) to prevent hotspotting.
+    - `RemoveDuplicates`: Ensures nodes do not run multiple pods belonging to the same replica set or replication controller when other nodes have capacity.
+    - `RemovePodsViolatingTopologySpreadConstraint`: Identifies and evicts pods that violate zone or hostname topology spread constraints after node membership or workload scale events change.
+    - `LowNodeUtilization`: Rebalances workloads based on actual utilization thresholds (warning thresholds at 60% CPU / 60% Memory / 60% Pods, target thresholds at 90% CPU / 70% Memory / 80% Pods) to prevent hotspotting.
 - **Affinity & Taint Enforcement (`deschedule`)**:
-  - `RemovePodsViolatingNodeTaints`: Evicts pods running on nodes with newly applied `NoSchedule` taints.
-  - `RemovePodsViolatingNodeAffinity`: Enforces `requiredDuringSchedulingIgnoredDuringExecution` affinity rules when node labels change.
-  - `RemovePodsViolatingInterPodAntiAffinity`: Evicts pods violating inter-pod anti-affinity rules introduced by subsequent deployments.
+    - `RemovePodsViolatingNodeTaints`: Evicts pods running on nodes with newly applied `NoSchedule` taints.
+    - `RemovePodsViolatingNodeAffinity`: Enforces `requiredDuringSchedulingIgnoredDuringExecution` affinity rules when node labels change.
+    - `RemovePodsViolatingInterPodAntiAffinity`: Evicts pods violating inter-pod anti-affinity rules introduced by subsequent deployments.
 
 ### Safety Guardrails (`DefaultEvictor`)
 

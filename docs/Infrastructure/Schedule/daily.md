@@ -13,7 +13,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     ### Overnight (00:00 – 06:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 0 * * *` |
+    | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
     | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
@@ -217,7 +217,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 0 * * *` |
+    | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
     | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
