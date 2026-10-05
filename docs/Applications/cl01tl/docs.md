@@ -25,19 +25,24 @@ icon: material/book-multiple
 
 ## Notes
 
-It this very site!
+Its this very site!
 
-Built with Zensical, a successor to Material for MkDocs.
+Personal documentation site hosting architecture notes, infrastructure manifests, and application configurations for the homelab. Built with [Zensical](https://zensical.org) (the modern successor to Material for MkDocs) and served via Python web server.
 
-Documentation is written in Markdown with a little HTML. Working on creating scripts to automate some documentation generation.
+### Key Architecture & Features
+
+- **Static Generation & Engine:** Built using Zensical with custom Material markdown extensions, alerts, mermaid diagrams, and interactive components.
+- **Runtime & Deployment:** Deployed with 3 rolling replicas behind Traefik Gateway (`docs.alexlebens.dev`) and Cloudflare Tunnel (`cloudflared`).
+- **Security & Hardening:** Enforces `seccompProfile: { type: RuntimeDefault }`, non-root execution (`runAsNonRoot: true`, UID/GID `1000`), dropped Linux capabilities (`drop: [ALL]`), and a read-only root filesystem.
+- **Monitoring & Observability:** Synthetic health probes monitored by Blackbox exporter (`common-helpers`) both internally (`http://docs.docs:80`) and externally (`https://docs.alexlebens.dev`), plus client-side analytics sent to [Rybbit](./rybbit.md).
 
 ## Deployed Resources
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `80Mi` Memory                                                                 |
+| **Compute (Requests)** | `1m` CPU / `125Mi` Memory                                                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`docs.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                           |
+| **Observability**      | Blackbox Probe (`common-helpers`), ServiceMonitor                                        |
 
 ## Schedules & Backups
 
