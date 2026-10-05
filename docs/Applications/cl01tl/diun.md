@@ -40,7 +40,7 @@ Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` prov
 ### Security & RBAC Configuration
 
 - **Read-Only Cluster Discovery**: Binds a dedicated `ClusterRole` restricted to read-only actions (`get`, `list`, `watch`) on cluster `pods` and `namespaces` with service account token auto-mounting enabled.
-- **Hardened Deployment**: Configured with unprivileged runtime execution and `seccompProfile: { type: RuntimeDefault }`.
+- **Hardened Deployment**: Configured to run as non-root (`runAsNonRoot: true`, UID/GID `1000`, `fsGroup: 1000`), drops all capabilities (`drop: [ALL]`), disallows privilege escalation, enforces a read-only root filesystem, and sets `seccompProfile: { type: RuntimeDefault }`.
 
 ## Deployed Resources
 
