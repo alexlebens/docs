@@ -16,9 +16,14 @@ icon: simple/elasticsearch
 
 ## Notes
 
-Operator to deploy and manage Elasticsearch instances.
+Elastic Cloud on Kubernetes (ECK) automates the deployment, lifecycle management, and operational orchestration of Elasticsearch clusters and Elastic stack components on Kubernetes.
 
-Easier to manage then just deploying Helm Charts. Mostly used for [TubeArchivist](./tubearchivist/).
+### Key Architecture & Workloads
+
+- **Target Workloads:** Primarily provisions and manages the dedicated Elasticsearch index cluster supporting [TubeArchivist](./tubearchivist/) for fast video search, indexing, and transcript retrieval.
+- **Scoped Management:** Configured with `managedNamespaces: [tubearchivist]` to restrict operator watch scope and enforce least-privilege isolation.
+- **Automated Lifecycle & Upgrades:** Handles automated rolling restarts, cluster scaling, and TLS certificate generation/rotation natively via Kubernetes Custom Resource Definitions (CRDs).
+- **Telemetry & Metrics:** Telemetry is disabled (`telemetry.disabled: true`) and operator Prometheus metrics are exposed on port `9000`.
 
 ## Deployed Resources
 

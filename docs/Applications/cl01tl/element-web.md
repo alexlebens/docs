@@ -13,22 +13,30 @@ icon: simple/element
 </figure>
 
 <div align="center">
-  <a href="https://chat.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://chat.alexlebens.dev" class="md-button md-button--app">Element</a>
 </div>
 
 </br>
 
 ## Notes
 
-Provides front end for [Matrix-Synapse](./matrix-synapse/). Also available as a mobile app.
+Element Web provides the primary browser-based client interface for decentralized communication across the [Matrix-Synapse](./matrix-synapse/) homeserver.
+
+### Key Architecture & Features
+
+- **Homeserver Integration:** Pre-configured to route directly to the internal [Matrix-Synapse](./matrix-synapse/) homeserver (`https://matrix.alexlebens.dev`) with homeserver discovery (`alexlebens.dev`).
+- **Single Sign-On (SSO):** Configured with immediate SSO redirection (`sso_redirect_options.immediate: true`) integrated with Pocket ID / AlexAuth.
+- **Custom Branding:** Homelab-tailored welcome screens, custom dark theme defaults, and branding assets served via `web-assets.alexlebens.dev`.
+- **End-to-End Encryption (E2EE):** Full Matrix cross-signing, key backup, and cryptographic verification support for secure group chats and direct messages.
+- **Observability:** Health monitored internally (`http://element-web.element-web:80`) and externally (`https://chat.alexlebens.dev`) via Blackbox exporter probes.
 
 ## Deployed Resources
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `30Mi` Memory                                                                 |
+| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                                                                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`chat.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                           |
+| **Observability**      | Blackbox Probe (`common-helpers`), ServiceMonitor                                        |
 
 ## Schedules & Backups
 
