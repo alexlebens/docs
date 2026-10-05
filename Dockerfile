@@ -8,7 +8,7 @@ ARG APP_VERSION
 WORKDIR /docs
 
 COPY . .
-RUN zensical build
+RUN zensical build && chown -R 1000:1000 /docs
 
 ENV HOST=0.0.0.0
 ENV PORT=8000
