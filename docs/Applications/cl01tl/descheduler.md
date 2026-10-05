@@ -39,7 +39,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v0.36.0`
+- **Version:** `vv0.37.0`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/descheduler)
 - **App Sources:**
     - [github.com/kubernetes-sigs/descheduler](https://github.com/kubernetes-sigs/descheduler)

@@ -13,7 +13,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     ### Overnight (00:00 – 06:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `0 0 * * *` |
     | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 0 * * *` |
     | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
@@ -210,7 +209,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `0 0 * * *` |
     | 07:35 | [streamystats](../../Applications/cl01tl/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
     | 10:15 | [memos](../../Applications/cl01tl/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
