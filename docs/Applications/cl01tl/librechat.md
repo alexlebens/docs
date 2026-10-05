@@ -35,12 +35,19 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 
 ### Model Context Protocol (MCP) Servers
 
-- **Trek:** Connected via Streamable HTTP with OAuth (`https://trek.alexlebens.dev/mcp`).
-- **Karakeep:** Stdio execution via `@karakeep/mcp`.
+- **Actual Budget:** Stdio execution via `actual-budget-mcp` (`http://actual.actual:80`) using budget ID and session token from OpenBao at `/cl01tl/actual/config`.
+- **ArgoCD:** Connected via HTTP (`http://argocd-mcp.argocd:8080/mcp`) using an MCP token stored in OpenBao at `/cl01tl/argocd/credentials/mcp` (property: `mcp-token`).
+- **Calendar:** Connected via Streamable HTTP (`https://calendarmcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
+- **Dawarich:** Connected via Streamable HTTP (`http://dawarich.dawarich:80/api/v1/mcp`) using an API key stored in OpenBao at `/cl01tl/dawarich/key` (property: `key`).
+- **Drive:** Connected via Streamable HTTP (`https://drivemcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
+- **Gitea:** Connected via HTTP (`http://gitea-mcp.gitea:8080/mcp`) using an MCP token stored in OpenBao at `/cl01tl/gitea/mcp` (property: `mcp-token`).
+- **Gmail:** Connected via Streamable HTTP (`https://gmailmcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
+- **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
+- **Karakeep:** Stdio execution via `@karakeep/mcp` connected to Karakeep (`http://karakeep.karakeep.svc.cluster.local:3000`) using an API key from OpenBao at `/cl01tl/karakeep/librechat` (property: `api-key`).
+- **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
 - **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
 - **SparkyFitness:** Connected via Streamable HTTP (`http://sparkyfitness-server.sparkyfitness.svc.cluster.local:3010/mcp`) using an API key stored in OpenBao at `/cl01tl/sparkyfitness/api` (property: `librechat`).
-- **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
-- **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
+- **Trek:** Connected via Streamable HTTP with OAuth (`https://trek.alexlebens.dev/mcp`).
 
 ## Deployed Resources
 

@@ -1,7 +1,7 @@
 ---
 title: Dawarich
 description: >-
-    Dawarich is a self-hostable web app designed to replace Google Timeline (aka Google Location History).
+    Self-hosted location tracking and history platform designed to visualize, explore, and manage personal location data.
 icon: material/earth
 ---
 
@@ -10,7 +10,7 @@ icon: material/earth
 <figure markdown="span">
   ![Dawarich](/images/logos/dawarich.webp#only-light){ width="300" loading=lazy .no-image-shadow }
   ![Dawarich](/images/logos/dawarich-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
-  <figcaption>A self-hostable web app designed to replace Google Timeline (aka Google Location History).</figcaption>
+  <figcaption>Self-hosted location tracking and history platform designed to visualize, explore, and manage personal location data.</figcaption>
 </figure>
 
 <div align="center">
@@ -21,13 +21,32 @@ icon: material/earth
 
 ## Notes
 
-Requires the provided Android app for tracking. Imported historical data from Google timelines. Provides a history of places I've been.
+Dawarich serves as the homelab's self-hosted location history and geospatial tracking platform, acting as a privacy-respecting alternative to Google Timeline (Google Location History). It visualizes visited places, routes, and travel statistics over time.
+
+### Key Workloads & Architecture
+
+- **Web Server (`main`)**: Rails application container handling HTTP API endpoints, map rendering, and timeline navigation.
+- **Background Worker (`sidekiq`)**: Dedicated Sidekiq container handling asynchronous point ingestion, reverse geocoding lookups, and batch imports from tracking devices.
+- **Geospatial Database & Cache**: Backed by a dedicated CloudNativePG PostgreSQL 18 cluster with PostGIS geospatial extensions (`postgis`, `postgis_topology`, `postgis_tiger_geocoder`, `fuzzystrmatch`) and a Valkey instance for Sidekiq queues and Redis caching.
+
+### Location Tracking & Data Ingestion
+
+- **Mobile Tracking**: Ingests continuous background location points from the Dawarich Android tracking app via authenticated HTTP/REST endpoints.
+- **Historical Data**: Supports importing historical Google Takeout location history datasets and GPX/GeoJSON exports into the database.
+- **Watch Directory**: Persistent directory (`/var/app/tmp/imports/watched`) monitored by the application for automated drop-in batch imports.
+
+### Storage & State Protection
+
+- **Storage (`/var/app/storage`)**: 5Gi `ceph-block` PVC storing uploaded exports, points, and attachments.
+- **Public Assets (`/var/app/public`)**: 5Gi `ceph-block` PVC hosting generated static files and cached assets.
+- **Watched Imports (`/var/app/tmp/imports/watched`)**: 1Gi `ceph-block` PVC for watched filesystem imports.
+- **VolSync Protection**: All three persistent volumes are replicated via VolSync across local Tier A (daily snapshot), Tier C (weekly NAS), and Tier D (weekly Backblaze B2).
 
 ## Deployed Resources
 
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `31m` CPU / `729Mi` Memory                                |
+| **Compute (Requests)** | `21m` CPU / `129Mi` Memory                                |
 | **Storage Requested**  | 12Gi Total &mdash; `12Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`dawarich.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                  |
@@ -61,5 +80,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
