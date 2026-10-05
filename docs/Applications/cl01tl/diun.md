@@ -46,7 +46,7 @@ Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` prov
 
 | Component              | Details                              |
 | ---------------------- | ------------------------------------ |
-| **Compute (Requests)** | `10m` CPU / `50Mi` Memory            |
+| **Compute (Requests)** | `5m` CPU / `100Mi` Memory            |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block) |
 | **Observability**      | ServiceMonitor, Grafana Dashboard    |
 
