@@ -13,7 +13,6 @@ icon: simple/cilium
 </figure>
 
 <div align="center">
-  <a href="https://hubble.alexlebens.dev/" class="md-button md-button--primary">Hubble Dashboard</a>
   <a href="https://hubble.alexlebens.dev" class="md-button md-button--app">Hubble</a>
 </div>
 
@@ -21,11 +20,18 @@ icon: simple/cilium
 
 ## Notes
 
-Core networking service connecting nodes and pods together. Provides a metal LoadBalancer service. Connected with Unifi via Border Gateway Protocol for dynamic and highly available addresses.
+Cilium is the core CNI, network security, and observability engine for the `cl01tl` Talos Kubernetes cluster. Operating at the Linux kernel level with an eBPF-based dataplane, Cilium handles pod connectivity, network policy enforcement, service load balancing, and ingress routing.
 
-One of the most important apps in cluster. Any updates need special care to ensure success.
+### Core Architecture & Capabilities
 
-Long term goals include migrating the Ingress/Gateway from [Traefik](./traefik/) to Cilium.
+- **eBPF Dataplane & Native Routing:** Runs in native routing mode (`routingMode: native`, CIDR `10.244.0.0/16`) without overlay encapsulation (no VXLAN/Geneve overhead). Node-to-node routes are automatically programmed directly via `autoDirectNodeRoutes`.
+- **Complete Kube-Proxy Replacement:** Completely replaces `kube-proxy` with eBPF-based socket load balancing (`socketLB`). Service translation happens at the socket layer (`connect` / `sendmsg` syscalls), eliminating iptables and IPVS connection tracking bottlenecks.
+- **BGP Control Plane & UniFi Peering:** Rather than using Layer 2 ARP spoofing, Cilium operates a native BGP control plane that peers directly with the physical network router (**Ubiquiti UniFi Dream Machine Pro**). Worker nodes advertise LoadBalancer VIPs (`10.234.0.30/32` – `10.234.0.39/32`) and PodCIDRs with Equal-Cost Multi-Path (ECMP) routing.
+    - Detailed setup, topology, and peering instructions are documented in [Cilium BGP & UniFi Routing](../../Infrastructure/Configuration/bgp-routing.md).
+- **Kubernetes Gateway API (Ingress):** Implements the Gateway API (`gateway.networking.k8s.io/v1`) using embedded Envoy proxies. Gateways include `cilium-gateway` (`10.234.0.30`, terminating wildcard TLS for `*.alexlebens.dev`) and `cilium-ssh-gateway` (`10.234.0.35`, proxying SSH traffic to Gitea).
+- **Hubble Observability:** Hubble Relay and Hubble UI (`https://hubble.alexlebens.dev`) provide real-time eBPF flow inspection, DNS query tracking, TCP connection metrics, and packet drop analysis, integrated with Prometheus ServiceMonitors and Grafana dashboards.
+
+As the central networking fabric of the cluster, Cilium is critical infrastructure—any configuration or version upgrades require special care. The long-term migration plan includes transitioning remaining ingress routes from [Traefik](./traefik/) to Cilium Gateway API.
 
 ## Deployed Resources
 
