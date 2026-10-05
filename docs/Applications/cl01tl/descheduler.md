@@ -20,9 +20,34 @@ icon: material/wrench-clock
 
 ## Notes
 
-Automated service that balances pods across the nodes according to configuration.
+Descheduler continuously evaluates running workloads in the cluster to identify and evict pods that no longer satisfy optimal scheduling criteria or have become imbalanced across worker nodes over time.
 
-Mostly used to balance number of pods. Current limit is set to 200 which is nearly twice the defaults, but this can sometimes be met during reboots during upgrades as pods are evicted. Then this will balance out one all nodes are healthy again.
+### Descheduling & Balancing Policy
+
+The descheduler runs as a long-running deployment utilizing the `default` profile with dual operational plugin pipelines:
+
+- **Topology & Workload Balancing (`balance`)**:
+  - `RemoveDuplicates`: Ensures nodes do not run multiple pods belonging to the same replica set or replication controller when other nodes have capacity.
+  - `RemovePodsViolatingTopologySpreadConstraint`: Identifies and evicts pods that violate zone or hostname topology spread constraints after node membership or workload scale events change.
+  - `LowNodeUtilization`: Rebalances workloads based on actual utilization thresholds (warning thresholds at 60% CPU / 60% Memory / 60% Pods, target thresholds at 90% CPU / 70% Memory / 80% Pods) to prevent hotspotting.
+- **Affinity & Taint Enforcement (`deschedule`)**:
+  - `RemovePodsViolatingNodeTaints`: Evicts pods running on nodes with newly applied `NoSchedule` taints.
+  - `RemovePodsViolatingNodeAffinity`: Enforces `requiredDuringSchedulingIgnoredDuringExecution` affinity rules when node labels change.
+  - `RemovePodsViolatingInterPodAntiAffinity`: Evicts pods violating inter-pod anti-affinity rules introduced by subsequent deployments.
+
+### Safety Guardrails (`DefaultEvictor`)
+
+To prevent accidental application outages or cluster storage disruption during rebalancing:
+
+- **Stateful Workload Protection (`ignorePvcPods: true`)**: Pods with attached PersistentVolumeClaims (such as database instances or storage-backed services) are strictly ignored and never evicted by the descheduler.
+- **Local Storage Isolation (`evictLocalStoragePods: false`)**: Pods using `emptyDir` or local storage mounts are preserved to prevent ephemeral data loss.
+- **DaemonSet Exemption (`evictDaemonSetPods: false`)**: Node daemonsets (Cilium, Rook-Ceph, Promtail, node exporters) are immune from eviction.
+- **Reboot & Rolling Upgrade Tolerance**: During node maintenance, rollouts, or Talos upgrades, transient pod eviction limits accommodate spike loads until all worker nodes return to a ready and balanced state.
+
+### Security & Hardening
+
+- **Runtime Default Seccomp**: Both `podSecurityContext` and container `securityContext` enforce `seccompProfile: { type: RuntimeDefault }`.
+- **Restricted Container Capabilities**: Pod security context explicitly drops all Linux capabilities (`drop: [ALL]`), disables privilege escalation (`allowPrivilegeEscalation: false`), and locks the container root filesystem to read-only (`readOnlyRootFilesystem: true`).
 
 ## Deployed Resources
 
