@@ -20,9 +20,14 @@ icon: material/dns
 
 ## Notes
 
-Upstream to [Blocky](./blocky/) for external DNS queries and also to the [Tailscale](./tailscale-operator/) DNS server for Tailnet access.
+The in-cluster DNS server for the `cl01tl` Talos Kubernetes cluster, handling `cluster.local` resolution for pod and service discovery. Managed via Helm for custom zone configuration beyond what the default Talos-bundled CoreDNS provides.
 
-Deploys as part of the [Talos](./talos) upgrades, but managed by Helm chart for the above custom configuration.
+### Key Architecture & Features
+
+- **Three-Zone Server Configuration:** Runs three server blocks on port 53: a default catch-all zone (`.`) for general Kubernetes DNS with kubernetes, cache, loop, and loadbalance plugins; an `alexlebens.dev` zone forwarded to [Blocky](./blocky.md) / PowerDNS (`10.111.232.172`) for internal cluster service names managed by [External-DNS](./external-dns.md); and a `ts.net` zone forwarded to the [Tailscale operator](./tailscale-operator.md) DNS server (`10.97.20.219`) for Tailnet hostname resolution.
+- **High-Availability Deployment:** Runs 3 replicas with `system-cluster-critical` priority class and tolerations for both control-plane and uninitialized cloud-provider nodes, ensuring DNS remains available during node upgrades and cluster recovery.
+- **Fixed ClusterIP:** Bound to `10.96.0.10` with service name `kube-dns`, matching the Talos cluster's well-known DNS address so all pods resolve without reconfiguration.
+- **Observability:** Exposes Prometheus metrics on `:9153` via a `ServiceMonitor` in the `kube-system` namespace, with a dedicated Grafana dashboard for query latency and error rates.
 
 ## Deployed Resources
 

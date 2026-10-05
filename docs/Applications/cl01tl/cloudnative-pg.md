@@ -21,11 +21,14 @@ icon: simple/postgresql
 
 ## Notes
 
-A very important application since many core services and applications depend on PostgreSQL databases.
+The foundation for all PostgreSQL workloads in the cluster. Many core services depend on CNPG-managed databases, making it critical infrastructure on par with the CNI and storage layers.
 
-Backups to the NAS with replication of the base backups to remote and Backblaze S3 endpoints.
+### Key Architecture & Features
 
-Used in conjunction with [this](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster) Helm Chart to easily deploy and manage the application PostgreSQL instances.
+- **Operator Model:** Installs the `cloudnative-pg` operator and the `plugin-barman-cloud` sidecar plugin as separate controllers. The operator manages `Cluster` CRDs for lifecycle, failover, and rolling upgrades; the Barman Cloud plugin handles WAL archiving and physical base backups without requiring pg_basebackup wrappers.
+- **Cluster Deployments:** Individual PostgreSQL clusters are provisioned via the custom [postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster) Helm chart, which wraps CNPG `Cluster` CRDs with sane defaults and consistent configuration.
+- **Backup Topology:** Nightly base backups (`0 0 * * *`) write to a `postgres-backups` bucket on the local Garage S3 cluster (target `a`). Two additional replication jobs copy backups to a second local destination (bucket `c`) and to Backblaze B2 (bucket `postgres-backups-775957147abfbc73`, target `d`) for off-site durability.
+- **Observability:** Exposes per-cluster metrics via `PodMonitor` scraped by Prometheus, with a dedicated Grafana dashboard covering replication lag, WAL activity, and connection counts.
 
 ## Deployed Resources
 
