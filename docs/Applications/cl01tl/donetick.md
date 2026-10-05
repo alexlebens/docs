@@ -20,35 +20,39 @@ icon: material/checkbox-marked-circle-outline
 
 ## Notes
 
-Donetick is an open-source task and chore manager designed for collaborative tracking, scheduling, and habit management.
+Donetick is an open-source task and chore manager designed for collaborative tracking, scheduling, and habit management across individuals, families, and teams.
 
-Key features include:
+### Key Architecture & Features
 
-- **Collaborative Circles:** Organize tasks individually or across shared circles with family or group members.
-- **Natural Language Parsing:** Automatically schedules tasks from phrases (e.g., "Take out the trash every Monday at 6pm").
-- **Gamification:** Points system and progress analytics for chore completion.
-- **Attachments:** Cloud object storage integration via Garage S3 for task photos and files.
-- **Database:** Dedicated CloudNative-PG Postgres 18 cluster with scheduled backups to Garage.
-- **Email Notifications:** Automated email relay via in-cluster Postfix SMTP.
-- **Authentication:** Single Sign-On via Pocket-ID OIDC with automatic client registration.
-- **Connectivity:** Publicly accessible via dedicated Cloudflare Tunnel and Traefik Gateway API.
+- **Collaborative Circles:** Organize tasks into dedicated circles with role-based member assignments (admin, manager, member) and shared chore tracking.
+- **Natural Language Parsing:** Automatically parses dates, recurrences, and priorities from phrases (e.g., *"Take out the recycling every Tuesday at 7pm"*).
+- **Gamification & Habit Tracking:** Earn points and track progress streaks to incentivize regular completion of household responsibilities.
+- **Multi-Tier S3 Object Storage:** Task attachments and photos stored on in-cluster Tier B Garage S3 (`donetick-assets`) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+- **Dedicated Database:** CloudNative-PG Postgres 18 cluster with scheduled daily backups to S3 object storage.
+- **Email Notifications:** Integrated automated chore reminders and digest emails via in-cluster Postfix SMTP relay.
+- **Authentication & SSO:** Single Sign-On via Pocket-ID OIDC with automatic client registration and admin role mapping (`DT_OAUTH2_ADMIN_GROUPS: admin`).
+- **Security & Hardening:** Enforces `seccompProfile: { type: RuntimeDefault }`, non-root execution (`runAsNonRoot: true`, UID/GID `1000`), dropped Linux capabilities (`drop: [ALL]`), and a read-only root filesystem (`readOnlyRootFilesystem: true`).
+- **Observability:** Synthetic HTTP probes monitored by Prometheus Blackbox exporter (`common-helpers`) both internally (`http://donetick.donetick:80`) and externally (`https://donetick.alexlebens.dev`), with Homepage integration on `HTTPRoute`.
 
 ## Deployed Resources
 
 | Component              | Details                                                                                      |
 | ---------------------- | -------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `26m` CPU / `84Mi` Memory                                                                    |
+| **Compute (Requests)** | `5m` CPU / `30Mi` Memory                                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`donetick.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                   |
+| **Database / Cache**   | CloudNativePG (PostgreSQL 18)                                                                |
+| **Object Storage**     | In-cluster Garage S3 (Tier B `b.s3.alexlebens.dev`) with multi-tier replication              |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
+| **Observability**      | Blackbox Probe (`common-helpers`), ServiceMonitor                                            |
 
 ## Schedules & Backups
 
-| Job Type       | Schedule       |
-| -------------- | -------------- |
-| Donetick Tasks | `0 10 5 * * *` |
-| Donetick Tasks | `0 0 * * *`    |
+| Job Type                 | Schedule       |
+| ------------------------ | -------------- |
+| PostgreSQL Backup        | `0 10 5 * * *` |
+| S3 Replication (Tier A)  | `0 0 * * *`    |
+| S3 Replication (Tier C)  | `0 0 * * *`    |
+| S3 Offsite (Backblaze D) | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -63,5 +67,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
