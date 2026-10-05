@@ -16,7 +16,33 @@ icon: material/harddisk
 
 ## Notes
 
-Used for applications that need to store a lot of data, but not over the NFS connection. Examples include metrics and logging storage. Also used as backing storage for [Garage](./garage-operator.md) Cluster A.
+Democratic CSI interfaces Kubernetes with the external Synology NAS over iSCSI to dynamically provision block storage volumes directly backed by Synology LUNs.
+
+### Architecture & Storage Classes
+
+- **`synology-iscsi-delete`:** Dynamically provisions ext4-formatted iSCSI LUNs on the Synology NAS with `reclaimPolicy: Delete`. Used for application data that can be re-provisioned or recreated.
+- **`synology-iscsi-retain`:** Provisions iSCSI LUNs with `reclaimPolicy: Retain` to ensure persistent storage is preserved across claim deletions.
+- **Immediate Binding & Expansion:** Both storage classes utilize `volumeBindingMode: Immediate` with volume expansion enabled (`allowVolumeExpansion: true`).
+
+### Node Integration & Execution Strategy
+
+- **Controller:** Runs as a 3-replica deployment providing CSI attacher, provisioner, resizer, and snapshotter sidecars.
+- **Node DaemonSet:** Operates with privileged host access (`hostPID: true`) using the `nsenter` strategy (`ISCSIADM_HOST_STRATEGY: nsenter`) to invoke `/usr/local/sbin/iscsiadm` on the Talos Linux host nodes for iSCSI session management and login.
+- **Configuration & Auth:** Synology DSM API credentials and portal target definitions are stored in OpenBao at `/cl01tl/democratic-csi-synology-iscsi/config` and injected via an `ExternalSecret` into `synology-iscsi-config`.
+
+### Primary Use Cases
+
+- **Large Block Storage:** Offloads high-capacity block workloads away from Ceph SSD pools and avoids NFS file-locking quirks.
+- **Garage S3 Storage:** Backing storage provider for [Garage](./garage-operator.md) Cluster A.
+- **OpenBao & Frigate:** Provides persistent block storage volumes for [OpenBao](./openbao.md) (100Gi) and [Frigate](./frigate.md) (500Gi).
+
+## Deployed Resources
+
+| Component              | Details                                                            |
+| ---------------------- | ------------------------------------------------------------------ |
+| **Compute (Requests)** | `5m` CPU / `140Mi` Memory                                          |
+| **Storage Classes**    | `synology-iscsi-delete` (Delete), `synology-iscsi-retain` (Retain) |
+| **Observability**      | Grafana Dashboard                                                  |
 
 ## Schedules & Backups
 
@@ -26,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.9.4`
+- **Version:** `v1.9.5`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/democratic-csi-synology-iscsi)
 - **App Sources:**
     - [github.com/democratic-csi/democratic-csi](https://github.com/democratic-csi/democratic-csi)
