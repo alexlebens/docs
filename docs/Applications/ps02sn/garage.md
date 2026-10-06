@@ -15,9 +15,18 @@ icon: material/harddisk
 
 ## Notes
 
-Garage is a lightweight, distributed object storage service implementing the Amazon S3 API. It is tailored for self-hosted and multi-node clusters across diverse hardware.
+Garage is a lightweight, distributed object storage service implementing the Amazon S3 API. On `ps02sn`, Garage runs natively via Docker Compose as the primary **Tier A (`a_ps02sn`)** bulk object storage engine.
 
-On `ps02sn`, Garage utilizes local Synology Btrfs storage pools to participate as a primary storage node in the distributed Garage cluster.
+Backed by local Synology SHR-1 Btrfs storage pools across the [Synology RS2418RP+](../../Hardware/synology-nas.md), it provides high-capacity, durable object storage for heavy data stores, VolSync cluster backups, PostgreSQL/MariaDB WAL archives, Loki log storage, and Thanos metric blocks.
+
+Management UI, Pocket ID Single Sign-On, and Prometheus scraping are integrated into Kubernetes via the [Garage Cluster A](../cl01tl/garage-a.md) Helm chart.
+
+### Network Endpoints & Ports
+
+- **S3 API Port (`3900`)**: `http://synology.alexlebens.dev:3900` (`http://10.232.1.61:3900`)
+- **Cluster RPC Port (`3901`)**: Inter-node cluster communication and synchronization.
+- **Web API Port (`3902`)**: S3 static website hosting endpoint.
+- **Admin & Telemetry Port (`3903`)**: `http://synology.alexlebens.dev:3903` (scraped by Prometheus via Kubernetes `ScrapeConfig` in `garage-a`).
 
 ## Service Configuration
 
@@ -28,12 +37,12 @@ On `ps02sn`, Garage utilizes local Synology Btrfs storage pools to participate a
     - **Network Mode**: `host`
     - **Volumes**:
         - `./garage.toml:/etc/garage.toml:ro`: Cluster node configuration
-        - `/volume2/Garage/meta:/var/lib/garage/meta`: Metadata directory on Synology volume
-        - `/volume2/Garage/data:/var/lib/garage/data`: Data blocks directory on Synology volume
+        - `/volume2/Garage/meta:/var/lib/garage/meta`: Metadata directory on Synology Btrfs volume
+        - `/volume2/Garage/data:/var/lib/garage/data`: Data blocks directory on Synology Btrfs volume
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+_No automated backup schedules configured on the daemon itself. Offsite disaster recovery replication to Tier D (Backblaze B2) is scheduled per-bucket via Kubernetes Rclone CronJobs._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

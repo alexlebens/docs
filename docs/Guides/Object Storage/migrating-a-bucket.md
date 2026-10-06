@@ -23,7 +23,7 @@ When an application's object storage tier changes (for example, moving from `b_c
 | Tier Shorthand | Target ID | Endpoint | Description |
 |---|---|---|---|
 | `a` | `a_ps02sn` | `http://synology.alexlebens.dev:3900` / `https://a.s3.alexlebens.dev` | Synology NAS Garage (bulk storage, metrics, backups) |
-| `b` | `b_cl01tl` | `http://garage-cluster-b.garage-operator:3900` | In-Cluster Talos Garage (low-latency app assets) |
+| `b` | `b_cl01tl` | `http://cluster-b.garage-b:3900` | In-Cluster Talos Garage (low-latency app assets) |
 | `c` | `c_ps10rp` | `http://ps10rp.alexlebens.dev:3900` | Raspberry Pi Garage (secondary on-prem target) |
 | `d` | `d_cs01bb` | `https://s3.us-east-005.backblazeb2.com` | Backblaze B2 (offsite disaster recovery) |
 

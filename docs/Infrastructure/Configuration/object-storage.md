@@ -26,7 +26,7 @@ flowchart TD
 
     subgraph Tiers["Storage Tiers"]
         SynA["Tier A: a_ps02sn\nSynology RS2418RP+\nhttp://synology.alexlebens.dev:3900"]
-        ClB["Tier B: b_cl01tl\nTalos K8s 3-Node Cluster\nhttp://garage-cluster-b.garage-operator:3900"]
+        ClB["Tier B: b_cl01tl\nTalos K8s 3-Node Cluster\nhttp://cluster-b.garage-b:3900"]
         PiC["Tier C: c_ps10rp\nRaspberry Pi Storage Node\nhttp://ps10rp.alexlebens.dev:3900"]
         B2["Tier D: d_cs01bb\nCloud DR Backblaze B2\nus-east-005"]
     end
@@ -181,7 +181,7 @@ Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that con
 | `AWS_ACCESS_KEY_ID` / `access-key-id` | S3 Access Key ID | `GK2c0630ba0e4e1ddc6a333133` |
 | `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************` |
 | `AWS_REGION` / `region` | S3 Region Identifier | `garage` / `us-east-005` |
-| `endpoint` | Cluster-internal S3 Endpoint | `http://garage-cluster-b.garage-operator:3900` |
+| `endpoint` | Cluster-internal S3 Endpoint | `http://cluster-b.garage-b:3900` |
 | `bucket-name` / `BUCKET_NAME` | S3 Bucket Name | `my-app-assets` |
 
 ---
