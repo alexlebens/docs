@@ -20,16 +20,27 @@ icon: material/dns
 
 ## Notes
 
-Makes DNS entries of Kubernetes resources into an external DNS provider.
+ExternalDNS automatically synchronizes exposed Kubernetes Services, Gateway API HTTPRoutes, Traefik IngressRoutes, and custom `DNSEndpoint` CRDs with multiple internal and network-level DNS providers.
 
-[Blocky](./blocky) is configured to use PowerDNS which can be updated by this app for dynamic and automated updates. It does seem like a complex DNS chain where it goes CoreDNS > Blocky > PowerDNS just to automatically manage names. But it works.
+### Key Architecture & Features
+
+- **Multi-Provider High-Availability Sync:** Runs four parallel synchronizers to maintain authoritative DNS records across the homelab infrastructure:
+    - **UniFi Webhook (`external-dns-unifi`):** Syncs hostnames directly to the UniFi Gateway (`https://192.168.1.1`) via the `external-dns-unifi-webhook` sidecar.
+    - **In-Cluster PowerDNS (`external-dns-pdns-cluster`):** Pushes records to the internal PowerDNS instance backing [Blocky](./blocky.md) (`http://powerdns.blocky:8081`).
+    - **Secondary Pi PowerDNS (`external-dns-pdns-ps08rp`):** Pushes records to the auxiliary DNS resolver on Raspberry Pi `ps08rp` (`10.232.1.51`).
+    - **Tertiary Pi PowerDNS (`external-dns-pdns-ps09rp`):** Pushes records to the auxiliary DNS resolver on Raspberry Pi `ps09rp` (`10.232.1.52`).
+- **Discovery Sources:** Listens for DNS endpoint definitions from `crd`, `gateway-httproute`, `service`, `traefik-proxy`, and static `DNSEndpoint` templates.
+- **TXT Ownership & Registry:** Uses `txtPrefix: k8s.` and `txtOwnerId: default` with `policy: sync` to safely manage DNS lifecycle and ensure stale endpoints are cleaned up automatically without overwriting manual DNS entries.
+- **Domain Filtering:** Restricted to managing records within the `alexlebens.dev` domain zone.
+- **Observability:** Prometheus metrics scraped every 5 minutes across all four deployments via `ServiceMonitor`, with comprehensive metrics visualized on the [ExternalDNS Grafana Dashboard](https://grafana.alexlebens.dev/goto/ffoyep9zbnksga?orgId=1).
 
 ## Deployed Resources
 
-| Component              | Details                           |
-| ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `4m` CPU / `320Mi` Memory         |
-| **Observability**      | ServiceMonitor, Grafana Dashboard |
+| Component              | Details                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `4m` CPU / `320Mi` Memory (`1m`/`80Mi` across 4 instances)                                |
+| **Integrations**       | UniFi Gateway, PowerDNS (Local Cluster, `ps08rp`, `ps09rp`), ExternalSecrets (OpenBao)    |
+| **Observability**      | ServiceMonitors, Grafana Dashboard (`external-dns`)                                      |
 
 ## Schedules & Backups
 

@@ -33,8 +33,7 @@ Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` prov
 
 - **State Persistence (`/data`)**: 1Gi `ceph-block` PVC retaining historical image hashes and run states to prevent duplicate notifications across restarts.
 - **Subsystem Health Checking**: Utilizes Diun's built-in `diun healthcheck` CLI tool for liveness and readiness exec probes, verifying gRPC, scheduler, and metrics listeners without generating HTTP socket aborts.
-- **Dedicated Metrics Service & Scraping**: Metrics are exposed over a dedicated service named `diun` on port `9090` (`/metrics`) and ingested by Prometheus via a `ServiceMonitor` every minute.
-- **Actionable Grafana Dashboard**: The integrated dashboard spotlights outdated container images in a hero table with gradient status badges, tracks cluster up-to-date ratio percentages, and groups full image inventories in a collapsible section.
+- **Observability & Grafana Dashboard**: The integrated dashboard visualizes Diun build info, completed vs skipped watch runs, hourly execution rate trends, and container resource/Go runtime metrics scraped via the `ServiceMonitor`.
 - **ntfy Dispatch**: Real-time notifications for outdated images are published directly to the `diun` topic on [ntfy](./ntfy.md).
 
 ### Security & RBAC Configuration
