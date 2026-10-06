@@ -29,12 +29,12 @@ Excalidraw provides an open-source virtual hand-drawn style whiteboard for creat
 
 ## Deployed Resources
 
-| Component              | Details                                                                                  |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `20Mi` Memory (`1m`/`10Mi` Excalidraw + `1m`/`10Mi` OAuth2-Proxy)             |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`excalidraw.alexlebens.dev`)                              |
-| **Authentication**     | Pocket ID (OIDC SSO via `pocket-id-client`), OAuth2-Proxy Sidecar                        |
-| **Observability**      | Blackbox Probes (`common-helpers`), ServiceMonitor (`oauth-metrics` port `44180`)         |
+| Component              | Details                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `2m` CPU / `20Mi` Memory (`1m`/`10Mi` Excalidraw + `1m`/`10Mi` OAuth2-Proxy)      |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`excalidraw.alexlebens.dev`)                       |
+| **Authentication**     | Pocket ID (OIDC SSO via `pocket-id-client`), OAuth2-Proxy Sidecar                 |
+| **Observability**      | Blackbox Probes (`common-helpers`), ServiceMonitor (`oauth-metrics` port `44180`) |
 
 ## Schedules & Backups
 

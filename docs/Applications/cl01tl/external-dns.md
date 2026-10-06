@@ -36,11 +36,11 @@ ExternalDNS automatically synchronizes exposed Kubernetes Services, Gateway API 
 
 ## Deployed Resources
 
-| Component              | Details                                                                                  |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `4m` CPU / `320Mi` Memory (`1m`/`80Mi` across 4 instances)                                |
-| **Integrations**       | UniFi Gateway, PowerDNS (Local Cluster, `ps08rp`, `ps09rp`), ExternalSecrets (OpenBao)    |
-| **Observability**      | ServiceMonitors, Grafana Dashboard (`external-dns`)                                      |
+| Component              | Details                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `4m` CPU / `320Mi` Memory (`1m`/`80Mi` across 4 instances)                             |
+| **Integrations**       | UniFi Gateway, PowerDNS (Local Cluster, `ps08rp`, `ps09rp`), ExternalSecrets (OpenBao) |
+| **Observability**      | ServiceMonitors, Grafana Dashboard (`external-dns`)                                    |
 
 ## Schedules & Backups
 

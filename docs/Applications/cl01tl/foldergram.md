@@ -14,6 +14,7 @@ icon: material/image-multiple
 
 <div align="center">
   <a href="https://photos.alexlebens.dev" class="md-button md-button--primary">Photos</a>
+  <a href="https://photos.alexlebens.dev" class="md-button md-button--app">Photos</a>
 </div>
 
 </br>

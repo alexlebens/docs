@@ -41,7 +41,7 @@ External Secrets Operator (ESO) automates the retrieval, decryption, and lifecyc
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application (stateless operator; persistent secrets reside in OpenBao)._
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

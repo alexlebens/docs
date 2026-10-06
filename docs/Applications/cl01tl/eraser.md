@@ -28,10 +28,10 @@ Eraser automatically cleans up non-running and unreferenced container images fro
 
 ## Deployed Resources
 
-| Component              | Details                                                        |
-| ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `20Mi` Memory (Collector, Remover, Eraser-Manager)  |
-| **Observability**      | ServiceMonitor (`eraser-metrics` port `8080`)                  |
+| Component              | Details                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `20Mi` Memory (Collector, Remover, Eraser-Manager) |
+| **Observability**      | ServiceMonitor (`eraser-metrics` port `8080`)                 |
 
 ## Schedules & Backups
 
