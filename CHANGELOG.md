@@ -2,6 +2,72 @@
 
 <!-- version list -->
 
+## v1.49.0 (2026-10-06)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`369ad38`](https://gitea.alexlebens.dev/alexlebens/docs/commit/369ad3897dde92e79282771424fa8f55242c7496))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`19d7908`](https://gitea.alexlebens.dev/alexlebens/docs/commit/19d79086369d01ada302e9250af32e16d3a35050))
+
+- Auto-sync documentation infrastructure
+  ([`5991ff3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5991ff303130b2ff722bc9d48f3fa987839dc309))
+
+- Auto-sync documentation infrastructure
+  ([`c74579b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c74579beb29ea179d7e7cd17358de9c1b71bfa28))
+
+- Auto-sync documentation infrastructure
+  ([`a88f336`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a88f3368c0d1427dc2792cd9641c870a0b6eb326))
+
+### Features
+
+- Update cilium docs
+  ([`8e5ad1e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8e5ad1ee49574517097b6c48fa045fa8d8f178f5))
+
+- Update coredns
+  ([`82ae154`](https://gitea.alexlebens.dev/alexlebens/docs/commit/82ae1544f25d2d44825e85cb4e00e2a012f8cfb7))
+
+- Update dawarich
+  ([`91c2173`](https://gitea.alexlebens.dev/alexlebens/docs/commit/91c21736c139034f56c41eb6c9e19bfdf9f147ec))
+
+- Update diun
+  ([`1a30478`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1a304787c09a2e42edc25c2a14fe5c345963c701))
+
+- Update diun
+  ([`1215a7c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1215a7c12e3bafffe8e166d4f109412af368d025))
+
+- Update dockerfile to chown dir
+  ([`06f1861`](https://gitea.alexlebens.dev/alexlebens/docs/commit/06f186114d3eda65e9ac7ddad5b0e0ed39e16f0f))
+
+- Update docs
+  ([`07f97f2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/07f97f2a1bdc979b58f8c6c30dd95b920a7fed0a))
+
+- Update docs
+  ([`b207def`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b207def73ee72bc121cb45f51912db5b52929bd8))
+
+- Update docs
+  ([`a5d1339`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a5d1339b04cb5874b0615482538beca2e08caf84))
+
+- Update docs
+  ([`eecb81c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/eecb81caf0ec2d36549b98226faee8da0cca7344))
+
+- Update docs
+  ([`06eef08`](https://gitea.alexlebens.dev/alexlebens/docs/commit/06eef08d89698b9b939dafc17418aa0db21fecc6))
+
+- Update docs
+  ([`8ee3a10`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8ee3a10efa61ee451e5a933ed341bfd6d1d245ff))
+
+- Update docs
+  ([`0a737dc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0a737dc3c4eeeef6f38c09dd17722c2f49a47f52))
+
+- Update donetick
+  ([`3a60d4e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3a60d4e5b567a6558f251692e195bb01160f43dc))
+
+
 ## v1.48.0 (2026-10-04)
 
 ### Continuous Integration
