@@ -18,16 +18,23 @@ icon: simple/excalidraw
 
 ## Notes
 
-Used to make diagrams and other sketches, mostly in blog posts and documentation.
+Excalidraw provides an open-source virtual hand-drawn style whiteboard for creating diagrams, wireframes, and architecture sketches used across documentation and blog posts.
+
+### Key Architecture & Features
+
+- **Authentication via OAuth2-Proxy & Pocket ID:** Protected by an OAuth2-Proxy sidecar running alongside the Excalidraw frontend container, authenticating users against Pocket ID using standard OpenID Connect (OIDC) with PKCE.
+- **Client-Side State:** Excalidraw runs as a stateless client-side web application where drawing canvases and diagrams are processed and stored locally in browser storage or exported directly to image/file formats.
+- **Observability:** Health is continuously monitored internally (`http://excalidraw.excalidraw:80`) and externally (`https://excalidraw.alexlebens.dev`) via Blackbox exporter probes, with OAuth2-Proxy metrics scraped via `ServiceMonitor` on port `44180`.
+- **Homepage Integration:** Automatically discovered on the dashboard under the `Applications` category (`Draw` with weight `400`) via annotations on the `HTTPRoute`.
 
 ## Deployed Resources
 
-| Component              | Details                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                                    |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`excalidraw.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                          |
-| **Observability**      | Blackbox Probe, ServiceMonitor                              |
+| Component              | Details                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `2m` CPU / `20Mi` Memory (`1m`/`10Mi` Excalidraw + `1m`/`10Mi` OAuth2-Proxy)             |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`excalidraw.alexlebens.dev`)                              |
+| **Authentication**     | Pocket ID (OIDC SSO via `pocket-id-client`), OAuth2-Proxy Sidecar                        |
+| **Observability**      | Blackbox Probes (`common-helpers`), ServiceMonitor (`oauth-metrics` port `44180`)         |
 
 ## Schedules & Backups
 
@@ -43,4 +50,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/excalidraw/excalidraw](https://github.com/excalidraw/excalidraw)
     - [hub.docker.com/r/excalidraw/excalidraw](https://hub.docker.com/r/excalidraw/excalidraw)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
