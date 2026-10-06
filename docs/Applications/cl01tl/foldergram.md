@@ -32,6 +32,16 @@ In this homelab setup, Foldergram automatically syncs photos marked as "Favorite
 - **Database:** SQLite database running on dedicated Ceph Block storage with VolSync scheduled replication.
 - **Connectivity:** Publicly accessible via Traefik Gateway API and Cloudflare Tunnel (`cloudflared`).
 
+### Immich Sync Script Overview (`sync.py`)
+
+A custom Python script mounted via ConfigMap handles continuous, idempotent synchronization between Immich and Foldergram:
+
+- **Paginated Discovery:** Queries Immich's `POST /api/search/metadata` with `isFavorite: true`, iterating across all pages (250 items/page) to fetch the entire favorites catalog.
+- **Idempotent Storage & Indexing:** Maintains a local hidden index file (`.foldergram-index.json`) inside `/gallery/Favorites/` that records which Immich `asset_id` corresponds to which filename on disk. This prevents re-downloading existing images and enables tracking un-favorited or deleted files.
+- **Safe Naming & Atomic Writes:** Sanitizes the original filename (`<originalFileName>.<ext>`) with collision suffixes if duplicates exist, downloading via temporary files (`.tmp`) before atomic rename.
+- **Automatic Pruning:** When `PRUNE_DELETED: "true"`, any previously synced photos that were un-favorited or deleted in Immich are automatically removed from the CephFS gallery.
+- **Post-Sync Scan Trigger:** Notifies Foldergram (`http://foldergram.foldergram:80`) upon detecting changes to trigger instant library re-indexing.
+
 ## Deployed Resources
 
 | Component              | Details                                                                                    |
