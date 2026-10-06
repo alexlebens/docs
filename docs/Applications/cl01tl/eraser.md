@@ -16,14 +16,22 @@ icon: simple/eraser
 
 ## Notes
 
-Removes all non-running images. This does cause a startup delay, but [Harbor](./harbor/) is configured as a generic pull through cache, so pulls for new images should be quick.
+Eraser automatically cleans up non-running and unreferenced container images from all Kubernetes nodes in the cluster on a scheduled interval.
+
+### Key Architecture & Features
+
+- **Automated Node Pruning:** Schedules non-running image scanning and cleanup across all cluster nodes every 24 hours (`scheduling.repeatInterval: 24h`, `beginImmediately: true`).
+- **Collector & Remover Architecture:** Uses dedicated collector and remover DaemonSet components with direct node container runtime access (`/run/k3s/containerd/containerd.sock` or CRI socket) to discover and prune orphaned container layers.
+- **Harbor Pull-Through Cache Integration:** Because purging unreferenced images may cause cache-miss pulls on new pod creation, [Harbor](./harbor/) serves as a local pull-through cache to keep subsequent image pulls fast and local.
+- **Privileged Pod Security Standard:** The namespace is labelled with `pod-security.kubernetes.io/enforce: privileged` to permit the collector and remover pods to interact with the underlying host container runtime sockets.
+- **Observability:** Metrics exposed at `:8080` and scraped into Prometheus via a dedicated `ServiceMonitor`.
 
 ## Deployed Resources
 
-| Component              | Details                  |
-| ---------------------- | ------------------------ |
-| **Compute (Requests)** | `1m` CPU / `20Mi` Memory |
-| **Observability**      | ServiceMonitor           |
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `20Mi` Memory (Collector, Remover, Eraser-Manager)  |
+| **Observability**      | ServiceMonitor (`eraser-metrics` port `8080`)                  |
 
 ## Schedules & Backups
 
