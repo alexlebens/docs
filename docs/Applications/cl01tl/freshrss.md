@@ -22,9 +22,28 @@ icon: simple/freshrss
 
 ## Notes
 
-RSS reader for various news sites as well as software releases.
+FreshRSS serves as the homelab's self-hosted RSS and Atom feed aggregator, providing a centralized hub for following news outlets, blogs, and software release feeds across web and mobile readers.
 
-A little finicky to set up, predates popular use of containers, but still functions quite well. I mostly use it with an Android app.
+### Key Architecture & Integrations
+
+- **Web Server (`main`)**: PHP/Apache container serving the FreshRSS web interface and Google Reader API (`/api/greader.php`) endpoints for mobile clients (e.g. FocusReader, Read You, FeedMe).
+- **Scheduled Feed Refresh**: Built-in cron execution (`CRON_MIN: "13,43"`) periodically fetching new articles and keeping feeds synchronized twice per hour.
+- **Database Engine**: Backed by a dedicated CloudNativePG PostgreSQL 18 cluster with automated continuous WAL archiving and daily scheduled backups.
+- **Authentication & SSO**: Native OpenID Connect (OIDC) authentication integrated with Pocket ID via the `pocket-id-client` subchart, supporting PKCE and automatic user provisioning.
+
+### Automated Extension Management
+
+The deployment utilizes lightweight initContainers to download, extract, and pin community extensions directly into the persistent extensions storage volume:
+
+- **`xExtension-ReadingTime`**: Calculates and displays estimated reading times across articles.
+- **`xExtension-AF-Readability`**: Fetches full-text content and readability views for truncated RSS feeds.
+- **`xExtension-FeedDigest`**: Aggregates and structures periodic digest summaries of high-volume feeds.
+
+### Storage & State Protection
+
+- **Application Data (`/var/www/FreshRSS/data`)**: 5Gi `ceph-block` PVC storing configuration, user database caches, and session data.
+- **Extensions Storage (`/var/www/FreshRSS/extensions`)**: 1Gi `ceph-block` PVC storing installed and active extensions.
+- **VolSync Replication**: Application data is backed up using the VolSync v3 tiered schedule pattern across local daily snapshots (Tier A), weekly NAS replication (Tier C), and weekly Backblaze B2 storage (Tier D).
 
 ## Deployed Resources
 
@@ -57,6 +76,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [hub.docker.com/r/freshrss/freshrss](https://hub.docker.com/r/freshrss/freshrss)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
