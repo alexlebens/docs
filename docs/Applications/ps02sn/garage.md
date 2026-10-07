@@ -42,7 +42,7 @@ Management UI, Pocket ID Single Sign-On, and Prometheus scraping are integrated 
 
 ## Schedules & Backups
 
-_No automated backup schedules configured on the daemon itself. Offsite disaster recovery replication to Tier D (Backblaze B2) is scheduled per-bucket via Kubernetes Rclone CronJobs._
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

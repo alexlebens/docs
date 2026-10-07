@@ -35,53 +35,55 @@ Primarily used for latency-sensitive interactive web application data, user uplo
 
 ### Storage & Replication Configuration
 
-| Setting | Value | Description |
-| ------- | ----- | ----------- |
-| **Replication Factor** | `3` | Full 3-way data redundancy across nodes |
-| **Metadata Volume** | `10Gi` (`local-path`) | Fast local NVMe metadata store per node |
-| **Data Volume** | `150Gi` (`local-path`) | Local NVMe object block store per node |
-| **Compression** | `none` | Minimized CPU latency for high-throughput app I/O |
-| **Pod Anti-Affinity** | `kubernetes.io/hostname` | Guarantees pods schedule onto distinct physical Talos nodes |
+| Setting                | Value                    | Description                                                 |
+| ---------------------- | ------------------------ | ----------------------------------------------------------- |
+| **Replication Factor** | `3`                      | Full 3-way data redundancy across nodes                     |
+| **Metadata Volume**    | `10Gi` (`local-path`)    | Fast local NVMe metadata store per node                     |
+| **Data Volume**        | `150Gi` (`local-path`)   | Local NVMe object block store per node                      |
+| **Compression**        | `none`                   | Minimized CPU latency for high-throughput app I/O           |
+| **Pod Anti-Affinity**  | `kubernetes.io/hostname` | Guarantees pods schedule onto distinct physical Talos nodes |
 
 ### OpenBao Secrets Integration
 
-| Secret Name in K8s | OpenBao Path | Key Attributes | Purpose |
-| ------------------ | ------------ | -------------- | ------- |
-| `garage-operator-token` | `/cl01tl/garage/token` | `admin-token`, `metrics-token`, `rpc-secret` | Authorizes cluster node RPC sync, operator admin tasks, and Prometheus metric scrapes |
-| `garage-b-oidc-secret` | `/cl01tl/pocket-id/oidc/garage-b` | `clientSecret`, `clientID` | Auto-provisioned by `pocket-id-client` subchart for OIDC SSO |
-| `garage-ui-jwt-key` | `/cl01tl/garage-b/jwt` | `jwt-key.pem` | Session token signing for the web UI |
+| Secret Name in K8s      | OpenBao Path                      | Key Attributes                               | Purpose                                                                               |
+| ----------------------- | --------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `garage-operator-token` | `/cl01tl/garage/token`            | `admin-token`, `metrics-token`, `rpc-secret` | Authorizes cluster node RPC sync, operator admin tasks, and Prometheus metric scrapes |
+| `garage-b-oidc-secret`  | `/cl01tl/pocket-id/oidc/garage-b` | `clientSecret`, `clientID`                   | Auto-provisioned by `pocket-id-client` subchart for OIDC SSO                          |
+| `garage-ui-jwt-key`     | `/cl01tl/garage-b/jwt`            | `jwt-key.pem`                                | Session token signing for the web UI                                                  |
 
 ### Zero-Downtime Migration Architecture
 
 During the transition from the legacy embedded cluster in `garage-operator` to the dedicated `garage-b` namespace:
+
 1. `garage-b` deploys the new `GarageCluster` (`name: cluster-b`) with storage volumes and internal endpoint `cluster-b.garage-b:3900`.
 2. Data is synchronized between the clusters using `rclone sync`.
 3. Web routes (`b-ui.s3.alexlebens.dev`, `b.s3.alexlebens.dev`) and Pocket ID client are cut over cleanly without hostname or OIDC client collisions.
 
 ## Deployed Resources
 
-| Component              | Details                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `160m` CPU / `578Mi` Memory                                                                       |
+| Component              | Details                                                                                              |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `160m` CPU / `578Mi` Memory                                                                          |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`*.b.s3.alexlebens.dev, b-ui.s3.alexlebens.dev, b.s3.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO `AlexAuth`, platform-admin group)                                             |
-| **Observability**      | Blackbox Probe, Prometheus Operator ServiceMonitor                                                |
+| **Authentication**     | Pocket ID (OIDC SSO `AlexAuth`, platform-admin group)                                                |
+| **Observability**      | Blackbox Probe, Prometheus Operator ServiceMonitor                                                   |
 
 ## Schedules & Backups
 
-_No automated backup schedules configured directly on this storage chart. Disaster recovery replication of Tier B buckets to Tier D (Backblaze B2) and Tier A (Synology) is declared per-application via the `s3-bucket` subchart._
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `v2.3.0`
+- **Version:** `v2.4.1`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-b)
 - **App Sources:**
     - [git.deuxfleurs.fr/Deuxfleurs/garage](https://git.deuxfleurs.fr/Deuxfleurs/garage)
     - [github.com/rajsinghtech/garage-operator](https://github.com/rajsinghtech/garage-operator)
     - [github.com/Noooste/garage-ui](https://github.com/Noooste/garage-ui)
     - [hub.docker.com/r/dxflrs/garage](https://hub.docker.com/r/dxflrs/garage)
+    - [hub.docker.com/r/noooste/garage-ui](https://hub.docker.com/r/noooste/garage-ui)
     - [github.com/Noooste/garage-ui/tree/main/helm/garage-ui](https://github.com/Noooste/garage-ui/tree/main/helm/garage-ui)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

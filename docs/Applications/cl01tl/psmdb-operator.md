@@ -36,18 +36,19 @@ The **Percona Server for MongoDB Operator** (PSMDB Operator) provides Kubernetes
 
 ## Schedules & Backups
 
-| Job Type             | Schedule    |
-| -------------------- | ----------- |
-| Psmdb-operator Tasks | `0 0 * * *` |
+| Job Type                  | Schedule    |
+| ------------------------- | ----------- |
+| S3 Backups (Raspberry Pi) | `0 0 * * *` |
+| S3 Backups (Backblaze B2) | `0 0 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `1.23.0`
+- **Version:** `1.23.1`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/psmdb-operator)
 - **App Sources:**
     - [github.com/percona/percona-server-mongodb-operator](https://github.com/percona/percona-server-mongodb-operator)
     - [github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator)
     - [github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator-crds](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator-crds)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)

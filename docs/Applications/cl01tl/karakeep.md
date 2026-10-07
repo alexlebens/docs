@@ -38,12 +38,14 @@ Connect to [Ollama](./ollama/) for using AI to generate the tags.
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
-| VolSync Backups | `5 9 * * *`   |
-| VolSync Backups | `40 10 * * 5` |
-| VolSync Backups | `40 9 * * 5`  |
-| Karakeep Tasks  | `0 0 * * *`   |
+| Job Type                  | Schedule      |
+| ------------------------- | ------------- |
+| S3 Backups (Synology NAS) | `0 0 * * *`   |
+| S3 Backups (Raspberry Pi) | `0 0 * * *`   |
+| S3 Backups (Backblaze B2) | `0 0 * * *`   |
+| VolSync Backups           | `5 9 * * *`   |
+| VolSync Backups           | `40 10 * * 5` |
+| VolSync Backups           | `40 9 * * 5`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

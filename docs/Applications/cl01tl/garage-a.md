@@ -36,11 +36,11 @@ Used for high-capacity continuous streaming, heavy disk I/O, database archives (
 
 The `garage-a` deployment synchronizes required credentials and tokens dynamically through External Secrets Operator:
 
-| Secret Name in K8s | OpenBao Path | Key Attributes | Purpose |
-| ------------------ | ------------ | -------------- | ------- |
-| `garage-token` | `/ps02sn/garage/token` | `admin-token`, `metric-token`, `rpc-secret` | Authorizes `garage-ui` and Prometheus ScrapeConfig against the Synology admin API |
-| `garage-a-oidc-secret` | `/cl01tl/pocket-id/oidc/garage-a` | `clientSecret`, `clientID` | Auto-provisioned by `pocket-id-client` subchart for OIDC SSO authentication |
-| `garage-ui-jwt-key` | `/cl01tl/garage-a/jwt` | `jwt-key.pem` | Session token signing for the web UI |
+| Secret Name in K8s     | OpenBao Path                      | Key Attributes                              | Purpose                                                                           |
+| ---------------------- | --------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------- |
+| `garage-token`         | `/ps02sn/garage/token`            | `admin-token`, `metric-token`, `rpc-secret` | Authorizes `garage-ui` and Prometheus ScrapeConfig against the Synology admin API |
+| `garage-a-oidc-secret` | `/cl01tl/pocket-id/oidc/garage-a` | `clientSecret`, `clientID`                  | Auto-provisioned by `pocket-id-client` subchart for OIDC SSO authentication       |
+| `garage-ui-jwt-key`    | `/cl01tl/garage-a/jwt`            | `jwt-key.pem`                               | Session token signing for the web UI                                              |
 
 ### Application Provisioning
 
@@ -48,16 +48,16 @@ Applications in Kubernetes target Tier A by setting `target: a` or `target: a_ps
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `128Mi` Memory                                                       |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`a-ui.s3.alexlebens.dev`)                          |
-| **Authentication**     | Pocket ID (OIDC SSO `AlexAuth`, platform-admin group)                             |
-| **Observability**      | Blackbox Probe, Prometheus Operator ScrapeConfig                                  |
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `100m` CPU / `128Mi` Memory                              |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`a-ui.s3.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO `AlexAuth`, platform-admin group)    |
+| **Observability**      | Blackbox Probe, Prometheus Operator ScrapeConfig         |
 
 ## Schedules & Backups
 
-_No automated backup schedules configured directly on this management chart. Disaster recovery replication of Tier A buckets is declared per-application via the `s3-bucket` subchart._
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

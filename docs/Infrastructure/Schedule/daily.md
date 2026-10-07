@@ -15,18 +15,34 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     |---|---|---|---|
     | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 0 * * *` |
-    | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
-    | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
+    | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
+    | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | Librechat Tasks | `0 0 * * *` |
+    | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | [memos](../../Applications/cl01tl/memos.md) | Memos Tasks | `0 0 * * *` |
-    | 00:00 | [ntfy](../../Applications/cl01tl/ntfy.md) | Ntfy Tasks | `0 0 * * *` |
-    | 00:00 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | Open-archiver Tasks | `0 0 * * *` |
-    | 00:00 | [outline](../../Applications/cl01tl/outline.md) | Outline Tasks | `0 0 * * *` |
-    | 00:00 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | Psmdb-operator Tasks | `0 0 * * *` |
+    | 00:00 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
+    | 00:00 | [ntfy](../../Applications/cl01tl/ntfy.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [ntfy](../../Applications/cl01tl/ntfy.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
+    | 00:00 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
+    | 00:00 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
+    | 03:00 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Synology NAS) | `5 3 * * *` |
@@ -219,18 +235,34 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     |---|---|---|---|
     | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 0 * * *` |
-    | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | Kaneo Tasks | `0 0 * * *` |
-    | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | Karakeep Tasks | `0 0 * * *` |
+    | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
+    | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | Librechat Tasks | `0 0 * * *` |
+    | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | [memos](../../Applications/cl01tl/memos.md) | Memos Tasks | `0 0 * * *` |
-    | 00:00 | [ntfy](../../Applications/cl01tl/ntfy.md) | Ntfy Tasks | `0 0 * * *` |
-    | 00:00 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | Open-archiver Tasks | `0 0 * * *` |
-    | 00:00 | [outline](../../Applications/cl01tl/outline.md) | Outline Tasks | `0 0 * * *` |
-    | 00:00 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | Psmdb-operator Tasks | `0 0 * * *` |
+    | 00:00 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
+    | 00:00 | [ntfy](../../Applications/cl01tl/ntfy.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [ntfy](../../Applications/cl01tl/ntfy.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
+    | 00:00 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
+    | 00:00 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
+    | 00:00 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
+    | 00:00 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
+    | 03:00 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Synology NAS) | `5 3 * * *` |

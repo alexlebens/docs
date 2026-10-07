@@ -32,15 +32,16 @@ Very useful service that sends notifications to my phone and is widely adopted b
 | **Compute (Requests)** | `11m` CPU / `60Mi` Memory                                                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ntfy.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                               |
-| **Storage**            | S3 Bucket (`ntfy-assets` on Synology NAS)                                               |
+| **Storage**            | S3 Bucket (`ntfy-assets` on Synology NAS)                                                |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |
 
 ## Schedules & Backups
 
-| Job Type   | Schedule       |
-| ---------- | -------------- |
-| Ntfy Tasks | `0 15 6 * * *` |
-| S3 Backups | `0 0 * * *`    |
+| Job Type                  | Schedule       |
+| ------------------------- | -------------- |
+| Ntfy Tasks                | `0 15 6 * * *` |
+| S3 Backups (Synology NAS) | `0 0 * * *`    |
+| S3 Backups (Raspberry Pi) | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -34,11 +34,12 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 
 ## Schedules & Backups
 
-| Job Type                 | Schedule       |
-| ------------------------ | -------------- |
-| Pocket-id-operator Tasks | `0 35 6 * * *` |
-| Pocket-id-operator Tasks | `30 6 * * 3`   |
-| Pocket-id-operator Tasks | `0 6 * * 3`    |
+| Job Type                  | Schedule       |
+| ------------------------- | -------------- |
+| Pocket-id-operator Tasks  | `0 35 6 * * *` |
+| S3 Backups (Synology NAS) | `0 0 * * *`    |
+| S3 Backups (Raspberry Pi) | `0 0 * * *`    |
+| S3 Backups (Backblaze B2) | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -54,5 +55,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/aclerici38/pocket-id-operator/tree/main/charts/pocket-id-instance](https://github.com/aclerici38/pocket-id-operator/tree/main/charts/pocket-id-instance)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -17,7 +17,9 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 00:10 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `10 0 * * 0` |
     | 00:20 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `20 0 * * 0` |
     | 02:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 2 * * 0` |
+    | 02:00 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `0 2 * * 0` |
     | 02:30 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `30 2 * * 0` |
+    | 02:30 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `30 2 * * 0` |
     | 04:00 | [foldergram](../../Applications/cl01tl/foldergram.md) | Foldergram Tasks | `0 4 * * 0` |
     | 09:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 9 * * 0` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 0` |
@@ -91,8 +93,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 06:00 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Pocket-id-operator Tasks | `0 6 * * 3` |
-    | 06:30 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Pocket-id-operator Tasks | `30 6 * * 3` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 3` |
     | 09:35 | [foldergram](../../Applications/cl01tl/foldergram.md) | VolSync Backups | `35 9 * * 3` |
     | 09:40 | [immich](../../Applications/cl01tl/immich.md) | VolSync Backups | `40 9 * * 3` |
@@ -116,8 +116,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 06:00 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `0 6 * * 4` |
-    | 06:30 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `30 6 * * 4` |
     | 09:30 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `30 9 * * 4` |
     | 09:35 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `35 9 * * 4` |
     | 09:40 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `40 9 * * 4` |

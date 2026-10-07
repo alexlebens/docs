@@ -28,20 +28,21 @@ Key features and architecture:
 
 ## Deployed Resources
 
-| Component              | Details                                                        |
-| ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `32m` CPU / `829Mi` Memory                                     |
+| Component              | Details                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `32m` CPU / `829Mi` Memory                                                                 |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block), S3 Bucket (`open-archiver-assets` on Synology NAS) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                 |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`)                             |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                   |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                             |
 
 ## Schedules & Backups
 
-| Job Type            | Schedule       |
-| ------------------- | -------------- |
-| Open-archiver Tasks | `0 25 6 * * *` |
-| S3 Backups          | `0 0 * * *`    |
+| Job Type                  | Schedule       |
+| ------------------------- | -------------- |
+| Open-archiver Tasks       | `0 25 6 * * *` |
+| S3 Backups (Raspberry Pi) | `0 0 * * *`    |
+| S3 Backups (Backblaze B2) | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

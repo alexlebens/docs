@@ -41,11 +41,11 @@ Very, _very_ important not to lose data. Very backed up and very tested to resto
 
 ## Schedules & Backups
 
-| Job Type      | Schedule     |
-| ------------- | ------------ |
-| Openbao Tasks | `0 4 * * *`  |
-| Openbao Tasks | `30 6 * * 4` |
-| Openbao Tasks | `0 6 * * 4`  |
+| Job Type                  | Schedule    |
+| ------------------------- | ----------- |
+| Openbao Tasks             | `0 4 * * *` |
+| S3 Backups (Raspberry Pi) | `0 0 * * *` |
+| S3 Backups (Backblaze B2) | `0 0 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -62,5 +62,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/lrstanley/vault-unseal/pkgs/container/vault-unseal](https://github.com/lrstanley/vault-unseal/pkgs/container/vault-unseal)
     - [github.com/openbao/openbao-helm/tree/main/charts/openbao](https://github.com/openbao/openbao-helm/tree/main/charts/openbao)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

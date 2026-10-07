@@ -37,10 +37,12 @@ Presents as a Kanban board and while a little more limited than Capacities, this
 
 ## Schedules & Backups
 
-| Job Type    | Schedule       |
-| ----------- | -------------- |
-| Kaneo Tasks | `0 40 5 * * *` |
-| Kaneo Tasks | `0 0 * * *`    |
+| Job Type                  | Schedule       |
+| ------------------------- | -------------- |
+| Kaneo Tasks               | `0 40 5 * * *` |
+| S3 Backups (Synology NAS) | `0 0 * * *`    |
+| S3 Backups (Raspberry Pi) | `0 0 * * *`    |
+| S3 Backups (Backblaze B2) | `0 0 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

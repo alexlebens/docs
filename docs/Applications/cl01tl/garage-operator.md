@@ -22,6 +22,7 @@ icon: material/server-network
 Automates the lifecycle, cluster layout orchestration, node joining, and credential management of Garage S3 object storage clusters on Kubernetes.
 
 Manages Custom Resource Definitions (CRDs) including:
+
 - `GarageCluster`: Defines cluster topology, replication factor, storage volumes, and domain endpoints.
 - `GarageNode`: Represents individual physical or virtual storage daemons in the cluster.
 - `GarageBucket`: Declares S3 buckets, quotas, and website hosting configurations.
@@ -30,6 +31,7 @@ Manages Custom Resource Definitions (CRDs) including:
 ### Controller Architecture & Decoupled Observability
 
 The operator runs in the `garage-operator` namespace with decoupled telemetry and alert rules:
+
 - **Operator Metrics & Alerts**: Dispatches controller health metrics via `ServiceMonitor` and includes Prometheus alerting rules for controller operations and cluster reconciliation failures.
 - **Cluster Isolation**: Storage clusters are provisioned as independent standalone charts (`garage-b` in namespace `garage-b`), allowing independent upgrades, lifecycle management, and resource allocation.
 - **Migration Role**: During the transition to standalone namespace charts, `garage-operator` maintains the active legacy `garage-cluster-b` and UI until workloads finish migrating to the new `garage-b` instance.
@@ -43,16 +45,16 @@ The operator runs in the `garage-operator` namespace with decoupled telemetry an
 
 ## Deployed Resources
 
-| Component              | Details                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `110m` CPU / `256Mi` Memory                                                                       |
+| Component              | Details                                                                                              |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `110m` CPU / `256Mi` Memory                                                                          |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`*.b.s3.alexlebens.dev, b-ui.s3.alexlebens.dev, b.s3.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO `AlexAuth`, platform-admin group)                                             |
-| **Observability**      | Blackbox Probe, Prometheus Operator ServiceMonitor, PrometheusRule, Grafana Dashboard              |
+| **Authentication**     | Pocket ID (OIDC SSO `AlexAuth`, platform-admin group)                                                |
+| **Observability**      | Blackbox Probe, Prometheus Operator ServiceMonitor, PrometheusRule, Grafana Dashboard                |
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for the operator controller itself._
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -66,7 +68,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/Noooste/garage-ui](https://github.com/Noooste/garage-ui)
     - [hub.docker.com/r/dxflrs/garage](https://hub.docker.com/r/dxflrs/garage)
     - [github.com/rajsinghtech/garage-operator/pkgs/container/garage-operator](https://github.com/rajsinghtech/garage-operator/pkgs/container/garage-operator)
-    - [github.com/Noooste/garage-ui/tree/main/helm/garage-ui](https://github.com/Noooste/garage-ui/tree/main/helm/garage-ui)
+    - [hub.docker.com/r/noooste/garage-ui](https://hub.docker.com/r/noooste/garage-ui)
     - [github.com/rajsinghtech/charts/tree/main/charts/garage-operator](https://github.com/rajsinghtech/charts/tree/main/charts/garage-operator)
+    - [github.com/Noooste/garage-ui/tree/main/helm/garage-ui](https://github.com/Noooste/garage-ui/tree/main/helm/garage-ui)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

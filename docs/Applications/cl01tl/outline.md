@@ -38,10 +38,12 @@ Backup in case I want to migrate away from Capacities. I prefer the object types
 
 ## Schedules & Backups
 
-| Job Type         | Schedule        |
-| ---------------- | --------------- |
-| Postgres Backups | `0 10 15 * * *` |
-| Outline Tasks    | `0 0 * * *`     |
+| Job Type          | Schedule        |
+| ----------------- | --------------- |
+| Postgres Backups  | `0 10 15 * * *` |
+| S3 Bucket Backups | `0 3 * * *`     |
+| S3 Bucket Backups | `30 2 * * 0`    |
+| S3 Bucket Backups | `0 2 * * 0`     |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -56,5 +58,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

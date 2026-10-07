@@ -38,7 +38,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v3.7.13`
+- **Version:** `v3.7.14`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/traefik)
 - **App Sources:**
     - [github.com/traefik/traefik](https://github.com/traefik/traefik)
