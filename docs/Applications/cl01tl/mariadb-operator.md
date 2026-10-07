@@ -40,4 +40,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/mariadb-operator/mariadb-operator](https://github.com/mariadb-operator/mariadb-operator)
     - [github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator](https://github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator)
     - [github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator-crds](https://github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator-crds)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
