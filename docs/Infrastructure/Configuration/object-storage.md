@@ -153,10 +153,16 @@ Secrets in OpenBao are structured according to a strict, predictable hierarchy: 
 |---|---|---|
 | `ps02sn/garage/config` | Synology NAS S3 service configuration | `ENDPOINT` |
 | `ps02sn/garage/token` | Synology NAS admin & telemetry tokens | `admin`, `metric`, `rpc` |
+| `ps02sn/garage/keys/admin` | Synology NAS Tier A instance admin key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `ps02sn/garage/keys/read` | Synology NAS Tier A instance read/metrics key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
 | `ps02sn/garage/keys/<bucket>` | Synology NAS Tier A bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
 | `cl01tl/garage/config` | In-Cluster Talos S3 service configuration | `ENDPOINT` |
 | `cl01tl/garage/token` | In-Cluster Talos admin & telemetry tokens | `admin`, `metric`, `rpc` |
+| `cl01tl/garage/keys/admin` | In-Cluster Talos Tier B instance admin key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `cl01tl/garage/keys/read` | In-Cluster Talos Tier B instance read/metrics key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
 | `cl01tl/garage/keys/<bucket>` | In-Cluster Talos Tier B bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `ps10rp/garage/keys/admin` | Raspberry Pi Tier C instance admin key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `ps10rp/garage/keys/read` | Raspberry Pi Tier C instance read/metrics key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
 | `ps10rp/garage/keys/<bucket>` | Raspberry Pi Tier C bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
 | `cs01bb/s3/config` | Backblaze B2 Tier D service configuration | `ENDPOINT` |
 | `cs01bb/s3/keys/master` | Backblaze B2 Tier D master management key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
