@@ -103,29 +103,7 @@ cp -a /volume2/Garage/meta/* /volume2/Garage/meta_ssd/
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule    | Description                                                                                                       |
-| ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------- |
-| Garage Metadata Snapshots | `0 3 * * *` | Live metadata snapshot archived to `/volume2/Garage/backups/meta/` with 14-day retention                          |
-
-### Automated Metadata Snapshot Script
-
-A scheduled root task runs daily at 03:00 (`0 3 * * *`) to capture a live SQLite snapshot of Garage's metadata via the Garage CLI, compress it into an archive, and purge snapshots older than 14 days:
-
-```bash
-#!/bin/bash
-set -e
-
-BACKUP_DEST="/volume2/Garage/backups/meta"
-TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
-ARCHIVE_NAME="garage_meta_snapshot_${TIMESTAMP}.tar.gz"
-mkdir -p "$BACKUP_DEST"
-docker exec garage /garage meta snapshot
-if [ -d "/volume2/Garage/meta_ssd/snapshots" ]; then
-  tar -czf "${BACKUP_DEST}/${ARCHIVE_NAME}" -C /volume2/Garage/meta_ssd/snapshots .
-  rm -rf /volume2/Garage/meta_ssd/snapshots/*
-fi
-find "$BACKUP_DEST" -type f -name "garage_meta_snapshot_*.tar.gz" -mtime +14 -delete
-```
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

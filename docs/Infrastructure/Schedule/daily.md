@@ -42,7 +42,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
-    | 03:00 | [garage](../../Applications/ps02sn/garage.md) | Garage Metadata Snapshots | `0 3 * * *` |
     | 03:00 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
@@ -154,7 +153,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:25 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [yubal](../../Applications/cl01tl/yubal.md) | VolSync Backups | `30 12 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
-    | 15:25 | [blocky](../../Applications/ps08rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps10rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
 
 === "VolSync Backups"
 
@@ -263,7 +262,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
-    | 03:00 | [garage](../../Applications/ps02sn/garage.md) | Garage Metadata Snapshots | `0 3 * * *` |
     | 03:00 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
@@ -303,4 +301,4 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:30 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | Sparkyfitness Tasks | `0 30 7 * * *` |
     | 07:35 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | Vaultwarden Tasks | `0 35 7 * * *` |
     | 07:40 | [yamtrack](../../Applications/cl01tl/yamtrack.md) | Yamtrack Tasks | `0 40 7 * * *` |
-    | 15:25 | [blocky](../../Applications/ps08rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps10rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
