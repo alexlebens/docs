@@ -36,15 +36,15 @@ Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bu
 
 ## Deployed Resources
 
-| Component              | Details                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `1.1 cores` CPU / `2.1Gi` Memory                                                          |
-| **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)         |
+| Component              | Details                                                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `1.1 cores` CPU / `2.1Gi` Memory                                                                         |
+| **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)                        |
 | **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`), Bucket: `gitea-assets` |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                  |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                 |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                     |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                        |
 
 ## Schedules & Backups
 

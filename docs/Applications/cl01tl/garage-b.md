@@ -51,7 +51,6 @@ Primarily used for latency-sensitive interactive web application data, user uplo
 | `garage-b-oidc-secret`  | `/cl01tl/pocket-id/oidc/garage-b` | `clientSecret`, `clientID`                   | Auto-provisioned by `pocket-id-client` subchart for OIDC SSO                          |
 | `garage-ui-jwt-key`     | `/cl01tl/garage-b/jwt`            | `jwt-key.pem`                                | Session token signing for the web UI                                                  |
 
-
 ## Deployed Resources
 
 | Component              | Details                                                                                              |
