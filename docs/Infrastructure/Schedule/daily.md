@@ -64,7 +64,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [n8n](../../Applications/cl01tl/n8n.md) | N8n Tasks | `0 5 6 * * *` |
     | 06:10 | [navidrome](../../Applications/cl01tl/navidrome.md) | Navidrome Tasks | `0 10 6 * * *` |
     | 06:15 | [ntfy](../../Applications/cl01tl/ntfy.md) | Ntfy Tasks | `0 15 6 * * *` |
-    | 06:20 | [ollama](../../Applications/pd05wd/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
+    | 06:20 | [ollama](../../Applications/cl01tl/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
     | 06:25 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | Open-archiver Tasks | `0 25 6 * * *` |
     | 06:30 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | Paperless-ngx Tasks | `0 30 6 * * *` |
     | 06:35 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Pocket-id-operator Tasks | `0 35 6 * * *` |
@@ -153,7 +153,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:25 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [yubal](../../Applications/cl01tl/yubal.md) | VolSync Backups | `30 12 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
-    | 15:25 | [blocky](../../Applications/ps10rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps08rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
 
 === "VolSync Backups"
 
@@ -284,7 +284,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [n8n](../../Applications/cl01tl/n8n.md) | N8n Tasks | `0 5 6 * * *` |
     | 06:10 | [navidrome](../../Applications/cl01tl/navidrome.md) | Navidrome Tasks | `0 10 6 * * *` |
     | 06:15 | [ntfy](../../Applications/cl01tl/ntfy.md) | Ntfy Tasks | `0 15 6 * * *` |
-    | 06:20 | [ollama](../../Applications/pd05wd/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
+    | 06:20 | [ollama](../../Applications/cl01tl/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
     | 06:25 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | Open-archiver Tasks | `0 25 6 * * *` |
     | 06:30 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | Paperless-ngx Tasks | `0 30 6 * * *` |
     | 06:35 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Pocket-id-operator Tasks | `0 35 6 * * *` |
@@ -301,4 +301,4 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:30 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | Sparkyfitness Tasks | `0 30 7 * * *` |
     | 07:35 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | Vaultwarden Tasks | `0 35 7 * * *` |
     | 07:40 | [yamtrack](../../Applications/cl01tl/yamtrack.md) | Yamtrack Tasks | `0 40 7 * * *` |
-    | 15:25 | [blocky](../../Applications/ps10rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps08rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
