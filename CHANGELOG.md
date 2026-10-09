@@ -2,6 +2,84 @@
 
 <!-- version list -->
 
+## v1.50.0 (2026-10-09)
+
+### Chores
+
+- **deps**: Update dependency zensical to >=0.0.67
+  ([`efd3181`](https://gitea.alexlebens.dev/alexlebens/docs/commit/efd318125fb3d35fccac258e352a7ade555e1743))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.67
+  ([`cf717ab`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cf717abf2063dd4edea1fb9b37aa54dd30f9f0ec))
+
+- **deps**: Update python to >=3.14.8
+  ([`9b3d16c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9b3d16c72250c80961eb5648f18f087269757aef))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`e94a89e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e94a89ebea3202743944165b2330c15f1797338d))
+
+- Auto-sync documentation infrastructure
+  ([`ee72c86`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ee72c86d44e43142ea8ad20efdefd87a8bcc540a))
+
+- Auto-sync documentation infrastructure
+  ([`ab0a788`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ab0a788304ca3c68d9ab0535e07d009b3355485d))
+
+- Auto-sync documentation infrastructure
+  ([`b9cd08a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b9cd08aa7eacd176c503c118f4e949d80168daa6))
+
+- Auto-sync documentation infrastructure
+  ([`6be999a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6be999ae19d2df2dc923a087dbf659cf87a682ad))
+
+### Features
+
+- Add sol3 keyboard
+  ([`510b34b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/510b34b9d07b7f1dbe009acc147fe0446a237b88))
+
+- Update docs
+  ([`435212b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/435212b2adbc82f631eccc793204695bb44af53b))
+
+- Update docs
+  ([`3bc7808`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3bc78080a735a4c553667ed6640309eb8b7f14ba))
+
+- Update docs
+  ([`b26e107`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b26e107aa2df04c0329370d5f6c4af062cb2fe15))
+
+- Update eraser
+  ([`cfe1559`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cfe15598d5f1fa27672583f04c5f43dfe858b957))
+
+- Update excalibur
+  ([`1b79aec`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1b79aec5fd75a121930b0988114c920e52796f28))
+
+- Update external-secrets
+  ([`d703e59`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d703e5923f7e2a96f9950c1491d3e7e6ab49f25f))
+
+- Update foldergram
+  ([`0e8c696`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0e8c696af651ca327b7a3fe44f72f9cbddd2c9dc))
+
+- Update freshrss
+  ([`8b8193a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8b8193a1ad20d1122da3a0c5fdd3db7ea0baf2df))
+
+- Update freshrss
+  ([`8e57783`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8e577837116450b41ed24f4ac0c6de1324db9366))
+
+- Update frigate
+  ([`f3193ef`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f3193ef9f825726d9940c4b93f59c6dc2e4a1341))
+
+- Update garage docs
+  ([`f662d17`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f662d17ddcb5cf6fb2b72bbc9ff29b198c8d9c49))
+
+- Update object storage docs
+  ([`cc31fdf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cc31fdf1234ea1caca27b0effa2450363cdc58ca))
+
+- Update ps02sn garage docs
+  ([`723c022`](https://gitea.alexlebens.dev/alexlebens/docs/commit/723c022503c216ae4bdba79231c328180aeea299))
+
+- Update to inclide script description
+  ([`3f13ecd`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3f13ecd736f3eb0b6286fd8c1972ff3a0b721cb7))
+
+
 ## v1.49.0 (2026-10-06)
 
 ### Chores
