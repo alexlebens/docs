@@ -57,6 +57,7 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                        |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                                |
 | **Observability**      | ServiceMonitor                                      |
 

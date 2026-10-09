@@ -28,7 +28,7 @@ I've migrated to this from Capactiies to store long term notes and planning docs
 ### Key Architecture & Features
 
 - True canvas and document duality: switch between linear writing and infinite whiteboard canvas seamlessly.
-- S3 Object Storage backed by in-cluster Garage S3 (`garage-bucket-affine-assets`) with replication to Backblaze.
+- S3 Object Storage backed by in-cluster dedicated Garage S3 (`affine-assets` on [`garage-b`](garage-b.md)) with automated multi-tier replication.
 - PostgreSQL database powered by CloudNativePG with `pgvector` (`VectorChord`) enabling semantic search and document embeddings.
 - AI Copilot integration configured with internal cluster access for LiteLLM router (`http://ollama-router.ollama:11434/v1`).
 - SSO authentication via Pocket ID OIDC integration.
@@ -41,6 +41,7 @@ I've migrated to this from Capactiies to store long term notes and planning docs
 | **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |
 | **Observability**      | Blackbox Probe, ServiceMonitor                          |
 

@@ -25,6 +25,8 @@ Used to use Outline in before transitioning to this docs site. Works as a kind o
 
 Backup in case I want to migrate away from Capacities. I prefer the object types in Capacities, but can work too.
 
+Document attachments and avatars are stored on dedicated in-cluster Tier B Garage S3 (`outline-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+
 ## Deployed Resources
 
 | Component              | Details                                                                                     |
@@ -33,6 +35,7 @@ Backup in case I want to migrate away from Capacities. I prefer the object types
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                        |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`outline.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                    |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                        |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                              |
 

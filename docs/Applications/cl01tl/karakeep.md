@@ -25,6 +25,7 @@ icon: simple/karakeep
 Used to be called 'Hoarder', new name is better. It works as a much more featured bookmarks manager than one built into a browser.
 
 Connect to [Ollama](./ollama/) for using AI to generate the tags.
+Bookmark assets and screenshots are stored on dedicated in-cluster Tier B Garage S3 (`karakeep-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
 
 ## Deployed Resources
 
@@ -33,6 +34,7 @@ Connect to [Ollama](./ollama/) for using AI to generate the tags.
 | **Compute (Requests)** | `22m` CPU / `570Mi` Memory                                                                   |
 | **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                                                       |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`karakeep.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
 

@@ -25,6 +25,8 @@ A Pub/Sub based notification service.
 
 Very useful service that sends notifications to my phone and is widely adopted by a lot of other apps or has bridging support such as through [apprise](https://github.com/caronc/apprise).
 
+Notification attachments and cached files are stored on dedicated in-cluster Tier B Garage S3 (`ntfy-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS) and Tier C (Raspberry Pi).
+
 ## Deployed Resources
 
 | Component              | Details                                                                                  |
@@ -32,7 +34,7 @@ Very useful service that sends notifications to my phone and is widely adopted b
 | **Compute (Requests)** | `11m` CPU / `60Mi` Memory                                                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ntfy.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                               |
-| **Storage**            | S3 Bucket (`ntfy-assets` on Synology NAS)                                                |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |
 
 ## Schedules & Backups

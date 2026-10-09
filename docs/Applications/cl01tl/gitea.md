@@ -40,6 +40,7 @@ Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bu
 | ---------------------- | ----------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `1.1 cores` CPU / `2.1Gi` Memory                                                          |
 | **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)         |
+| **Object Storage**     | Dedicated Garage S3 (`cluster-b.garage-b:3900`), Bucket: `gitea-assets`                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                  |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
@@ -47,11 +48,21 @@ Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bu
 
 ## Schedules & Backups
 
+<<<<<<< HEAD
 | Job Type          | Schedule       |
 | ----------------- | -------------- |
 | Gitea Tasks       | `0 20 5 * * *` |
 | S3 Bucket Backups | `0 0 * * *`    |
 | VolSync Backups   | `35 8 * * *`   |
+=======
+| Job Type           | Schedule       |
+| ------------------ | -------------- |
+| Gitea Tasks        | `0 20 5 * * *` |
+| Gitea Tasks        | `0 0 * * *`    |
+| VolSync Backups    | `35 8 * * *`   |
+| S3 Offsite Backups | `0 0 * * *` (Tier A, Tier C, Tier D B2) |
+
+>>>>>>> 417c247 (feat: update docs)
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

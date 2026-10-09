@@ -21,7 +21,7 @@ Web Assets serves static assets (such as logos, site favicons, backgrounds, and 
 ### Architecture & Storage
 
 - **Primary Cloud Storage**: Master assets are stored in a Backblaze B2 bucket (`web-assets-770aef58c931fcf4`).
-- **Local S3 Hosting**: Assets are hosted on the local cluster using [Garage](./garage-operator.md) configured with static website hosting (`indexDocument: index.html`, `errorDocument: error.html`).
+- **Local S3 Hosting**: Assets are hosted on the local cluster using [Garage Cluster B](./garage-b.md) configured with static website hosting (`indexDocument: index.html`, `errorDocument: error.html`).
 - **Gateway & Ingress**: Exposed at [web-assets.alexlebens.dev](https://web-assets.alexlebens.dev) via a Gateway API `HTTPRoute` mapped to Garage's S3 HTTP endpoint.
 
 ### Synchronization

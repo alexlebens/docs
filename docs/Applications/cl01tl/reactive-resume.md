@@ -23,7 +23,7 @@ icon: material/file-account
 
 Self-hosted resume builder used to create, manage, and export tailored resumes.
 
-Integrates with [PostgreSQL](./cloudnative-pg.md) for data storage, [Valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey) for caching, and [Garage](./garage-operator.md) S3 for storing rendered PDF exports and uploads.
+Integrates with [PostgreSQL](./cloudnative-pg.md) for data storage, [Valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey) for caching, and [Garage](./garage-b.md) S3 for storing rendered PDF exports and uploads.
 
 I want to explore options about automating some of this. Right now I keep data in my blog for career, but I would like a single source of truth for some of this.
 
@@ -35,6 +35,7 @@ I want to explore options about automating some of this. Right now I keep data i
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |
 | **Observability**      | Blackbox Probe, ServiceMonitor                          |
 

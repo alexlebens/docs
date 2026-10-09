@@ -24,6 +24,8 @@ Hooks into Gitea to merge issue tracking in both apps.
 
 Presents as a Kanban board and while a little more limited than Capacities, this seems better for homelab tracking.
 
+Project assets and board attachments are stored on dedicated in-cluster Tier B Garage S3 (`kaneo-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+
 ## Deployed Resources
 
 | Component              | Details                                                |
@@ -32,6 +34,7 @@ Presents as a Kanban board and while a little more limited than Capacities, this
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                                   |
 | **Observability**      | Blackbox Probe, ServiceMonitor                         |
 

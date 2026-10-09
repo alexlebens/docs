@@ -18,7 +18,7 @@ icon: material/account-key
 
 Declaratively manages Pocket ID instances and OIDC client credentials using Kubernetes Custom Resources.
 
-Provides a simple, lightweight OpenID Connect (OIDC) authentication back end powered by passkeys / WebAuthn. Backed by [PostgreSQL](./cloudnative-pg.md) for data storage and [Garage](./garage-operator.md) for S3 object storage.
+Provides a simple, lightweight OpenID Connect (OIDC) authentication back end powered by passkeys / WebAuthn. Backed by [PostgreSQL](./cloudnative-pg.md) for data storage and [Garage](./garage-b.md) for S3 object storage.
 
 Oh, so much better for what I need over Authentik. Very lightweight and managed entirely by CRDs in each Chart.
 
@@ -29,6 +29,7 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 | **Compute (Requests)** | `11m` CPU / `84Mi` Memory                         |
 | **Connectivity**       | Cloudflare Tunnel (`cloudflared`)                 |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                        |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                              |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
 

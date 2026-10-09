@@ -28,6 +28,7 @@ Key features include:
 - **Timeline View:** Memos are displayed in a chronological stream, making it easy to browse and review past notes.
 - **Tagging & Search:** Organize memos with inline `#tags` and full-text search across all notes.
 - **Database:** Dedicated CloudNative-PG Postgres 18 cluster with scheduled backups to Garage.
+- **Multi-Tier S3 Object Storage:** Note attachments and media stored on dedicated in-cluster Tier B Garage S3 (`memos-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
 - **Authentication:** Single Sign-On via Pocket ID OIDC, configured via a deployment-managed JSON identity provider file mounted at `/etc/secrets`.
 - **AI Integration:** OpenAI-compatible LLM endpoint configured via deployment-managed settings pointing to cluster Ollama router.
 - **Connectivity:** Publicly accessible via dedicated Cloudflare Tunnel and Traefik Gateway API.
@@ -39,6 +40,7 @@ Key features include:
 | **Compute (Requests)** | `11m` CPU / `120Mi` Memory                                                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                            |
 

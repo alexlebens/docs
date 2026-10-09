@@ -27,7 +27,7 @@ Donetick is an open-source task and chore manager designed for collaborative tra
 - **Collaborative Circles:** Organize tasks into dedicated circles with role-based member assignments (admin, manager, member) and shared chore tracking.
 - **Natural Language Parsing:** Automatically parses dates, recurrences, and priorities from phrases (e.g., _"Take out the recycling every Tuesday at 7pm"_).
 - **Gamification & Habit Tracking:** Earn points and track progress streaks to incentivize regular completion of household responsibilities.
-- **Multi-Tier S3 Object Storage:** Task attachments and photos stored on in-cluster Tier B Garage S3 (`donetick-assets`) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+- **Multi-Tier S3 Object Storage:** Task attachments and photos stored on dedicated in-cluster Tier B Garage S3 (`donetick-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
 - **Dedicated Database:** CloudNative-PG Postgres 18 cluster with scheduled daily backups to S3 object storage.
 - **Email Notifications:** Integrated automated chore reminders and digest emails via in-cluster Postfix SMTP relay.
 - **Authentication & SSO:** Single Sign-On via Pocket-ID OIDC with automatic client registration and admin role mapping (`DT_OAUTH2_ADMIN_GROUPS: admin`).
@@ -41,7 +41,7 @@ Donetick is an open-source task and chore manager designed for collaborative tra
 | **Compute (Requests)** | `5m` CPU / `30Mi` Memory                                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`donetick.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL 18)                                                                |
-| **Object Storage**     | In-cluster Garage S3 (Tier B `b.s3.alexlebens.dev`) with multi-tier replication              |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
 | **Observability**      | Blackbox Probe (`common-helpers`), ServiceMonitor                                            |
 
