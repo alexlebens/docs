@@ -29,14 +29,14 @@ Bookmark assets and screenshots are stored on dedicated in-cluster Tier B Garage
 
 ## Deployed Resources
 
-| Component              | Details                                                                                      |
-| ---------------------- | -------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `22m` CPU / `570Mi` Memory                                                                   |
-| **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                                                       |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`karakeep.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| Component              | Details                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `22m` CPU / `570Mi` Memory                                                                                   |
+| **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                                                                       |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`karakeep.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                 |
 | **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
 
 ## Schedules & Backups
 

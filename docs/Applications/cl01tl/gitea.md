@@ -48,21 +48,11 @@ Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bu
 
 ## Schedules & Backups
 
-<<<<<<< HEAD
 | Job Type          | Schedule       |
 | ----------------- | -------------- |
 | Gitea Tasks       | `0 20 5 * * *` |
 | S3 Bucket Backups | `0 0 * * *`    |
 | VolSync Backups   | `35 8 * * *`   |
-=======
-| Job Type           | Schedule       |
-| ------------------ | -------------- |
-| Gitea Tasks        | `0 20 5 * * *` |
-| Gitea Tasks        | `0 0 * * *`    |
-| VolSync Backups    | `35 8 * * *`   |
-| S3 Offsite Backups | `0 0 * * *` (Tier A, Tier C, Tier D B2) |
-
->>>>>>> 417c247 (feat: update docs)
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

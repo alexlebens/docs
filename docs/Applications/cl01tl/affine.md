@@ -35,15 +35,15 @@ I've migrated to this from Capactiies to store long term notes and planning docs
 
 ## Deployed Resources
 
-| Component              | Details                                                 |
-| ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `61m` CPU / `329Mi` Memory                              |
-| **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
+| Component              | Details                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `61m` CPU / `329Mi` Memory                                                                                   |
+| **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                                                                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`)                                                      |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                     |
 | **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                    |
-| **Observability**      | Blackbox Probe, ServiceMonitor                          |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
 
 ## Schedules & Backups
 

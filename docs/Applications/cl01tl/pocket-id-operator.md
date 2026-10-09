@@ -24,14 +24,14 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 
 ## Deployed Resources
 
-| Component              | Details                                           |
-| ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `84Mi` Memory                         |
-| **Connectivity**       | Cloudflare Tunnel (`cloudflared`)                 |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                        |
+| Component              | Details                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `11m` CPU / `84Mi` Memory                                                                                    |
+| **Connectivity**       | Cloudflare Tunnel (`cloudflared`)                                                                            |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                                   |
 | **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                              |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                            |
 
 ## Schedules & Backups
 

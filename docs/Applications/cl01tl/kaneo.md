@@ -28,15 +28,15 @@ Project assets and board attachments are stored on dedicated in-cluster Tier B G
 
 ## Deployed Resources
 
-| Component              | Details                                                |
-| ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `21m` CPU / `149Mi` Memory                             |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                   |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
+| Component              | Details                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `21m` CPU / `149Mi` Memory                                                                                   |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`)                                                       |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                     |
 | **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                   |
-| **Observability**      | Blackbox Probe, ServiceMonitor                         |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
 
 ## Schedules & Backups
 

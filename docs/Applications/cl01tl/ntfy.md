@@ -29,13 +29,13 @@ Notification attachments and cached files are stored on dedicated in-cluster Tie
 
 ## Deployed Resources
 
-| Component              | Details                                                                                  |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `60Mi` Memory                                                                |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`ntfy.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                               |
+| Component              | Details                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `11m` CPU / `60Mi` Memory                                                                                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`ntfy.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                     |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                                   |
 | **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                            |
 
 ## Schedules & Backups
 
