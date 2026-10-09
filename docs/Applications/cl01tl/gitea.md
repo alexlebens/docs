@@ -40,7 +40,7 @@ Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bu
 | ---------------------- | ----------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `1.1 cores` CPU / `2.1Gi` Memory                                                          |
 | **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)         |
-| **Object Storage**     | Dedicated Garage S3 (`cluster-b.garage-b:3900`), Bucket: `gitea-assets`                   |
+| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`), Bucket: `gitea-assets` |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                  |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                      |

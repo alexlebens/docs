@@ -34,12 +34,12 @@ The operator runs in the `garage-operator` namespace with decoupled telemetry an
 
 - **Operator Metrics & Alerts**: Dispatches controller health metrics via `ServiceMonitor` and includes Prometheus alerting rules for controller operations and cluster reconciliation failures.
 - **Cluster Isolation**: Storage clusters are provisioned as independent standalone charts (`garage-b` in namespace `garage-b`), allowing independent upgrades, lifecycle management, and resource allocation.
-- **Migration Role**: During the transition to standalone namespace charts, `garage-operator` maintains the active legacy `garage-cluster-b` and UI until workloads finish migrating to the new `garage-b` instance.
-
+- **Controller Scope**: Operates as a cluster-wide Kubernetes controller reconciling `GarageCluster` resources across dedicated namespaces.
+ 
 ### Storage Tiers & Related Deployments
-
+ 
 - **[Garage Cluster A](./garage-a.md)**: Primary on-premise bulk S3 object storage (**Tier A (`a_ps02sn`)**) running directly on Synology DSM (`ps02sn`).
-- **[Garage Cluster B](./garage-b.md)**: In-cluster high-performance 3-node NVMe S3 object storage (**Tier B (`b_cl01tl`)**) running across Talos worker nodes.
+- **[Garage Cluster B](./garage-b.md)**: In-cluster high-performance 3-node NVMe S3 object storage (**Tier B (`b_cl01tl`)**) running across Talos worker nodes in namespace `garage-b`.
 - **[Garage on ps10rp](../ps10rp/garage.md)**: Standalone edge on-premise S3 storage (**Tier C (`c_ps10rp`)**) on Raspberry Pi.
 - **Backblaze B2**: Disaster recovery cloud object storage (**Tier D (`d_cs01bb`)**).
 
@@ -47,10 +47,9 @@ The operator runs in the `garage-operator` namespace with decoupled telemetry an
 
 | Component              | Details                                                                                              |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `110m` CPU / `256Mi` Memory                                                                          |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`*.b.s3.alexlebens.dev, b-ui.s3.alexlebens.dev, b.s3.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO `AlexAuth`, platform-admin group)                                                |
-| **Observability**      | Blackbox Probe, Prometheus Operator ServiceMonitor, PrometheusRule, Grafana Dashboard                |
+| **Compute (Requests)** | `10m` CPU / `128Mi` Memory                                                                           |
+| **Connectivity**       | None (controller only)                                                                               |
+| **Observability**      | Prometheus Operator ServiceMonitor, PrometheusRule, Grafana Dashboard                                |
 
 ## Schedules & Backups
 
@@ -63,13 +62,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Version:** `v0.8.2`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-operator)
 - **App Sources:**
-    - [git.deuxfleurs.fr/Deuxfleurs/garage](https://git.deuxfleurs.fr/Deuxfleurs/garage)
     - [github.com/rajsinghtech/garage-operator](https://github.com/rajsinghtech/garage-operator)
-    - [github.com/Noooste/garage-ui](https://github.com/Noooste/garage-ui)
-    - [hub.docker.com/r/dxflrs/garage](https://hub.docker.com/r/dxflrs/garage)
     - [github.com/rajsinghtech/garage-operator/pkgs/container/garage-operator](https://github.com/rajsinghtech/garage-operator/pkgs/container/garage-operator)
-    - [hub.docker.com/r/noooste/garage-ui](https://hub.docker.com/r/noooste/garage-ui)
     - [github.com/rajsinghtech/charts/tree/main/charts/garage-operator](https://github.com/rajsinghtech/charts/tree/main/charts/garage-operator)
-    - [github.com/Noooste/garage-ui/tree/main/helm/garage-ui](https://github.com/Noooste/garage-ui/tree/main/helm/garage-ui)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

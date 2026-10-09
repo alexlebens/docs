@@ -138,7 +138,7 @@ With this minimal two-line declaration, the GitOps control plane and Helm charts
 2. **Bucket Naming**: Automatically infers the bucket name from the Helm release name (e.g., `reactive-resume-assets`).
 3. **Key Provisioning**: Generates a dedicated S3 access key pair.
 4. **Permissions Binding**: Binds `read`, `write`, and `owner` permissions on the bucket exclusively to that key.
-5. **OpenBao Secrets**: Programmatically stores credentials under `cl01tl/garage/keys/<bucket>` (and dual-writes to the legacy path for seamless backwards compatibility).
+5. **OpenBao Secrets**: Programmatically stores credentials under `/<id>/<service>/keys/<bucket>` (e.g., `cl01tl/garage/keys/<bucket>`).
 6. **Kubernetes Injection**: The `s3-bucket` subchart renders an `ExternalSecret` that materializes a Kubernetes Secret named `<bucket-name>-secret`, ready for pod mounting.
 
 ---
@@ -169,16 +169,9 @@ Secrets in OpenBao are structured according to a strict, predictable hierarchy: 
 | `cs01bb/s3/keys/<bucket>` | Backblaze B2 Tier D replica credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
 
 > [!NOTE]
-> Every bucket secret under `/<id>/<service>/keys/<bucket>` explicitly includes `BUCKET_NAME` along with S3 credentials and region, as well as legacy alias keys (`ACCESS_KEY_ID`, `ACCESS_SECRET_KEY`) to ensure compatibility with varied client libraries.
+> Every bucket secret under `/<id>/<service>/keys/<bucket>` explicitly includes `BUCKET_NAME` along with S3 credentials and region, as well as alias keys (`ACCESS_KEY_ID`, `ACCESS_SECRET_KEY`) to ensure compatibility with varied client libraries.
 
-#### 2. Dual-Write Migration Strategy
-
-To support gradual, per-bucket migrations without breaking active workloads:
-- **OpenTofu automatically dual-writes** S3 credentials to both the standardized path (`/<id>/<service>/keys/<bucket>`) and the legacy paths (`/garage/home-infra/<bucket>` and `/backblaze/home-infra/<bucket>`).
-- Existing applications continue reading from their current secret paths until migrated.
-- To migrate an application to the standardized path, update `externalSecret.secretPathPrefix: /<id>/<service>/keys` in the application's `values.yaml`.
-
-#### 3. Kubernetes Secret Injection
+#### 2. Kubernetes Secret Injection
 
 Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that connects to the cluster secret store `openbao`. The rendered Kubernetes Secret provides both standard uppercase and kebab-case environment variables:
 

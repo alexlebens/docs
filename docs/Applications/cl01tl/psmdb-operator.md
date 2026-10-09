@@ -22,7 +22,7 @@ The **Percona Server for MongoDB Operator** (PSMDB Operator) provides Kubernetes
 
 - **Cluster-Wide Management:** Deployed with `watchAllNamespaces: true` to discover and reconcile `PerconaServerMongoDB` Custom Resources across all application namespaces.
 - **Privacy & Telemetry:** Telemetry reporting is disabled (`disableTelemetry: true`).
-- **Automated S3 Backups:** Bundles the [`garage-bucket`](../../Helm%20Charts/garage-bucket.md) chart (`garage-bucket-mongodb-backups`) to provision the shared `mongodb-backups` S3 bucket in [Garage](./garage-operator.md), with automated daily replication to remote backup storage.
+- **Automated S3 Backups:** Bundles the [`s3-bucket`](../../Helm%20Charts/s3-bucket.md) subchart to provision the shared `mongodb-backups` S3 bucket on Tier A Synology NAS ([`garage-a`](./garage-a.md)), with automated daily replication to remote backup storage.
 - **Application Workloads:** Powers database storage for stateful applications such as [Komodo](./komodo.md), which uses a 3-member replica set (`rs0`) with Percona Backup for MongoDB (PBM) streaming automated snapshots to S3.
 - **Monitoring & Observability:** Database instances deploy `percona/mongodb_exporter` sidecars scraped via Prometheus `PodMonitor` resources, feeding an in-depth Grafana dashboard (`mongodb-overview`) tracking active client locks, WiredTiger cache pressure, replication lag, and network throughput.
 

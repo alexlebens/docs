@@ -84,7 +84,7 @@ Across the charts in this collection, several consistent design patterns are app
 Rather than hardcoding credentials or committing plaintext secrets into Git, charts natively support [External Secrets Operator](https://external-secrets.io/) backed by [OpenBao](https://openbao.org/).
 
 - Sensitive values such as S3 access keys, Cloudflare tunnel tokens, and OIDC client secrets are resolved dynamically at deployment time.
-- Standardized secret path conventions (e.g., `/cl01tl/<app>/...` or `/garage/home-infra/...`) enable predictable key mappings across clusters.
+- Standardized secret path conventions (e.g., `/cl01tl/<service>/...` or `/ps02sn/<service>/...`) enable predictable key mappings across clusters.
 - Existing Secret fallback options are provided if ExternalSecrets is disabled.
 
 ### Centralized Templating with `common-helpers`
@@ -108,16 +108,15 @@ Observability is treated as a first-class citizen:
 
 ## Available Charts
 
-| Chart                                           | Type        | Latest Version | Description                                                                                      |
-| :---------------------------------------------- | :---------- | :------------- | :----------------------------------------------------------------------------------------------- |
-| [**`cloudflared`**](./cloudflared.md)           | Application | `4.5.2`        | High-availability Cloudflare Tunnel daemon with Prometheus monitoring and Blackbox probes.       |
-| [**`common-helpers`**](./common-helpers.md)     | Library     | `0.6.0`        | Shared Helm template library providing standard labels, domain helpers, and secret naming.       |
-| [**`garage-bucket`**](./garage-bucket.md)       | Application | `0.4.3`        | Garage Operator S3 bucket provisioning with automated two-tier Rclone backups and Ntfy alerts.   |
-| [**`pocket-id-client`**](./pocket-id-client.md) | Application | `0.2.4`        | Declarative OIDC client management for Pocket ID (OAuth2-Proxy sidecars & native OIDC apps).     |
-| [**`postgres-cluster`**](./postgres-cluster.md) | Application | `8.4.4`        | Enterprise-grade PostgreSQL cluster wrapping CloudNative-PG with S3 backups & PgBouncer pooling. |
-| [**`rclone-bucket`**](./rclone-bucket.md)       | Application | `2.1.3`        | Scheduled CronJob for bidirectional or mirror replication between S3 object storage endpoints.   |
-| [**`valkey`**](./valkey.md)                     | Application | `1.4.2`        | High-performance Valkey in-memory cache/store with Ceph block persistence & alerting rules.      |
-| [**`volsync-target`**](./volsync-target.md)     | Application | `2.4.0`        | PersistentVolumeClaim backup and disaster recovery orchestrator powered by VolSync and Restic.   |
+| Chart                                           | Type        | Latest Version | Description                                                                                                |
+| :---------------------------------------------- | :---------- | :------------- | :--------------------------------------------------------------------------------------------------------- |
+| [**`cloudflared`**](./cloudflared.md)           | Application | `4.5.2`        | High-availability Cloudflare Tunnel daemon with Prometheus monitoring and Blackbox probes.                 |
+| [**`common-helpers`**](./common-helpers.md)     | Library     | `0.6.0`        | Shared Helm template library providing standard labels, domain helpers, and secret naming.                 |
+| [**`pocket-id-client`**](./pocket-id-client.md) | Application | `0.2.4`        | Declarative OIDC client management for Pocket ID (OAuth2-Proxy sidecars & native OIDC apps).               |
+| [**`postgres-cluster`**](./postgres-cluster.md) | Application | `8.4.4`        | Enterprise-grade PostgreSQL cluster wrapping CloudNative-PG with S3 backups & PgBouncer pooling.           |
+| [**`s3-bucket`**](./s3-bucket.md)               | Application | `0.8.0`        | Unified S3 bucket subchart with ExternalSecret integration, multi-tier Rclone DR backups, and Ntfy alerts. |
+| [**`valkey`**](./valkey.md)                     | Application | `1.4.2`        | High-performance Valkey in-memory cache/store with Ceph block persistence & alerting rules.                |
+| [**`volsync-target`**](./volsync-target.md)     | Application | `2.4.0`        | PersistentVolumeClaim backup and disaster recovery orchestrator powered by VolSync and Restic.             |
 
 ---
 

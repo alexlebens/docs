@@ -98,7 +98,7 @@ Deploying a stateful database in Kubernetes requires addressing backups, continu
 | `backup.scheduledBackup.enabled`                                      | boolean | `true`                                  | Enable automated daily scheduled base backups.                 |
 | `backup.scheduledBackup.schedule`                                     | string  | `"0 0 0 * * *"`                         | Daily midnight cron backup schedule.                           |
 | `backup.objectStore.endpointCredentials.createExternalSecret`         | boolean | `true`                                  | Fetch S3 credentials via ExternalSecrets.                      |
-| `backup.objectStore.endpointCredentials.externalSecretCredentialPath` | string  | `"/garage/home-infra/postgres-backups"` | OpenBao path containing `ACCESS_KEY_ID` & `ACCESS_SECRET_KEY`. |
+| `backup.objectStore.endpointCredentials.externalSecretCredentialPath` | string  | `"/ps02sn/garage/keys/postgres-backups"` | OpenBao path containing `ACCESS_KEY_ID` & `ACCESS_SECRET_KEY`. |
 
 ### Connection Poolers (PgBouncer)
 

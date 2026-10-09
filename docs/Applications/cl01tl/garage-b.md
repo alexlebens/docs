@@ -23,7 +23,7 @@ Provides low-latency, high-performance in-cluster S3 object storage (**Tier B (`
 
 Backed by local NVMe solid-state storage via [Local Path Provisioner](./local-path-provisioner.md) with a replication factor of 3 and strict pod anti-affinity scheduling across cluster worker nodes. Managed declaratively by the [Garage Operator](./garage-operator.md).
 
-Primarily used for latency-sensitive interactive web application data, user uploads, markdown assets, and immediate application objects provisioned through the `s3-bucket` and [garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket) charts (e.g. Reactive Resume, Memos, LibreChat, Web Assets).
+Primarily used for latency-sensitive interactive web application data, user uploads, markdown assets, and immediate application objects provisioned through the [`s3-bucket`](../../Helm%20Charts/s3-bucket.md) chart (e.g. Reactive Resume, Memos, LibreChat, Web Assets).
 
 ### Architecture & Endpoints
 
@@ -51,13 +51,6 @@ Primarily used for latency-sensitive interactive web application data, user uplo
 | `garage-b-oidc-secret`  | `/cl01tl/pocket-id/oidc/garage-b` | `clientSecret`, `clientID`                   | Auto-provisioned by `pocket-id-client` subchart for OIDC SSO                          |
 | `garage-ui-jwt-key`     | `/cl01tl/garage-b/jwt`            | `jwt-key.pem`                                | Session token signing for the web UI                                                  |
 
-### Zero-Downtime Migration Architecture
-
-During the transition from the legacy embedded cluster in `garage-operator` to the dedicated `garage-b` namespace:
-
-1. `garage-b` deploys the new `GarageCluster` (`name: cluster-b`) with storage volumes and internal endpoint `cluster-b.garage-b:3900`.
-2. Data is synchronized between the clusters using `rclone sync`.
-3. Web routes (`b-ui.s3.alexlebens.dev`, `b.s3.alexlebens.dev`) and Pocket ID client are cut over cleanly without hostname or OIDC client collisions.
 
 ## Deployed Resources
 

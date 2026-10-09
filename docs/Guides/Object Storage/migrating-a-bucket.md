@@ -108,7 +108,7 @@ On commit and PR merge:
 1. **OpenTofu**:
    - Reads `target: a` for the app.
    - Ensures the bucket, access key, and bucket-key bindings exist on Tier A.
-   - Updates the OpenBao secret at `/garage/home-infra/<bucket-name>` with the Tier A credentials.
+   - Updates the OpenBao secret at `ps02sn/garage/keys/<bucket-name>` with the Tier A credentials.
 2. **ExternalSecrets**:
    - Automatically detects the updated credentials in OpenBao.
    - Re-generates `<app>-assets-secret` in Kubernetes with the new `endpoint`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`.
@@ -131,23 +131,7 @@ On commit and PR merge:
 
 ---
 
-### Step 5: Decommissioning Legacy Operator CRDs (If Applicable)
-
-If the bucket was previously managed by `garage-operator` Custom Resources (`GarageBucket`), the CR might become stuck in `Deleting` with a `vgaragebucket.kb.io` webhook error:
-
-```text
-admission webhook "vgaragebucket.kb.io" denied the request: cross-namespace reference from GarageBucket ... is not permitted
-```
-
-To cleanly remove the stuck Custom Resource without affecting the underlying data in Garage:
-
-```bash
-kubectl patch garagebucket -n <app-namespace> <bucket-name> --type=merge -p '{"metadata":{"finalizers":null}}'
-```
-
----
-
-### Step 6: Decommission Old Bucket
+### Step 5: Decommission Old Bucket
 
 Once you have verified the application operates normally for a retention period:
 1. Delete the old bucket from the previous Garage tier or allow it to be cleaned up.

@@ -23,7 +23,7 @@ Provides the Kubernetes-side management UI, Single Sign-On, and Prometheus telem
 
 The storage daemon itself runs natively on the NAS via Docker Compose (documented in [ps02sn Garage](../ps02sn/garage.md)) backed by Synology SHR-1 Btrfs disk pools on the [Synology RS2418RP+](../../Hardware/synology-nas.md). This Helm chart (`garage-a`) deploys the user interface, OIDC authentication bridge, and Prometheus Operator scraping pipeline into `cl01tl`.
 
-Used for high-capacity continuous streaming, heavy disk I/O, database archives (PostgreSQL, MariaDB), Loki logging, Thanos long-term metrics storage, and VolSync cluster backups provisioned via the `s3-bucket` and [garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket) charts.
+Used for high-capacity continuous streaming, heavy disk I/O, database archives (PostgreSQL, MariaDB), Loki logging, Thanos long-term metrics storage, and VolSync cluster backups provisioned via the [`s3-bucket`](../../Helm%20Charts/s3-bucket.md) chart.
 
 ### Architecture & Endpoints
 
