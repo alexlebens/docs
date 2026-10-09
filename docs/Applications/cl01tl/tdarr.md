@@ -51,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `2.94.03`
+- **Version:** `2.95.01`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tdarr)
 - **App Sources:**
     - [github.com/HaveAGitGat/Tdarr](https://github.com/HaveAGitGat/Tdarr)

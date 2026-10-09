@@ -47,11 +47,11 @@ Recovery plan for disasters is complex since it stores data in PostgreSQL, S3 bu
 
 ## Schedules & Backups
 
-| Job Type        | Schedule       |
-| --------------- | -------------- |
-| Gitea Tasks     | `0 20 5 * * *` |
-| Gitea Tasks     | `0 0 * * *`    |
-| VolSync Backups | `35 8 * * *`   |
+| Job Type          | Schedule       |
+| ----------------- | -------------- |
+| Gitea Tasks       | `0 20 5 * * *` |
+| S3 Bucket Backups | `0 0 * * *`    |
+| VolSync Backups   | `35 8 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -78,6 +78,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/garage-bucket)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
