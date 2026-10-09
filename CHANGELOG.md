@@ -2,6 +2,25 @@
 
 <!-- version list -->
 
+## v1.51.0 (2026-10-09)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`25c61f1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/25c61f1d1dad84faaf3a6b91395821f040be401c))
+
+- Auto-sync documentation infrastructure
+  ([`6dd71ef`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6dd71ef1fe78994757ad34076e9869ddf7c2e317))
+
+### Features
+
+- Update docs
+  ([`521d135`](https://gitea.alexlebens.dev/alexlebens/docs/commit/521d1357df952492a4e0ee3defafb55163f0a31b))
+
+- Update docs post garage recofiguration
+  ([`915e0b1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/915e0b132951eb0e91da4f6d68a05fc278d72b4e))
+
+
 ## v1.50.0 (2026-10-09)
 
 ### Chores
