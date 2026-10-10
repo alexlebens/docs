@@ -35,6 +35,8 @@ flowchart TD
     subgraph CI["Validation & Gates"]
         TestHelm["test-helm.yaml\n(Lint, Kubeconform, Harbor Warm, Trivy, Dry-Run)"]
         TestDocker["test-docker.yaml\n(Compose Config, dclint, Trivy)"]
+        TestBash["test-bash-scripts.yaml\n(ShellCheck)"]
+        TestPython["test-python-scripts.yaml\n(Ruff Check & Format)"]
         TofuPlan["tofu-plan.yaml\n(OpenTofu Plan + PR Comment)"]
         Prettier["prettier.yaml\n(Code formatting)"]
     end
@@ -48,6 +50,8 @@ flowchart TD
 
     PR --> TestHelm
     PR --> TestDocker
+    PR --> TestBash
+    PR --> TestPython
     PR --> TofuPlan
     PR --> Prettier
 
@@ -75,6 +79,9 @@ The following table summarizes all active workflows configured under `.gitea/wor
 | **OpenTofu Buckets** | `tofu-buckets.yaml` | `push` (`main`), `workflow_dispatch` | Provisions and synchronizes Garage S3 buckets, CORS rules, and bucket policies against target storage tiers across DSM, Talos, and Backblaze B2. | OpenTofu, OpenBao |
 | **Test Docker** | `test-docker.yaml` | `pull_request` (`hosts/**`) | Validates host-level Docker Compose stacks across standalone hosts (e.g. Raspberry Pi nodes). Lints Compose specifications and scans container images. | Docker Compose, dclint, Trivy |
 | **Rebalance Backup Schedules** | `rebalance-backup-schedules.yaml` | `schedule` (`0 4 1 * *`), `workflow_dispatch` | Monthly automation that recalculates, balances, and staggers all Postgres, VolSync, and S3 backup cron jobs into collision-free off-peak windows, automatically submitting a PR if changes occur. | Python 3, ntfy |
+| **Test Bash Scripts** | `test-bash-scripts.yaml` | `pull_request` (`.gitea/scripts/*.sh`, `test-bash-scripts.yaml`) | Continuous validation and static analysis for Bash automation scripts via ShellCheck. Only runs when shell scripts change. | ShellCheck |
+| **Test Python Scripts** | `test-python-scripts.yaml` | `pull_request` (`.gitea/scripts/*.py`, `test-python-scripts.yaml`) | Continuous linting and code formatting verification for Python automation scripts via Ruff. Only runs when Python scripts change. | Ruff, Python 3 |
+| **Test Workflows** | `test-workflows.yaml` | `pull_request` (`.gitea/workflows/**`, `test-workflows.yaml`) | Continuous linting and validation of Gitea Actions YAML workflow definitions using actionlint. | actionlint |
 | **Prettier** | `prettier.yaml` | `pull_request` | Enforces code and configuration formatting across YAML, JSON, and Markdown files. | Prettier |
 | **Renovate** | `renovate.yaml` | `schedule`, `workflow_dispatch` | Self-hosted Renovate runner checking upstream container images, Helm charts, and dependency releases. | Renovate |
 
