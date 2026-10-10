@@ -27,12 +27,14 @@ icon: simple/gitea
 ## Notes
 
 ### Primary Code Hosting & Multi-Tier Replication
+
 Gitea serves as the primary code forge and version control system across the homelab infrastructure. To safeguard against hardware failure and data loss, repositories are configured with continuous push mirroring across two distinct tiers:
 
 - **Local Storage Appliance (PiBox)**: On-premises mirror providing rapid recovery without external internet dependence.
 - **GitHub**: Off-premises mirror providing an external secondary backup and disaster recovery layer.
 
 ### Continuous Integration & CI/CD Pipelines
+
 The cluster runs dedicated Gitea Actions runners (`act_runner`) deployed as a StatefulSet:
 
 - **Docker-in-Docker Execution**: Pipelines run containerized workloads using DinD (`docker:dind`), providing consistent build environments without socket-mounting the Kubernetes host.
@@ -40,12 +42,14 @@ The cluster runs dedicated Gitea Actions runners (`act_runner`) deployed as a St
 - **Secret Integration**: Workflows authenticate to OpenBao via projected Kubernetes ServiceAccount tokens (`audience: openbao`) to dynamically retrieve build secrets and credentials without static token injection.
 
 ### GitOps Core & Cluster Criticality
+
 Gitea is one of the most critical foundational control plane services in the cluster:
 
 - Houses all GitOps source-of-truth repositories consumed by ArgoCD for continuous reconciliation.
 - An outage in Gitea prevents manifest updates, cluster synchronization, automated backup schedule reconciliations, and CI/CD pipelines.
 
 ### Tri-State Disaster Recovery & Point-in-Time Consistency
+
 Disaster recovery for Gitea is uniquely complex due to its tri-state distributed storage model:
 
 1. **Relational Database**: PostgreSQL cluster managed via CloudNativePG 18 with Barman WAL archiving and base backups to S3.
@@ -59,10 +63,10 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 
 | Component              | Details                                                                                                  |
 | ---------------------- | -------------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `1.15 cores` CPU / `2.5Gi` Memory                                                                       |
+| **Compute (Requests)** | `1.15 cores` CPU / `2.5Gi` Memory                                                                        |
 | **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)                        |
 | **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`), Bucket: `gitea-assets` |
-| **CI/CD Runners**      | Gitea Actions (`act_runner`) &mdash; Docker-in-Docker (DinD), OpenBao auth via projected ServiceAccount |
+| **CI/CD Runners**      | Gitea Actions (`act_runner`) &mdash; Docker-in-Docker (DinD), OpenBao auth via projected ServiceAccount  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                |
 | **Database / Cache**   | CloudNativePG (PostgreSQL 18), Valkey Cache (Gitea & Renovate), Meilisearch                              |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                                     |
@@ -73,13 +77,13 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 > [!NOTE]
 > All Gitea backups are synchronized to run simultaneously at **00:00 UTC (Midnight)** every day and Sunday weekly for consistent point-in-time state recovery. Gitea backup schedules are unmanaged by the automated schedule rebalancer.
 
-| Job Type                       | Target               | Frequency       | Schedule      |
-| ------------------------------ | -------------------- | --------------- | ------------- |
-| PostgreSQL Scheduled Backup    | `postgres-18-cluster`| Daily           | `0 0 0 * * *` |
-| S3 Bucket Replication (Tier A) | `gitea-assets`       | Daily           | `0 0 * * *`   |
-| S3 Bucket Replication (Tier C) | `gitea-assets`       | Weekly (Sunday) | `0 0 * * 0`   |
-| S3 Bucket Replication (Tier D) | `gitea-assets` (Cloud)| Weekly (Sunday)| `0 0 * * 0`   |
-| VolSync Shared Storage (Tier A)| `volsync-target-storage`| Daily        | `0 0 * * *`   |
+| Job Type                        | Target                   | Frequency       | Schedule      |
+| ------------------------------- | ------------------------ | --------------- | ------------- |
+| PostgreSQL Scheduled Backup     | `postgres-18-cluster`    | Daily           | `0 0 0 * * *` |
+| S3 Bucket Replication (Tier A)  | `gitea-assets`           | Daily           | `0 0 * * *`   |
+| S3 Bucket Replication (Tier C)  | `gitea-assets`           | Weekly (Sunday) | `0 0 * * 0`   |
+| S3 Bucket Replication (Tier D)  | `gitea-assets` (Cloud)   | Weekly (Sunday) | `0 0 * * 0`   |
+| VolSync Shared Storage (Tier A) | `volsync-target-storage` | Daily           | `0 0 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -8,7 +8,7 @@ icon: material/wrench-clock
 
 <figure markdown="span">
   ![Chrony](/images/logos/chrony.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Chrony](/images/logos/chrony-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }  
+  ![Chrony](/images/logos/chrony-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Chrony NTP/NTS time server on ps09rp.</figcaption>
 </figure>
 

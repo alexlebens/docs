@@ -15,7 +15,7 @@ icon: material/source-branch
 
 ### Overview
 
-All infrastructure validation, deployment rendering, security scans, and operational schedules are automated via **Gitea Actions** hosted on the in-cluster [`gitea`](../../Applications/cl01tl/gitea.md) instance. 
+All infrastructure validation, deployment rendering, security scans, and operational schedules are automated via **Gitea Actions** hosted on the in-cluster [`gitea`](../../Applications/cl01tl/gitea.md) instance.
 
 Workflows execute on a self-hosted `act_runner` pool deployed as a Kubernetes StatefulSet with dedicated Docker-in-Docker (DinD) engines. Secrets and tokens are securely fetched dynamically from OpenBao at runtime using in-cluster projected ServiceAccount tokens.
 
@@ -71,19 +71,19 @@ flowchart TD
 
 The following table summarizes all active workflows configured under `.gitea/workflows/` in the `infrastructure` repository:
 
-| Workflow | File | Triggers | Scope / Purpose | Key Tools |
-| :--- | :--- | :--- | :--- | :--- |
-| **Test Helm** | `test-helm.yaml` | `pull_request` (`clusters/cl01tl/helm/**`) | Comprehensive PR validation pipeline for Helm charts. Detects changed charts, executes linting, validates schemas, verifies/warms Harbor cache, runs security scans, and performs server-side dry-run application. | Helm, Kubectl, Kubeconform, Crane, Trivy, ArgoCD |
-| **Render Manifests** | `render-manifests.yaml` | `pull_request` (closed/merged), `schedule` (`0 15 * * *`), `workflow_dispatch` | GitOps rendering pipeline. Renders all Helm charts into standalone raw YAML manifests and commits them directly to the `manifests` branch in `infrastructure-manifests` for ArgoCD sync. | Helm, yq, Git |
-| **OpenTofu Plan** | `tofu-plan.yaml` | `pull_request` (`tofu/buckets/**`, `values.yaml` S3 sections) | Runs `tofu plan` for declarative S3 bucket changes and publishes plan outputs as interactive review comments directly on the PR. | OpenTofu, OpenBao, jq |
-| **OpenTofu Buckets** | `tofu-buckets.yaml` | `push` (`main`), `workflow_dispatch` | Provisions and synchronizes Garage S3 buckets, CORS rules, and bucket policies against target storage tiers across DSM, Talos, and Backblaze B2. | OpenTofu, OpenBao |
-| **Test Docker** | `test-docker.yaml` | `pull_request` (`hosts/**`) | Validates host-level Docker Compose stacks across standalone hosts (e.g. Raspberry Pi nodes). Lints Compose specifications and scans container images. | Docker Compose, dclint, Trivy |
-| **Rebalance Backup Schedules** | `rebalance-backup-schedules.yaml` | `schedule` (`0 4 1 * *`), `workflow_dispatch` | Monthly automation that recalculates, balances, and staggers all Postgres, VolSync, and S3 backup cron jobs into collision-free off-peak windows, automatically submitting a PR if changes occur. | Python 3, ntfy |
-| **Test Bash Scripts** | `test-bash-scripts.yaml` | `pull_request` (`.gitea/scripts/*.sh`, `test-bash-scripts.yaml`) | Continuous validation and static analysis for Bash automation scripts via ShellCheck. Only runs when shell scripts change. | ShellCheck |
-| **Test Python Scripts** | `test-python-scripts.yaml` | `pull_request` (`.gitea/scripts/*.py`, `test-python-scripts.yaml`) | Continuous linting and code formatting verification for Python automation scripts via Ruff. Only runs when Python scripts change. | Ruff, Python 3 |
-| **Test Workflows** | `test-workflows.yaml` | `pull_request` (`.gitea/workflows/**`, `test-workflows.yaml`) | Continuous linting and validation of Gitea Actions YAML workflow definitions using actionlint. | actionlint |
-| **Prettier** | `prettier.yaml` | `pull_request` | Enforces code and configuration formatting across YAML, JSON, and Markdown files. | Prettier |
-| **Renovate** | `renovate.yaml` | `schedule`, `workflow_dispatch` | Self-hosted Renovate runner checking upstream container images, Helm charts, and dependency releases. | Renovate |
+| Workflow                       | File                              | Triggers                                                                       | Scope / Purpose                                                                                                                                                                                                    | Key Tools                                        |
+| :----------------------------- | :-------------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| **Test Helm**                  | `test-helm.yaml`                  | `pull_request` (`clusters/cl01tl/helm/**`)                                     | Comprehensive PR validation pipeline for Helm charts. Detects changed charts, executes linting, validates schemas, verifies/warms Harbor cache, runs security scans, and performs server-side dry-run application. | Helm, Kubectl, Kubeconform, Crane, Trivy, ArgoCD |
+| **Render Manifests**           | `render-manifests.yaml`           | `pull_request` (closed/merged), `schedule` (`0 15 * * *`), `workflow_dispatch` | GitOps rendering pipeline. Renders all Helm charts into standalone raw YAML manifests and commits them directly to the `manifests` branch in `infrastructure-manifests` for ArgoCD sync.                           | Helm, yq, Git                                    |
+| **OpenTofu Plan**              | `tofu-plan.yaml`                  | `pull_request` (`tofu/buckets/**`, `values.yaml` S3 sections)                  | Runs `tofu plan` for declarative S3 bucket changes and publishes plan outputs as interactive review comments directly on the PR.                                                                                   | OpenTofu, OpenBao, jq                            |
+| **OpenTofu Buckets**           | `tofu-buckets.yaml`               | `push` (`main`), `workflow_dispatch`                                           | Provisions and synchronizes Garage S3 buckets, CORS rules, and bucket policies against target storage tiers across DSM, Talos, and Backblaze B2.                                                                   | OpenTofu, OpenBao                                |
+| **Test Docker**                | `test-docker.yaml`                | `pull_request` (`hosts/**`)                                                    | Validates host-level Docker Compose stacks across standalone hosts (e.g. Raspberry Pi nodes). Lints Compose specifications and scans container images.                                                             | Docker Compose, dclint, Trivy                    |
+| **Rebalance Backup Schedules** | `rebalance-backup-schedules.yaml` | `schedule` (`0 4 1 * *`), `workflow_dispatch`                                  | Monthly automation that recalculates, balances, and staggers all Postgres, VolSync, and S3 backup cron jobs into collision-free off-peak windows, automatically submitting a PR if changes occur.                  | Python 3, ntfy                                   |
+| **Test Bash Scripts**          | `test-bash-scripts.yaml`          | `pull_request` (`.gitea/scripts/*.sh`, `test-bash-scripts.yaml`)               | Continuous validation and static analysis for Bash automation scripts via ShellCheck. Only runs when shell scripts change.                                                                                         | ShellCheck                                       |
+| **Test Python Scripts**        | `test-python-scripts.yaml`        | `pull_request` (`.gitea/scripts/*.py`, `test-python-scripts.yaml`)             | Continuous linting and code formatting verification for Python automation scripts via Ruff. Only runs when Python scripts change.                                                                                  | Ruff, Python 3                                   |
+| **Test Workflows**             | `test-workflows.yaml`             | `pull_request` (`.gitea/workflows/**`, `test-workflows.yaml`)                  | Continuous linting and validation of Gitea Actions YAML workflow definitions using actionlint.                                                                                                                     | actionlint                                       |
+| **Prettier**                   | `prettier.yaml`                   | `pull_request`                                                                 | Enforces code and configuration formatting across YAML, JSON, and Markdown files.                                                                                                                                  | Prettier                                         |
+| **Renovate**                   | `renovate.yaml`                   | `schedule`, `workflow_dispatch`                                                | Self-hosted Renovate runner checking upstream container images, Helm charts, and dependency releases.                                                                                                              | Renovate                                         |
 
 ---
 
@@ -92,26 +92,26 @@ The following table summarizes all active workflows configured under `.gitea/wor
 Every pull request that modifies a Helm chart under `clusters/cl01tl/helm/` triggers a strict multi-stage validation matrix:
 
 1. **Change Detection (`detect-helm-changes.sh`)**:
-   - Determines the exact subset of charts modified in the PR relative to the base branch.
-   - Outputs a dynamic JSON execution matrix so tests run only for affected charts.
+    - Determines the exact subset of charts modified in the PR relative to the base branch.
+    - Outputs a dynamic JSON execution matrix so tests run only for affected charts.
 2. **Chart Linting**:
-   - Executes `helm lint` against the chart and its dependencies.
+    - Executes `helm lint` against the chart and its dependencies.
 3. **Template Rendering (`helm-render.sh`)**:
-   - Generates raw Kubernetes manifests from the chart values, resolving cluster API versions and custom CRD definitions.
+    - Generates raw Kubernetes manifests from the chart values, resolving cluster API versions and custom CRD definitions.
 4. **Harbor Cache Validation & Warming (`harbor-warm-cache.sh`)**:
-   - Parses all container image references in the rendered templates.
-   - Ensures images use pinned digests (`tag@sha256:...`) pointing to `harbor.alexlebens.dev`.
-   - Uses `crane` to pre-warm the internal Harbor pull-through cache and comments on the PR with image warming status.
+    - Parses all container image references in the rendered templates.
+    - Ensures images use pinned digests (`tag@sha256:...`) pointing to `harbor.alexlebens.dev`.
+    - Uses `crane` to pre-warm the internal Harbor pull-through cache and comments on the PR with image warming status.
 5. **Security Scanning (`trivy-scan.sh`)**:
-   - Evaluates rendered manifests against Aqua Security misconfiguration rules (Trivy).
-   - Enforces cluster security baselines, checking for privilege escalation, seccomp profiles, and capability drops.
-   - Consults both global `.trivyignore` and chart-level `.trivyignore` rules for approved exemptions.
+    - Evaluates rendered manifests against Aqua Security misconfiguration rules (Trivy).
+    - Enforces cluster security baselines, checking for privilege escalation, seccomp profiles, and capability drops.
+    - Consults both global `.trivyignore` and chart-level `.trivyignore` rules for approved exemptions.
 6. **Schema Validation (`kubeconform-validate.sh`)**:
-   - Validates all manifests against the target Kubernetes version schema (`KUBECONFORM_VERSION: 0.8.0`) and custom CRD schemas.
+    - Validates all manifests against the target Kubernetes version schema (`KUBECONFORM_VERSION: 0.8.0`) and custom CRD schemas.
 7. **Server-Side Dry-Run (`kubectl-validate-server-side.sh`)**:
-   - Submits manifests to the live Kubernetes API server with `--dry-run=server` to verify that field values, RBAC rules, admission webhooks, and resource specifications succeed without server errors.
+    - Submits manifests to the live Kubernetes API server with `--dry-run=server` to verify that field values, RBAC rules, admission webhooks, and resource specifications succeed without server errors.
 8. **ArgoCD Diff Inspection (`argocd-diff.sh`)**:
-   - Compares the rendered template against the live ArgoCD application state and posts a formatted diff directly to the PR comment thread.
+    - Compares the rendered template against the live ArgoCD application state and posts a formatted diff directly to the PR comment thread.
 
 ---
 

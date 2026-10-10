@@ -44,12 +44,12 @@ flowchart TD
 
 Storage targets and backup destinations support **both single-letter shorthands and full location identifiers interchangeably**:
 
-| Tier | Full Identifier | Shorthand | Role | Workload Types | Examples |
-|---|---|---|---|---|---|
-| **A** | `a_ps02sn` | `a` | **Heavy Data Stores & Bulk Backups** | High-capacity, continuous streaming, heavy disk I/O, cluster backups | `volsync-backups`, `postgres-backups`, `mariadb-backups`, `loki-data`, `prometheus-data` / `thanos` |
-| **B** | `b_cl01tl` | `b` | **Lightweight Application Assets** | In-cluster, low-latency, small individual object storage, user avatars, markdown assets | `reactive-resume-assets`, `memos-assets`, `librechat-assets`, `donetick-assets`, `karakeep-assets`, `pocket-id-assets`, `web-assets` |
-| **C** | `c_ps10rp` | `c` | **Secondary On-Prem Target** | Distributed on-prem replica, secondary node | Secondary mirrors, isolated off-cluster staging |
-| **D** | `d_cs01bb` | `d` | **Cloud DR Storage** | Offsite cloud replica, disaster recovery, long-term retention | Offsite encrypted copies of all app assets |
+| Tier  | Full Identifier | Shorthand | Role                                 | Workload Types                                                                          | Examples                                                                                                                             |
+| ----- | --------------- | --------- | ------------------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **A** | `a_ps02sn`      | `a`       | **Heavy Data Stores & Bulk Backups** | High-capacity, continuous streaming, heavy disk I/O, cluster backups                    | `volsync-backups`, `postgres-backups`, `mariadb-backups`, `loki-data`, `prometheus-data` / `thanos`                                  |
+| **B** | `b_cl01tl`      | `b`       | **Lightweight Application Assets**   | In-cluster, low-latency, small individual object storage, user avatars, markdown assets | `reactive-resume-assets`, `memos-assets`, `librechat-assets`, `donetick-assets`, `karakeep-assets`, `pocket-id-assets`, `web-assets` |
+| **C** | `c_ps10rp`      | `c`       | **Secondary On-Prem Target**         | Distributed on-prem replica, secondary node                                             | Secondary mirrors, isolated off-cluster staging                                                                                      |
+| **D** | `d_cs01bb`      | `d`       | **Cloud DR Storage**                 | Offsite cloud replica, disaster recovery, long-term retention                           | Offsite encrypted copies of all app assets                                                                                           |
 
 > [!NOTE]
 > **Underscores & RFC 1123 DNS Compliance:**
@@ -67,26 +67,28 @@ Storage targets and backup destinations support **both single-letter shorthands 
 Bucket provisioning, S3 API permissions, CORS rules, and static website hosting are declared in code and managed through OpenTofu running in Gitea Actions.
 
 #### 1. Automatic Discovery
+
 OpenTofu automatically inspects all application Helm charts in `clusters/cl01tl/helm/*/values.yaml`. When an application specifies `s3-bucket.enabled: true`, OpenTofu provisions the required resources without requiring manual registry entries:
 
 ```yaml
 # clusters/cl01tl/helm/<app>/values.yaml
 s3-bucket:
-  enabled: true
-  bucketName: "my-app-assets"
-  target: "b" # Single-letter "b" or full "b_cl01tl"
-  website:
-    enabled: false
-  cors:
     enabled: true
-    allowedOrigins: ["https://alexlebens.dev"]
-  backups:
-    d: # Single-letter "d" or full "d_cs01bb"
-      enabled: true
-      schedule: "0 2 * * *"
+    bucketName: 'my-app-assets'
+    target: 'b' # Single-letter "b" or full "b_cl01tl"
+    website:
+        enabled: false
+    cors:
+        enabled: true
+        allowedOrigins: ['https://alexlebens.dev']
+    backups:
+        d: # Single-letter "d" or full "d_cs01bb"
+            enabled: true
+            schedule: '0 2 * * *'
 ```
 
 #### 2. Gitea State Backend
+
 OpenTofu state is securely hosted directly in Gitea's built-in HTTP Terraform state backend:
 
 ```hcl
@@ -99,25 +101,28 @@ terraform {
 ```
 
 #### 3. Continuous Delivery Workflows
+
 - **Pull Requests (`tofu-plan.yaml`)**: Runs `tofu plan -lock=false` and automatically posts an advisory markdown diff comment to the PR with collapsible details and status badges.
 - **Merge to Main (`tofu-buckets.yaml`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
 
 #### 4. Dynamic OpenBao Bootstrap & Zero CI Secrets
+
 OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, credentials and endpoints are loaded dynamically from OpenBao at runtime via `.gitea/scripts/tofu-fetch-secrets.sh`:
 
 1. **ServiceAccount Token Authentication**:
    The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `gitea-runner` role. No `kubectl` commands, kubeconfig setups, or root tokens are required.
 2. **Dynamic Endpoint Discovery**:
-   - `ps02sn/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_a_ps02sn_endpoint`
-   - `cl01tl/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_b_cl01tl_endpoint`
-   - `cs01bb/s3/config` (`ENDPOINT`) &rarr; `TF_VAR_backblaze_d_cs01bb_endpoint`
+    - `ps02sn/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_a_ps02sn_endpoint`
+    - `cl01tl/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_b_cl01tl_endpoint`
+    - `cs01bb/s3/config` (`ENDPOINT`) &rarr; `TF_VAR_backblaze_d_cs01bb_endpoint`
 3. **Dynamic Administrative Tokens**:
-   - `ps02sn/garage/token` (`admin`) &rarr; `TF_VAR_garage_a_ps02sn_admin_token`
-   - `cl01tl/garage/token` (`admin`) &rarr; `TF_VAR_garage_b_cl01tl_admin_token`
+    - `ps02sn/garage/token` (`admin`) &rarr; `TF_VAR_garage_a_ps02sn_admin_token`
+    - `cl01tl/garage/token` (`admin`) &rarr; `TF_VAR_garage_b_cl01tl_admin_token`
 4. **Cloud Master Credentials**:
-   - `cs01bb/s3/keys/master` &rarr; `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` for Backblaze B2 bucket management.
+    - `cs01bb/s3/keys/master` &rarr; `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` for Backblaze B2 bucket management.
 
 #### 5. Fail-Fast Pipeline & Plugin Caching
+
 - **Fail-Fast Ordering**: Secrets are retrieved immediately after the checkout step, ensuring that invalid auth or network issues fail within seconds before any tool installations or setups run.
 - **Plugin Directory Caching**: The pipeline automatically pre-creates the plugin cache directory (`mkdir -p "${TF_PLUGIN_CACHE_DIR:-/tmp/terraform-plugin-cache}"`) before running `tofu init`, preventing cache directory stat failures while reusing cached providers across CI runs.
 
@@ -130,10 +135,11 @@ For any standard application requiring S3 object storage, configuration in `valu
 ```yaml
 # clusters/cl01tl/helm/<app>/values.yaml
 s3-bucket:
-  enabled: true
+    enabled: true
 ```
 
 With this minimal two-line declaration, the GitOps control plane and Helm charts handle the rest automatically:
+
 1. **Target Selection**: Defaults to Tier B (`b_cl01tl` in-cluster NVMe Garage storage) for lowest latency.
 2. **Bucket Naming**: Automatically infers the bucket name from the Helm release name (e.g., `reactive-resume-assets`).
 3. **Key Provisioning**: Generates a dedicated S3 access key pair.
@@ -149,24 +155,24 @@ Secrets in OpenBao are structured according to a strict, predictable hierarchy: 
 
 #### 1. Standardized Paths & Key Structure
 
-| Path | Purpose | Key Attributes |
-|---|---|---|
-| `ps02sn/garage/config` | Synology NAS S3 service configuration | `ENDPOINT` |
-| `ps02sn/garage/token` | Synology NAS admin & telemetry tokens | `admin`, `metric`, `rpc` |
-| `ps02sn/garage/keys/admin` | Synology NAS Tier A instance admin key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `ps02sn/garage/keys/read` | Synology NAS Tier A instance read/metrics key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `ps02sn/garage/keys/<bucket>` | Synology NAS Tier A bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `cl01tl/garage/config` | In-Cluster Talos S3 service configuration | `ENDPOINT` |
-| `cl01tl/garage/token` | In-Cluster Talos admin & telemetry tokens | `admin`, `metric`, `rpc` |
-| `cl01tl/garage/keys/admin` | In-Cluster Talos Tier B instance admin key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `cl01tl/garage/keys/read` | In-Cluster Talos Tier B instance read/metrics key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `cl01tl/garage/keys/<bucket>` | In-Cluster Talos Tier B bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `ps10rp/garage/keys/admin` | Raspberry Pi Tier C instance admin key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `ps10rp/garage/keys/read` | Raspberry Pi Tier C instance read/metrics key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `ps10rp/garage/keys/<bucket>` | Raspberry Pi Tier C bucket credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `cs01bb/s3/config` | Backblaze B2 Tier D service configuration | `ENDPOINT` |
-| `cs01bb/s3/keys/master` | Backblaze B2 Tier D master management key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
-| `cs01bb/s3/keys/<bucket>` | Backblaze B2 Tier D replica credentials | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| Path                          | Purpose                                           | Key Attributes                                                            |
+| ----------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------- |
+| `ps02sn/garage/config`        | Synology NAS S3 service configuration             | `ENDPOINT`                                                                |
+| `ps02sn/garage/token`         | Synology NAS admin & telemetry tokens             | `admin`, `metric`, `rpc`                                                  |
+| `ps02sn/garage/keys/admin`    | Synology NAS Tier A instance admin key            | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `ps02sn/garage/keys/read`     | Synology NAS Tier A instance read/metrics key     | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `ps02sn/garage/keys/<bucket>` | Synology NAS Tier A bucket credentials            | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `cl01tl/garage/config`        | In-Cluster Talos S3 service configuration         | `ENDPOINT`                                                                |
+| `cl01tl/garage/token`         | In-Cluster Talos admin & telemetry tokens         | `admin`, `metric`, `rpc`                                                  |
+| `cl01tl/garage/keys/admin`    | In-Cluster Talos Tier B instance admin key        | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `cl01tl/garage/keys/read`     | In-Cluster Talos Tier B instance read/metrics key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `cl01tl/garage/keys/<bucket>` | In-Cluster Talos Tier B bucket credentials        | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `ps10rp/garage/keys/admin`    | Raspberry Pi Tier C instance admin key            | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `ps10rp/garage/keys/read`     | Raspberry Pi Tier C instance read/metrics key     | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `ps10rp/garage/keys/<bucket>` | Raspberry Pi Tier C bucket credentials            | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `cs01bb/s3/config`            | Backblaze B2 Tier D service configuration         | `ENDPOINT`                                                                |
+| `cs01bb/s3/keys/master`       | Backblaze B2 Tier D master management key         | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`                              |
+| `cs01bb/s3/keys/<bucket>`     | Backblaze B2 Tier D replica credentials           | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
 
 > [!NOTE]
 > Every bucket secret under `/<id>/<service>/keys/<bucket>` explicitly includes `BUCKET_NAME` along with S3 credentials and region, as well as alias keys (`ACCESS_KEY_ID`, `ACCESS_SECRET_KEY`) to ensure compatibility with varied client libraries.
@@ -175,13 +181,13 @@ Secrets in OpenBao are structured according to a strict, predictable hierarchy: 
 
 Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that connects to the cluster secret store `openbao`. The rendered Kubernetes Secret provides both standard uppercase and kebab-case environment variables:
 
-| Secret Key | Description | Example Value |
-|---|---|---|
-| `AWS_ACCESS_KEY_ID` / `access-key-id` | S3 Access Key ID | `GK2c0630ba0e4e1ddc6a333133` |
-| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************` |
-| `AWS_REGION` / `region` | S3 Region Identifier | `garage` / `us-east-005` |
-| `endpoint` | Cluster-internal S3 Endpoint | `http://cluster-b.garage-b:3900` |
-| `bucket-name` / `BUCKET_NAME` | S3 Bucket Name | `my-app-assets` |
+| Secret Key                                    | Description                  | Example Value                    |
+| --------------------------------------------- | ---------------------------- | -------------------------------- |
+| `AWS_ACCESS_KEY_ID` / `access-key-id`         | S3 Access Key ID             | `GK2c0630ba0e4e1ddc6a333133`     |
+| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key         | `****************`               |
+| `AWS_REGION` / `region`                       | S3 Region Identifier         | `garage` / `us-east-005`         |
+| `endpoint`                                    | Cluster-internal S3 Endpoint | `http://cluster-b.garage-b:3900` |
+| `bucket-name` / `BUCKET_NAME`                 | S3 Bucket Name               | `my-app-assets`                  |
 
 ---
 
@@ -195,9 +201,9 @@ Disaster recovery is decoupled from the storage daemons and handled via `CronJob
    In addition to regular cron schedules, setting `immediate: true` under `s3-bucket.backups.<tier>` or `s3-bucket.backupConfig` deploys a Kubernetes `Job` annotated with `helm.sh/hook: post-install,post-upgrade` and `ttlSecondsAfterFinished: 300`. This triggers an instant backup sync whenever the chart is installed or upgraded, ensuring new or updated buckets have immediate disaster recovery replication without waiting for the nightly cron schedule.
 4. **Automated Schedule Rebalancing**:
    Backup schedules are automatically balanced across clusters using `.gitea/scripts/rebalance-backup-schedules.py`:
-   - **On-Prem S3 Backups (Tiers A/B/C)**: Scheduled at `03:00 UTC` (`09:00 PM CST`), staggered by 5 minutes.
-   - **Cloud DR S3 Backups (Tier D Backblaze B2)**: Scheduled at `02:00 UTC` (`08:00 PM CST`), staggered by 5 minutes.
-   - S3 backup windows are cleanly separated from database backups (01:00 UTC) and VolSync storage snapshots (00:00 UTC).
+    - **On-Prem S3 Backups (Tiers A/B/C)**: Scheduled at `03:00 UTC` (`09:00 PM CST`), staggered by 5 minutes.
+    - **Cloud DR S3 Backups (Tier D Backblaze B2)**: Scheduled at `02:00 UTC` (`08:00 PM CST`), staggered by 5 minutes.
+    - S3 backup windows are cleanly separated from database backups (01:00 UTC) and VolSync storage snapshots (00:00 UTC).
 5. **Schedule Documentation Sync**:
    The centralized backup matrix in documentation is automatically kept up to date using `scripts/sync_schedules.py`, which discovers `s3-bucket` targets and indexes them by storage tier.
 6. **Automated Pruning**: Optional retention rules run `rclone delete --min-age <duration>` to clean up old offsite archives.

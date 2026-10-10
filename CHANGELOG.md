@@ -20,7 +20,6 @@
 - Update docs post garage recofiguration
   ([`915e0b1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/915e0b132951eb0e91da4f6d68a05fc278d72b4e))
 
-
 ## v1.50.0 (2026-10-09)
 
 ### Chores
@@ -98,7 +97,6 @@
 - Update to inclide script description
   ([`3f13ecd`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3f13ecd736f3eb0b6286fd8c1972ff3a0b721cb7))
 
-
 ## v1.49.0 (2026-10-06)
 
 ### Chores
@@ -163,7 +161,6 @@
 
 - Update donetick
   ([`3a60d4e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3a60d4e5b567a6558f251692e195bb01160f43dc))
-
 
 ## v1.48.0 (2026-10-04)
 
@@ -239,7 +236,6 @@
 - Update volsync
   ([`8859896`](https://gitea.alexlebens.dev/alexlebens/docs/commit/885989606a4a9393dc46bf66ff56b696216cb241))
 
-
 ## v1.47.0 (2026-09-30)
 
 ### Chores
@@ -284,7 +280,6 @@
 - Allow patch release on just chore commits
   ([`9ffa658`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9ffa658f32a877868f5988658350eb83ad575d00))
 
-
 ## v1.46.0 (2026-09-27)
 
 ### Bug Fixes
@@ -322,7 +317,6 @@
 
 - Update schedule script for new s3 type scheudle
   ([`619b521`](https://gitea.alexlebens.dev/alexlebens/docs/commit/619b521bc3ac63b36db0fb154e8fe3b458e90672))
-
 
 ## v1.45.0 (2026-09-26)
 
@@ -415,7 +409,6 @@
 - Use root path for image
   ([`36d9294`](https://gitea.alexlebens.dev/alexlebens/docs/commit/36d929429c3820e562d50531e1737dcd3c7a624c))
 
-
 ## v1.44.0 (2026-09-24)
 
 ### Documentation
@@ -443,7 +436,6 @@
 - Update memos
   ([`52ad3c3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/52ad3c3a57216415c4ab911aebaee3cd8a57b6e2))
 
-
 ## v1.43.0 (2026-09-23)
 
 ### Documentation
@@ -470,7 +462,6 @@
 
 - Update logo name
   ([`9ac68d0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9ac68d008789fd7aad4b8855053e605f98895c5c))
-
 
 ## v1.42.0 (2026-09-23)
 
@@ -558,7 +549,6 @@
 - Update storage
   ([`ad5274d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ad5274d42e8fe550f2dff8765d2cfe9c02f6531d))
 
-
 ## v1.41.0 (2026-09-20)
 
 ### Documentation
@@ -576,7 +566,6 @@
 
 - Update sources
   ([`7ff76d5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7ff76d52749bdd87fc8bfac1b4897ef13b8eb43c))
-
 
 ## v1.40.0 (2026-09-19)
 
@@ -643,7 +632,6 @@
 - Update n8n sandbox
   ([`742d20e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/742d20ea6c3977dbf3fb6cea5db009118ec40b0b))
 
-
 ## v1.39.1 (2026-09-17)
 
 ### Bug Fixes
@@ -658,7 +646,6 @@
 
 - Auto-sync documentation infrastructure
   ([`56bf264`](https://gitea.alexlebens.dev/alexlebens/docs/commit/56bf264fa57ddfa7077451792437c5a671ee7a53))
-
 
 ## v1.39.0 (2026-09-17)
 
@@ -807,7 +794,6 @@
 
 - Update prettier format
   ([`140ef96`](https://gitea.alexlebens.dev/alexlebens/docs/commit/140ef967bba24c881d0f499845eb54458cc61081))
-
 
 ## v1.38.0 (2026-09-13)
 

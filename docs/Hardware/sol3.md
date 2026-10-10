@@ -45,17 +45,17 @@ This custom configuration (`standardv1`) equips the keyboard with:
 
 ## Hardware Specifications
 
-| Specification | Details |
-| :--- | :--- |
-| **Manufacturer** | RGBKB ([rgbkb.net](https://www.rgbkb.net)) |
-| **Model** | Sol 3 rev1 |
-| **Microcontrollers** | Dual STM32F303 ARM Cortex-M4 (one per half) |
-| **Bootloader** | STM32 DFU (Device Firmware Upgrade) |
-| **Switch Sockets** | Kailh Hot-swap sockets (Cherry MX compatible) |
-| **Matrix Layout** | Split ortholinear / columnar 65% matrix (82 keys total) |
-| **Add-on Modules** | Left: Capacitive Touch Bar &bull; Right: 128&times;32 I2C OLED |
-| **Lighting** | Per-key RGB matrix backlighting and underglow LEDs (WS2812 via PWM DMA) |
-| **Interconnect** | USB-C to USB-C cable (carrying 5V power, GND, and bidirectional USART serial) |
+| Specification        | Details                                                                       |
+| :------------------- | :---------------------------------------------------------------------------- |
+| **Manufacturer**     | RGBKB ([rgbkb.net](https://www.rgbkb.net))                                    |
+| **Model**            | Sol 3 rev1                                                                    |
+| **Microcontrollers** | Dual STM32F303 ARM Cortex-M4 (one per half)                                   |
+| **Bootloader**       | STM32 DFU (Device Firmware Upgrade)                                           |
+| **Switch Sockets**   | Kailh Hot-swap sockets (Cherry MX compatible)                                 |
+| **Matrix Layout**    | Split ortholinear / columnar 65% matrix (82 keys total)                       |
+| **Add-on Modules**   | Left: Capacitive Touch Bar &bull; Right: 128&times;32 I2C OLED                |
+| **Lighting**         | Per-key RGB matrix backlighting and underglow LEDs (WS2812 via PWM DMA)       |
+| **Interconnect**     | USB-C to USB-C cable (carrying 5V power, GND, and bidirectional USART serial) |
 
 ---
 
@@ -70,8 +70,8 @@ Standard QWERTY layout optimized for ortholinear typing with split thumb cluster
 - **Top Rows**: Number row with Escape on top-left, Backspace/Delete, and standard punctuation.
 - **Thumb Clusters**: Split Space, Enter, Backspace, Delete, and layer momentary/toggle switches.
 - **Layer Switching**:
-  - `MO(1)`: Momentary activation of **Layer 1** (Navigation / Media / Numpad).
-  - `TG(2)`: Toggle **Layer 2** (RGB Backlight / Hardware Control).
+    - `MO(1)`: Momentary activation of **Layer 1** (Navigation / Media / Numpad).
+    - `TG(2)`: Toggle **Layer 2** (RGB Backlight / Hardware Control).
 
 ### Layer 1: Navigation, Media & Numpad (`LYR1`)
 
@@ -79,12 +79,12 @@ Activated by holding `MO(1)`. Provides quick access to function keys, media cont
 
 - **Function Row**: `F1` through `F12`.
 - **Left Half Controls**:
-  - **Media**: Previous (`KC_MPRV`), Next (`KC_MNXT`), Play/Pause (`KC_MPLY`), Mute (`KC_MUTE`), Volume Down (`KC_VOLD`), Volume Up (`KC_VOLU`).
-  - **Navigation**: Arrow keys (`KC_UP`, `KC_DOWN`, `KC_LEFT`, `KC_RGHT`).
-  - **Editing Shortcuts**: Undo (`KC_UNDO`), Cut (`KC_CUT`), Copy (`KC_COPY`), Paste (`KC_PSTE`), Find (`KC_FIND`).
+    - **Media**: Previous (`KC_MPRV`), Next (`KC_MNXT`), Play/Pause (`KC_MPLY`), Mute (`KC_MUTE`), Volume Down (`KC_VOLD`), Volume Up (`KC_VOLU`).
+    - **Navigation**: Arrow keys (`KC_UP`, `KC_DOWN`, `KC_LEFT`, `KC_RGHT`).
+    - **Editing Shortcuts**: Undo (`KC_UNDO`), Cut (`KC_CUT`), Copy (`KC_COPY`), Paste (`KC_PSTE`), Find (`KC_FIND`).
 - **Right Half Numpad**:
-  - Dedicated numpad cluster (`KC_P0` – `KC_P9`, `KC_PPLS`, `KC_PMNS`, `KC_PAST`, `KC_PSLS`, `KC_PEQL`, `KC_PDOT`, `KC_PENT`).
-  - Navigation keys: `Home`, `End`, `Page Up`, `Page Down`, `Insert`, `Print Screen`, `` ` `` (Grave), `~` (Tilde).
+    - Dedicated numpad cluster (`KC_P0` – `KC_P9`, `KC_PPLS`, `KC_PMNS`, `KC_PAST`, `KC_PSLS`, `KC_PEQL`, `KC_PDOT`, `KC_PENT`).
+    - Navigation keys: `Home`, `End`, `Page Up`, `Page Down`, `Insert`, `Print Screen`, `` ` `` (Grave), `~` (Tilde).
 
 ### Layer 2: Lighting & Hardware Management (`LYR2`)
 
@@ -93,11 +93,11 @@ Toggled via `TG(2)`. Dedicated to firmware flashing, EEPROM maintenance, and RGB
 - **Backlight & Underglow**: Backlight Toggle (`BL_TOGG`), Backlight Step (`BL_STEP`), Brightness Up/Down (`BL_UP`, `BL_DOWN`), Breathing Toggle (`BL_BRTG`).
 - **RGB Matrix**: Mode Next/Prev (`RM_NEXT`, `RM_PREV`), Hue (`RM_HUEU`, `RM_HUED`), Saturation (`RM_SATU`, `RM_SATD`), Brightness (`RM_VALU`, `RM_VALD`), Speed (`RM_SPDU`, `RM_SPDD`).
 - **Firmware & MCU Control**:
-  - `QK_BOOT`: Enter STM32 DFU bootloader mode.
-  - `QK_RBT`: Reboot keyboard controller.
-  - `EE_CLR`: Clear persistent EEPROM settings.
-  - `DB_TOGG`: Toggle QMK console debug logging.
-  - `CG_TOGG` / `AG_TOGG`: Toggle GUI / Alt key swap modes for macOS / Windows switching.
+    - `QK_BOOT`: Enter STM32 DFU bootloader mode.
+    - `QK_RBT`: Reboot keyboard controller.
+    - `EE_CLR`: Clear persistent EEPROM settings.
+    - `DB_TOGG`: Toggle QMK console debug logging.
+    - `CG_TOGG` / `AG_TOGG`: Toggle GUI / Alt key swap modes for macOS / Windows switching.
 
 ---
 
@@ -214,7 +214,7 @@ bool oled_task_user(void) {
 Each half contains its own independent STM32F303 microcontroller and must be flashed individually.
 
 !!! warning "Disconnect the Interconnect Cable Before Flashing"
-    Never attempt to flash one half while both halves are connected via the interconnect cable. Disconnect the USB-C link cable between the two halves prior to flashing either unit.
+Never attempt to flash one half while both halves are connected via the interconnect cable. Disconnect the USB-C link cable between the two halves prior to flashing either unit.
 
 ### Step 1: Flash the Left Half (Touchpad)
 
@@ -265,10 +265,10 @@ qmk flash -kb rgbkb/sol3/rev1 -km standardv1
 ## Troubleshooting & Maintenance
 
 ??? tip "OLED Does Not Update When Layer Keys Are Pressed"
-    Ensure `#define SPLIT_LAYER_STATE_ENABLE` is present in `config.h`. Without this flag, layer state changes executed on the master half are not transmitted across the serial link to the slave half's OLED handler.
+Ensure `#define SPLIT_LAYER_STATE_ENABLE` is present in `config.h`. Without this flag, layer state changes executed on the master half are not transmitted across the serial link to the slave half's OLED handler.
 
 ??? tip "EEPROM Settings Glitch / Lighting Desynchronization"
-    If RGB animations or layer states behave erratically after a firmware flash, enter **Layer 2** (`TG(2)`) and press **`EE_CLR`** to wipe stored EEPROM settings, then re-plug the keyboard.
+If RGB animations or layer states behave erratically after a firmware flash, enter **Layer 2** (`TG(2)`) and press **`EE_CLR`** to wipe stored EEPROM settings, then re-plug the keyboard.
 
 ??? tip "Re-entering Bootloader from Keyboard Layout"
-    When both halves are flashed and running, you can enter bootloader mode without pressing the physical PCB button or replugging by toggling to **Layer 2** (`TG(2)`) and pressing **`QK_BOOT`**.
+When both halves are flashed and running, you can enter bootloader mode without pressing the physical PCB button or replugging by toggling to **Layer 2** (`TG(2)`) and pressing **`QK_BOOT`**.

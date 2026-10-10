@@ -9,7 +9,7 @@ icon: material/image-multiple
 
 <figure markdown="span">
   ![PiGallery2](/images/logos/pigallery2.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![PiGallery2](/images/logos/pigallery2-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }  
+  ![PiGallery2](/images/logos/pigallery2-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>A self-hosted photo gallery with directory-based browsing, automatic scanning, and MariaDB backend.</figcaption>
 </figure>
 

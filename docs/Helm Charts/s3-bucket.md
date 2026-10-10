@@ -74,44 +74,44 @@ To enable S3 object storage for an application, add `s3-bucket` to `Chart.yaml`:
 
 ```yaml
 dependencies:
-  - name: s3-bucket
-    repository: oci://harbor.alexlebens.dev/helm-charts
-    version: 0.8.0
+    - name: s3-bucket
+      repository: oci://harbor.alexlebens.dev/helm-charts
+      version: 0.8.0
 ```
 
 Configure the bucket and replication in `values.yaml`:
 
 ```yaml
 s3-bucket:
-  enabled: true
-  bucketName: my-app-assets
-  target: b                     # "b" (in-cluster NVMe) or "a" (Synology NAS)
-  cors:
     enabled: true
-    allowedOrigins:
-      - "https://my-app.alexlebens.dev"
-    allowedMethods:
-      - GET
-      - PUT
-      - POST
-      - DELETE
-      - HEAD
-  backups:
-    a:
-      enabled: true
-      schedule: "0 3 * * *"
-      destination:
-        bucketName: my-app-assets
-    c:
-      enabled: true
-      schedule: "0 4 * * *"
-      destination:
-        bucketName: my-app-assets
-    d:
-      enabled: true
-      schedule: "0 2 * * *"
-      destination:
-        bucketName: my-app-assets-replica
+    bucketName: my-app-assets
+    target: b # "b" (in-cluster NVMe) or "a" (Synology NAS)
+    cors:
+        enabled: true
+        allowedOrigins:
+            - 'https://my-app.alexlebens.dev'
+        allowedMethods:
+            - GET
+            - PUT
+            - POST
+            - DELETE
+            - HEAD
+    backups:
+        a:
+            enabled: true
+            schedule: '0 3 * * *'
+            destination:
+                bucketName: my-app-assets
+        c:
+            enabled: true
+            schedule: '0 4 * * *'
+            destination:
+                bucketName: my-app-assets
+        d:
+            enabled: true
+            schedule: '0 2 * * *'
+            destination:
+                bucketName: my-app-assets-replica
 ```
 
 ---
@@ -120,13 +120,13 @@ s3-bucket:
 
 When `s3-bucket` is enabled, an `ExternalSecret` renders `<bucket-name>-secret`:
 
-| Key | Description | Example Value |
-|---|---|---|
-| `AWS_ACCESS_KEY_ID` / `access-key-id` | S3 Access Key ID | `GKba387d079a794f1a4b4d2444` |
-| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************` |
-| `AWS_REGION` / `region` | S3 Region Identifier | `garage` / `us-east-005` |
-| `endpoint` / `ENDPOINT` | S3 Service Endpoint | `http://cluster-b.garage-b:3900` |
-| `bucket-name` / `BUCKET_NAME` | Bucket Name | `my-app-assets` |
+| Key                                           | Description          | Example Value                    |
+| --------------------------------------------- | -------------------- | -------------------------------- |
+| `AWS_ACCESS_KEY_ID` / `access-key-id`         | S3 Access Key ID     | `GKba387d079a794f1a4b4d2444`     |
+| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************`               |
+| `AWS_REGION` / `region`                       | S3 Region Identifier | `garage` / `us-east-005`         |
+| `endpoint` / `ENDPOINT`                       | S3 Service Endpoint  | `http://cluster-b.garage-b:3900` |
+| `bucket-name` / `BUCKET_NAME`                 | Bucket Name          | `my-app-assets`                  |
 
 ---
 

@@ -9,7 +9,7 @@ icon: simple/radarr
 
 <figure markdown="span">
   ![Radarr Anime](/images/logos/radarr.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Radarr Anime](/images/logos/radarr-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }  
+  ![Radarr Anime](/images/logos/radarr-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
   <figcaption>Radarr Anime</figcaption>
 </figure>
 

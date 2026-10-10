@@ -88,16 +88,16 @@ Deploying a stateful database in Kubernetes requires addressing backups, continu
 
 ### S3 Backups & WAL Archiving
 
-| Parameter                                                             | Type    | Default                                 | Description                                                    |
-| :-------------------------------------------------------------------- | :------ | :-------------------------------------- | :------------------------------------------------------------- |
-| `backup.objectStore.enabled`                                          | boolean | `true`                                  | Enable Barman Cloud object store archiving.                    |
-| `backup.objectStore.endpointURL`                                      | string  | `"http://garage-cluster-a..."`          | Internal S3 endpoint URL.                                      |
-| `backup.objectStore.destinationBucket`                                | string  | `"postgres-backups"`                    | Target S3 bucket name.                                         |
-| `backup.objectStore.retentionPolicy`                                  | string  | `"7d"`                                  | Backup retention window.                                       |
-| `backup.objectStore.data.compression`                                 | string  | `"snappy"`                              | Compression algorithm (`snappy`, `gzip`, `bzip2`).             |
-| `backup.scheduledBackup.enabled`                                      | boolean | `true`                                  | Enable automated daily scheduled base backups.                 |
-| `backup.scheduledBackup.schedule`                                     | string  | `"0 0 0 * * *"`                         | Daily midnight cron backup schedule.                           |
-| `backup.objectStore.endpointCredentials.createExternalSecret`         | boolean | `true`                                  | Fetch S3 credentials via ExternalSecrets.                      |
+| Parameter                                                             | Type    | Default                                  | Description                                                    |
+| :-------------------------------------------------------------------- | :------ | :--------------------------------------- | :------------------------------------------------------------- |
+| `backup.objectStore.enabled`                                          | boolean | `true`                                   | Enable Barman Cloud object store archiving.                    |
+| `backup.objectStore.endpointURL`                                      | string  | `"http://garage-cluster-a..."`           | Internal S3 endpoint URL.                                      |
+| `backup.objectStore.destinationBucket`                                | string  | `"postgres-backups"`                     | Target S3 bucket name.                                         |
+| `backup.objectStore.retentionPolicy`                                  | string  | `"7d"`                                   | Backup retention window.                                       |
+| `backup.objectStore.data.compression`                                 | string  | `"snappy"`                               | Compression algorithm (`snappy`, `gzip`, `bzip2`).             |
+| `backup.scheduledBackup.enabled`                                      | boolean | `true`                                   | Enable automated daily scheduled base backups.                 |
+| `backup.scheduledBackup.schedule`                                     | string  | `"0 0 0 * * *"`                          | Daily midnight cron backup schedule.                           |
+| `backup.objectStore.endpointCredentials.createExternalSecret`         | boolean | `true`                                   | Fetch S3 credentials via ExternalSecrets.                      |
 | `backup.objectStore.endpointCredentials.externalSecretCredentialPath` | string  | `"/ps02sn/garage/keys/postgres-backups"` | OpenBao path containing `ACCESS_KEY_ID` & `ACCESS_SECRET_KEY`. |
 
 ### Connection Poolers (PgBouncer)
