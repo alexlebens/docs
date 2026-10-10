@@ -14,7 +14,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
+    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
@@ -52,7 +52,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:05 | [dawarich](../../Applications/cl01tl/dawarich.md) | Dawarich Tasks | `0 5 5 * * *` |
     | 05:10 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 10 5 * * *` |
     | 05:15 | [freshrss](../../Applications/cl01tl/freshrss.md) | Freshrss Tasks | `0 15 5 * * *` |
-    | 05:20 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 20 5 * * *` |
+    | 05:20 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 20 5 * * *` |
     | 05:25 | [grafana-operator](../../Applications/cl01tl/grafana-operator.md) | Grafana-operator Tasks | `0 25 5 * * *` |
     | 05:30 | [harbor](../../Applications/cl01tl/harbor.md) | Harbor Tasks | `0 30 5 * * *` |
     | 05:35 | [immich](../../Applications/cl01tl/immich.md) | Immich Tasks | `0 35 5 * * *` |
@@ -99,7 +99,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 08:20 | [foldergram](../../Applications/cl01tl/foldergram.md) | VolSync Backups | `20 8 * * *` |
     | 08:25 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `25 8 * * *` |
     | 08:30 | [frigate](../../Applications/cl01tl/frigate.md) | VolSync Backups | `30 8 * * *` |
-    | 08:35 | [gitea](../../Applications/ps10rp/gitea.md) | VolSync Backups | `35 8 * * *` |
+    | 08:35 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `35 8 * * *` |
     | 08:40 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `40 8 * * *` |
     | 08:45 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `45 8 * * *` |
     | 08:50 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `50 8 * * *` |
@@ -153,7 +153,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:25 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [yubal](../../Applications/cl01tl/yubal.md) | VolSync Backups | `30 12 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
-    | 15:25 | [blocky](../../Applications/ps09rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/cl01tl/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
 
 === "VolSync Backups"
 
@@ -172,7 +172,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 08:20 | [foldergram](../../Applications/cl01tl/foldergram.md) | VolSync Backups | `20 8 * * *` |
     | 08:25 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `25 8 * * *` |
     | 08:30 | [frigate](../../Applications/cl01tl/frigate.md) | VolSync Backups | `30 8 * * *` |
-    | 08:35 | [gitea](../../Applications/ps10rp/gitea.md) | VolSync Backups | `35 8 * * *` |
+    | 08:35 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `35 8 * * *` |
     | 08:40 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `40 8 * * *` |
     | 08:45 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `45 8 * * *` |
     | 08:50 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `50 8 * * *` |
@@ -234,7 +234,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 00:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
+    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Backblaze B2) | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Raspberry Pi) | `0 0 * * *` |
     | 00:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `0 0 * * *` |
@@ -272,7 +272,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:05 | [dawarich](../../Applications/cl01tl/dawarich.md) | Dawarich Tasks | `0 5 5 * * *` |
     | 05:10 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 10 5 * * *` |
     | 05:15 | [freshrss](../../Applications/cl01tl/freshrss.md) | Freshrss Tasks | `0 15 5 * * *` |
-    | 05:20 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 20 5 * * *` |
+    | 05:20 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 20 5 * * *` |
     | 05:25 | [grafana-operator](../../Applications/cl01tl/grafana-operator.md) | Grafana-operator Tasks | `0 25 5 * * *` |
     | 05:30 | [harbor](../../Applications/cl01tl/harbor.md) | Harbor Tasks | `0 30 5 * * *` |
     | 05:35 | [immich](../../Applications/cl01tl/immich.md) | Immich Tasks | `0 35 5 * * *` |
@@ -301,4 +301,4 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:30 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | Sparkyfitness Tasks | `0 30 7 * * *` |
     | 07:35 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | Vaultwarden Tasks | `0 35 7 * * *` |
     | 07:40 | [yamtrack](../../Applications/cl01tl/yamtrack.md) | Yamtrack Tasks | `0 40 7 * * *` |
-    | 15:25 | [blocky](../../Applications/ps09rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/cl01tl/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
