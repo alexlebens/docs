@@ -25,3 +25,11 @@ type = "gitea"
 
 [tool.pyright]
 extraPaths = ["scripts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

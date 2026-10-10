@@ -6,11 +6,12 @@
 # ///
 
 import os
-import sys
 import re
-import yaml
+import sys
 import tomllib
 from pathlib import Path
+
+import yaml
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
@@ -74,7 +75,6 @@ def validate_docs():
 
     for app in helm_apps:
         chart_file = HELM_DIR / app / "Chart.yaml"
-        doc_file = APPS_DOCS_DIR / f"{app}.md"
 
         # Check doc parity
         if app not in doc_files:
@@ -121,8 +121,7 @@ def validate_docs():
             for match in app_link_pattern.finditer(content):
                 raw_target = match.group(2)
                 target_app = raw_target.split("#")[0].split("?")[0].rstrip("/")
-                if target_app.endswith(".md"):
-                    target_app = target_app[:-3]
+                target_app = target_app.removesuffix(".md")
                 if target_app and target_app not in doc_files:
                     errors.append(
                         f"[{doc_file_path.name}] Broken relative app link: './{raw_target}' target doc does not exist"

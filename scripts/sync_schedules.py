@@ -7,11 +7,11 @@
 # ]
 # ///
 
+import json
 import os
 import re
-import json
-from datetime import datetime, timedelta, timezone
 from collections import defaultdict
+from datetime import datetime, timedelta
 from pathlib import Path
 
 try:
@@ -98,14 +98,11 @@ def find_schedules():
                             top_section = line_stripped[:-1]
                             context = top_section
                             sub_context = ""
-                        elif (
-                            line_stripped.endswith(":")
-                            and (
-                                "volsync" in line_stripped.lower()
-                                or "s3" in line_stripped.lower()
-                                or "backups" in line_stripped.lower()
-                                or top_section == "s3-bucket"
-                            )
+                        elif line_stripped.endswith(":") and (
+                            "volsync" in line_stripped.lower()
+                            or "s3" in line_stripped.lower()
+                            or "backups" in line_stripped.lower()
+                            or top_section == "s3-bucket"
                         ):
                             sub_context = line_stripped[:-1]
                             if top_section == "s3-bucket":
@@ -165,7 +162,7 @@ def is_daily(cron_expr):
         if len(unique_days) >= 7:
             return True
         return False
-    except:
+    except Exception:
         return False
 
 
@@ -214,7 +211,7 @@ def generate_daily_table(daily_schedules):
                 if nxt >= end:
                     break
                 times.append(nxt.strftime("%H:%M"))
-        except:
+        except Exception:
             pass
 
         if len(times) > 5:
@@ -449,7 +446,7 @@ def generate_grafana_json(schedules):
                         "cron": cron_expr,
                     }
                 )
-        except:
+        except Exception:
             pass
 
     return json.dumps(events, indent=2)
