@@ -1,0 +1,143 @@
+---
+title: Workflows & Automation
+description: Overview of CI/CD automation pipelines, Gitea Actions workflows, validation gates, and GitOps synchronization
+icon: material/source-branch
+---
+
+<h1 align="center">Workflows & Automation</h1>
+
+<figure markdown="span">
+  ![Gitea Actions](/images/logos/gitea.webp){ width="200" loading=lazy .no-image-shadow }
+  <figcaption>Continuous Integration, Automated Validation, and GitOps Pipelines powered by Gitea Actions.</figcaption>
+</figure>
+
+</br>
+
+### Overview
+
+All infrastructure validation, deployment rendering, security scans, and operational schedules are automated via **Gitea Actions** hosted on the in-cluster [`gitea`](../../Applications/cl01tl/gitea.md) instance. 
+
+Workflows execute on a self-hosted `act_runner` pool deployed as a Kubernetes StatefulSet with dedicated Docker-in-Docker (DinD) engines. Secrets and tokens are securely fetched dynamically from OpenBao at runtime using in-cluster projected ServiceAccount tokens.
+
+---
+
+### Pipeline Architecture
+
+```mermaid
+flowchart TD
+    subgraph Triggers["Events & Schedules"]
+        PR["Pull Request to main"]
+        Merge["Merge to main"]
+        Cron["Scheduled Crons"]
+        Manual["workflow_dispatch"]
+    end
+
+    subgraph CI["Validation & Gates"]
+        TestHelm["test-helm.yaml\n(Lint, Kubeconform, Harbor Warm, Trivy, Dry-Run)"]
+        TestDocker["test-docker.yaml\n(Compose Config, dclint, Trivy)"]
+        TofuPlan["tofu-plan.yaml\n(OpenTofu Plan + PR Comment)"]
+        Prettier["prettier.yaml\n(Code formatting)"]
+    end
+
+    subgraph GitOps["Deployment & Automation"]
+        Render["render-manifests.yaml\n(Render Helm -> Push to infrastructure-manifests)"]
+        TofuApply["tofu-buckets.yaml\n(OpenTofu S3 Bucket Provisioning)"]
+        Rebalance["rebalance-backup-schedules.yaml\n(Automated schedule staggering)"]
+        Renovate["renovate.yaml\n(Dependency updates)"]
+    end
+
+    PR --> TestHelm
+    PR --> TestDocker
+    PR --> TofuPlan
+    PR --> Prettier
+
+    Merge --> Render
+    Merge --> TofuApply
+
+    Cron --> Rebalance
+    Cron --> Render
+    Cron --> Renovate
+    Manual --> TofuApply
+    Manual --> Render
+```
+
+---
+
+### Workflow Catalog
+
+The following table summarizes all active workflows configured under `.gitea/workflows/` in the `infrastructure` repository:
+
+| Workflow | File | Triggers | Scope / Purpose | Key Tools |
+| :--- | :--- | :--- | :--- | :--- |
+| **Test Helm** | `test-helm.yaml` | `pull_request` (`clusters/cl01tl/helm/**`) | Comprehensive PR validation pipeline for Helm charts. Detects changed charts, executes linting, validates schemas, verifies/warms Harbor cache, runs security scans, and performs server-side dry-run application. | Helm, Kubectl, Kubeconform, Crane, Trivy, ArgoCD |
+| **Render Manifests** | `render-manifests.yaml` | `pull_request` (closed/merged), `schedule` (`0 15 * * *`), `workflow_dispatch` | GitOps rendering pipeline. Renders all Helm charts into standalone raw YAML manifests and commits them directly to the `manifests` branch in `infrastructure-manifests` for ArgoCD sync. | Helm, yq, Git |
+| **OpenTofu Plan** | `tofu-plan.yaml` | `pull_request` (`tofu/buckets/**`, `values.yaml` S3 sections) | Runs `tofu plan` for declarative S3 bucket changes and publishes plan outputs as interactive review comments directly on the PR. | OpenTofu, OpenBao, jq |
+| **OpenTofu Buckets** | `tofu-buckets.yaml` | `push` (`main`), `workflow_dispatch` | Provisions and synchronizes Garage S3 buckets, CORS rules, and bucket policies against target storage tiers across DSM, Talos, and Backblaze B2. | OpenTofu, OpenBao |
+| **Test Docker** | `test-docker.yaml` | `pull_request` (`hosts/**`) | Validates host-level Docker Compose stacks across standalone hosts (e.g. Raspberry Pi nodes). Lints Compose specifications and scans container images. | Docker Compose, dclint, Trivy |
+| **Rebalance Backup Schedules** | `rebalance-backup-schedules.yaml` | `schedule` (`0 4 1 * *`), `workflow_dispatch` | Monthly automation that recalculates, balances, and staggers all Postgres, VolSync, and S3 backup cron jobs into collision-free off-peak windows, automatically submitting a PR if changes occur. | Python 3, ntfy |
+| **Prettier** | `prettier.yaml` | `pull_request` | Enforces code and configuration formatting across YAML, JSON, and Markdown files. | Prettier |
+| **Renovate** | `renovate.yaml` | `schedule`, `workflow_dispatch` | Self-hosted Renovate runner checking upstream container images, Helm charts, and dependency releases. | Renovate |
+
+---
+
+### Helm Validation Pipeline (`test-helm.yaml`)
+
+Every pull request that modifies a Helm chart under `clusters/cl01tl/helm/` triggers a strict multi-stage validation matrix:
+
+1. **Change Detection (`detect-helm-changes.sh`)**:
+   - Determines the exact subset of charts modified in the PR relative to the base branch.
+   - Outputs a dynamic JSON execution matrix so tests run only for affected charts.
+2. **Chart Linting**:
+   - Executes `helm lint` against the chart and its dependencies.
+3. **Template Rendering (`helm-render.sh`)**:
+   - Generates raw Kubernetes manifests from the chart values, resolving cluster API versions and custom CRD definitions.
+4. **Harbor Cache Validation & Warming (`harbor-warm-cache.sh`)**:
+   - Parses all container image references in the rendered templates.
+   - Ensures images use pinned digests (`tag@sha256:...`) pointing to `harbor.alexlebens.dev`.
+   - Uses `crane` to pre-warm the internal Harbor pull-through cache and comments on the PR with image warming status.
+5. **Security Scanning (`trivy-scan.sh`)**:
+   - Evaluates rendered manifests against Aqua Security misconfiguration rules (Trivy).
+   - Enforces cluster security baselines, checking for privilege escalation, seccomp profiles, and capability drops.
+   - Consults both global `.trivyignore` and chart-level `.trivyignore` rules for approved exemptions.
+6. **Schema Validation (`kubeconform-validate.sh`)**:
+   - Validates all manifests against the target Kubernetes version schema (`KUBECONFORM_VERSION: 0.8.0`) and custom CRD schemas.
+7. **Server-Side Dry-Run (`kubectl-validate-server-side.sh`)**:
+   - Submits manifests to the live Kubernetes API server with `--dry-run=server` to verify that field values, RBAC rules, admission webhooks, and resource specifications succeed without server errors.
+8. **ArgoCD Diff Inspection (`argocd-diff.sh`)**:
+   - Compares the rendered template against the live ArgoCD application state and posts a formatted diff directly to the PR comment thread.
+
+---
+
+### Secret Management & Runner Authentication
+
+To keep workflows secure and avoid storing static API tokens or cloud credentials in repository secrets:
+
+- **OpenBao Kubernetes Auth**: Workflows needing sensitive credentials (such as OpenTofu S3 provisioning) call `.gitea/scripts/tofu-fetch-secrets.sh`.
+- **Projected ServiceAccount Tokens**: The runner pod receives a short-lived projected token with audience `openbao` mounted from Kubernetes (`/var/run/secrets/kubernetes.io/serviceaccount/token`).
+- **Dynamic Secret Injection**: The script authenticates against OpenBao via `/v1/auth/kubernetes/login` using the `gitea-runner` role, retrieves short-lived credentials from the OpenBao KV engine, and outputs them as masked environment variables directly into the action context.
+
+---
+
+### GitOps Synchronization Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Developer
+    participant Gitea as Gitea PR
+    participant Actions as Gitea Actions
+    participant InfraRepo as infrastructure (main)
+    participant ManifestRepo as infrastructure-manifests (manifests)
+    participant Argo as ArgoCD
+
+    Developer->>Gitea: Opens PR with Helm Chart changes
+    Gitea->>Actions: Triggers test-helm.yaml
+    Actions-->>Gitea: Posts Harbor Cache & ArgoCD Diff comments
+    Developer->>Gitea: Merges PR into main
+    Gitea->>InfraRepo: Commits changes to main
+    Gitea->>Actions: Triggers render-manifests.yaml
+    Actions->>Actions: Renders all charts to static manifests
+    Actions->>ManifestRepo: Commits split YAMLs to manifests branch
+    Argo->>ManifestRepo: Detects new commit on manifests branch
+    Argo->>Argo: Reconciles live cluster state
+```
