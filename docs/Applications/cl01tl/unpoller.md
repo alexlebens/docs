@@ -28,7 +28,7 @@ I usually just go to the UniFi page, but this is useful for historical analysis.
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `20Mi` Memory         |
+| **Compute (Requests)** | `10m` CPU / `50Mi` Memory         |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
