@@ -28,21 +28,24 @@ The foundation for all PostgreSQL workloads in the cluster. Many core services d
 - **Operator Model:** Installs the `cloudnative-pg` operator and the `plugin-barman-cloud` sidecar plugin as separate controllers. The operator manages `Cluster` CRDs for lifecycle, failover, and rolling upgrades; the Barman Cloud plugin handles WAL archiving and physical base backups without requiring pg_basebackup wrappers.
 - **Cluster Deployments:** Individual PostgreSQL clusters are provisioned via the custom [postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster) Helm chart, which wraps CNPG `Cluster` CRDs with sane defaults and consistent configuration.
 - **Backup Topology:** Nightly base backups (`0 0 * * *`) write to a `postgres-backups` bucket on the local Garage S3 cluster (target `a`). Two additional replication jobs copy backups to a second local destination (bucket `c`) and to Backblaze B2 (bucket `postgres-backups-775957147abfbc73`, target `d`) for off-site durability.
+- **Auto-Remediation:** Includes a scheduled self-healing CronJob (`*/10 * * * *`) that scans all CNPG clusters for failing/corrupted standby instances with high restart counts ($\ge 5$). It enforces strict safety guardrails: preflight validation of Kubernetes `/readyz` etcd quorum and control-plane health, never touching the primary, requiring healthy primary status, a configurable run throttle (`MAX_CLUSTERS`, set to 2 per run), and enforcing a 1-hour cooldown per cluster. It emits native Kubernetes `Warning`/`Normal` Events on the `Cluster` resource, dispatches high-priority **ntfy** alerts via OpenBao (`cnpg` topic) for non-routine conditions (primary unhealthy, etcd quorum loss, persistent failure during cooldown, and flapping), and wipes broken standby Pods and PVCs so the operator automatically reprovisions and re-synchronizes the replica.
 - **Observability:** Exposes per-cluster metrics via `PodMonitor` scraped by Prometheus, with a dedicated Grafana dashboard covering replication lag, WAL activity, and connection counts.
 
 ## Deployed Resources
 
-| Component              | Details                       |
-| ---------------------- | ----------------------------- |
-| **Compute (Requests)** | `6m` CPU / `130Mi` Memory     |
-| **Observability**      | PodMonitor, Grafana Dashboard |
+| Component              | Details                             |
+| ---------------------- | ----------------------------------- |
+| **Compute (Requests)** | `16m` CPU / `162Mi` Memory          |
+| **Observability**      | PodMonitor, Grafana Dashboard       |
+| **Auto-Remediator**    | CronJob (`*/10 * * * *`)            |
 
 ## Schedules & Backups
 
-| Job Type         | Schedule     |
-| ---------------- | ------------ |
-| Postgres Backups | `30 2 * * 1` |
-| Postgres Backups | `0 2 * * 1`  |
+| Job Type                 | Schedule       |
+| ------------------------ | -------------- |
+| Standby Auto-Remediator  | `*/10 * * * *` |
+| Postgres Backups         | `30 2 * * 1`   |
+| Postgres Backups         | `0 2 * * 1`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
