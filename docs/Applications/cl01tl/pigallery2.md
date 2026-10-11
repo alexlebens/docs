@@ -44,7 +44,11 @@ Key features:
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+| Job Type                         | Target            | Frequency         | Schedule    |
+| -------------------------------- | ----------------- | ----------------- | ----------- |
+| MariaDB Physical Backup (Local)  | `backup-local`    | Daily             | `0 0 * * *` |
+| MariaDB Physical Backup (Remote) | `backup-remote`   | Weekly (Sunday)   | `0 0 * * 0` |
+| MariaDB Physical Backup (Cloud)  | `backup-external` | Weekly (Saturday) | `0 0 * * 6` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
