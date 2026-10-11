@@ -42,8 +42,8 @@ Notification attachments and cached files are stored on dedicated in-cluster Tie
 | Job Type                  | Schedule       |
 | ------------------------- | -------------- |
 | Ntfy Tasks                | `0 15 6 * * *` |
-| S3 Backups (Synology NAS) | `0 0 * * *`    |
-| S3 Backups (Raspberry Pi) | `0 0 * * *`    |
+| S3 Backups (Synology NAS) | `35 3 * * *`   |
+| S3 Backups (Raspberry Pi) | `35 2 * * 1`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

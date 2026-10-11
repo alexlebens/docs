@@ -36,10 +36,10 @@ The **Percona Server for MongoDB Operator** (PSMDB Operator) provides Kubernetes
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule    |
-| ------------------------- | ----------- |
-| S3 Backups (Raspberry Pi) | `0 0 * * *` |
-| S3 Backups (Backblaze B2) | `0 0 * * *` |
+| Job Type                  | Schedule     |
+| ------------------------- | ------------ |
+| S3 Backups (Raspberry Pi) | `35 2 * * 6` |
+| S3 Backups (Backblaze B2) | `5 2 * * 6`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

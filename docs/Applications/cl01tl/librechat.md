@@ -63,11 +63,11 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule    |
-| ------------------------- | ----------- |
-| S3 Bucket Backups         | `0 0 * * *` |
-| S3 Backups (Synology NAS) | `0 0 * * *` |
-| S3 Backups (Raspberry Pi) | `0 0 * * *` |
+| Job Type                  | Schedule     |
+| ------------------------- | ------------ |
+| S3 Bucket Backups         | `0 0 * * *`  |
+| S3 Backups (Synology NAS) | `25 3 * * *` |
+| S3 Backups (Raspberry Pi) | `30 2 * * 6` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

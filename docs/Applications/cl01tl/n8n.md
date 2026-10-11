@@ -43,10 +43,10 @@ Webhook endpoints are directly accessible for triggers, while the web UI and man
 | Job Type        | Schedule      |
 | --------------- | ------------- |
 | N8n Tasks       | `0 0 6 * * *` |
+| N8n Tasks       | `0 5 6 * * *` |
 | VolSync Backups | `0 10 * * *`  |
 | VolSync Backups | `50 10 * * 2` |
 | VolSync Backups | `50 9 * * 2`  |
-| N8n Tasks       | `0 5 6 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

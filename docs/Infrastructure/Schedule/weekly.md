@@ -12,14 +12,16 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `0 0 * * 0` |
+    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * 0` |
     | 00:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 0 * * 0` |
     | 00:10 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `10 0 * * 0` |
     | 00:20 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `20 0 * * 0` |
     | 02:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 2 * * 0` |
-    | 02:00 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `0 2 * * 0` |
+    | 02:05 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Backblaze B2) | `5 2 * * 0` |
+    | 02:10 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | S3 Backups (Backblaze B2) | `10 2 * * 0` |
     | 02:30 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `30 2 * * 0` |
-    | 02:30 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `30 2 * * 0` |
+    | 02:35 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Raspberry Pi) | `35 2 * * 0` |
+    | 02:40 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | S3 Bucket Backups | `40 2 * * 0` |
     | 04:00 | [foldergram](../../Applications/cl01tl/foldergram.md) | Foldergram Tasks | `0 4 * * 0` |
     | 09:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 9 * * 0` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 0` |
@@ -44,7 +46,11 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 02:00 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | S3 Backups (Backblaze B2) | `0 2 * * 1` |
+    | 02:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `0 2 * * 1` |
+    | 02:10 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Backblaze B2) | `10 2 * * 1` |
+    | 02:30 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `30 2 * * 1` |
+    | 02:35 | [ntfy](../../Applications/cl01tl/ntfy.md) | S3 Backups (Raspberry Pi) | `35 2 * * 1` |
+    | 02:40 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Raspberry Pi) | `40 2 * * 1` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 1` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 1` |
     | 09:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 9 * * 1` |
@@ -68,8 +74,10 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 02:00 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Backblaze B2) | `0 2 * * 2` |
-    | 02:30 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Raspberry Pi) | `30 2 * * 2` |
+    | 02:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 2 * * 2` |
+    | 02:05 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Backblaze B2) | `5 2 * * 2` |
+    | 02:30 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `30 2 * * 2` |
+    | 02:35 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Raspberry Pi) | `35 2 * * 2` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 2` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 2` |
     | 09:40 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `40 9 * * 2` |
@@ -93,6 +101,8 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 02:05 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Backblaze B2) | `5 2 * * 3` |
+    | 02:35 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Raspberry Pi) | `35 2 * * 3` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 3` |
     | 09:35 | [foldergram](../../Applications/cl01tl/foldergram.md) | VolSync Backups | `35 9 * * 3` |
     | 09:40 | [immich](../../Applications/cl01tl/immich.md) | VolSync Backups | `40 9 * * 3` |
@@ -116,6 +126,10 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 02:00 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Backblaze B2) | `0 2 * * 4` |
+    | 02:05 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `5 2 * * 4` |
+    | 02:30 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Raspberry Pi) | `30 2 * * 4` |
+    | 02:35 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `35 2 * * 4` |
     | 09:30 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `30 9 * * 4` |
     | 09:35 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `35 9 * * 4` |
     | 09:40 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `40 9 * * 4` |
@@ -139,6 +153,10 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 02:00 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Backblaze B2) | `0 2 * * 5` |
+    | 02:05 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Backblaze B2) | `5 2 * * 5` |
+    | 02:30 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Raspberry Pi) | `30 2 * * 5` |
+    | 02:35 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Raspberry Pi) | `35 2 * * 5` |
     | 09:30 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `30 9 * * 5` |
     | 09:35 | [frigate](../../Applications/cl01tl/frigate.md) | VolSync Backups | `35 9 * * 5` |
     | 09:40 | [karakeep](../../Applications/cl01tl/karakeep.md) | VolSync Backups | `40 9 * * 5` |
@@ -160,6 +178,9 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 02:05 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | S3 Backups (Backblaze B2) | `5 2 * * 6` |
+    | 02:30 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Raspberry Pi) | `30 2 * * 6` |
+    | 02:35 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | S3 Backups (Raspberry Pi) | `35 2 * * 6` |
     | 09:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 9 * * 6` |
     | 09:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 9 * * 6` |
     | 09:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 9 * * 6` |

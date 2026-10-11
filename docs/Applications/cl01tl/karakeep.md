@@ -42,9 +42,9 @@ Bookmark assets and screenshots are stored on dedicated in-cluster Tier B Garage
 
 | Job Type                  | Schedule      |
 | ------------------------- | ------------- |
-| S3 Backups (Synology NAS) | `0 0 * * *`   |
-| S3 Backups (Raspberry Pi) | `0 0 * * *`   |
-| S3 Backups (Backblaze B2) | `0 0 * * *`   |
+| S3 Backups (Synology NAS) | `20 3 * * *`  |
+| S3 Backups (Raspberry Pi) | `30 2 * * 5`  |
+| S3 Backups (Backblaze B2) | `0 2 * * 5`   |
 | VolSync Backups           | `5 9 * * *`   |
 | VolSync Backups           | `40 10 * * 5` |
 | VolSync Backups           | `40 9 * * 5`  |

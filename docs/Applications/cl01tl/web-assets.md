@@ -44,15 +44,15 @@ Weekly execution schedules can also be reviewed in [Weekly Schedules](../../Infr
 
 | Job Type                  | Schedule     |
 | ------------------------- | ------------ |
-| S3 Backups (Synology NAS) | `5 3 * * *`  |
-| S3 Backups (Raspberry Pi) | `30 2 * * 2` |
-| S3 Backups (Backblaze B2) | `0 2 * * 2`  |
+| S3 Backups (Synology NAS) | `55 3 * * *` |
+| S3 Backups (Raspberry Pi) | `40 2 * * 1` |
+| S3 Backups (Backblaze B2) | `10 2 * * 1` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `v1.75.1`
+- **Version:** `v1.75.2`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/web-assets)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)

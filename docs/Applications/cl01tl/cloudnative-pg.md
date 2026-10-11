@@ -39,9 +39,10 @@ The foundation for all PostgreSQL workloads in the cluster. Many core services d
 
 ## Schedules & Backups
 
-| Job Type         | Schedule    |
-| ---------------- | ----------- |
-| Postgres Backups | `0 0 * * 0` |
+| Job Type         | Schedule     |
+| ---------------- | ------------ |
+| Postgres Backups | `30 2 * * 1` |
+| Postgres Backups | `0 2 * * 1`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

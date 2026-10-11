@@ -74,16 +74,12 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 
 ## Schedules & Backups
 
-> [!NOTE]
-> All Gitea backups are synchronized to run simultaneously at **00:00 UTC (Midnight)** every day and Sunday weekly for consistent point-in-time state recovery. Gitea backup schedules are unmanaged by the automated schedule rebalancer.
-
-| Job Type                        | Target                   | Frequency       | Schedule      |
-| ------------------------------- | ------------------------ | --------------- | ------------- |
-| PostgreSQL Scheduled Backup     | `postgres-18-cluster`    | Daily           | `0 0 0 * * *` |
-| S3 Bucket Replication (Tier A)  | `gitea-assets`           | Daily           | `0 0 * * *`   |
-| S3 Bucket Replication (Tier C)  | `gitea-assets`           | Weekly (Sunday) | `0 0 * * 0`   |
-| S3 Bucket Replication (Tier D)  | `gitea-assets` (Cloud)   | Weekly (Sunday) | `0 0 * * 0`   |
-| VolSync Shared Storage (Tier A) | `volsync-target-storage` | Daily           | `0 0 * * *`   |
+| Job Type          | Schedule      |
+| ----------------- | ------------- |
+| Gitea Tasks       | `0 0 0 * * *` |
+| S3 Bucket Backups | `0 0 * * *`   |
+| S3 Bucket Backups | `0 0 * * 0`   |
+| VolSync Backups   | `0 0 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
