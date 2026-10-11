@@ -2,6 +2,106 @@
 
 <!-- version list -->
 
+## v1.52.0 (2026-10-11)
+
+### Bug Fixes
+
+- Formatting
+  ([`057a5d7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/057a5d793a5d3ea0a37f33b3dec283edafb54a83))
+
+### Chores
+
+- **deps**: Pin actions/setup-python action to a26af69
+  ([`9efcfb3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9efcfb3ff4f0486e92530ba52b09c7dc543c6a6a))
+
+- **deps**: Update actions/cache digest to 55cc834
+  ([`745578a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/745578ab23ec894d5a43d813085529eb4293b6cf))
+
+- **deps**: Update actions/setup-node digest to 949feb2
+  ([`7575eb9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7575eb9d9989fce998150e3f3878918c72904b19))
+
+- **deps**: Update actions/setup-python action to v7
+  ([`817f405`](https://gitea.alexlebens.dev/alexlebens/docs/commit/817f40513872d3cbee34e07a1bc04ca8ad7c0704))
+
+- **deps**: Update dependency zensical to >=0.0.69
+  ([`ad7b4ec`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ad7b4ecaf8046ad63626cf43432b0bfd643d84cd))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.69
+  ([`8452a51`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8452a5104ad506e8692ba5c1b3690037f04e1f25))
+
+- **deps**: Update niniyas/ntfy-action digest to 28b287a
+  ([`dbdaa10`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dbdaa100d219e898bea3572c1a39d44662fc1d0b))
+
+### Continuous Integration
+
+- Add concurrency
+  ([`587b557`](https://gitea.alexlebens.dev/alexlebens/docs/commit/587b5572880406c9f3548dc7b25d84d4716c89b3))
+
+- Add test renovate
+  ([`7e4ab35`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7e4ab35a686ccf830e7d4f96e8f27e05876d13e4))
+
+- Format with ruff
+  ([`294ddc8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/294ddc8ccfa207438fce82e6548aae38a86b7a65))
+
+- Remove job name
+  ([`fb33981`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fb33981a0989282d19e9aa4db1ce8ed90fd877d2))
+
+- Remove job name
+  ([`9561163`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9561163768b67d99d8cce71e38d05264b3771048))
+
+- Rename
+  ([`5d0dc61`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5d0dc613be072530a281abb2b5894596dbcec80c))
+
+- Update precommit
+  ([`2681a0e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2681a0ecb003c4f61c96230c1aa3f8b7c884be57))
+
+- Use 0 fetch depth
+  ([`355da23`](https://gitea.alexlebens.dev/alexlebens/docs/commit/355da23b9099a4bf4bc4b598769f0be1f1a7364d))
+
+- Use builtin checkout
+  ([`7be4663`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7be46632d4150a65cae4408ac807575add463a69))
+
+- Use differnet method to do script testing
+  ([`d95b34c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d95b34c70281ad5a9b1dc1e01eb08433147821e5))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`16e2794`](https://gitea.alexlebens.dev/alexlebens/docs/commit/16e27944fd022cabf0a2b23ee433d01c49441aa2))
+
+- Auto-sync documentation infrastructure
+  ([`8073562`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8073562b3415345f9f2bd01f0eae4d1a0222cd84))
+
+- Auto-sync documentation infrastructure
+  ([`d905a72`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d905a72a78fc2c927ec32ccfa57f0eb1cc2686c0))
+
+### Features
+
+- Add test workflow and scripts workflows
+  ([`d25a87d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d25a87d2e22c19ec393ecf2ec80b8e5048a085c6))
+
+- Update docs
+  ([`c52bca1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c52bca137ddcf2844e24c8e93a88709cd33e56db))
+
+- Update docs
+  ([`3286f64`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3286f644c864e9ed10d6536bb495e4645fcd4d5f))
+
+- Update gitea docs, add workflows page
+  ([`98af5a3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/98af5a3dfc86408ba83faa44ff0dbc46bb55c43c))
+
+- Update mariadb docs
+  ([`c7ff4df`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c7ff4df6386083422939842b89d32fcc870e60c3))
+
+- Update unpoller
+  ([`4a882e2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4a882e2ab0173ded66f9faf78cf9bdee86d555ec))
+
+- Update workflow docs
+  ([`966f3af`](https://gitea.alexlebens.dev/alexlebens/docs/commit/966f3afa465bc221a8130923156789179a642040))
+
+- Update workflows
+  ([`03724b3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/03724b3746b6c7fdd7b7ee83611a175e3b06d922))
+
+
 ## v1.51.0 (2026-10-09)
 
 ### Documentation
