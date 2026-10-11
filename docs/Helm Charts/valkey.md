@@ -93,9 +93,7 @@ valkey:
     resources:
         requests:
             cpu: 10m
-            memory: 32Mi
-        limits:
-            memory: 256Mi
+            memory: 30Mi
 
     metrics:
         enabled: true

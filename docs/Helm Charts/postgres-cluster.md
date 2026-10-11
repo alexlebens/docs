@@ -82,7 +82,7 @@ Deploying a stateful database in Kubernetes requires addressing backups, continu
 
 | Parameter                                              | Type   | Default    | Description                                             |
 | :----------------------------------------------------- | :----- | :--------- | :------------------------------------------------------ |
-| `cluster.postgresql.parameters.shared_buffers`         | string | `"512MB"`  | PostgreSQL shared buffer memory allocation.             |
+| `cluster.postgresql.parameters.shared_buffers`         | string | `"128MB"`  | PostgreSQL shared buffer memory allocation.             |
 | `cluster.postgresql.parameters.max_slot_wal_keep_size` | string | `"2000MB"` | Max WAL size retained before slot dropping.             |
 | `cluster.postgresql.parameters.hot_standby_feedback`   | string | `"on"`     | Mitigate replication slot query cancellation conflicts. |
 
@@ -139,8 +139,6 @@ cluster:
         requests:
             cpu: 100m
             memory: 1Gi
-        limits:
-            hugepages-2Mi: 256Mi
 
 backup:
     objectStore:
