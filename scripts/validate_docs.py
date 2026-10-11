@@ -15,9 +15,7 @@ import yaml
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
-INFRA_DIR = Path(
-    os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")
-).resolve()
+INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
 CLUSTER = os.environ.get("CLUSTER", "cl01tl")
 HELM_DIR = INFRA_DIR / "clusters" / CLUSTER / "helm"
 APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications" / CLUSTER
@@ -55,11 +53,7 @@ def validate_docs():
         report_and_exit(errors, warnings)
 
     helm_apps = sorted(
-        [
-            d.name
-            for d in HELM_DIR.iterdir()
-            if d.is_dir() and not d.name.startswith(".")
-        ]
+        [d.name for d in HELM_DIR.iterdir() if d.is_dir() and not d.name.startswith(".")]
     )
     doc_files = {
         f.stem
@@ -127,9 +121,7 @@ def validate_docs():
                         f"[{doc_file_path.name}] Broken relative app link: './{raw_target}' target doc does not exist"
                     )
         except Exception as e:
-            warnings.append(
-                f"[{doc_file_path.name}] Could not read doc for link validation: {e}"
-            )
+            warnings.append(f"[{doc_file_path.name}] Could not read doc for link validation: {e}")
 
     report_and_exit(errors, warnings)
 

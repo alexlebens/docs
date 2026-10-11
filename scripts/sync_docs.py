@@ -34,9 +34,7 @@ except ImportError:
         format_resources_markdown = None
 
 DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
-INFRA_DIR = Path(
-    os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")
-).resolve()
+INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
 CLUSTER = os.environ.get("CLUSTER", "cl01tl")
 HELM_DIR = INFRA_DIR / "clusters" / CLUSTER / "helm"
 APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications" / CLUSTER
@@ -92,7 +90,9 @@ def extract_info(app_name, app_dir):
     owner = os.environ.get("REPO_OWNER", "alexlebens")
     infra_repo = os.environ.get("INFRA_REPO", "infrastructure")
     branch = os.environ.get("INFRA_BRANCH", "main")
-    chart_link = f"{gitea_url}/{owner}/{infra_repo}/src/branch/{branch}/clusters/{CLUSTER}/helm/{app_name}"
+    chart_link = (
+        f"{gitea_url}/{owner}/{infra_repo}/src/branch/{branch}/clusters/{CLUSTER}/helm/{app_name}"
+    )
 
     info = {
         "appVersion": chart_data.get("appVersion", "Unknown"),
@@ -132,9 +132,7 @@ def archive_orphaned_docs():
     if not HELM_DIR.exists() or not APPS_DOCS_DIR.exists():
         return
 
-    active_apps = {
-        d.name for d in HELM_DIR.iterdir() if d.is_dir() and not d.name.startswith(".")
-    }
+    active_apps = {d.name for d in HELM_DIR.iterdir() if d.is_dir() and not d.name.startswith(".")}
     archive_dir = DOCS_DIR / "archive" / "Applications" / CLUSTER
 
     for md_file in APPS_DOCS_DIR.iterdir():
@@ -169,11 +167,7 @@ def update_docs():
                 try:
                     zensical_path = Path(zensical.__file__).parent
                     icon_path = (
-                        zensical_path
-                        / "templates"
-                        / ".icons"
-                        / "simple"
-                        / f"{app_name}.svg"
+                        zensical_path / "templates" / ".icons" / "simple" / f"{app_name}.svg"
                     )
                     if icon_path.exists():
                         app_icon = f"simple/{app_name}"
@@ -214,15 +208,11 @@ def update_docs():
         if homelab_dir.exists():
             target_folder = None
             folders = [
-                f
-                for f in homelab_dir.iterdir()
-                if f.is_dir() and not f.name.startswith(".")
+                f for f in homelab_dir.iterdir() if f.is_dir() and not f.name.startswith(".")
             ]
             folders.sort(key=lambda x: len(x.name), reverse=True)
             for folder in folders:
-                folder_words = [
-                    w for w in folder.name.lower().replace("-", " ").split() if w
-                ]
+                folder_words = [w for w in folder.name.lower().replace("-", " ").split() if w]
 
                 if not app_words or not folder_words:
                     continue
@@ -270,11 +260,7 @@ def update_docs():
         else:
             content += f"\n\n{replacement}\n"
 
-        if (
-            extract_app_resources
-            and format_resources_markdown
-            and CLUSTERS_MANIFESTS.exists()
-        ):
+        if extract_app_resources and format_resources_markdown and CLUSTERS_MANIFESTS.exists():
             res_info = extract_app_resources(app_name, CLUSTERS_MANIFESTS)
             if res_info:
                 res_block = format_resources_markdown(res_info)
@@ -292,9 +278,7 @@ def update_docs():
                             1,
                         )
                     elif "## Sources" in content:
-                        content = content.replace(
-                            "## Sources", f"{res_block}\n\n## Sources", 1
-                        )
+                        content = content.replace("## Sources", f"{res_block}\n\n## Sources", 1)
                     else:
                         content = content.rstrip() + f"\n\n{res_block}\n"
 
@@ -355,9 +339,7 @@ def update_docs():
 
     print("\nRunning prettier on updated files...")
     try:
-        subprocess.run(
-            ["npx", "--yes", "prettier", "--write", str(APPS_DOCS_DIR)], check=True
-        )
+        subprocess.run(["npx", "--yes", "prettier", "--write", str(APPS_DOCS_DIR)], check=True)
     except Exception as e:
         print(f"Failed to run prettier: {e}")
 

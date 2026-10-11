@@ -29,9 +29,7 @@ except ImportError:
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
-INFRA_DIR = Path(
-    os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")
-).resolve()
+INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
 OUT_DIR = DOCS_DIR / "docs" / "Infrastructure" / "Schedule"
 APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
 
@@ -40,11 +38,7 @@ def get_function_name(file_path, context):
     path_lower = file_path.lower()
     context_lower = context.lower()
 
-    if (
-        "postgres" in path_lower
-        or "cloudnative-pg" in path_lower
-        or "postgres" in context_lower
-    ):
+    if "postgres" in path_lower or "cloudnative-pg" in path_lower or "postgres" in context_lower:
         return "Postgres Backups"
     elif "volsync" in path_lower or "volsync" in context_lower:
         return "VolSync Backups"
@@ -239,9 +233,7 @@ def generate_daily_table(daily_schedules):
     # Sub-lists by category
     volsync = [r for r in unique_rows if r[2] == "VolSync Backups"]
     postgres = [r for r in unique_rows if r[2] == "Postgres Backups"]
-    system_tasks = [
-        r for r in unique_rows if r[2] not in ("VolSync Backups", "Postgres Backups")
-    ]
+    system_tasks = [r for r in unique_rows if r[2] not in ("VolSync Backups", "Postgres Backups")]
 
     table_lines = [
         "---",
@@ -355,9 +347,7 @@ def generate_weekly_table(weekly_schedules):
         if events:
             table_lines.append(render_markdown_table(events, indent="    "))
         else:
-            table_lines.append(
-                "    *No weekly recurring jobs scheduled for this day.*\n"
-            )
+            table_lines.append("    *No weekly recurring jobs scheduled for this day.*\n")
 
     return "\n".join(table_lines)
 
@@ -489,9 +479,7 @@ def update_app_docs(schedules):
                 lines.append(f"| {it['function']} | `{it['cron']}` |")
             lines.append("")
         else:
-            lines.append(
-                "*No automated backup schedules configured for this application.*"
-            )
+            lines.append("*No automated backup schedules configured for this application.*")
             lines.append("")
 
         lines.append(
@@ -500,15 +488,11 @@ def update_app_docs(schedules):
         section_content = "\n".join(lines)
 
         content = md_file.read_text()
-        pattern = re.compile(
-            r"\n*## Schedules & Backups.*?(?=\n## Sources|\Z)", re.DOTALL
-        )
+        pattern = re.compile(r"\n*## Schedules & Backups.*?(?=\n## Sources|\Z)", re.DOTALL)
         if pattern.search(content):
             content = pattern.sub(f"\n\n{section_content}", content)
         elif "## Sources" in content:
-            content = content.replace(
-                "## Sources", f"{section_content}\n\n## Sources", 1
-            )
+            content = content.replace("## Sources", f"{section_content}\n\n## Sources", 1)
         else:
             content = content.rstrip() + f"\n\n{section_content}\n"
 
@@ -540,9 +524,7 @@ if __name__ == "__main__":
     with open(OUT_DIR / "schedules.json", "w") as f:
         f.write(json_out)
 
-    print(
-        f"Generated schedules at {OUT_DIR} (daily.md, weekly.md, schedules.ics, schedules.json)"
-    )
+    print(f"Generated schedules at {OUT_DIR} (daily.md, weekly.md, schedules.ics, schedules.json)")
 
     try:
         import subprocess

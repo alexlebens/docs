@@ -152,9 +152,7 @@ def extract_app_resources(app_name, manifests_dir=None):
             # PersistentVolumeClaim
             elif kind == "PersistentVolumeClaim":
                 sc = spec.get("storageClassName", "default")
-                req_storage = (
-                    spec.get("resources", {}).get("requests", {}).get("storage", "")
-                )
+                req_storage = spec.get("resources", {}).get("requests", {}).get("storage", "")
                 bytes_val = parse_memory_bytes(req_storage)
                 info["pvcs"].append(
                     {
@@ -179,9 +177,9 @@ def extract_app_resources(app_name, manifests_dir=None):
                     for vct in spec.get("volumeClaimTemplates") or []:
                         vct_spec = vct.get("spec") or {}
                         sc = vct_spec.get("storageClassName", "default")
-                        req_storage = (
-                            (vct_spec.get("resources") or {}).get("requests") or {}
-                        ).get("storage", "")
+                        req_storage = ((vct_spec.get("resources") or {}).get("requests") or {}).get(
+                            "storage", ""
+                        )
                         bytes_val = parse_memory_bytes(req_storage)
                         vct_name = (vct.get("metadata") or {}).get("name", name)
                         info["pvcs"].append(
@@ -206,15 +204,9 @@ def extract_app_resources(app_name, manifests_dir=None):
                     c_name = c.get("name", "")
                     c_image = c.get("image", "")
 
-                    if (
-                        "cloudflared" in c_name.lower()
-                        or "cloudflared" in c_image.lower()
-                    ):
+                    if "cloudflared" in c_name.lower() or "cloudflared" in c_image.lower():
                         info["has_cloudflared"] = True
-                    if (
-                        "oauth2-proxy" in c_name.lower()
-                        or "oauth2-proxy" in c_image.lower()
-                    ):
+                    if "oauth2-proxy" in c_name.lower() or "oauth2-proxy" in c_image.lower():
                         info["has_oauth2_proxy"] = True
                     if "gluetun" in c_name.lower() or "gluetun" in c_image.lower():
                         info["has_gluetun"] = True
@@ -258,9 +250,7 @@ def format_resources_markdown(info):
     cpu_str = format_cpu(info["total_cpu_req"])
     mem_str = format_memory(info["total_mem_req"])
     if info["total_cpu_req"] > 0 or info["total_mem_req"] > 0:
-        rows.append(
-            f"| **Compute (Requests)** | `{cpu_str}` CPU / `{mem_str}` Memory |"
-        )
+        rows.append(f"| **Compute (Requests)** | `{cpu_str}` CPU / `{mem_str}` Memory |")
 
     # Hardware / Acceleration
     if info["gpus"]:
