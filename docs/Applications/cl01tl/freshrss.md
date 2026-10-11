@@ -33,11 +33,11 @@ FreshRSS serves as the homelab's self-hosted RSS and Atom feed aggregator, provi
 
 ### Automated Extension Management
 
-The deployment utilizes lightweight initContainers to download, extract, and pin community extensions directly into the persistent extensions storage volume:
+Community extensions are automatically downloaded, extracted, and pinned directly into the persistent extensions storage volume via a unified installation script (`scripts/install-extension.sh`) mounted from the `freshrss-scripts` ConfigMap. InitContainers execute this script parameterized via container environment variables (`EXTENSION_NAME`, `EXTENSION_REPO`, `EXTENSION_VERSION`):
 
 - **`xExtension-ReadingTime`**: Calculates and displays estimated reading times across articles.
 - **`xExtension-AF-Readability`**: Fetches full-text content and readability views for truncated RSS feeds.
-- **`xExtension-FeedDigest`**: Aggregates and structures periodic digest summaries of high-volume feeds.
+- **`xExtension-FeedDigest`**: Aggregates and structures periodic digest summaries of high-volume feeds (includes automated metadata patch).
 
 ### Storage & State Protection
 
