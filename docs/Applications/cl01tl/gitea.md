@@ -56,7 +56,7 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 2. **Object Storage**: S3 bucket (`gitea-assets`) hosted on dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md)) for LFS files, attachments, avatars, and release artifacts.
 3. **Shared File System**: Shared repositories and application state stored on CephFS (`ceph-filesystem`) backed by VolSync Restic snapshots (`volsync-target-storage`).
 
-> [!WARNING] Point-in-Time Consistency
+> [!WARNING]
 > Because repository references in the database, Git objects on CephFS, and attachment pointers in S3 must match exactly, restoring from uncoordinated snapshots causes relational and blob drift. To ensure snapshot alignment, all scheduled backups (VolSync and Barman) are synchronized to execute at `00:00 UTC` daily.
 
 ## Deployed Resources
