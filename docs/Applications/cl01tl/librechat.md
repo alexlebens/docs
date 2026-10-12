@@ -46,6 +46,7 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 - **Karakeep:** Stdio execution via `@karakeep/mcp` connected to Karakeep (`http://karakeep.karakeep.svc.cluster.local:3000`) using an API key from OpenBao at `/cl01tl/karakeep/librechat` (property: `api-key`).
 - **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
 - **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
+- **Reactive Resume:** Connected via Streamable HTTP (`https://resume.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/reactive-resume/api-key` (property: `librechat-mcp`).
 - **SparkyFitness:** Connected via Streamable HTTP (`http://sparkyfitness-server.sparkyfitness.svc.cluster.local:3010/mcp`) using an API key stored in OpenBao at `/cl01tl/sparkyfitness/api` (property: `librechat`).
 - **Trek:** Connected via Streamable HTTP with OAuth (`https://trek.alexlebens.dev/mcp`).
 
