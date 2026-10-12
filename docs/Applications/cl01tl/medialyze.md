@@ -39,8 +39,8 @@ Kind of neat to see the stats, but haven't found much purpose outside of curiosi
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `50 9 * * *`  |
 | VolSync Backups | `50 10 * * 0` |
+| VolSync Backups | `50 9 * * *`  |
 | VolSync Backups | `50 9 * * 0`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._

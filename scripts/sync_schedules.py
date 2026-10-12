@@ -10,6 +10,7 @@
 import json
 import os
 import re
+import uuid
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -132,6 +133,7 @@ def find_schedules():
                                         "app": app,
                                     }
                                 )
+    schedules.sort(key=lambda s: (s["app"], s["function"], s["cron"]))
     return schedules
 
 
@@ -369,10 +371,11 @@ def generate_markdown(schedules):
 
 
 def generate_ics(schedules):
-    cal = Calendar()
     now = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
     end_date = now + timedelta(days=14)
     start_time = now - timedelta(seconds=1)
+
+    events = []
 
     for sched in schedules:
         cron_expr = sched["cron"]
@@ -390,16 +393,33 @@ def generate_ics(schedules):
                 if nxt >= end_date:
                     break
 
+                iso_time = nxt.strftime("%Y%m%dT%H%M%SZ")
+                # Deterministic UUID based on app, function, cron, and start time
+                event_uid = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{app}.{func}.{cron_expr}.{iso_time}"))
+
                 e = Event()
                 e.name = f"[{app}] {func}"
                 e.begin = nxt
                 e.duration = timedelta(minutes=5)
                 e.description = f"App: {app}\\nTask: {func}\\nCron: {cron_expr}"
-                cal.events.add(e)
-        except Exception as e:
+                e.uid = f"{event_uid}@alexlebens.dev"
+                events.append(e)
+        except Exception:
             pass
 
-    return str(cal)
+    # Sort deterministically by start time, name, and UID
+    events.sort(key=lambda x: (x.begin, x.name, x.uid))
+
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:ics.py - http://git.io/lLljaA",
+    ]
+    for e in events:
+        lines.append(str(e.serialize()))
+    lines.append("END:VCALENDAR")
+
+    return "\r\n".join(lines) + "\r\n"
 
 
 def generate_grafana_json(schedules):
@@ -439,7 +459,10 @@ def generate_grafana_json(schedules):
         except Exception:
             pass
 
-    return json.dumps(events, indent=2)
+    # Sort deterministically by timestamp, app, and function
+    events.sort(key=lambda ev: (ev["timestamp"], ev["app"], ev["function"]))
+
+    return json.dumps(events, indent=2) + "\n"
 
 
 def update_app_docs(schedules):

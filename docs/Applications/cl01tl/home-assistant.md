@@ -37,9 +37,9 @@ Currently unused.
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `45 8 * * *`  |
 | VolSync Backups | `40 10 * * 1` |
 | VolSync Backups | `40 9 * * 1`  |
+| VolSync Backups | `45 8 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

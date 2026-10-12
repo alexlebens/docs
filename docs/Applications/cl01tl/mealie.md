@@ -48,8 +48,8 @@ Key features include:
 | Job Type        | Schedule       |
 | --------------- | -------------- |
 | Mealie Tasks    | `0 55 5 * * *` |
-| VolSync Backups | `45 9 * * *`   |
 | VolSync Backups | `45 10 * * 6`  |
+| VolSync Backups | `45 9 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

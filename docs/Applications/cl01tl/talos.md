@@ -29,10 +29,10 @@ Automated tooling for managing the host OS:
 
 | Job Type          | Schedule     |
 | ----------------- | ------------ |
-| Talos Tasks       | `0 2 * * *`  |
 | S3 Bucket Backups | `0 3 * * *`  |
 | S3 Bucket Backups | `0 4 * * *`  |
 | Talos Tasks       | `0 0 * * 0`  |
+| Talos Tasks       | `0 2 * * *`  |
 | Talos Tasks       | `10 0 * * 0` |
 | Talos Tasks       | `20 0 * * 0` |
 

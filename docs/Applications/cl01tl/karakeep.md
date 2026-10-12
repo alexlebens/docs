@@ -42,12 +42,12 @@ Bookmark assets and screenshots are stored on dedicated in-cluster Tier B Garage
 
 | Job Type                  | Schedule      |
 | ------------------------- | ------------- |
-| S3 Backups (Synology NAS) | `20 3 * * *`  |
-| S3 Backups (Raspberry Pi) | `30 2 * * 5`  |
 | S3 Backups (Backblaze B2) | `0 2 * * 5`   |
-| VolSync Backups           | `5 9 * * *`   |
+| S3 Backups (Raspberry Pi) | `30 2 * * 5`  |
+| S3 Backups (Synology NAS) | `20 3 * * *`  |
 | VolSync Backups           | `40 10 * * 5` |
 | VolSync Backups           | `40 9 * * 5`  |
+| VolSync Backups           | `5 9 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

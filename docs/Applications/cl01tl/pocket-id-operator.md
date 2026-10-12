@@ -38,9 +38,9 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 | Job Type                  | Schedule       |
 | ------------------------- | -------------- |
 | Pocket-id-operator Tasks  | `0 35 6 * * *` |
-| S3 Backups (Synology NAS) | `45 3 * * *`   |
-| S3 Backups (Raspberry Pi) | `35 2 * * 5`   |
 | S3 Backups (Backblaze B2) | `5 2 * * 5`    |
+| S3 Backups (Raspberry Pi) | `35 2 * * 5`   |
+| S3 Backups (Synology NAS) | `45 3 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

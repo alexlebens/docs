@@ -42,10 +42,10 @@ Haven't begun to use, but want to connect to automate posting of my blog.
 | --------------- | -------------- |
 | Postiz Tasks    | `0 40 6 * * *` |
 | VolSync Backups | `30 10 * * *`  |
-| VolSync Backups | `55 10 * * 1`  |
-| VolSync Backups | `55 9 * * 1`   |
 | VolSync Backups | `35 10 * * *`  |
+| VolSync Backups | `55 10 * * 1`  |
 | VolSync Backups | `55 10 * * 2`  |
+| VolSync Backups | `55 9 * * 1`   |
 | VolSync Backups | `55 9 * * 2`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._

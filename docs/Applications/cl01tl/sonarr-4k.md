@@ -40,8 +40,8 @@ icon: simple/sonarr
 | --------------- | -------------- |
 | Sonarr-4k Tasks | `0 20 7 * * *` |
 | VolSync Backups | `45 11 * * *`  |
-| VolSync Backups | `5 11 * * 2`   |
 | VolSync Backups | `5 10 * * 2`   |
+| VolSync Backups | `5 11 * * 2`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

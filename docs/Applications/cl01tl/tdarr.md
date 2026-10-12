@@ -40,12 +40,12 @@ Need to check the error queue, sometimes there are false errors.
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `5 12 * * *`  |
-| VolSync Backups | `5 11 * * 6`  |
-| VolSync Backups | `5 10 * * 6`  |
-| VolSync Backups | `10 12 * * *` |
-| VolSync Backups | `10 11 * * 0` |
 | VolSync Backups | `10 10 * * 0` |
+| VolSync Backups | `10 11 * * 0` |
+| VolSync Backups | `10 12 * * *` |
+| VolSync Backups | `5 10 * * 6`  |
+| VolSync Backups | `5 11 * * 6`  |
+| VolSync Backups | `5 12 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

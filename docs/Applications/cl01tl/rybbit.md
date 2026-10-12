@@ -40,9 +40,9 @@ Ironically people actually do for some reason.
 | Job Type        | Schedule       |
 | --------------- | -------------- |
 | Rybbit Tasks    | `0 10 7 * * *` |
-| VolSync Backups | `20 11 * * *`  |
-| VolSync Backups | `0 11 * * 4`   |
 | VolSync Backups | `0 10 * * 4`   |
+| VolSync Backups | `0 11 * * 4`   |
+| VolSync Backups | `20 11 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

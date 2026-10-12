@@ -44,8 +44,8 @@ Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr
 | --------------- | -------------- |
 | Sonarr Tasks    | `0 15 7 * * *` |
 | VolSync Backups | `40 11 * * *`  |
-| VolSync Backups | `5 11 * * 1`   |
 | VolSync Backups | `5 10 * * 1`   |
+| VolSync Backups | `5 11 * * 1`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

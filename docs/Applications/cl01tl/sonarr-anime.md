@@ -39,9 +39,9 @@ Anime instance of [Sonarr](./sonarr).
 | Job Type           | Schedule       |
 | ------------------ | -------------- |
 | Sonarr-anime Tasks | `0 25 7 * * *` |
-| VolSync Backups    | `50 11 * * *`  |
-| VolSync Backups    | `5 11 * * 3`   |
 | VolSync Backups    | `5 10 * * 3`   |
+| VolSync Backups    | `5 11 * * 3`   |
+| VolSync Backups    | `50 11 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

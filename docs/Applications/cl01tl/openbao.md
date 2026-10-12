@@ -44,8 +44,8 @@ Very, _very_ important not to lose data. Very backed up and very tested to resto
 | Job Type                  | Schedule     |
 | ------------------------- | ------------ |
 | Openbao Tasks             | `0 4 * * *`  |
-| S3 Backups (Raspberry Pi) | `35 2 * * 3` |
 | S3 Backups (Backblaze B2) | `5 2 * * 3`  |
+| S3 Backups (Raspberry Pi) | `35 2 * * 3` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

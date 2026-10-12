@@ -21,16 +21,17 @@ icon: material/remote-desktop
 
 ## Notes
 
-I also use the desktop app which is identical. Logs in with OIDC configured on Talos. Very useful and often updated.
+I also use the desktop app which is identical. Logs in with OIDC configured on Talos. Role-based access uses a customized `platform-admin` ClusterRole granting full administrative control over cluster workloads, namespaces, and operators while preventing node deletion.
 
 ## Deployed Resources
 
-| Component              | Details                                                   |
-| ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `80Mi` Memory                                  |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO)                                      |
-| **Observability**      | Blackbox Probe                                            |
+| Component              | Details                                                                |
+| ---------------------- | ---------------------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `80Mi` Memory                                               |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`)              |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                   |
+| **Authorization**      | `platform-admin` ClusterRole (`oidc:platform-admin`, `headlamp-admin`) |
+| **Observability**      | Blackbox Probe                                                         |
 
 ## Schedules & Backups
 
