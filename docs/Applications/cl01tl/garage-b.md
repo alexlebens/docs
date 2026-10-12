@@ -55,10 +55,10 @@ Primarily used for latency-sensitive interactive web application data, user uplo
 
 | Component              | Details                                                                                              |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `160m` CPU / `578Mi` Memory                                                                          |
+| **Compute (Requests)** | `100m` CPU / `128Mi` Memory                                                                          |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`*.b.s3.alexlebens.dev, b-ui.s3.alexlebens.dev, b.s3.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO `AlexAuth`, platform-admin group)                                                |
-| **Observability**      | Blackbox Probe, Prometheus Operator ServiceMonitor                                                   |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                 |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                                       |
 
 ## Schedules & Backups
 
@@ -69,7 +69,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.4.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-b)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-b)
 - **App Sources:**
     - [git.deuxfleurs.fr/Deuxfleurs/garage](https://git.deuxfleurs.fr/Deuxfleurs/garage)
     - [github.com/rajsinghtech/garage-operator](https://github.com/rajsinghtech/garage-operator)

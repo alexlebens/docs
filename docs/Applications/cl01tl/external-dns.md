@@ -36,11 +36,10 @@ ExternalDNS automatically synchronizes exposed Kubernetes Services, Gateway API 
 
 ## Deployed Resources
 
-| Component              | Details                                                                                |
-| ---------------------- | -------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `4m` CPU / `320Mi` Memory (`1m`/`80Mi` across 4 instances)                             |
-| **Integrations**       | UniFi Gateway, PowerDNS (Local Cluster, `ps08rp`, `ps09rp`), ExternalSecrets (OpenBao) |
-| **Observability**      | ServiceMonitors, Grafana Dashboard (`external-dns`)                                    |
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `4m` CPU / `280Mi` Memory         |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 
@@ -51,7 +50,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.23.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-dns)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-dns)
 - **App Sources:**
     - [github.com/kubernetes-sigs/external-dns](https://github.com/kubernetes-sigs/external-dns)
     - [explore.ggcr.dev/?repo=registry.k8s.io%2Fexternal-dns%2Fexternal-dns](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fexternal-dns%2Fexternal-dns)

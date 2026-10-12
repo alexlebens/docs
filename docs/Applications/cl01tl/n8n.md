@@ -31,7 +31,7 @@ Webhook endpoints are directly accessible for triggers, while the web UI and man
 
 | Component              | Details                                              |
 | ---------------------- | ---------------------------------------------------- |
-| **Compute (Requests)** | `421m` CPU / `1.0Gi` Memory                          |
+| **Compute (Requests)** | `431m` CPU / `1.1Gi` Memory                          |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)               |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`n8n.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache             |
@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2.43.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
 - **App Sources:**
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)
     - [github.com/oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy)

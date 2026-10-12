@@ -60,7 +60,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `1.5Gi` Memory                             |
+| **Compute (Requests)** | `110m` CPU / `1.5Gi` Memory                             |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`argocd.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                            |
@@ -76,7 +76,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v3.5.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/argocd)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/argocd)
 - **App Sources:**
     - [github.com/argoproj/argo-cd](https://github.com/argoproj/argo-cd)
     - [github.com/argoproj-labs/mcp-for-argocd](https://github.com/argoproj-labs/mcp-for-argocd)

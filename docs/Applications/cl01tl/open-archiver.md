@@ -28,13 +28,13 @@ Key features and architecture:
 
 ## Deployed Resources
 
-| Component              | Details                                                                                    |
-| ---------------------- | ------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `32m` CPU / `829Mi` Memory                                                                 |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block), S3 Bucket (`open-archiver-assets` on Synology NAS) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`)                             |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                   |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                             |
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `42m` CPU / `849Mi` Memory                                     |
+| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                 |
 
 ## Schedules & Backups
 
@@ -49,7 +49,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.6.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/open-archiver)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/open-archiver)
 - **App Sources:**
     - [github.com/LogicLabs-OU/OpenArchiver](https://github.com/LogicLabs-OU/OpenArchiver)
     - [hub.docker.com/r/logiclabshq/open-archiver](https://hub.docker.com/r/logiclabshq/open-archiver)

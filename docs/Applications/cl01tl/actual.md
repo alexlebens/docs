@@ -40,7 +40,7 @@ I'm using [SimpleFIN](https://beta-bridge.simplefin.org/) to setup bank sync. Wh
 | **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`actual.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |
-| **Observability**      | Blackbox Probe, ServiceMonitor                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard       |
 
 ## Schedules & Backups
 
@@ -55,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `26.10.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/actual)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/actual)
 - **App Sources:**
     - [github.com/actualbudget/actual](https://github.com/actualbudget/actual)
     - [github.com/sakowicz/actual-budget-prometheus-exporter](https://github.com/sakowicz/actual-budget-prometheus-exporter)

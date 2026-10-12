@@ -49,7 +49,7 @@ Community extensions are automatically downloaded, extracted, and pinned directl
 
 | Component              | Details                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `120Mi` Memory                                                               |
+| **Compute (Requests)** | `41m` CPU / `180Mi` Memory                                                              |
 | **Storage Requested**  | 6Gi Total &mdash; `6Gi` (ceph-block)                                                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`rss.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                              |
@@ -70,7 +70,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.30.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/freshrss)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/freshrss)
 - **App Sources:**
     - [github.com/FreshRSS/FreshRSS](https://github.com/FreshRSS/FreshRSS)
     - [hub.docker.com/r/freshrss/freshrss](https://hub.docker.com/r/freshrss/freshrss)

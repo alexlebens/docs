@@ -36,14 +36,13 @@ Donetick is an open-source task and chore manager designed for collaborative tra
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `5m` CPU / `30Mi` Memory                                                                                     |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`donetick.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                 |
-| **Database / Cache**   | CloudNativePG (PostgreSQL 18)                                                                                |
-| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
-| **Observability**      | Blackbox Probe (`common-helpers`), ServiceMonitor                                                            |
+| Component              | Details                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `6m` CPU / `50Mi` Memory                                                                     |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`donetick.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                   |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                               |
 
 ## Schedules & Backups
 
@@ -59,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.1.80`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/donetick)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/donetick)
 - **App Sources:**
     - [github.com/donetick/donetick](https://github.com/donetick/donetick)
     - [hub.docker.com/r/donetick/donetick](https://hub.docker.com/r/donetick/donetick)

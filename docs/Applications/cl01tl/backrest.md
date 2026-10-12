@@ -42,7 +42,7 @@ The backup plans are configured primarily for protecting irreplaceable files, pe
 | **Storage Requested**  | 13Gi Total &mdash; `11Gi` (ceph-block), `2Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`backrest.alexlebens.dev`)  |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
-| **Observability**      | Blackbox Probe, Grafana Dashboard, ServiceMonitor          |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard          |
 
 ## Schedules & Backups
 
@@ -60,7 +60,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.14.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/backrest)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/backrest)
 - **App Sources:**
     - [github.com/garethgeorge/backrest](https://github.com/garethgeorge/backrest)
     - [github.com/oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy)

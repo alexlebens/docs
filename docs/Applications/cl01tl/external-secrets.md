@@ -32,12 +32,10 @@ External Secrets Operator (ESO) automates the retrieval, decryption, and lifecyc
 
 ## Deployed Resources
 
-| Component              | Details                                                                                  |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `7m` CPU / `140Mi` Memory (`5m`/`50Mi` core, `1m`/`30Mi` webhook, `1m`/`60Mi` cert-ctrl) |
-| **Replication & HA**   | 3 Replicas (Leader Election + PDB `minAvailable: 1`)                                     |
-| **Integrations**       | OpenBao (`ClusterSecretStore/openbao`)                                                   |
-| **Observability**      | ServiceMonitor, Grafana Dashboard (`external-secrets`)                                   |
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `7m` CPU / `140Mi` Memory         |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 
@@ -48,7 +46,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.12.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-secrets)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-secrets)
 - **App Sources:**
     - [github.com/external-secrets/external-secrets](https://github.com/external-secrets/external-secrets)
     - [github.com/external-secrets/external-secrets/pkgs/container/external-secrets](https://github.com/external-secrets/external-secrets/pkgs/container/external-secrets)

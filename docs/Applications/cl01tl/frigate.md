@@ -38,12 +38,11 @@ Frigate serves as the homelab's real-time Network Video Recorder (NVR), handling
 
 | Component              | Details                                                                 |
 | ---------------------- | ----------------------------------------------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `2Gi` Memory                                               |
+| **Compute (Requests)** | `101m` CPU / `2.0Gi` Memory                                             |
 | **GPU / Acceleration** | intel/i915: 1                                                           |
 | **Storage Requested**  | 505Gi Total &mdash; `5Gi` (ceph-block), `500Gi` (synology-iscsi-delete) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`frigate.alexlebens.dev`)                |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                      |
-| **Notifications**      | ntfy push webhook (`http://ntfy.ntfy:80`)                               |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                       |
 
 ## Schedules & Backups
@@ -59,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.18.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/frigate)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/frigate)
 - **App Sources:**
     - [frigate.video/](https://frigate.video/)
     - [github.com/blakeblackshear/frigate](https://github.com/blakeblackshear/frigate)

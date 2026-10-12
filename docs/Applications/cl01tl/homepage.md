@@ -41,7 +41,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.4.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/homepage)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/homepage)
 - **App Sources:**
     - [github.com/gethomepage/homepage](https://github.com/gethomepage/homepage)
     - [github.com/gethomepage/homepage/pkgs/container/homepage](https://github.com/gethomepage/homepage/pkgs/container/homepage)

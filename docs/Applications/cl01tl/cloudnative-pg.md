@@ -33,11 +33,10 @@ The foundation for all PostgreSQL workloads in the cluster. Many core services d
 
 ## Deployed Resources
 
-| Component              | Details                       |
-| ---------------------- | ----------------------------- |
-| **Compute (Requests)** | `16m` CPU / `162Mi` Memory    |
-| **Observability**      | PodMonitor, Grafana Dashboard |
-| **Auto-Remediator**    | CronJob (`*/10 * * * *`)      |
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `6m` CPU / `160Mi` Memory         |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 
@@ -52,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.30.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cloudnative-pg)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cloudnative-pg)
 - **App Sources:**
     - [github.com/cloudnative-pg/cloudnative-pg](https://github.com/cloudnative-pg/cloudnative-pg)
     - [github.com/cloudnative-pg/plugin-barman-cloud](https://github.com/cloudnative-pg/plugin-barman-cloud)

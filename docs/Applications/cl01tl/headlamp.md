@@ -25,13 +25,12 @@ I also use the desktop app which is identical. Logs in with OIDC configured on T
 
 ## Deployed Resources
 
-| Component              | Details                                                                |
-| ---------------------- | ---------------------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `80Mi` Memory                                               |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`)              |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                   |
-| **Authorization**      | `platform-admin` ClusterRole (`oidc:platform-admin`, `headlamp-admin`) |
-| **Observability**      | Blackbox Probe                                                         |
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `80Mi` Memory                                  |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                      |
+| **Observability**      | Blackbox Probe                                            |
 
 ## Schedules & Backups
 
@@ -41,8 +40,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `vv0.45.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/headlamp)
+- **Version:** `v0.45.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/headlamp)
 - **App Sources:**
     - [github.com/headlamp-k8s/headlamp](https://github.com/headlamp-k8s/headlamp)
     - [github.com/headlamp-k8s/headlamp/tree/main/charts/headlamp](https://github.com/headlamp-k8s/headlamp/tree/main/charts/headlamp)

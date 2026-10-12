@@ -29,12 +29,12 @@ Excalidraw provides an open-source virtual hand-drawn style whiteboard for creat
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `20Mi` Memory (`1m`/`10Mi` Excalidraw + `1m`/`10Mi` OAuth2-Proxy)      |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`excalidraw.alexlebens.dev`)                       |
-| **Authentication**     | Pocket ID (OIDC SSO via `pocket-id-client`), OAuth2-Proxy Sidecar                 |
-| **Observability**      | Blackbox Probes (`common-helpers`), ServiceMonitor (`oauth-metrics` port `44180`) |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `2m` CPU / `20Mi` Memory                                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`excalidraw.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor                              |
 
 ## Schedules & Backups
 
@@ -45,7 +45,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.18.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/excalidraw)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/excalidraw)
 - **App Sources:**
     - [github.com/excalidraw/excalidraw](https://github.com/excalidraw/excalidraw)
     - [hub.docker.com/r/excalidraw/excalidraw](https://hub.docker.com/r/excalidraw/excalidraw)

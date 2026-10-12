@@ -33,7 +33,7 @@ BentoPDF provides a comprehensive set of utilities for manipulating PDF files en
 
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `10Mi` Memory                                 |
+| **Compute (Requests)** | `2m` CPU / `20Mi` Memory                                  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`bentopdf.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                        |
 | **Observability**      | Blackbox Probe, ServiceMonitor                            |
@@ -47,7 +47,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `latest`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/bentopdf)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/bentopdf)
 - **App Sources:**
     - [github.com/goodtab/bentopdf](https://github.com/goodtab/bentopdf)
     - [github.com/oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy)

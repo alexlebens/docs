@@ -46,7 +46,7 @@ Dawarich serves as the homelab's self-hosted location history and geospatial tra
 
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `21m` CPU / `129Mi` Memory                                |
+| **Compute (Requests)** | `41m` CPU / `849Mi` Memory                                |
 | **Storage Requested**  | 12Gi Total &mdash; `12Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`dawarich.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                  |
@@ -73,7 +73,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.15.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/dawarich)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/dawarich)
 - **App Sources:**
     - [github.com/Freika/dawarich](https://github.com/Freika/dawarich)
     - [hub.docker.com/r/freikin/dawarich](https://hub.docker.com/r/freikin/dawarich)

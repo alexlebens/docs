@@ -28,12 +28,12 @@ Serves standard DNS (port 53), DNS-over-TLS (port 853), and DNS-over-HTTPS (port
 
 ## Deployed Resources
 
-| Component              | Details                                                |
-| ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `86m` CPU / `715Mi` Memory                             |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                   |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
-| **Observability**      | ServiceMonitor, Grafana Dashboards (Blocky & PowerDNS) |
+| Component              | Details                                  |
+| ---------------------- | ---------------------------------------- |
+| **Compute (Requests)** | `46m` CPU / `249Mi` Memory               |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)     |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache |
+| **Observability**      | ServiceMonitor, Grafana Dashboard        |
 
 ## Schedules & Backups
 
@@ -46,7 +46,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.35.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blocky)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blocky)
 - **App Sources:**
     - [github.com/0xERR0R/blocky](https://github.com/0xERR0R/blocky)
     - [github.com/PowerDNS/pdns](https://github.com/PowerDNS/pdns)

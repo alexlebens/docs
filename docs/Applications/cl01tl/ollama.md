@@ -32,7 +32,7 @@ Has a LiteLLM routing proxy to prioritize the desktop GPU, or fallback to local 
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `711m` CPU / `3.0Gi` Memory                             |
+| **Compute (Requests)** | `721m` CPU / `3.0Gi` Memory                             |
 | **Storage Requested**  | 41Gi Total &mdash; `41Gi` (ceph-block)                  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ollama.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
@@ -49,7 +49,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.40.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
 - **App Sources:**
     - [github.com/ollama/ollama](https://github.com/ollama/ollama)
     - [hub.docker.com/r/ollama/ollama](https://hub.docker.com/r/ollama/ollama)

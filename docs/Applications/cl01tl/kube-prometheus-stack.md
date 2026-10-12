@@ -42,8 +42,8 @@ Examples of external Scraping:
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `29Mi` Memory                                                                |
-| **Storage Requested**  | 80Gi Total &mdash; `80Gi` (ceph-block)                                                   |
+| **Compute (Requests)** | `20m` CPU / `49Mi` Memory                                                                |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`alertmanager.alexlebens.dev, prometheus.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                                                             |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                     |
@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.94.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack)
 - **App Sources:**
     - [github.com/prometheus/prometheus](https://github.com/prometheus/prometheus)
     - [github.com/prometheus-operator/kube-prometheus](https://github.com/prometheus-operator/kube-prometheus)

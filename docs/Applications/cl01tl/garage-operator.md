@@ -45,11 +45,10 @@ The operator runs in the `garage-operator` namespace with decoupled telemetry an
 
 ## Deployed Resources
 
-| Component              | Details                                                               |
-| ---------------------- | --------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `128Mi` Memory                                            |
-| **Connectivity**       | None (controller only)                                                |
-| **Observability**      | Prometheus Operator ServiceMonitor, PrometheusRule, Grafana Dashboard |
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `128Mi` Memory        |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 
@@ -60,7 +59,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.8.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-operator)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-operator)
 - **App Sources:**
     - [git.deuxfleurs.fr/Deuxfleurs/garage](https://git.deuxfleurs.fr/Deuxfleurs/garage)
     - [github.com/rajsinghtech/garage-operator](https://github.com/rajsinghtech/garage-operator)

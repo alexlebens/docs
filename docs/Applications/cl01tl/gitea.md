@@ -61,16 +61,14 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                  |
-| ---------------------- | -------------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `1.15 cores` CPU / `2.5Gi` Memory                                                                        |
-| **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)                        |
-| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`), Bucket: `gitea-assets` |
-| **CI/CD Runners**      | Gitea Actions (`act_runner`) &mdash; Docker-in-Docker (DinD), OpenBao auth via projected ServiceAccount  |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                |
-| **Database / Cache**   | CloudNativePG (PostgreSQL 18), Valkey Cache (Gitea & Renovate), Meilisearch                              |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                                     |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                        |
+| Component              | Details                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `464m` CPU / `1.6Gi` Memory                                                               |
+| **Storage Requested**  | 57Gi Total &mdash; `7Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                  |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                         |
 
 ## Schedules & Backups
 
@@ -86,7 +84,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `28.1.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitea)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitea)
 - **App Sources:**
     - [github.com/go-gitea/gitea](https://github.com/go-gitea/gitea)
     - [github.com/renovatebot/renovate](https://github.com/renovatebot/renovate)

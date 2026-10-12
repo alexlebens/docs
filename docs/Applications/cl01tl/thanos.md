@@ -27,9 +27,9 @@ Provides long-term storage offloading for Prometheus metrics using local Garage 
 
 | Component              | Details                                  |
 | ---------------------- | ---------------------------------------- |
-| **Compute (Requests)** | `200m` CPU / `896Mi` Memory              |
+| **Compute (Requests)** | `650m` CPU / `2.2Gi` Memory              |
 | **Storage Requested**  | 250Gi Total &mdash; `250Gi` (ceph-block) |
-| **Observability**      | ServiceMonitor, PrometheusRule           |
+| **Observability**      | ServiceMonitor                           |
 
 ## Schedules & Backups
 
@@ -40,7 +40,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.42.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thanos)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thanos)
 - **App Sources:**
     - [github.com/thanos-io/thanos](https://github.com/thanos-io/thanos)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

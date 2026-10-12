@@ -29,15 +29,14 @@ Document attachments and avatars are stored on dedicated in-cluster Tier B Garag
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `22m` CPU / `549Mi` Memory                                                                                   |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                                         |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`outline.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                  |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                     |
-| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
+| Component              | Details                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `32m` CPU / `569Mi` Memory                                                                  |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                        |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`outline.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                    |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                              |
 
 ## Schedules & Backups
 
@@ -53,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.10.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/outline)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/outline)
 - **App Sources:**
     - [github.com/outline/outline](https://github.com/outline/outline)
     - [hub.docker.com/r/outlinewiki/outline](https://hub.docker.com/r/outlinewiki/outline)

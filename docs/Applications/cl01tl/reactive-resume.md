@@ -29,15 +29,14 @@ I want to explore options about automating some of this. Right now I keep data i
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `61m` CPU / `285Mi` Memory                                                                                   |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                                         |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`)                                                      |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                     |
-| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
+| Component              | Details                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| **Compute (Requests)** | `31m` CPU / `199Mi` Memory                              |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
+| **Authentication**     | Pocket ID (OIDC SSO)                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor                          |
 
 ## Schedules & Backups
 
@@ -53,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v6.0.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
 - **App Sources:**
     - [github.com/reactive-resume/reactive-resume](https://github.com/reactive-resume/reactive-resume)
     - [hub.docker.com/r/amruthpillai/reactive-resume](https://hub.docker.com/r/amruthpillai/reactive-resume)

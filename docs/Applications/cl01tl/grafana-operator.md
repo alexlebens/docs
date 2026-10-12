@@ -26,7 +26,7 @@ Dashboards are provisioned by json in a "dashboards" folder in each chart that i
 
 | Component              | Details                                           |
 | ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `23m` CPU / `109Mi` Memory                        |
+| **Compute (Requests)** | `43m` CPU / `149Mi` Memory                        |
 | **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)              |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache          |
 | **Authentication**     | Pocket ID (OIDC SSO)                              |
@@ -43,7 +43,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v5.25.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grafana-operator)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grafana-operator)
 - **App Sources:**
     - [github.com/grafana/grafana-operator](https://github.com/grafana/grafana-operator)
     - [github.com/grafana/grafana/pkgs/container/grafana%2Fgrafana](https://github.com/grafana/grafana/pkgs/container/grafana%2Fgrafana)

@@ -33,9 +33,9 @@ Element Web provides the primary browser-based client interface for decentralize
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                                                                 |
+| **Compute (Requests)** | `2m` CPU / `30Mi` Memory                                                                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`chat.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Observability**      | Blackbox Probe (`common-helpers`), ServiceMonitor                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                           |
 
 ## Schedules & Backups
 
@@ -46,7 +46,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.12.30`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/element-web)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/element-web)
 - **App Sources:**
     - [github.com/element-hq/element-web](https://github.com/element-hq/element-web)
     - [github.com/element-hq/element-web/pkgs/container/element-web](https://github.com/element-hq/element-web/pkgs/container/element-web)

@@ -35,14 +35,13 @@ Key features include:
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `11m` CPU / `120Mi` Memory                                                                                   |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)                    |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                                   |
-| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
+| Component              | Details                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `11m` CPU / `120Mi` Memory                                                                |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                            |
 
 ## Schedules & Backups
 
@@ -58,7 +57,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.31.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/memos)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/memos)
 - **App Sources:**
     - [github.com/usememos/memos](https://github.com/usememos/memos)
     - [hub.docker.com/r/neosmemo/memos](https://hub.docker.com/r/neosmemo/memos)

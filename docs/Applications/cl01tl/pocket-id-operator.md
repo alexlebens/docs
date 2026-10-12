@@ -24,14 +24,13 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `11m` CPU / `84Mi` Memory                                                                                    |
-| **Connectivity**       | Cloudflare Tunnel (`cloudflared`)                                                                            |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                                   |
-| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                            |
+| Component              | Details                                           |
+| ---------------------- | ------------------------------------------------- |
+| **Compute (Requests)** | `11m` CPU / `84Mi` Memory                         |
+| **Connectivity**       | Cloudflare Tunnel (`cloudflared`)                 |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                        |
+| **Authentication**     | Pocket ID (OIDC SSO)                              |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 
@@ -47,7 +46,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.18.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pocket-id-operator)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pocket-id-operator)
 - **App Sources:**
     - [github.com/pocket-id/pocket-id](https://github.com/pocket-id/pocket-id)
     - [github.com/aclerici38/pocket-id-operator](https://github.com/aclerici38/pocket-id-operator)

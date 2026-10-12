@@ -28,15 +28,14 @@ Project assets and board attachments are stored on dedicated in-cluster Tier B G
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `21m` CPU / `149Mi` Memory                                                                                   |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                                         |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`)                                                       |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                     |
-| **Object Storage**     | Dedicated in-cluster Garage S3 ([`garage-b`](garage-b.md) `b.s3.alexlebens.dev`) with multi-tier replication |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
+| Component              | Details                                                |
+| ---------------------- | ------------------------------------------------------ |
+| **Compute (Requests)** | `31m` CPU / `229Mi` Memory                             |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
+| **Authentication**     | Pocket ID (OIDC SSO)                                   |
+| **Observability**      | ServiceMonitor                                         |
 
 ## Schedules & Backups
 
@@ -52,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2.36.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
 - **App Sources:**
     - [kaneo.app](https://kaneo.app)
     - [github.com/usekaneo/kaneo](https://github.com/usekaneo/kaneo)
