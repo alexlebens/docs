@@ -67,6 +67,7 @@ jobs:
             echo "version=$VERSION" >> $GITHUB_OUTPUT
             echo "tag=$NEW_TAG" >> $GITHUB_OUTPUT
 
+            semantic-release publish
           else
             echo "No new release was created."
             echo "released=false" >> $GITHUB_OUTPUT
