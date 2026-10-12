@@ -33,19 +33,19 @@ The foundation for all PostgreSQL workloads in the cluster. Many core services d
 
 ## Deployed Resources
 
-| Component              | Details                             |
-| ---------------------- | ----------------------------------- |
-| **Compute (Requests)** | `16m` CPU / `162Mi` Memory          |
-| **Observability**      | PodMonitor, Grafana Dashboard       |
-| **Auto-Remediator**    | CronJob (`*/10 * * * *`)            |
+| Component              | Details                       |
+| ---------------------- | ----------------------------- |
+| **Compute (Requests)** | `16m` CPU / `162Mi` Memory    |
+| **Observability**      | PodMonitor, Grafana Dashboard |
+| **Auto-Remediator**    | CronJob (`*/10 * * * *`)      |
 
 ## Schedules & Backups
 
-| Job Type                 | Schedule       |
-| ------------------------ | -------------- |
-| Standby Auto-Remediator  | `*/10 * * * *` |
-| Postgres Backups         | `30 2 * * 1`   |
-| Postgres Backups         | `0 2 * * 1`    |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `*/10 * * * *` |
+| Postgres Backups | `30 2 * * 1`   |
+| Postgres Backups | `0 2 * * 1`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -61,5 +61,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/cloudnative-pg/postgres-containers/pkgs/container/postgresql](https://github.com/cloudnative-pg/postgres-containers/pkgs/container/postgresql)
     - [github.com/cloudnative-pg/charts/tree/main/charts/cloudnative-pg](https://github.com/cloudnative-pg/charts/tree/main/charts/cloudnative-pg)
     - [github.com/cloudnative-pg/charts/tree/main/charts/plugin-barman-cloud](https://github.com/cloudnative-pg/charts/tree/main/charts/plugin-barman-cloud)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
