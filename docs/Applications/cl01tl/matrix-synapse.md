@@ -67,7 +67,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/mautrix/whatsapp](https://github.com/mautrix/whatsapp)
     - [github.com/rtsp/docker-lighttpd/pkgs/container/docker-lighttpd](https://github.com/rtsp/docker-lighttpd/pkgs/container/docker-lighttpd)
     - [hub.docker.com/_/alpine](https://hub.docker.com/_/alpine)
-    - [hub.docker.com/r/halfshot/matrix-hookshot](https://hub.docker.com/r/halfshot/matrix-hookshot)
+    - [github.com/matrix-org/matrix-hookshot/pkgs/container/matrix-hookshot](https://github.com/matrix-org/matrix-hookshot/pkgs/container/matrix-hookshot)
     - [mau.dev/mautrix/discord/container_registry](https://mau.dev/mautrix/discord/container_registry)
     - [mau.dev/mautrix/whatsapp/container_registry](https://mau.dev/mautrix/whatsapp/container_registry)
     - [gitlab.com/ananace/charts/-/tree/master/charts/matrix-synapse](https://gitlab.com/ananace/charts/-/tree/master/charts/matrix-synapse)

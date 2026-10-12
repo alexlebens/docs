@@ -44,7 +44,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.14.7`
+- **Version:** `1.14.7`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/coredns)
 - **App Sources:**
     - [github.com/coredns/coredns](https://github.com/coredns/coredns)

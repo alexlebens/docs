@@ -65,7 +65,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.2.2`
+- **Version:** `1.2.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/foldergram)
 - **App Sources:**
     - [github.com/foldergram/foldergram](https://github.com/foldergram/foldergram)
