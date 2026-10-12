@@ -2,6 +2,27 @@
 
 <!-- version list -->
 
+## v1.54.0 (2026-10-12)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`afb57ab`](https://gitea.alexlebens.dev/alexlebens/docs/commit/afb57ab70db4ae49f680e556c95119c6eab8c0de))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`7d5dc79`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7d5dc79fa461e934683fce6c85431139375c2301))
+
+- Auto-sync documentation infrastructure
+  ([`0a3c9a2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0a3c9a2e91884dd4b400ee9107bfb4a97454877c))
+
+### Features
+
+- Update ractive resume
+  ([`f5aec03`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f5aec038d58dcd127af33e184ed71e56fb875433))
+
+
 ## v1.53.0 (2026-10-12)
 
 ### Chores
