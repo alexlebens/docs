@@ -2,6 +2,35 @@
 
 <!-- version list -->
 
+## v1.53.0 (2026-10-12)
+
+### Chores
+
+- **deps**: Update astral-sh/setup-uv action to v10.3.0
+  ([`371ebd7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/371ebd7c1a2e8bba5c012b8634f8262a38965629))
+
+### Continuous Integration
+
+- Publish tags
+  ([`d9c2313`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d9c2313f5b6036203f01b7e56c1bc360147a264b))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`7b2e70f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7b2e70f57a23ead05dd728498f4d6dc56faef976))
+
+### Features
+
+- Add hash to cache
+  ([`27371df`](https://gitea.alexlebens.dev/alexlebens/docs/commit/27371df830458bc2faa2ecfad025a12de2c595d1))
+
+- Update doc to include remediator
+  ([`0640c27`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0640c275ca6d4416f8a46655529cd93b200150c3))
+
+- Use common script to install extensions
+  ([`7aa0c0f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7aa0c0f983c5a8346577910c52b91e5fedf71961))
+
+
 ## v1.52.0 (2026-10-11)
 
 ### Bug Fixes
