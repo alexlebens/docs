@@ -48,14 +48,10 @@ _No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
-## Guides
-
-- [Resizing An Erroring iSCSI Disk](../../Guides/Democratic CSI/resize-disk.md)
-
 ## Sources
 
 - **Version:** `v1.9.5`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/democratic-csi-synology-iscsi)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/democratic-csi-synology-iscsi)
 - **App Sources:**
     - [github.com/democratic-csi/democratic-csi](https://github.com/democratic-csi/democratic-csi)
     - [github.com/democratic-csi/charts/tree/master/stable/democratic-csi](https://github.com/democratic-csi/charts/tree/master/stable/democratic-csi)
