@@ -38,7 +38,7 @@ The operator provisions cluster `ExternalName` and proxy backend services mappin
 | Component         | Details                                                                                                  |
 | ----------------- | -------------------------------------------------------------------------------------------------------- |
 | **Connectivity**  | HTTPRoute via traefik-gateway (`*.c.s3.alexlebens.dev`, `c.s3.alexlebens.dev`, `c-ui.s3.alexlebens.dev`) |
-| **Observability** | Grafana Dashboard                                                                                        |
+| **Observability** | Blackbox Probe, Grafana Dashboard                                                                        |
 
 ## Schedules & Backups
 
