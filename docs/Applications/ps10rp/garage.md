@@ -17,7 +17,7 @@ icon: material/harddisk
 
 Garage provides distributed S3-compatible object storage across edge hardware. On `ps10rp`, it provides storage and management services paired with Garage Web UI.
 
-Exposed via Traefik at `garage-ui.lebens-home.net` and over Tailscale as `garage-ps10rp` and `garage-ui-ps10rp`.
+Exposed via Traefik at `garage-ui.lebens-home.net`, across the tailnet as `garage-ps10rp` and `garage-ui-ps10rp`, and routed through the `cl01tl` cluster gateway via the Tailscale operator at `https://c.s3.alexlebens.dev` (`*.c.s3.alexlebens.dev`) and `https://c-ui.s3.alexlebens.dev`.
 
 ## Service Configuration
 
