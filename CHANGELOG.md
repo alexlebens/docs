@@ -2,6 +2,48 @@
 
 <!-- version list -->
 
+## v1.55.0 (2026-10-13)
+
+### Chores
+
+- **deps**: Update dependency zensical to >=0.0.70
+  ([`845fce3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/845fce32dad8d7bf91bc8ad2703acdd1f1172772))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.70
+  ([`e1f9b24`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e1f9b2495365781e6f7afe87b5bd2b055e315a74))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`083938b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/083938bc2472c5994ea08f0950519989d6ce0bae))
+
+### Features
+
+- Deterministic sync_schedules
+  ([`354ea1f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/354ea1f6c9737c0ecd1ff37c29e148f8687198ef))
+
+- Run docs sync
+  ([`1ee8187`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1ee8187a5b46677a45019280c0210652f68fdce7))
+
+- Sync docs
+  ([`996a2c4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/996a2c444c23c991cdd94c49965d80252a711ca4))
+
+- Sync docs
+  ([`22fb3dc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/22fb3dc23faed7ddda2c5567ba6681726611cb88))
+
+- Sync docs
+  ([`2c344d3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2c344d3bacb28e162824f7be9c0ec633e8ce68ec))
+
+- Update c endpoint
+  ([`031f232`](https://gitea.alexlebens.dev/alexlebens/docs/commit/031f2321385adc4bb00ca660915debf1e6eb52ed))
+
+- Update grafana operator
+  ([`8d405e2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8d405e235de8a234d99415691969f5a4f9cb2263))
+
+- Update to include the new c.s3 endpoint
+  ([`ef93599`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ef93599a93dbd4ebc09e696c63e2077133194418))
+
+
 ## v1.54.0 (2026-10-12)
 
 ### Chores
