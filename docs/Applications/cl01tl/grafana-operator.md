@@ -20,7 +20,33 @@ icon: simple/grafana
 
 ## Notes
 
-Dashboards are provisioned by json in a "dashboards" folder in each chart that is added by a GrafanaDashboard CRD. Datasources are from [Prometheus](./kube-prometheus-stack.md) and [Loki](./loki.md).
+Grafana Operator automates the operational lifecycle of Grafana instances, dashboards, folders, and datasources declaratively within the cluster via Kubernetes Custom Resource Definitions (CRDs).
+
+### Architecture & Declarative Lifecycle
+
+The deployment is split between the operator controller and the managed Grafana core instance:
+
+- **Operator Controller**: Runs the upstream `grafana-operator` controller reconciling Grafana instances and associated sub-resources across the cluster.
+- **Grafana Core Instance (`grafana-main`)**: Configured with 2 replicas in High Availability (HA) mode, running Grafana 13 connected to a dedicated PostgreSQL database and Valkey caching tiers.
+- **External Caching & High Availability**:
+    - **Session & Remote Cache**: Powered by `valkey-remote-cache` (`redis` protocol) for distributed caching across replicas.
+    - **Unified Alerting**: Clustered alert manager state and deduplication powered by `valkey-unified-alerting`.
+- **Database Backend**: Backed by a dedicated CloudNativePG PostgreSQL 18 cluster (`grafana-operator-postgresql-18-cluster`) with scheduled Barman backups.
+
+### Dashboard Provisioning & Standardized Folders
+
+- **Folder Hierarchy**: The chart defines standard root folders matching cluster domains (`Hardware`, `Kubernetes`, `Networking`, `Storage`, `Platform`, `Applications`, `IoT`) with role-based permissions (Admin, Editor, Viewer).
+- **CRD Provisioning**: Dashboards across the homelab are declared as `GrafanaDashboard` custom resources bundled in their respective chart `dashboards/` directories.
+- **Datasources**: Ingests metrics and logs from [Prometheus](./kube-prometheus-stack.md), [Thanos](./thanos.md), and [Loki](./loki.md).
+
+### Authentication & Access Control
+
+- **Pocket ID (OIDC SSO)**: Authenticates through [Pocket ID](./pocket-id-operator.md) (`AlexAuth`) using Generic OAuth with PKCE.
+- **Role Mapping**: User groups map dynamically to Grafana roles:
+    - `platform-admin` &rarr; Admin
+    - `admin` &rarr; Editor
+    - `user` &rarr; Viewer
+- **Client Provisioning**: The `pocket-id-client` subchart declares the client configuration and credential sync from OpenBao secrets.
 
 ## Deployed Resources
 
@@ -50,4 +76,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/grafana/grafana-operator/tree/master/deploy/helm/grafana-operator](https://github.com/grafana/grafana-operator/tree/master/deploy/helm/grafana-operator)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
