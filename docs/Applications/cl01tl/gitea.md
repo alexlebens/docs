@@ -48,6 +48,18 @@ Gitea is one of the most critical foundational control plane services in the clu
 - Houses all GitOps source-of-truth repositories consumed by ArgoCD for continuous reconciliation.
 - An outage in Gitea prevents manifest updates, cluster synchronization, automated backup schedule reconciliations, and CI/CD pipelines.
 
+### Web Bot Protection & Anubis Firewall
+
+Public web traffic targeting `gitea.alexlebens.dev` is protected against automated AI scrapers and aggressive crawlers by [Anubis](https://github.com/TecharoHQ/anubis):
+
+- **Proof-of-Work Challenges**: Enforces client-side cryptographic challenges for browser visits without external CAPTCHA dependencies.
+- **Single-Replica State Persistence**: Runs with `replicas: 1` using in-memory state to prevent cross-replica challenge validation desynchronization (`store: key not found`).
+- **Smart Git & API Passthrough**: Configured via `anubis-policy` ConfigMap (`/config/botPolicies.yaml`) to explicitly bypass Proof-of-Work checks for non-browser automation clients:
+    - Git HTTP endpoints: `.*(\.git/|/info/refs|/git-upload-pack|/git-receive-pack).*`
+    - Gitea REST APIs: `^/api/.*`
+    - Standard Git clients: `(data)/clients/git.yaml`
+    - Well-known discovery: `^/.well-known/.*`
+
 ### Tri-State Disaster Recovery & Point-in-Time Consistency
 
 Disaster recovery for Gitea is uniquely complex due to its tri-state distributed storage model:

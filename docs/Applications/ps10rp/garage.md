@@ -19,6 +19,12 @@ Garage provides distributed S3-compatible object storage across edge hardware. O
 
 Exposed via Traefik at `garage-ui.lebens-home.net`, across the tailnet as `garage-ps10rp` and `garage-ui-ps10rp`, and routed through the `cl01tl` cluster gateway via the Tailscale operator at `https://c.s3.alexlebens.dev` (`*.c.s3.alexlebens.dev`) and `https://c-ui.s3.alexlebens.dev`.
 
+### Networking & Ingress Architecture
+
+- **Tailscale TCP Forwarding (`serve.json`)**: Configured with raw `TCPForward` for ports `3900` (S3 API), `3901` (RPC), `3902` (S3 Web), and `3903` (Admin API) to `127.0.0.1`. Bypasses Tailscale TLS termination so incoming connections over the WireGuard tunnel communicate with Garage via plain HTTP/TCP without double-TLS handshake mismatches.
+- **Cluster Ingress (`cl01tl`)**: The Kubernetes cluster terminates public TLS at `traefik-gateway` for `https://c.s3.alexlebens.dev` and forwards cleartext HTTP to `garage-ps10rp-backend:3900`.
+- **Direct Tailnet Connectivity**: Nodes on the tailnet reach S3 directly using `http://garage-ps10rp:3900` or the node IP.
+
 ## Service Configuration
 
 - **Host**: `ps10rp`
