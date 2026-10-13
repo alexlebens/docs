@@ -48,7 +48,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `6.4.4.10685-ls319`
+- **Version:** `6.4.4.10685-ls320`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr-standup)
 - **App Sources:**
     - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)
