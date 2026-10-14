@@ -48,7 +48,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.102.5`
+- **Version:** `v1.104.1`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tailscale-operator)
 - **App Sources:**
     - [github.com/tailscale/tailscale](https://github.com/tailscale/tailscale)
