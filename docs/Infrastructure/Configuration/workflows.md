@@ -33,11 +33,11 @@ flowchart TD
     end
 
     subgraph CI["Validation & Gates"]
-        TestHelm["test-helm.yaml\n(Lint, Kubeconform, Harbor Warm, Trivy, Dry-Run)"]
+        TestHelm["test-chart.yaml\n(Lint, Scripts, Kubeconform, Harbor Warm, Trivy, Dry-Run)"]
         TestDocker["test-docker.yaml\n(Compose Config, dclint, Trivy)"]
         TestTofu["test-tofu.yaml\n(tofu fmt, validate, Trivy)"]
         TestRenovate["test-renovate.yaml\n(renovate-config-validator)"]
-        TestBash["test-bash-scripts.yaml\n(ShellCheck)"]
+        TestBash["test-workflow-scripts.yaml\n(ShellCheck, BATS)"]
         TestPython["test-python-scripts.yaml\n(Ruff Check & Format)"]
         TofuPlan["tofu-plan.yaml\n(OpenTofu Plan + PR Comment)"]
         Prettier["prettier.yaml\n(Code formatting)"]
@@ -77,7 +77,7 @@ The following table summarizes all active workflows configured under `.gitea/wor
 
 | Workflow                       | File                              | Triggers                                                                       | Scope / Purpose                                                                                                                                                                                                    | Key Tools                                        |
 | :----------------------------- | :-------------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- |
-| **Test Helm**                  | `test-helm.yaml`                  | `pull_request` (`clusters/cl01tl/helm/**`)                                     | Comprehensive PR validation pipeline for Helm charts. Detects changed charts, executes linting, validates schemas, verifies/warms Harbor cache, runs security scans, and performs server-side dry-run application. | Helm, Kubectl, Kubeconform, Crane, Trivy, ArgoCD |
+| **Test Chart**                 | `test-chart.yaml`                 | `pull_request` (`clusters/cl01tl/helm/**`)                                     | Comprehensive PR validation pipeline for Helm charts. Detects changed charts, executes linting, validates schemas, verifies/warms Harbor cache, runs security scans, and performs server-side dry-run application. | Helm, Kubectl, Kubeconform, Crane, Trivy, ArgoCD |
 | **Render Manifests**           | `render-manifests.yaml`           | `pull_request` (closed/merged), `schedule` (`0 15 * * *`), `workflow_dispatch` | GitOps rendering pipeline. Renders all Helm charts into standalone raw YAML manifests and commits them directly to the `manifests` branch in `infrastructure-manifests` for ArgoCD sync.                           | Helm, yq, Git                                    |
 | **Test OpenTofu**              | `test-tofu.yaml`                  | `pull_request` (`tofu/**`, `test-tofu.yaml`, `.pre-commit-config.yaml`)        | Continuous static analysis and validation for OpenTofu IaC. Verifies HCL code formatting (`tofu fmt`), checks syntax and provider definitions (`tofu validate`), and scans for security misconfigurations.         | OpenTofu, Trivy                                  |
 | **OpenTofu Plan**              | `tofu-plan.yaml`                  | `pull_request` (`tofu/buckets/**`, `values.yaml` S3 sections)                  | Runs `tofu plan` for declarative S3 bucket changes and publishes plan outputs as interactive review comments directly on the PR.                                                                                   | OpenTofu, OpenBao, jq                            |
@@ -85,15 +85,14 @@ The following table summarizes all active workflows configured under `.gitea/wor
 | **Test Docker**                | `test-docker.yaml`                | `pull_request` (`hosts/**`)                                                    | Validates host-level Docker Compose stacks across standalone hosts (e.g. Raspberry Pi nodes). Lints Compose specifications and scans container images.                                                             | Docker Compose, dclint, Trivy                    |
 | **Rebalance Backup Schedules** | `rebalance-backup-schedules.yaml` | `schedule` (`0 4 1 * *`), `workflow_dispatch`                                  | Monthly automation that recalculates, balances, and staggers all Postgres, VolSync, and S3 backup cron jobs into collision-free off-peak windows, automatically submitting a PR if changes occur.                  | Python 3, ntfy                                   |
 | **Test Renovate**              | `test-renovate.yaml`              | `pull_request` (`renovate.json`, `test-renovate.yaml`)                         | Validates syntax, custom managers, regex managers, and package rules in `renovate.json` using `renovate-config-validator`. Only runs when Renovate configuration changes.                                          | Renovate, Node.js                                |
-| **Test Bash Scripts**          | `test-bash-scripts.yaml`          | `pull_request` (`.gitea/scripts/*.sh`, `test-bash-scripts.yaml`)               | Continuous validation and static analysis for Bash automation scripts via ShellCheck. Only runs when shell scripts change.                                                                                         | ShellCheck                                       |
-| **Test Python Scripts**        | `test-python-scripts.yaml`        | `pull_request` (`.gitea/scripts/*.py`, `test-python-scripts.yaml`)             | Continuous linting and code formatting verification for Python automation scripts via Ruff. Only runs when Python scripts change.                                                                                  | Ruff, Python 3                                   |
-| **Test Workflows**             | `test-workflows.yaml`             | `pull_request` (`.gitea/workflows/**`, `test-workflows.yaml`)                  | Continuous linting and validation of Gitea Actions YAML workflow definitions using actionlint.                                                                                                                     | actionlint                                       |
+| **Test Workflow Script**       | `test-workflow-script.yaml`       | `pull_request` (`.gitea/scripts/**`, `test-workflow-script.yaml`)              | Continuous validation for Bash (ShellCheck, BATS) and Python (Ruff, pytest) workflow automation helper scripts.                                                                                                    | ShellCheck, BATS, Ruff, pytest                   |
+| **Test Workflow**              | `test-workflow.yaml`              | `pull_request` (`.gitea/workflows/**`, `test-workflow.yaml`)                   | Continuous linting and validation of Gitea Actions YAML workflow definitions using actionlint.                                                                                                                     | actionlint                                       |
 | **Prettier**                   | `prettier.yaml`                   | `pull_request`                                                                 | Enforces code and configuration formatting across YAML, JSON, and Markdown files.                                                                                                                                  | Prettier                                         |
 | **Renovate**                   | `renovate.yaml`                   | `schedule`, `push` (`main`), `workflow_dispatch`                               | Self-hosted Renovate runner checking upstream container images, Helm charts, and dependencies.                                                                                                                     | Renovate                                         |
 
 ---
 
-### Helm Validation Pipeline (`test-helm.yaml`)
+### Chart Validation Pipeline (`test-chart.yaml`)
 
 Every pull request that modifies a Helm chart under `clusters/cl01tl/helm/` triggers a strict multi-stage validation matrix:
 
