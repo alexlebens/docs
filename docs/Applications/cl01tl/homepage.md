@@ -28,7 +28,7 @@ Do not set to RollingUpdate or use multiple replicas. Has some kind of loading i
 
 | Component              | Details                                               |
 | ---------------------- | ----------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `150Mi` Memory                            |
+| **Compute (Requests)** | `100m` CPU / `300Mi` Memory                           |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`home.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                        |
 
