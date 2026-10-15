@@ -40,8 +40,10 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 - **Calendar:** Connected via Streamable HTTP (`https://calendarmcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
 - **Dawarich:** Connected via Streamable HTTP (`http://dawarich.dawarich:80/api/v1/mcp`) using an API key stored in OpenBao at `/cl01tl/dawarich/key` (property: `key`).
 - **Drive:** Connected via Streamable HTTP (`https://drivemcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
+- **Frigate:** Stdio execution via `frigate-mcp` ([jakekeeys/frigate-mcp](https://github.com/jakekeeys/frigate-mcp)) connected to Frigate NVR (`http://frigate.frigate:80`).
 - **Gitea:** Connected via Streamable HTTP (`http://gitea-mcp.gitea:8080/mcp`) using a personal access token stored in OpenBao at `/cl01tl/gitea/users/alexlebens` (property: `librechat-cl01tl`).
 - **Gmail:** Connected via Streamable HTTP (`https://gmailmcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
+- **Home Assistant:** Connected via Streamable HTTP (`http://home-assistant.home-assistant:80/api/mcp`) using a bearer token stored in OpenBao at `/cl01tl/home-assistant/key` (property: `librechat-cl01tl`).
 - **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
 - **Karakeep:** Stdio execution via `@karakeep/mcp` connected to Karakeep (`http://karakeep.karakeep.svc.cluster.local:3000`) using an API key from OpenBao at `/cl01tl/karakeep/librechat` (property: `api-key`).
 - **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
