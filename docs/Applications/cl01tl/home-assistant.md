@@ -28,7 +28,7 @@ Currently unused.
 
 | Component              | Details                                                         |
 | ---------------------- | --------------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `400Mi` Memory                                       |
+| **Compute (Requests)** | `5m` CPU / `350Mi` Memory                                       |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                            |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`home-assistant.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                            |
