@@ -75,7 +75,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 08:10 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 09:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 9 * * 0` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 0` |
-    | 09:40 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `40 9 * * 0` |
+    | 09:40 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `40 9 * * 0` |
     | 09:45 | [languagetool](../../Applications/cl01tl/languagetool.md) | VolSync Backups | `45 9 * * 0` |
     | 09:50 | [medialyze](../../Applications/cl01tl/medialyze.md) | VolSync Backups | `50 9 * * 0` |
     | 09:55 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `55 9 * * 0` |
@@ -84,7 +84,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:10 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `10 10 * * 0` |
     | 10:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 10 * * 0` |
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 0` |
-    | 10:40 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `40 10 * * 0` |
+    | 10:40 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `40 10 * * 0` |
     | 10:45 | [languagetool](../../Applications/cl01tl/languagetool.md) | VolSync Backups | `45 10 * * 0` |
     | 10:50 | [medialyze](../../Applications/cl01tl/medialyze.md) | VolSync Backups | `50 10 * * 0` |
     | 10:55 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `55 10 * * 0` |
@@ -105,7 +105,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 1` |
     | 09:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 9 * * 1` |
     | 09:45 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `45 9 * * 1` |
-    | 09:50 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `50 9 * * 1` |
     | 09:50 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `50 9 * * 1` |
     | 09:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 9 * * 1` |
     | 10:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 10 * * 1` |
@@ -115,7 +114,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 1` |
     | 10:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 10 * * 1` |
     | 10:45 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `45 10 * * 1` |
-    | 10:50 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `50 10 * * 1` |
     | 10:50 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `50 10 * * 1` |
     | 10:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 10 * * 1` |
     | 11:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 11 * * 1` |
@@ -127,10 +125,8 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 02:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 2 * * 2` |
-    | 02:05 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `5 2 * * 2` |
     | 02:05 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Backblaze B2) | `5 2 * * 2` |
     | 02:30 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `30 2 * * 2` |
-    | 02:35 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `35 2 * * 2` |
     | 02:35 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Raspberry Pi) | `35 2 * * 2` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 2` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 2` |
@@ -155,7 +151,9 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 02:00 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `0 2 * * 3` |
     | 02:05 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Backblaze B2) | `5 2 * * 3` |
+    | 02:30 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `30 2 * * 3` |
     | 02:35 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Raspberry Pi) | `35 2 * * 3` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 3` |
     | 09:35 | [foldergram](../../Applications/cl01tl/foldergram.md) | VolSync Backups | `35 9 * * 3` |
@@ -236,12 +234,14 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 02:30 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Raspberry Pi) | `30 2 * * 6` |
     | 02:35 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | S3 Backups (Raspberry Pi) | `35 2 * * 6` |
     | 09:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 9 * * 6` |
+    | 09:35 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `35 9 * * 6` |
     | 09:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 9 * * 6` |
     | 09:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 9 * * 6` |
     | 09:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 9 * * 6` |
     | 10:00 | [seerr](../../Applications/cl01tl/seerr.md) | VolSync Backups | `0 10 * * 6` |
     | 10:05 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `5 10 * * 6` |
     | 10:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 10 * * 6` |
+    | 10:35 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `35 10 * * 6` |
     | 10:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 10 * * 6` |
     | 10:45 | [mealie](../../Applications/cl01tl/mealie.md) | VolSync Backups | `45 10 * * 6` |
     | 10:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 10 * * 6` |

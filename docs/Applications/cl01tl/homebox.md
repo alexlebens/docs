@@ -47,10 +47,10 @@ Homebox is an open-source home inventory and asset management system designed fo
 
 | Job Type          | Schedule       |
 | ----------------- | -------------- |
-| Homebox Tasks     | `0 15 5 * * *` |
+| Homebox Tasks     | `0 30 5 * * *` |
+| S3 Bucket Backups | `0 2 * * 3`    |
 | S3 Bucket Backups | `10 3 * * *`   |
-| S3 Bucket Backups | `35 2 * * 2`   |
-| S3 Bucket Backups | `5 2 * * 2`    |
+| S3 Bucket Backups | `30 2 * * 3`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

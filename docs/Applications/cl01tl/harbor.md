@@ -44,7 +44,7 @@ Storage is saved in [Garage](./garage-b.md), which is NVME backed.
 
 | Job Type     | Schedule       |
 | ------------ | -------------- |
-| Harbor Tasks | `0 30 5 * * *` |
+| Harbor Tasks | `0 25 5 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

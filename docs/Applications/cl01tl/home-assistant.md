@@ -31,6 +31,7 @@ Currently unused.
 | **Compute (Requests)** | `1m` CPU / `400Mi` Memory                                       |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                            |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`home-assistant.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                            |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                  |
 
 ## Schedules & Backups
@@ -51,5 +52,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/home-assistant/core](https://github.com/home-assistant/core)
     - [github.com/home-assistant/core/pkgs/container/home-assistant](https://github.com/home-assistant/core/pkgs/container/home-assistant)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -436,13 +436,6 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:74df3040-b3e1-50f3-a9ab-3773b1b4ba0f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
-DURATION:PT5M
-DTSTART:20261015T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:c13db9f7-9e8d-5a14-9eef-b9e8ea668a46@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261015T052000Z
@@ -450,11 +443,18 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:f645ecbb-a7e9-50d1-add6-61d6a74560bc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
+DURATION:PT5M
+DTSTART:20261015T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:ad88a738-eae9-5d51-94f2-26f1955c8e1c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261015T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:f127b946-4cdc-54ab-b85a-30fe4dbf8857@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:6181eb62-77d7-5887-bfa6-7b31d49f046b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -464,11 +464,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:0c64db9e-8e64-5261-af5a-ed805b949771@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261015T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:44409016-b380-5844-b030-4dec931424f9@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:2c396b50-36b7-565e-9592-e0f7a401e6e0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -877,6 +877,13 @@ SUMMARY:[frigate] VolSync Backups
 UID:40c618ed-d3ac-53cd-99d7-8df0af56e138@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261015T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:9ba11582-770b-5c55-96b4-ff04eb4e83d5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261015T084000Z
@@ -884,11 +891,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:e006a1b3-4fb5-5c8c-8745-28e72e0ecd39@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261015T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:d069d98b-d627-5b4a-bbbb-d00c43303c91@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:b0c9fa91-2281-56b2-9096-28047f5c6d0c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -903,13 +910,6 @@ DURATION:PT5M
 DTSTART:20261015T085000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:2003c902-b3a0-5d8a-8a6b-7c3f1b0e8d58@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261015T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:e1f92cfb-8e32-5536-8e92-54b27654d841@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -2438,13 +2438,6 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:464d75fb-548d-5407-95cb-f860c17e8dcb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
-DURATION:PT5M
-DTSTART:20261016T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:919cc552-3f2a-5a2b-a5ce-5351eadf53d7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261016T052000Z
@@ -2452,11 +2445,18 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:5cc0236d-2d6d-5b79-909c-2446abe659e9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
+DURATION:PT5M
+DTSTART:20261016T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:6c3105c1-4d13-5d8c-bc6c-bc663f87b28a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261016T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:6434dbb1-b57b-5364-8ea5-1efd132b3279@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:2b7cca63-3ba2-5670-9ba2-b7986370a7e0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -2466,11 +2466,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:ef637812-701f-557b-b871-c9f99ab67df1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261016T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:471fd48d-f060-5adc-be25-32dccafb3988@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:119d78eb-4b53-5398-b9ec-69cbf1c00d02@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -2879,6 +2879,13 @@ SUMMARY:[frigate] VolSync Backups
 UID:924b6d9b-92b8-5df9-a7c1-90e130005dfc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261016T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:3df960fc-833c-5f47-bdaf-a13338d7db26@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261016T084000Z
@@ -2886,11 +2893,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:a4c3ef37-0698-5097-918f-7817a503cfce@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261016T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:6c7d9087-b55b-5a87-8848-6843e244dccd@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:91247646-bef3-5a9e-9b18-636f138c0a46@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -2905,13 +2912,6 @@ DURATION:PT5M
 DTSTART:20261016T085000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:66dc9ce9-b01a-503b-a8ce-ba107494ac1e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261016T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:46829614-7f8a-54da-8f17-81b72b225cfc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -4419,13 +4419,6 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:0e8c71ab-2d10-55ee-8616-169d484abc57@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
-DURATION:PT5M
-DTSTART:20261017T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:f398f66d-8aa4-5a69-a940-40bc6ea77126@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261017T052000Z
@@ -4433,11 +4426,18 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:2339d429-126b-5484-9732-b7707dc2d937@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
+DURATION:PT5M
+DTSTART:20261017T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:8b851fd5-5601-5c0b-8e11-75f9e1ae4306@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261017T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:474e380a-de73-54f7-9468-1a8575e06a84@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:3ee5cb8b-283c-5721-844a-0d9fe929883c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -4447,11 +4447,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:0cc8177d-309a-5b04-854d-b0e2fbdc1166@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261017T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:0e57d231-bd89-5bb0-997c-2d5d8a728534@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:6a9c1301-44c0-5e9a-a75e-8392e96770f0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -4860,6 +4860,13 @@ SUMMARY:[frigate] VolSync Backups
 UID:3601b8e6-7063-5b70-9934-b5d71f7024bb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261017T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:951e62f0-0d34-5634-a1e8-ffa978d503f2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261017T084000Z
@@ -4867,11 +4874,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:8eb93107-fe75-561e-ab98-3d27b5757ce2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261017T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:9a5da8de-d0e8-5edb-b4ff-5e454c5bd09e@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:a4170da7-82ab-5d3e-9bb4-126fb06919bc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -4886,13 +4893,6 @@ DURATION:PT5M
 DTSTART:20261017T085000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:8bdbe323-1172-5a75-951f-88056fb24c9d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261017T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:b2468f8b-2aeb-592a-ba2f-199c77e2059f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -4991,6 +4991,13 @@ DURATION:PT5M
 DTSTART:20261017T093000Z
 SUMMARY:[matrix-synapse] VolSync Backups
 UID:808f986c-5c82-5f95-8e37-6e1d1d924cda@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 9 * * 6
+DURATION:PT5M
+DTSTART:20261017T093500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:e67f5a95-ef92-5f99-b84b-516f1ec39774@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 35 9 * * *
@@ -5166,6 +5173,13 @@ DURATION:PT5M
 DTSTART:20261017T103000Z
 SUMMARY:[postiz] VolSync Backups
 UID:c021513c-3920-5d2d-86e8-d6b0867ec111@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 10 * * 6
+DURATION:PT5M
+DTSTART:20261017T103500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:0805f1ea-b144-51b5-9fcd-dd0cdf21a83f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 35 10 * * *
@@ -6442,13 +6456,6 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:19248323-5a97-54bc-abba-c61cdd62c0fd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
-DURATION:PT5M
-DTSTART:20261018T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:26acfed3-9fbd-5fe5-a90f-2624ea206c94@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261018T052000Z
@@ -6456,11 +6463,18 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:bf3c5222-be3a-5358-8ebb-e8aa10ab341b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
+DURATION:PT5M
+DTSTART:20261018T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:54e80dc1-2265-5f29-88bb-5e50cb9561f1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261018T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:8e07d9a1-b48b-5588-b2c4-b99907b5dfc9@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:87a7d544-e17d-5ba1-aadd-93bbdaf7c4cc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -6470,11 +6484,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:4f6f95e1-5788-5ef3-8e40-3cbe230fdb39@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261018T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:f4b724b8-9b3d-57f9-95e7-793950c901f4@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:1942129f-ae23-5dc5-8b25-0a7b46aeba74@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -6883,6 +6897,13 @@ SUMMARY:[frigate] VolSync Backups
 UID:b326f9f9-c924-530f-900e-d3c346c4f8ac@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261018T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:c39fab79-25ea-5c69-9336-7b9d230591a3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261018T084000Z
@@ -6890,11 +6911,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:22ee06e3-25df-5d0a-8fd5-8c593f9b40f7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261018T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:80affe22-6b2f-5886-a783-f778bd19360f@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:5571a5c8-adbd-5b03-9fc4-7b3d82015dbb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -6909,13 +6930,6 @@ DURATION:PT5M
 DTSTART:20261018T085000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:99d9dd39-8d4f-59c6-82ea-02a89824690b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261018T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:4d4bd22b-d761-5dd2-afa4-76e8c443b988@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -7037,11 +7051,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:5dd15d51-18b4-57e6-bd71-f4ef5bc9b82b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 9 * * 0
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 9 * * 0
 DURATION:PT5M
 DTSTART:20261018T094000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:5db052ac-f167-5dce-bae0-357956346a94@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:d85edee1-1ea4-58ea-9ac2-259a55dc11b7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 40 9 * * *
@@ -7233,11 +7247,11 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:a466a550-2740-570c-9069-6892f732dc7c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 10 * * 0
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 10 * * 0
 DURATION:PT5M
 DTSTART:20261018T104000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:c4c116da-5c68-5186-bd0e-9f3e968a7194@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:d9157d46-7512-5560-8835-0936672ac8de@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 40 10 * * *
@@ -7695,25 +7709,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:6d09eee7-8446-5f0f-af71-9ee5db013714@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261019T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:29ca684d-fa2f-5b28-a542-72559678d3d3@alexlebens.dev
+DTSTART:20261019T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:6e536405-1f51-5af6-b0b8-d5e8dd2ac5bd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261019T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:e255148a-29d0-5739-8369-9c42d4452d38@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:1675fb92-3f28-5fd3-8e3a-c3bf22e773b9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261019T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:8e88f35c-4e96-5e54-90aa-875e1adcd855@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:72036d55-764c-5c32-b779-607e4dbe18f9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -7996,11 +8010,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:9319dfac-bd6a-5eb2-9f22-79a1463c76f2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261019T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:c2d2cd18-ffd4-5e19-acc0-6b49bce9da55@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261019T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:f7a05505-629f-5a45-a20b-1dfd5bfd903d@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:5da4e919-3c1e-5d30-9268-e06948fc8755@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -8008,13 +8029,6 @@ DURATION:PT5M
 DTSTART:20261019T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:9b6b71f0-fc0e-51b1-bb13-20f571d53c3a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261019T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:21b3a396-d799-56e3-94f3-e51f316b9eb1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -8127,13 +8141,6 @@ DURATION:PT5M
 DTSTART:20261019T094500Z
 SUMMARY:[mealie] VolSync Backups
 UID:a813c410-39cd-59c0-8864-2ec0fbad7d16@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 9 * * 1
-DURATION:PT5M
-DTSTART:20261019T095000Z
-SUMMARY:[grocy] VolSync Backups
-UID:8caca1b5-cf85-5caa-8917-d5da2ebe5779@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 50 9 * * *
@@ -8288,13 +8295,6 @@ DURATION:PT5M
 DTSTART:20261019T104500Z
 SUMMARY:[qbittorrent] VolSync Backups
 UID:1db879f6-b7c5-5bd9-83d6-575b3ff56d11@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 10 * * 1
-DURATION:PT5M
-DTSTART:20261019T105000Z
-SUMMARY:[grocy] VolSync Backups
-UID:93edf535-e803-567e-a4e6-8782b2d8b5d8@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 50 10 * * 1
@@ -8542,13 +8542,6 @@ SUMMARY:[talos] Talos Tasks
 UID:226555e0-6967-524f-bb03-db1a0745ec3a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 5 2 * * 2
-DURATION:PT5M
-DTSTART:20261020T020500Z
-SUMMARY:[homebox] S3 Bucket Backups
-UID:9d6ac650-a3d8-5090-880b-d63638270d28@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
 DURATION:PT5M
 DTSTART:20261020T020500Z
@@ -8561,13 +8554,6 @@ DURATION:PT5M
 DTSTART:20261020T023000Z
 SUMMARY:[donetick] S3 Bucket Backups
 UID:4b7bd14c-0c37-578b-a049-c3ee9e22bc1e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 35 2 * * 2
-DURATION:PT5M
-DTSTART:20261020T023500Z
-SUMMARY:[homebox] S3 Bucket Backups
-UID:fdd567a1-4805-5dba-9e60-ea7518717abc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
@@ -8717,25 +8703,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:924156ae-bf5f-588d-87a1-a98a4ba7e747@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261020T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:41701a5f-c8d5-5c93-8abb-b250abd66d44@alexlebens.dev
+DTSTART:20261020T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:7be6847a-6f74-5cd5-89ac-4749bd951271@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261020T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:b5655599-44e5-5707-b87a-d39a635f8840@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:2d77d222-10a5-53a9-b9d9-4239e6e2d74e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261020T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:88fed5db-8fba-5e70-9c22-f0c24c027bc9@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:0dfa8ea6-426a-526d-9ad7-07945a9add2a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -9018,11 +9004,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:a32db243-62aa-51fb-97b1-c2701d52a40b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261020T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:7883d17a-bc29-5a2e-a5fc-62224a599592@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261020T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:d5421abd-cc48-53bb-b278-5b6f9f586b01@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:d0a57b96-14f9-5791-a359-df1b01ac6a32@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -9030,13 +9023,6 @@ DURATION:PT5M
 DTSTART:20261020T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:e93c6c8b-638a-5cd2-ad2e-71734364cd9e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261020T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:e93d1389-0f5a-5bbd-b073-815e74dffc05@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -9536,6 +9522,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:318e84a7-71d8-57ab-9c9c-aa8c9a790606@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 0 2 * * 3
+DURATION:PT5M
+DTSTART:20261021T020000Z
+SUMMARY:[homebox] S3 Bucket Backups
+UID:dfe0d9b4-78f2-551f-bde7-6c09c86bd465@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 2 * * *
 DURATION:PT5M
 DTSTART:20261021T020000Z
@@ -9548,6 +9541,13 @@ DURATION:PT5M
 DTSTART:20261021T020500Z
 SUMMARY:[openbao] S3 Backups (Backblaze B2)
 UID:ab167464-fd38-5bab-b0b5-58a670ed122b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 30 2 * * 3
+DURATION:PT5M
+DTSTART:20261021T023000Z
+SUMMARY:[homebox] S3 Bucket Backups
+UID:9f916e4f-b445-50ab-b3fe-f0c80632fb76@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: openbao\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 3
@@ -9697,25 +9697,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:5b434a8e-f08a-5701-9e17-45e78536f4be@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261021T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:d897e638-53d4-5224-9cd1-6a6f528fa34c@alexlebens.dev
+DTSTART:20261021T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:54e4dd73-2ebe-5313-9458-6218246f56a3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261021T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:59f219f5-4689-56ce-87f1-2243f57eada3@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:d99cc24b-8ea2-515b-999a-1bf182ccb6e7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261021T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:61dff639-0121-56b6-befb-d10d8adbdc82@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:7627a36d-8e48-5a07-a67c-8ae996f11d23@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -9998,11 +9998,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:ed60fb61-de42-5d7f-acd2-96d6cf09a83d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261021T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:3038bcba-c8ae-5966-a08d-b35925fe88fb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261021T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:a1080afa-80d0-5ce3-a2cf-9f8da3aac208@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:c4695977-b683-5a85-9a6c-547a349aa854@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -10010,13 +10017,6 @@ DURATION:PT5M
 DTSTART:20261021T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:0bdeed9b-10d0-5101-9f9a-0084eccadead@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261021T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:ae6ad292-8776-5604-8855-5bcc254303e5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -10691,25 +10691,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:21b06476-6edc-53c7-90b4-614bd4e0a283@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261022T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:69608840-e111-5cae-bbfd-0a2b4c391fd2@alexlebens.dev
+DTSTART:20261022T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:2bb01a8f-3264-5e90-be45-f4b3bbee7c15@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261022T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:025e947d-4843-5e72-880b-9e400d42a2b5@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:598066a3-79af-5033-b4ba-102b84c6d15e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261022T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:c380d700-014b-567d-a0ae-516e911d2ed2@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:efb0ca37-10b3-56b0-acdc-c0476f892167@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -10992,11 +10992,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:68c7e52b-5eae-5ed3-8732-fc23ba1feadd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261022T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:887ef2cd-807c-5091-9189-865248d09218@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261022T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:585fa49d-9cd7-510a-9960-1d757b22c645@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:281091a7-89de-570b-9946-d6c112c23484@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -11004,13 +11011,6 @@ DURATION:PT5M
 DTSTART:20261022T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:d57a8efc-a5a2-5a38-a665-d9d93b58d81d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261022T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:3da88e2f-27f8-5bea-962f-9581827faa64@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -11685,25 +11685,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:0f5b22d6-783f-5a3b-9dfe-2a3717019297@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261023T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:8e1169db-4043-5988-9885-4153a8858f8a@alexlebens.dev
+DTSTART:20261023T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:c7c21c90-6046-504b-98ff-959caa101762@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261023T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:83785a01-983b-5082-94fe-12c1f9971a73@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:edb67e65-6e58-5d40-bcb5-20513f7feda3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261023T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:796826c4-953c-57cc-9323-181666593dd3@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:f7c462e6-16ba-5915-bd25-7b93f7be077d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -11986,11 +11986,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:a855902a-cf5c-5020-b1cf-d82eb9e887f4@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261023T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:6f2b8103-6b42-5118-b562-32eabc84ee1e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261023T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:79706459-a7e0-5d88-b714-395cc65ed470@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:ae1c4be1-3da8-5f61-b29a-2b3493b327fc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -11998,13 +12005,6 @@ DURATION:PT5M
 DTSTART:20261023T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:4cccb30f-26c8-53c2-a066-42dc25019c3c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261023T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:4f1c2f96-95fa-5edd-9a43-0074667022bb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -12658,25 +12658,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:192fe5b0-ecf1-5f1e-976b-54331bed7817@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261024T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:f29ce5c6-b91f-5a52-add9-1a8892480b3d@alexlebens.dev
+DTSTART:20261024T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:d7e3e065-3dd2-5916-9765-9be8f6d44067@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261024T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:e5c19203-7909-5a45-9156-347de0047b35@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:b16cb360-ecb9-57d5-afdc-5b01df321037@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261024T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:72cd5eb8-03d5-5c61-baba-35462eb7bd11@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:e1fc8b4d-6f00-5974-aaee-09835c0c75f5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -12959,11 +12959,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:c2284f2f-91eb-549f-aaa8-a81172e008b4@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261024T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:d996f69c-9192-5f28-b5fd-9cdb0568bd39@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261024T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:0216da7d-6df3-5557-ab1d-4c88358cb6e4@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:ca5c6557-998b-5524-b6c8-f04d6511c737@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -12971,13 +12978,6 @@ DURATION:PT5M
 DTSTART:20261024T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:621ff665-faf9-5586-95bc-36a1afd273fb@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261024T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:ff0fa9ea-f72f-5429-a9ce-864d54e985c9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -13048,6 +13048,13 @@ DURATION:PT5M
 DTSTART:20261024T093000Z
 SUMMARY:[matrix-synapse] VolSync Backups
 UID:4dee018b-aec0-507f-b78b-7a88f0f81f88@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 9 * * 6
+DURATION:PT5M
+DTSTART:20261024T093500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:395d1c14-3063-5be8-8761-7e4f0af45b44@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 35 9 * * *
@@ -13181,6 +13188,13 @@ DURATION:PT5M
 DTSTART:20261024T103000Z
 SUMMARY:[postiz] VolSync Backups
 UID:8f7318df-0bef-562e-9eac-7da9aa53242a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 10 * * 6
+DURATION:PT5M
+DTSTART:20261024T103500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:772233ee-1c4e-5980-9525-04c8d854948f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 35 10 * * *
@@ -13673,25 +13687,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:27a8ba52-281b-5f96-90ca-d8df4dc4f5a6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261025T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:8ac3ac3b-c50a-51be-8db0-920c207eb335@alexlebens.dev
+DTSTART:20261025T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:4ab400b0-e4e9-534f-8499-9c548fd4fe27@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261025T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:392b0ab1-e6f6-525c-b12c-e9f164d24ca4@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:91115459-907f-524d-a38a-202273835a54@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261025T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:31067d4b-fde5-513d-919b-3e1df51700c0@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:e714275c-2987-50e9-97e3-83390c6fa1c9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -13974,11 +13988,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:42011515-cff4-5c6a-a8e7-4efbe5447c94@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261025T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:db0581c1-c0b1-5529-813a-9d809fe977aa@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261025T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:8d3d8d2b-274d-55e6-b0e3-e421191b91a4@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:40344749-574d-537e-9957-501264f3f058@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -13986,13 +14007,6 @@ DURATION:PT5M
 DTSTART:20261025T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:11e55bee-a6df-50e6-af8b-7e4797588fc5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261025T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:452ff3db-4be2-50a3-a07e-31b88d016a5d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -14079,11 +14093,11 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:503dad86-fe94-5bce-9ef9-5813ca922657@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 9 * * 0
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 9 * * 0
 DURATION:PT5M
 DTSTART:20261025T094000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:fc151018-ee67-5d2e-9f2b-3be654055d31@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:f750da3e-735a-501c-b489-5af9b8f6e9fa@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 40 9 * * *
@@ -14233,11 +14247,11 @@ SUMMARY:[postiz] VolSync Backups
 UID:6274ad7f-d710-5e7c-acb9-01668c782626@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 10 * * 0
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 10 * * 0
 DURATION:PT5M
 DTSTART:20261025T104000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:de36800e-dda6-55ff-a40f-46bbf307ef6e@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:eef92457-1a77-50a8-84a8-d8423e3cc2c2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 40 10 * * *
@@ -14674,25 +14688,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:22a35beb-4c83-59e1-aed1-39f7ac73b7b2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261026T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:a8f1ff4e-f206-5420-8a42-cd91e9963874@alexlebens.dev
+DTSTART:20261026T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:9e759606-ee24-50f7-a177-67b4aa4c40a3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261026T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:d9eb7f41-f904-55f8-a506-d1251eb977e8@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:5658010b-2ce8-5ba3-8fbd-5d12b7146235@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261026T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:01206169-2e09-51df-ae9c-0052ab25d256@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:95e0c86b-7267-5cfb-b455-6fd163dc1727@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -14975,11 +14989,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:b473e1b8-ba7e-5385-8a4c-7b6d59dd4e7f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261026T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:f7c59a92-aeed-5fc1-8ff2-25669631f85f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261026T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:2e170b9a-8e40-5af2-b08d-a128de68ad39@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:6053736f-7b7e-5a02-8961-d8372a3c8498@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -14987,13 +15008,6 @@ DURATION:PT5M
 DTSTART:20261026T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:3d61c061-4ef8-5409-9c61-5b8ba799220a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261026T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:227593ef-0bfd-55c6-b66e-16495919a150@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -15106,13 +15120,6 @@ DURATION:PT5M
 DTSTART:20261026T094500Z
 SUMMARY:[mealie] VolSync Backups
 UID:fc9f4f0f-15b9-5225-8ecf-e4b04d0997fa@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 9 * * 1
-DURATION:PT5M
-DTSTART:20261026T095000Z
-SUMMARY:[grocy] VolSync Backups
-UID:823d8b4e-383c-526c-8683-7c180d585df1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 50 9 * * *
@@ -15267,13 +15274,6 @@ DURATION:PT5M
 DTSTART:20261026T104500Z
 SUMMARY:[qbittorrent] VolSync Backups
 UID:569a2a76-0597-58dc-a0c5-fd4b27fba006@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 10 * * 1
-DURATION:PT5M
-DTSTART:20261026T105000Z
-SUMMARY:[grocy] VolSync Backups
-UID:b66277e8-dd3e-5064-a422-0b5320e14538@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 50 10 * * 1
@@ -15521,13 +15521,6 @@ SUMMARY:[talos] Talos Tasks
 UID:2a5e9abd-bf97-5505-af05-edcda5c745aa@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 5 2 * * 2
-DURATION:PT5M
-DTSTART:20261027T020500Z
-SUMMARY:[homebox] S3 Bucket Backups
-UID:4e1adf74-90a0-5c17-8d87-e571569566a3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
 DURATION:PT5M
 DTSTART:20261027T020500Z
@@ -15540,13 +15533,6 @@ DURATION:PT5M
 DTSTART:20261027T023000Z
 SUMMARY:[donetick] S3 Bucket Backups
 UID:9152e14a-b035-5df5-9ae7-e29258e804ef@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 35 2 * * 2
-DURATION:PT5M
-DTSTART:20261027T023500Z
-SUMMARY:[homebox] S3 Bucket Backups
-UID:9ffef247-95e9-5084-bd23-7e01403d1d19@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
@@ -15696,25 +15682,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:7e9272d9-532b-57ac-8a04-88af4859ee22@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261027T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:02981df1-98c3-5418-9070-1d62e82353f7@alexlebens.dev
+DTSTART:20261027T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:620875be-6b46-5e78-b70c-cc24e7ab75c3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261027T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:5dd4727a-cdd1-5068-b837-6fea7909cd4b@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:d939a5a8-50e8-55d8-8d20-7e1ed5f15a23@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261027T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:5822a841-39c4-5ca1-85df-090bf9b16f57@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:0ee73052-0073-56f8-9db8-90c10005853c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -15997,11 +15983,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:9dbbee6b-bb93-598b-8a40-b842ac8dac14@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261027T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:2926d689-9e02-5719-b13d-3ecba62fecc3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261027T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:0b9c303b-d237-547b-b31d-a45f2ece9498@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:f684efa7-84e2-5380-95e5-d4081d0e37da@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -16009,13 +16002,6 @@ DURATION:PT5M
 DTSTART:20261027T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:018d5a00-fac8-51d4-8e07-815d55f1da98@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261027T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:ed063c38-bf88-5c1f-aac3-4cd38cdf81e3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -16515,6 +16501,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:e677625e-2b6d-5e0e-8b12-6affb9c89019@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 0 2 * * 3
+DURATION:PT5M
+DTSTART:20261028T020000Z
+SUMMARY:[homebox] S3 Bucket Backups
+UID:c4ac5cfc-5ad1-5bb7-a2b3-af2b3997bb9f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 2 * * *
 DURATION:PT5M
 DTSTART:20261028T020000Z
@@ -16527,6 +16520,13 @@ DURATION:PT5M
 DTSTART:20261028T020500Z
 SUMMARY:[openbao] S3 Backups (Backblaze B2)
 UID:fa64ad29-056a-53ee-b8e3-dfd9bfb69436@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 30 2 * * 3
+DURATION:PT5M
+DTSTART:20261028T023000Z
+SUMMARY:[homebox] S3 Bucket Backups
+UID:518b43a2-9844-5e4a-b051-0bc387723ff1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: openbao\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 3
@@ -16676,25 +16676,25 @@ SUMMARY:[freshrss] Freshrss Tasks
 UID:1accee1e-fdea-5eb1-853c-cb6a5f9e439e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 20 5 * * *
 DURATION:PT5M
-DTSTART:20261028T051500Z
-SUMMARY:[homebox] Homebox Tasks
-UID:72fff624-3def-5780-94dd-89e43416a809@alexlebens.dev
+DTSTART:20261028T052000Z
+SUMMARY:[grafana-operator] Grafana-operator Tasks
+UID:e9249c1a-d11e-5aef-b683-73729d570f38@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
+DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 25 5 * * *
 DURATION:PT5M
 DTSTART:20261028T052500Z
-SUMMARY:[grafana-operator] Grafana-operator Tasks
-UID:9dd594e0-91ae-5ddc-937c-e4be284a6c92@alexlebens.dev
+SUMMARY:[harbor] Harbor Tasks
+UID:c481b701-36d0-52bd-9b02-f77773f51a00@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Harbor Tasks\\nCron: 0 30 5 * * *
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 30 5 * * *
 DURATION:PT5M
 DTSTART:20261028T053000Z
-SUMMARY:[harbor] Harbor Tasks
-UID:8a25a750-52cf-5757-a53d-5c18c727909a@alexlebens.dev
+SUMMARY:[homebox] Homebox Tasks
+UID:acc12a3f-8178-5e63-8df4-7320d838a875@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Immich Tasks\\nCron: 0 35 5 * * *
@@ -16977,11 +16977,18 @@ SUMMARY:[frigate] VolSync Backups
 UID:b8bae74b-022e-58bc-ba29-53e16a52ed3f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261028T083500Z
+SUMMARY:[grimmory] VolSync Backups
+UID:da34ffe6-ff50-5f3b-950b-34fff1948c81@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261028T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:fdd8c7f6-881c-5184-8703-88a927c564fa@alexlebens.dev
+SUMMARY:[grocy] VolSync Backups
+UID:a32be0d5-a26e-55e9-8006-8d1c7cb49aa2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 45 8 * * *
@@ -16989,13 +16996,6 @@ DURATION:PT5M
 DTSTART:20261028T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:b9838570-828e-5b48-abf5-9ac6ba453bd6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261028T085000Z
-SUMMARY:[grocy] VolSync Backups
-UID:a9ca8518-e2d0-5b27-85ca-3b8dd71b90e4@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *

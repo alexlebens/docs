@@ -372,21 +372,21 @@
     "cron": "0 15 5 * * *"
   },
   {
-    "timestamp": "2026-10-15T05:15:00Z",
-    "app": "homebox",
-    "function": "Homebox Tasks",
-    "cron": "0 15 5 * * *"
-  },
-  {
     "timestamp": "2026-10-15T05:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2026-10-15T05:25:00Z",
+    "timestamp": "2026-10-15T05:20:00Z",
     "app": "grafana-operator",
     "function": "Grafana-operator Tasks",
+    "cron": "0 20 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-15T05:25:00Z",
+    "app": "harbor",
+    "function": "Harbor Tasks",
     "cron": "0 25 5 * * *"
   },
   {
@@ -397,8 +397,8 @@
   },
   {
     "timestamp": "2026-10-15T05:30:00Z",
-    "app": "harbor",
-    "function": "Harbor Tasks",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 30 5 * * *"
   },
   {
@@ -750,6 +750,12 @@
     "cron": "30 8 * * *"
   },
   {
+    "timestamp": "2026-10-15T08:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 8 * * *"
+  },
+  {
     "timestamp": "2026-10-15T08:40:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -757,7 +763,7 @@
   },
   {
     "timestamp": "2026-10-15T08:40:00Z",
-    "app": "grimmory",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 8 * * *"
   },
@@ -772,12 +778,6 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-10-15T08:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-15T08:50:00Z",
@@ -2088,21 +2088,21 @@
     "cron": "0 15 5 * * *"
   },
   {
-    "timestamp": "2026-10-16T05:15:00Z",
-    "app": "homebox",
-    "function": "Homebox Tasks",
-    "cron": "0 15 5 * * *"
-  },
-  {
     "timestamp": "2026-10-16T05:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2026-10-16T05:25:00Z",
+    "timestamp": "2026-10-16T05:20:00Z",
     "app": "grafana-operator",
     "function": "Grafana-operator Tasks",
+    "cron": "0 20 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-16T05:25:00Z",
+    "app": "harbor",
+    "function": "Harbor Tasks",
     "cron": "0 25 5 * * *"
   },
   {
@@ -2113,8 +2113,8 @@
   },
   {
     "timestamp": "2026-10-16T05:30:00Z",
-    "app": "harbor",
-    "function": "Harbor Tasks",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 30 5 * * *"
   },
   {
@@ -2466,6 +2466,12 @@
     "cron": "30 8 * * *"
   },
   {
+    "timestamp": "2026-10-16T08:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 8 * * *"
+  },
+  {
     "timestamp": "2026-10-16T08:40:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -2473,7 +2479,7 @@
   },
   {
     "timestamp": "2026-10-16T08:40:00Z",
-    "app": "grimmory",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 8 * * *"
   },
@@ -2488,12 +2494,6 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-10-16T08:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-16T08:50:00Z",
@@ -3786,21 +3786,21 @@
     "cron": "0 15 5 * * *"
   },
   {
-    "timestamp": "2026-10-17T05:15:00Z",
-    "app": "homebox",
-    "function": "Homebox Tasks",
-    "cron": "0 15 5 * * *"
-  },
-  {
     "timestamp": "2026-10-17T05:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2026-10-17T05:25:00Z",
+    "timestamp": "2026-10-17T05:20:00Z",
     "app": "grafana-operator",
     "function": "Grafana-operator Tasks",
+    "cron": "0 20 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-17T05:25:00Z",
+    "app": "harbor",
+    "function": "Harbor Tasks",
     "cron": "0 25 5 * * *"
   },
   {
@@ -3811,8 +3811,8 @@
   },
   {
     "timestamp": "2026-10-17T05:30:00Z",
-    "app": "harbor",
-    "function": "Harbor Tasks",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 30 5 * * *"
   },
   {
@@ -4164,6 +4164,12 @@
     "cron": "30 8 * * *"
   },
   {
+    "timestamp": "2026-10-17T08:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 8 * * *"
+  },
+  {
     "timestamp": "2026-10-17T08:40:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -4171,7 +4177,7 @@
   },
   {
     "timestamp": "2026-10-17T08:40:00Z",
-    "app": "grimmory",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 8 * * *"
   },
@@ -4186,12 +4192,6 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-10-17T08:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-17T08:50:00Z",
@@ -4276,6 +4276,12 @@
     "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "30 9 * * *"
+  },
+  {
+    "timestamp": "2026-10-17T09:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 9 * * 6"
   },
   {
     "timestamp": "2026-10-17T09:35:00Z",
@@ -4426,6 +4432,12 @@
     "app": "postiz",
     "function": "VolSync Backups",
     "cron": "30 10 * * *"
+  },
+  {
+    "timestamp": "2026-10-17T10:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 10 * * 6"
   },
   {
     "timestamp": "2026-10-17T10:35:00Z",
@@ -5520,21 +5532,21 @@
     "cron": "0 15 5 * * *"
   },
   {
-    "timestamp": "2026-10-18T05:15:00Z",
-    "app": "homebox",
-    "function": "Homebox Tasks",
-    "cron": "0 15 5 * * *"
-  },
-  {
     "timestamp": "2026-10-18T05:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2026-10-18T05:25:00Z",
+    "timestamp": "2026-10-18T05:20:00Z",
     "app": "grafana-operator",
     "function": "Grafana-operator Tasks",
+    "cron": "0 20 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-18T05:25:00Z",
+    "app": "harbor",
+    "function": "Harbor Tasks",
     "cron": "0 25 5 * * *"
   },
   {
@@ -5545,8 +5557,8 @@
   },
   {
     "timestamp": "2026-10-18T05:30:00Z",
-    "app": "harbor",
-    "function": "Harbor Tasks",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 30 5 * * *"
   },
   {
@@ -5898,6 +5910,12 @@
     "cron": "30 8 * * *"
   },
   {
+    "timestamp": "2026-10-18T08:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 8 * * *"
+  },
+  {
     "timestamp": "2026-10-18T08:40:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -5905,7 +5923,7 @@
   },
   {
     "timestamp": "2026-10-18T08:40:00Z",
-    "app": "grimmory",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 8 * * *"
   },
@@ -5920,12 +5938,6 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-10-18T08:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-18T08:50:00Z",
@@ -6031,7 +6043,7 @@
   },
   {
     "timestamp": "2026-10-18T09:40:00Z",
-    "app": "grimmory",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 9 * * 0"
   },
@@ -6199,7 +6211,7 @@
   },
   {
     "timestamp": "2026-10-18T10:40:00Z",
-    "app": "grimmory",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 10 * * 0"
   },
@@ -6594,21 +6606,21 @@
     "cron": "0 15 5 * * *"
   },
   {
-    "timestamp": "2026-10-19T05:15:00Z",
-    "app": "homebox",
-    "function": "Homebox Tasks",
-    "cron": "0 15 5 * * *"
+    "timestamp": "2026-10-19T05:20:00Z",
+    "app": "grafana-operator",
+    "function": "Grafana-operator Tasks",
+    "cron": "0 20 5 * * *"
   },
   {
     "timestamp": "2026-10-19T05:25:00Z",
-    "app": "grafana-operator",
-    "function": "Grafana-operator Tasks",
+    "app": "harbor",
+    "function": "Harbor Tasks",
     "cron": "0 25 5 * * *"
   },
   {
     "timestamp": "2026-10-19T05:30:00Z",
-    "app": "harbor",
-    "function": "Harbor Tasks",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 30 5 * * *"
   },
   {
@@ -6852,8 +6864,14 @@
     "cron": "30 8 * * *"
   },
   {
-    "timestamp": "2026-10-19T08:40:00Z",
+    "timestamp": "2026-10-19T08:35:00Z",
     "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 8 * * *"
+  },
+  {
+    "timestamp": "2026-10-19T08:40:00Z",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 8 * * *"
   },
@@ -6862,12 +6880,6 @@
     "app": "home-assistant",
     "function": "VolSync Backups",
     "cron": "45 8 * * *"
-  },
-  {
-    "timestamp": "2026-10-19T08:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-19T08:50:00Z",
@@ -6964,12 +6976,6 @@
     "app": "mealie",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
-  },
-  {
-    "timestamp": "2026-10-19T09:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 9 * * 1"
   },
   {
     "timestamp": "2026-10-19T09:50:00Z",
@@ -7102,12 +7108,6 @@
     "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "45 10 * * *"
-  },
-  {
-    "timestamp": "2026-10-19T10:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * 1"
   },
   {
     "timestamp": "2026-10-19T10:50:00Z",
@@ -7321,12 +7321,6 @@
   },
   {
     "timestamp": "2026-10-20T02:05:00Z",
-    "app": "homebox",
-    "function": "S3 Bucket Backups",
-    "cron": "5 2 * * 2"
-  },
-  {
-    "timestamp": "2026-10-20T02:05:00Z",
     "app": "open-archiver",
     "function": "S3 Backups (Backblaze B2)",
     "cron": "5 2 * * 2"
@@ -7336,12 +7330,6 @@
     "app": "donetick",
     "function": "S3 Bucket Backups",
     "cron": "30 2 * * 2"
-  },
-  {
-    "timestamp": "2026-10-20T02:35:00Z",
-    "app": "homebox",
-    "function": "S3 Bucket Backups",
-    "cron": "35 2 * * 2"
   },
   {
     "timestamp": "2026-10-20T02:35:00Z",
@@ -7470,21 +7458,21 @@
     "cron": "0 15 5 * * *"
   },
   {
-    "timestamp": "2026-10-20T05:15:00Z",
-    "app": "homebox",
-    "function": "Homebox Tasks",
-    "cron": "0 15 5 * * *"
+    "timestamp": "2026-10-20T05:20:00Z",
+    "app": "grafana-operator",
+    "function": "Grafana-operator Tasks",
+    "cron": "0 20 5 * * *"
   },
   {
     "timestamp": "2026-10-20T05:25:00Z",
-    "app": "grafana-operator",
-    "function": "Grafana-operator Tasks",
+    "app": "harbor",
+    "function": "Harbor Tasks",
     "cron": "0 25 5 * * *"
   },
   {
     "timestamp": "2026-10-20T05:30:00Z",
-    "app": "harbor",
-    "function": "Harbor Tasks",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 30 5 * * *"
   },
   {
@@ -7728,8 +7716,14 @@
     "cron": "30 8 * * *"
   },
   {
-    "timestamp": "2026-10-20T08:40:00Z",
+    "timestamp": "2026-10-20T08:35:00Z",
     "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 8 * * *"
+  },
+  {
+    "timestamp": "2026-10-20T08:40:00Z",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 8 * * *"
   },
@@ -7738,12 +7732,6 @@
     "app": "home-assistant",
     "function": "VolSync Backups",
     "cron": "45 8 * * *"
-  },
-  {
-    "timestamp": "2026-10-20T08:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-20T08:50:00Z",
@@ -8173,6 +8161,12 @@
   },
   {
     "timestamp": "2026-10-21T02:00:00Z",
+    "app": "homebox",
+    "function": "S3 Bucket Backups",
+    "cron": "0 2 * * 3"
+  },
+  {
+    "timestamp": "2026-10-21T02:00:00Z",
     "app": "talos",
     "function": "Talos Tasks",
     "cron": "0 2 * * *"
@@ -8182,6 +8176,12 @@
     "app": "openbao",
     "function": "S3 Backups (Backblaze B2)",
     "cron": "5 2 * * 3"
+  },
+  {
+    "timestamp": "2026-10-21T02:30:00Z",
+    "app": "homebox",
+    "function": "S3 Bucket Backups",
+    "cron": "30 2 * * 3"
   },
   {
     "timestamp": "2026-10-21T02:35:00Z",
@@ -8310,21 +8310,21 @@
     "cron": "0 15 5 * * *"
   },
   {
-    "timestamp": "2026-10-21T05:15:00Z",
-    "app": "homebox",
-    "function": "Homebox Tasks",
-    "cron": "0 15 5 * * *"
+    "timestamp": "2026-10-21T05:20:00Z",
+    "app": "grafana-operator",
+    "function": "Grafana-operator Tasks",
+    "cron": "0 20 5 * * *"
   },
   {
     "timestamp": "2026-10-21T05:25:00Z",
-    "app": "grafana-operator",
-    "function": "Grafana-operator Tasks",
+    "app": "harbor",
+    "function": "Harbor Tasks",
     "cron": "0 25 5 * * *"
   },
   {
     "timestamp": "2026-10-21T05:30:00Z",
-    "app": "harbor",
-    "function": "Harbor Tasks",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 30 5 * * *"
   },
   {
@@ -8568,8 +8568,14 @@
     "cron": "30 8 * * *"
   },
   {
-    "timestamp": "2026-10-21T08:40:00Z",
+    "timestamp": "2026-10-21T08:35:00Z",
     "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 8 * * *"
+  },
+  {
+    "timestamp": "2026-10-21T08:40:00Z",
+    "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 8 * * *"
   },
@@ -8578,12 +8584,6 @@
     "app": "home-assistant",
     "function": "VolSync Backups",
     "cron": "45 8 * * *"
-  },
-  {
-    "timestamp": "2026-10-21T08:50:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-21T08:50:00Z",
