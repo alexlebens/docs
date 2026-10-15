@@ -22,7 +22,7 @@ icon: material/archive-outline
 
 Homebox is an open-source home inventory and asset management system designed for tracking physical belongings, warranty information, locations, and item specifications across household spaces.
 
-### Key Architecture & Features
+### Key Features
 
 - **Item & Asset Tracking:** Manage items, serial numbers, purchase dates, warranty expirations, and custom fields with QR and barcode generation.
 - **Hierarchical Locations:** Organize storage locations into intuitive parent-child relationships (e.g., Room > Closet > Shelf > Bin).

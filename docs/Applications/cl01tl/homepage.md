@@ -20,9 +20,20 @@ icon: simple/homepage
 
 ## Notes
 
-Provides links and status dots for all deployed apps.
+Homepage serves as the unified application dashboard and landing page for the homelab, displaying quick-access links, live service status indicators, and integrated system widgets.
 
-Do not set to RollingUpdate or use multiple replicas. Has some kind of loading issue when doing so.
+Do not set to RollingUpdate or use multiple replicas. Has an upstream state synchronization issue when running multiple concurrent instances; deployment uses `Recreate` strategy.
+
+Configuration of services should always be handled dynamically via Kubernetes annotations (e.g. `gethomepage.dev/*` on `HTTPRoute` or `Service` manifests) rather than statically defined in `services.yaml`.
+
+### Key Features
+
+- **Annotation-Driven Service Discovery:** Services and application tiles should be configured via Kubernetes annotations (`gethomepage.dev/enabled`, `name`, `group`, `icon`, `siteMonitor`, `widget.*`) directly on `HTTPRoute` or `Service` manifests for automated discovery.
+- **Centralized Service Portal:** Categorizes homelab services (Media, Automation, Platform, Storage) with live HTTP health indicators and custom service icons.
+- **API & Widget Integrations:** Displays real-time cluster metrics, storage utilization, download queues, and weather widgets powered by secure upstream API tokens.
+- **Declarative ConfigMaps:** Global dashboard layout—including bookmarks, settings, widgets, and custom CSS styling—is managed via declarative ConfigMaps in GitOps.
+- **Single-Replica Deployment:** Configured with `deploymentStrategy: Recreate` and single replica to prevent session and caching race conditions.
+- **Routing & Connectivity:** Exposed via Traefik Gateway HTTPRoute on `home.alexlebens.dev` with synthetic availability monitoring via Prometheus Blackbox probes.
 
 ## Deployed Resources
 

@@ -16,7 +16,16 @@ icon: simple/intel
 
 ## Notes
 
-Used to give pods access to host GPUs. Primarily for video and the QuickSync feature.
+Intel Device Plugins Operator manages the lifecycle and deployment of Intel hardware accelerator plugins across Kubernetes nodes, exposing integrated and discrete GPU devices as schedulable cluster resources.
+
+Used to give pods access to host GPUs. Primarily for hardware-accelerated video transcoding and machine learning inference via Intel QuickSync.
+
+### Key Features
+
+- **Hardware Acceleration Pass-Through:** Exposes host Intel GPU resources (`gpu.intel.com/i915`) directly to cluster workloads without requiring elevated privileged containers.
+- **Shared Device Virtualization:** Configured with `sharedDevNum: 10`, allowing up to 10 separate client containers to share fractional access to the same physical GPU device simultaneously.
+- **Workload Acceleration:** Powers hardware-accelerated media transcoding for [Plex](./plex.md) and [Jellyfin](./jellyfin.md), as well as OpenVINO computer vision inference for [Immich](./immich.md).
+- **DaemonSet Management:** Operator automatically provisions and reconciles GPU device plugin DaemonSets on matching Talos Linux nodes featuring Intel graphics hardware.
 
 ## Deployed Resources
 

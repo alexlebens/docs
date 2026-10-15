@@ -16,9 +16,18 @@ icon: simple/adblock
 
 ## Notes
 
-Blocks and mutes YouTube ads.
+iSponsorBlockTV automatically detects, skips, or mutes sponsored segments, intros, outros, and subscribe reminders in YouTube videos playing on connected smart TVs using the crowd-sourced SponsorBlock database.
+
+Blocks and mutes YouTube ads and sponsored segments on living room television clients without requiring rooted/jailbroken devices.
 
 Connected to living room TV.
+
+### Key Features
+
+- **Automated Segment Skipping:** Continuously monitors active YouTube playback sessions on target smart TVs, automatically seeking past sponsorships, self-promotions, and recaps.
+- **Configurable Action Categories:** Supports custom actions per segment type (e.g., skip sponsorship, mute music intros, skip filler).
+- **Stateless & Hardened Runtime:** Deployed with non-root security context (`runAsUser: 65534`, `nobody`), read-only root filesystem, dropped capabilities (`drop: [ALL]`), and an emptyDir scratch `/tmp` volume.
+- **Secret-Managed Configuration:** TV device tokens, IP bindings, and API options mounted read-only from a Kubernetes Secret (`isponsorblocktv-config`).
 
 ## Deployed Resources
 

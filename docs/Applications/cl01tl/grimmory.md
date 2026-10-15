@@ -20,9 +20,16 @@ icon: material/bookshelf
 
 ## Notes
 
-Used to be called 'Booklore'. Very good management for books. Can even email to Kindle.
+Grimmory (formerly Booklore) is a self-hosted book collection and library management application designed to organize, index, and deliver ebooks and reading materials. Features native email integration to dispatch books directly to Kindle devices.
 
-Only app that uses [MariaDB](./mariadb-operator/).
+### Key Features
+
+- **Collection & Reading Management:** Catalogs ebooks with comprehensive metadata editing, cover management, and direct email-to-device delivery (e.g. Kindle).
+- **Import & Ingestion Storage:** Utilizes dedicated NFS storage claims for automated library folder ingestion (`/bookdrop/ingest`) and book storage (`/data`), complemented by local emptyDir scratch directories for temporary processing.
+- **Dedicated MariaDB Cluster:** Backed by an in-cluster MariaDB database managed via the MariaDB Operator, complete with physical S3 backups replicated across Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
+- **Configuration & Metadata Protection:** Application state and cache mounted on Ceph block storage (`grimmory-config`) with scheduled VolSync backups replicated across multiple tiers.
+- **Authentication:** Integrated with Pocket ID for single sign-on authentication via native OpenID Connect (OIDC).
+- **Observability & Health:** Monitored by synthetic Blackbox availability probes (`common-helpers`) internally (`http://grimmory.grimmory:80`) and externally (`https://grimmory.alexlebens.dev`), with Homepage service tiles.
 
 ## Deployed Resources
 

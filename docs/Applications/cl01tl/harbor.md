@@ -21,13 +21,21 @@ icon: simple/harbor
 
 ## Notes
 
-Pull through cache and registry for personal images built in Gitea.
+Harbor serves as the primary artifact registry and pull-through caching proxy for the homelab.
 
-[Talos](./talos) is configured to direct pulls to Docker, GitHub, and others to Harbor first. Stores these images as a cache to avoid rate limiting, primarily by Docker hub.
+[Talos](./talos.md) is configured to direct container pulls to Docker Hub, GitHub Container Registry, and upstream registries through Harbor first, caching layers locally to avoid upstream rate limits. Any custom images built via Gitea Actions CI/CD workflows are also pushed and stored here for cluster deployment.
 
-Any of my own images also get stored here to deploy.
+Storage is backed by [Garage](./garage-b.md), which is NVMe backed.
 
-Storage is saved in [Garage](./garage-b.md), which is NVME backed.
+### Key Features
+
+- **OCI Artifact & Helm Chart Registry:** Hosts private container images and Helm charts with tag immutability, artifact signing, and role-based access control.
+- **Pull-Through Caching Proxy:** Accelerates cluster pod startup and prevents upstream rate limiting by caching Docker Hub and GHCR image layers.
+- **S3 Object Storage Backend:** Registry blobs and chart packages are backed by in-cluster Tier B Garage S3 (`harbor-registry` on [`garage-b`](garage-b.md)).
+- **Vulnerability Scanning:** Built-in Trivy security scanner continuously analyzes container images for known CVEs with a persistent 10Gi Ceph block cache.
+- **Dedicated Database & Caching:** Supported by a dedicated CloudNative-PG Postgres 18 cluster with scheduled daily backups and a high-throughput Valkey cache.
+- **Authentication & RBAC:** Single sign-on integrated with Pocket ID (OIDC) restricted to platform administrators.
+- **Observability:** Metrics scraped across portal, core, jobservice, and registry via Prometheus ServiceMonitor (`harbor-exporter`), complemented by synthetic Blackbox probes and a dedicated Grafana dashboard.
 
 ## Deployed Resources
 

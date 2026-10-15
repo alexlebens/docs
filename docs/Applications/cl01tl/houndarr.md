@@ -20,9 +20,18 @@ icon: material/image-search
 
 ## Notes
 
-Manages automatic upgrades for content in the Servarr apps.
+Houndarr automates background searches for missing and cut-off unmet media across Servarr applications ([Radarr](./radarr.md), [Sonarr](./sonarr.md), [Lidarr](./lidarr.md)).
 
-Set and forget, runs as a service in the background.
+Manages automatic upgrades and searches for content in the Servarr apps. Designed as a "set and forget" service running continuously in small batches with polite intervals to avoid indexer rate limits and API abuse.
+
+### Key Features
+
+- **Automated Media Hunting:** Periodically queries connected Servarr instances to identify missing episodes, tracks, and movies, queuing incremental search requests at polite intervals.
+- **Indexer Rate Limiting:** Enforces strict burst protection and request spacing to prevent rate limiting or bans from upstream indexers and Usenet/torrent trackers.
+- **Authentication & Security:** Fronted by OAuth2-Proxy sidecar integrating Pocket ID (OIDC SSO) for authenticated web UI management.
+- **Persistent Storage:** Application configuration and search states stored on high-performance Ceph block storage (`houndarr-config`).
+- **Data Protection:** Multi-tier scheduled backups orchestrated by VolSync replicating configuration snapshots to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
+- **Observability:** Synthetic uptime monitoring via internal and external Blackbox probes and health endpoints.
 
 ## Deployed Resources
 

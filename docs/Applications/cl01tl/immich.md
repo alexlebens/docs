@@ -21,7 +21,19 @@ icon: simple/immich
 
 ## Notes
 
-Photos are stored internally, though a full copy is also kept on the NAS. Publicly available if I ever want to share links. Generally I keep the photos here somewhat curated from the raw that is saved in Google Photos.
+Immich is a high-performance self-hosted photo and video backup solution providing timeline browsing, facial recognition, search, and mobile synchronization.
+
+Photos are stored internally on high-speed Ceph block storage, though a full copy is also kept on the NAS. Publicly accessible via Cloudflare Tunnel for external sharing links and mobile uploads. The collection is curated from the raw photo archive saved in Google Photos.
+
+### Key Features
+
+- **Photo & Video Timeline:** Fast multi-device backup and timeline synchronization for iOS and Android with automated metadata extraction (EXIF, geolocation).
+- **Machine Learning & Hardware Acceleration:** Dedicated machine-learning container utilizing Intel QuickSync iGPU (`intel/i915`) with OpenVINO acceleration for facial recognition, object detection, and smart CLIP vector search.
+- **Vector Search Database:** Supported by CloudNative-PG Postgres 18 cluster with TensorChord's `vectorchord` extension for accelerated nearest-neighbor image queries, with scheduled daily S3 backups.
+- **Memories & Push Notifications:** Sidecar service (`immich-memories-notify`) scanning photo archives for "on this day" historical highlights and dispatching push alerts to devices via [ntfy](./ntfy.md).
+- **Secure Remote Access & SSO:** Native OIDC integration with Pocket ID for SSO, paired with Cloudflare Tunnel (`cloudflared`) for secure public link sharing without exposing edge router ports.
+- **Storage & Backup Topology:** 100Gi primary upload storage on Ceph block storage (`ceph-block`) protected by multi-tier VolSync backups replicated to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
+- **Observability:** Prometheus ServiceMonitor scraping server metrics API and microservices endpoints, coupled with synthetic Blackbox probes and a dedicated Grafana dashboard.
 
 ## Deployed Resources
 

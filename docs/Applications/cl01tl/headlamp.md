@@ -21,7 +21,18 @@ icon: material/remote-desktop
 
 ## Notes
 
-I also use the desktop app which is identical. Logs in with OIDC configured on Talos. Role-based access uses a customized `platform-admin` ClusterRole granting full administrative control over cluster workloads, namespaces, and operators while preventing node deletion.
+Headlamp is an extensible Kubernetes web UI and dashboard providing full cluster visualization and administrative controls across workloads, namespaces, and custom resources. Also used via the desktop app with identical configuration.
+
+Logs in with OIDC configured on Talos. Role-based access uses a customized `platform-admin` ClusterRole granting full administrative control over cluster workloads, namespaces, and operators while preventing node deletion.
+
+### Key Features
+
+- **Cluster Visualization & Management:** Comprehensive views of Pods, Deployments, StatefulSets, CRDs, Helm releases, and node statuses with live streaming logs and terminal exec.
+- **Plugin Ecosystem:** Built-in plugins manager running cert-manager and External Secrets Operator plugins for first-class dashboard introspection of certificates and secret synchronization.
+- **OIDC Authentication & SSO:** Native OIDC integration via Pocket ID passing ID tokens directly to the Talos Kubernetes API server.
+- **RBAC Governance:** Granular access controls mapping authenticated `platform-admin` users to scoped ClusterRoles that permit workload management while restricting destructive node-level operations.
+- **Hardened Deployment:** Deployed with a read-only root filesystem, dropped capabilities (`drop: [ALL]`), non-root execution (UID/GID `1000`), and a default RuntimeDefault seccomp profile.
+- **Observability:** Synthetic uptime monitoring via internal (`http://headlamp.headlamp:80`) and external (`https://headlamp.alexlebens.dev`) Blackbox probes.
 
 ## Deployed Resources
 

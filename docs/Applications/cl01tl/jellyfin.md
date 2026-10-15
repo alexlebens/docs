@@ -21,11 +21,20 @@ icon: simple/jellyfin
 
 ## Notes
 
-A little finicky and not as polished as Plex, but it is open source and supports plugins.
+Jellyfin is a self-hosted media streaming server providing centralized control, organization, and streaming of movies, TV shows, and web video libraries. While slightly more finicky and less polished than Plex, it is fully open-source and features a rich ecosystem of community plugins.
 
-Planned migration to PostgreSQL when feature is supported.
+Planned migration to PostgreSQL when native support is upstreamed.
 
-Connects to [TubeArchivist](./tubearchivist.md) for YouTube videos, [Yamtrack](./yamtrack.md) for watch history, and [Streamystats](./streamystats.md) for statistics and analytics.
+### Key Features
+
+- **Media Streaming & Organization:** Centralizes movies, television shows, and YouTube web video libraries with customizable metadata scrapers and artwork fetchers.
+- **Hardware Acceleration:** Utilizes an Intel UHD GPU (`intel/i915`) for hardware-accelerated transcoding, with active pod anti-affinity to avoid co-locating with [Plex](./plex.md).
+- **In-Memory Transcoding:** Employs an 8Gi in-memory `emptyDir` scratch volume (`/cache/transcodes`) for high-throughput, low-latency video transcode segments while sparing NVMe disk write wear.
+- **Enhanced Search:** Integrated with Meilisearch backend running on dedicated Ceph block storage to provide lightning-fast full-text media search and typo tolerance.
+- **Ecosystem Integrations:** Connects with [TubeArchivist](./tubearchivist.md) for YouTube media imports, [Yamtrack](./yamtrack.md) for automated watch history tracking, and [Streamystats](./streamystats.md) for detailed streaming analytics.
+- **Authentication:** Native authentication with built-in user accounts and granular profile permissions.
+- **Observability:** Monitored via Prometheus ServiceMonitor scraping the `jellyfin-exporter` sidecar (`:9594`), internal and external Blackbox availability probes, and a dedicated Grafana dashboard.
+- **Data Protection:** Multi-tier backups managed by VolSync replicating configuration snapshots to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
 
 ## Deployed Resources
 
@@ -35,7 +44,7 @@ Connects to [TubeArchivist](./tubearchivist.md) for YouTube videos, [Yamtrack](.
 | **GPU / Acceleration** | intel/i915: 1                                                |
 | **Storage Requested**  | 207Gi Total &mdash; `205Gi` (ceph-block), `2Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`jellyfin.alexlebens.dev`)    |
-| **Database / Search**   | Meilisearch                                                  |
+| **Database / Search**  | Meilisearch                                                  |
 | **Authentication**     | Native Authentication                                        |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard            |
 

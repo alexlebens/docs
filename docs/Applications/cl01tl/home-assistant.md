@@ -20,9 +20,18 @@ icon: material/home-assistant
 
 ## Notes
 
-Home automation, connecting to various IoT devices through Zigbee, Matter, etc.
+Home Assistant provides centralized home automation, telemetry collection, and local control for smart home devices, sensors, and appliances across protocols such as Zigbee and Matter.
 
-Currently unused.
+Currently deployed as an active standby workload with configuration seeded and ready for expanded sensor integration.
+
+### Key Features
+
+- **Local-First Home Automation:** Privacy-centric orchestration of smart devices, state triggers, scenes, and dashboards without cloud dependencies.
+- **Protocol & Integration Hub:** Prepared for IoT integrations covering Matter, Zigbee, MQTT, and local network device bindings.
+- **Persistent State on Ceph:** Application configuration, custom components, and SQLite event history persisted on a 5Gi Ceph block PVC (`home-assistant-config`).
+- **Data Protection:** Multi-tier scheduled backups orchestrated by VolSync replicating configuration snapshots to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
+- **Authentication & SSO:** Single sign-on integrated with Pocket ID via OpenID Connect (OIDC) with automated client registration seeding.
+- **Observability:** Native Prometheus `/api/prometheus` endpoint scraped via ServiceMonitor with bearer token authentication, coupled with synthetic Blackbox availability probes.
 
 ## Deployed Resources
 
