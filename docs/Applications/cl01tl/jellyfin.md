@@ -35,6 +35,8 @@ Connects to [TubeArchivist](./tubearchivist.md) for YouTube videos, [Yamtrack](.
 | **GPU / Acceleration** | intel/i915: 1                                                |
 | **Storage Requested**  | 207Gi Total &mdash; `205Gi` (ceph-block), `2Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`jellyfin.alexlebens.dev`)    |
+| **Database / Search**   | Meilisearch                                                  |
+| **Authentication**     | Native Authentication                                        |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard            |
 
 ## Schedules & Backups
