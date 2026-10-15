@@ -192,6 +192,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2026-10-14T03:10:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "10 3 * * *"
+  },
+  {
     "timestamp": "2026-10-14T03:15:00Z",
     "app": "kaneo",
     "function": "S3 Backups (Synology NAS)",
@@ -351,6 +357,12 @@
     "timestamp": "2026-10-14T05:15:00Z",
     "app": "freshrss",
     "function": "Freshrss Tasks",
+    "cron": "0 15 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-14T05:15:00Z",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 15 5 * * *"
   },
   {
@@ -1890,6 +1902,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2026-10-15T03:10:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "10 3 * * *"
+  },
+  {
     "timestamp": "2026-10-15T03:15:00Z",
     "app": "kaneo",
     "function": "S3 Backups (Synology NAS)",
@@ -2049,6 +2067,12 @@
     "timestamp": "2026-10-15T05:15:00Z",
     "app": "freshrss",
     "function": "Freshrss Tasks",
+    "cron": "0 15 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-15T05:15:00Z",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 15 5 * * *"
   },
   {
@@ -3588,6 +3612,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2026-10-16T03:10:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "10 3 * * *"
+  },
+  {
     "timestamp": "2026-10-16T03:15:00Z",
     "app": "kaneo",
     "function": "S3 Backups (Synology NAS)",
@@ -3747,6 +3777,12 @@
     "timestamp": "2026-10-16T05:15:00Z",
     "app": "freshrss",
     "function": "Freshrss Tasks",
+    "cron": "0 15 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-16T05:15:00Z",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 15 5 * * *"
   },
   {
@@ -5268,6 +5304,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2026-10-17T03:10:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "10 3 * * *"
+  },
+  {
     "timestamp": "2026-10-17T03:15:00Z",
     "app": "kaneo",
     "function": "S3 Backups (Synology NAS)",
@@ -5427,6 +5469,12 @@
     "timestamp": "2026-10-17T05:15:00Z",
     "app": "freshrss",
     "function": "Freshrss Tasks",
+    "cron": "0 15 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-17T05:15:00Z",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 15 5 * * *"
   },
   {
@@ -6402,6 +6450,12 @@
     "cron": "5 3 * * *"
   },
   {
+    "timestamp": "2026-10-18T03:10:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "10 3 * * *"
+  },
+  {
     "timestamp": "2026-10-18T03:15:00Z",
     "app": "kaneo",
     "function": "S3 Backups (Synology NAS)",
@@ -6495,6 +6549,12 @@
     "timestamp": "2026-10-18T05:15:00Z",
     "app": "freshrss",
     "function": "Freshrss Tasks",
+    "cron": "0 15 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-18T05:15:00Z",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 15 5 * * *"
   },
   {
@@ -7248,6 +7308,12 @@
     "cron": "5 3 * * *"
   },
   {
+    "timestamp": "2026-10-19T03:10:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "10 3 * * *"
+  },
+  {
     "timestamp": "2026-10-19T03:15:00Z",
     "app": "kaneo",
     "function": "S3 Backups (Synology NAS)",
@@ -7335,6 +7401,12 @@
     "timestamp": "2026-10-19T05:15:00Z",
     "app": "freshrss",
     "function": "Freshrss Tasks",
+    "cron": "0 15 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-19T05:15:00Z",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 15 5 * * *"
   },
   {
@@ -8041,6 +8113,12 @@
   },
   {
     "timestamp": "2026-10-20T02:05:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Backblaze B2)",
+    "cron": "5 2 * * 2"
+  },
+  {
+    "timestamp": "2026-10-20T02:05:00Z",
     "app": "open-archiver",
     "function": "S3 Backups (Backblaze B2)",
     "cron": "5 2 * * 2"
@@ -8050,6 +8128,12 @@
     "app": "donetick",
     "function": "S3 Bucket Backups",
     "cron": "30 2 * * 2"
+  },
+  {
+    "timestamp": "2026-10-20T02:35:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Raspberry Pi)",
+    "cron": "35 2 * * 2"
   },
   {
     "timestamp": "2026-10-20T02:35:00Z",
@@ -8080,6 +8164,12 @@
     "app": "donetick",
     "function": "S3 Bucket Backups",
     "cron": "5 3 * * *"
+  },
+  {
+    "timestamp": "2026-10-20T03:10:00Z",
+    "app": "homebox",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "10 3 * * *"
   },
   {
     "timestamp": "2026-10-20T03:15:00Z",
@@ -8169,6 +8259,12 @@
     "timestamp": "2026-10-20T05:15:00Z",
     "app": "freshrss",
     "function": "Freshrss Tasks",
+    "cron": "0 15 5 * * *"
+  },
+  {
+    "timestamp": "2026-10-20T05:15:00Z",
+    "app": "homebox",
+    "function": "Homebox Tasks",
     "cron": "0 15 5 * * *"
   },
   {

@@ -23,6 +23,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
+    | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Backups (Synology NAS) | `10 3 * * *` |
     | 03:15 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `15 3 * * *` |
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
@@ -38,6 +39,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:05 | [dawarich](../../Applications/cl01tl/dawarich.md) | Dawarich Tasks | `0 5 5 * * *` |
     | 05:10 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 10 5 * * *` |
     | 05:15 | [freshrss](../../Applications/cl01tl/freshrss.md) | Freshrss Tasks | `0 15 5 * * *` |
+    | 05:15 | [homebox](../../Applications/cl01tl/homebox.md) | Homebox Tasks | `0 15 5 * * *` |
     | 05:25 | [grafana-operator](../../Applications/cl01tl/grafana-operator.md) | Grafana-operator Tasks | `0 25 5 * * *` |
     | 05:30 | [harbor](../../Applications/cl01tl/harbor.md) | Harbor Tasks | `0 30 5 * * *` |
     | 05:35 | [immich](../../Applications/cl01tl/immich.md) | Immich Tasks | `0 35 5 * * *` |
@@ -226,6 +228,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
+    | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Backups (Synology NAS) | `10 3 * * *` |
     | 03:15 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `15 3 * * *` |
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
@@ -241,6 +244,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:05 | [dawarich](../../Applications/cl01tl/dawarich.md) | Dawarich Tasks | `0 5 5 * * *` |
     | 05:10 | [donetick](../../Applications/cl01tl/donetick.md) | Donetick Tasks | `0 10 5 * * *` |
     | 05:15 | [freshrss](../../Applications/cl01tl/freshrss.md) | Freshrss Tasks | `0 15 5 * * *` |
+    | 05:15 | [homebox](../../Applications/cl01tl/homebox.md) | Homebox Tasks | `0 15 5 * * *` |
     | 05:25 | [grafana-operator](../../Applications/cl01tl/grafana-operator.md) | Grafana-operator Tasks | `0 25 5 * * *` |
     | 05:30 | [harbor](../../Applications/cl01tl/harbor.md) | Harbor Tasks | `0 30 5 * * *` |
     | 05:35 | [immich](../../Applications/cl01tl/immich.md) | Immich Tasks | `0 35 5 * * *` |

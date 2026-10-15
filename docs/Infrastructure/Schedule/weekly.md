@@ -125,8 +125,10 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 02:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 2 * * 2` |
+    | 02:05 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Backups (Backblaze B2) | `5 2 * * 2` |
     | 02:05 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Backblaze B2) | `5 2 * * 2` |
     | 02:30 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `30 2 * * 2` |
+    | 02:35 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Backups (Raspberry Pi) | `35 2 * * 2` |
     | 02:35 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Raspberry Pi) | `35 2 * * 2` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 2` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 2` |

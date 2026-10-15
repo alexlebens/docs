@@ -226,6 +226,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:69351af8-479a-56df-a5dd-95bbaa8d26ed@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261014T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:6d5d6a52-442a-5afc-abc2-a90114b5c616@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261014T031500Z
@@ -413,6 +420,13 @@ DURATION:PT5M
 DTSTART:20261014T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:eda202a4-4c76-5f46-a041-2fe8cd536b1f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261014T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:f49f891a-2384-5ff3-8172-28613f429f29@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -2207,6 +2221,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:bb2ace37-6bc7-5eb8-868d-fc173d263089@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261015T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:147b252b-c250-5d5c-a170-3c0dcfa7104d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261015T031500Z
@@ -2394,6 +2415,13 @@ DURATION:PT5M
 DTSTART:20261015T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:74df3040-b3e1-50f3-a9ab-3773b1b4ba0f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261015T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:c13db9f7-9e8d-5a14-9eef-b9e8ea668a46@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -4188,6 +4216,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:7c74c088-d89f-5e4a-8c21-7948a8da31ae@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261016T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:7bfadb23-5862-5bff-9432-d14fc2c6af55@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261016T031500Z
@@ -4375,6 +4410,13 @@ DURATION:PT5M
 DTSTART:20261016T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:464d75fb-548d-5407-95cb-f860c17e8dcb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261016T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:919cc552-3f2a-5a2b-a5ce-5351eadf53d7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -6148,6 +6190,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:0e9e14cb-1d42-5336-a1b5-ff33a418608e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261017T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:34ff01c1-d95c-511f-a0a5-3054895d5845@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261017T031500Z
@@ -6335,6 +6384,13 @@ DURATION:PT5M
 DTSTART:20261017T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:0e8c71ab-2d10-55ee-8616-169d484abc57@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261017T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:f398f66d-8aa4-5a69-a940-40bc6ea77126@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -7471,6 +7527,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:fd334342-3cd9-5b3a-aa13-360bfb6f5be9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261018T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:aef590c9-5556-59ff-857c-2c274387a1e9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261018T031500Z
@@ -7581,6 +7644,13 @@ DURATION:PT5M
 DTSTART:20261018T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:19248323-5a97-54bc-abba-c61cdd62c0fd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261018T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:26acfed3-9fbd-5fe5-a90f-2624ea206c94@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -8458,6 +8528,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:02fae000-4f91-51b9-9ed5-7aca7a4db060@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261019T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:d7dfeb83-d895-521f-94ad-f6c91933db8e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261019T031500Z
@@ -8561,6 +8638,13 @@ DURATION:PT5M
 DTSTART:20261019T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:6d09eee7-8446-5f0f-af71-9ee5db013714@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261019T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:29ca684d-fa2f-5b28-a542-72559678d3d3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -9382,6 +9466,13 @@ SUMMARY:[talos] Talos Tasks
 UID:226555e0-6967-524f-bb03-db1a0745ec3a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
+DURATION:PT5M
+DTSTART:20261020T020500Z
+SUMMARY:[homebox] S3 Backups (Backblaze B2)
+UID:c1e11168-bf93-5d20-b481-ab2b2338db3e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
 DURATION:PT5M
 DTSTART:20261020T020500Z
@@ -9394,6 +9485,13 @@ DURATION:PT5M
 DTSTART:20261020T023000Z
 SUMMARY:[donetick] S3 Bucket Backups
 UID:4b7bd14c-0c37-578b-a049-c3ee9e22bc1e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
+DURATION:PT5M
+DTSTART:20261020T023500Z
+SUMMARY:[homebox] S3 Backups (Raspberry Pi)
+UID:b9a4031b-0958-59ca-8b99-0082c506c440@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
@@ -9429,6 +9527,13 @@ DURATION:PT5M
 DTSTART:20261020T030500Z
 SUMMARY:[donetick] S3 Bucket Backups
 UID:55b69ff8-56f8-5cbc-88b5-2de9ab66b383@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261020T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:a34222e1-3da7-58c7-9a5d-feb163e10965@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -9534,6 +9639,13 @@ DURATION:PT5M
 DTSTART:20261020T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:924156ae-bf5f-588d-87a1-a98a4ba7e747@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261020T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:41701a5f-c8d5-5c93-8abb-b250abd66d44@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -10390,6 +10502,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:15bc2714-2be1-52f2-bb4a-1f4bb160f545@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261021T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:215b9f39-4775-5171-88be-ef86e3ef475c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261021T031500Z
@@ -10493,6 +10612,13 @@ DURATION:PT5M
 DTSTART:20261021T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:5b434a8e-f08a-5701-9e17-45e78536f4be@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261021T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:d897e638-53d4-5224-9cd1-6a6f528fa34c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -11363,6 +11489,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:5756841d-ccda-5e5d-88a1-cf05d8ff86c7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261022T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:4dfe54b6-fe6d-591d-abbe-9a221893a62a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261022T031500Z
@@ -11466,6 +11599,13 @@ DURATION:PT5M
 DTSTART:20261022T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:21b06476-6edc-53c7-90b4-614bd4e0a283@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261022T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:69608840-e111-5cae-bbfd-0a2b4c391fd2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -12336,6 +12476,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:6774d8f8-b5d1-5540-bc3a-18b829439626@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261023T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:337dced1-66f8-5009-a020-8b16da57e7f1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261023T031500Z
@@ -12439,6 +12586,13 @@ DURATION:PT5M
 DTSTART:20261023T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:0f5b22d6-783f-5a3b-9dfe-2a3717019297@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261023T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:8e1169db-4043-5988-9885-4153a8858f8a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -13288,6 +13442,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:9e3a3072-c93b-5096-8490-707b02d68a17@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261024T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:9c5289a3-db2c-525d-ba0b-6fe70361aa2d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261024T031500Z
@@ -13391,6 +13552,13 @@ DURATION:PT5M
 DTSTART:20261024T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:192fe5b0-ecf1-5f1e-976b-54331bed7817@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261024T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:f29ce5c6-b91f-5a52-add9-1a8892480b3d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -14275,6 +14443,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:f863c6bb-bf5d-52dd-b585-443249aef487@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261025T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:68dc175d-a446-58ca-9d9b-ce45d158ec06@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261025T031500Z
@@ -14385,6 +14560,13 @@ DURATION:PT5M
 DTSTART:20261025T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:27a8ba52-281b-5f96-90ca-d8df4dc4f5a6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261025T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:8ac3ac3b-c50a-51be-8db0-920c207eb335@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -15262,6 +15444,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:0b5c49ff-c125-5151-81db-a6e874e5145e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261026T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:a148bfb2-16ca-5992-8836-9e18e48e28bc@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
 DURATION:PT5M
 DTSTART:20261026T031500Z
@@ -15365,6 +15554,13 @@ DURATION:PT5M
 DTSTART:20261026T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:22a35beb-4c83-59e1-aed1-39f7ac73b7b2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261026T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:a8f1ff4e-f206-5420-8a42-cd91e9963874@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
@@ -16186,6 +16382,13 @@ SUMMARY:[talos] Talos Tasks
 UID:2a5e9abd-bf97-5505-af05-edcda5c745aa@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
+DURATION:PT5M
+DTSTART:20261027T020500Z
+SUMMARY:[homebox] S3 Backups (Backblaze B2)
+UID:4d9d3b7e-a2f5-571b-9ad8-61f76cdadd53@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
 DURATION:PT5M
 DTSTART:20261027T020500Z
@@ -16198,6 +16401,13 @@ DURATION:PT5M
 DTSTART:20261027T023000Z
 SUMMARY:[donetick] S3 Bucket Backups
 UID:9152e14a-b035-5df5-9ae7-e29258e804ef@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
+DURATION:PT5M
+DTSTART:20261027T023500Z
+SUMMARY:[homebox] S3 Backups (Raspberry Pi)
+UID:4da3a9a9-59bc-58a7-b562-a0525c650feb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
@@ -16233,6 +16443,13 @@ DURATION:PT5M
 DTSTART:20261027T030500Z
 SUMMARY:[donetick] S3 Bucket Backups
 UID:5012ceb4-1967-5cfd-8f01-772f92a1f4e5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261027T031000Z
+SUMMARY:[homebox] S3 Backups (Synology NAS)
+UID:c8cb85a1-f609-5b92-9da1-1b03f16ea3d6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -16338,6 +16555,13 @@ DURATION:PT5M
 DTSTART:20261027T051500Z
 SUMMARY:[freshrss] Freshrss Tasks
 UID:7e9272d9-532b-57ac-8a04-88af4859ee22@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Homebox Tasks\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261027T051500Z
+SUMMARY:[homebox] Homebox Tasks
+UID:02981df1-98c3-5418-9070-1d62e82353f7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: grafana-operator\\nTask: Grafana-operator Tasks\\nCron: 0 25 5 * * *
