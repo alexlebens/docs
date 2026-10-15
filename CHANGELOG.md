@@ -2,6 +2,43 @@
 
 <!-- version list -->
 
+## v1.56.0 (2026-10-15)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`fb682f1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fb682f18e960b69b854b7a3fa184adfebb6ce311))
+
+- Auto-sync documentation infrastructure
+  ([`1aa3903`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1aa39033ff9298fb80a33511ea049e00c8303e5f))
+
+- Auto-sync documentation infrastructure
+  ([`e5c824f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e5c824fb22c4db78b7493175d5d8586fa71b6a3b))
+
+### Features
+
+- Add grocy
+  ([`590cccf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/590cccf5e011cf27c085be47a5c2843ca33245d0))
+
+- Add homebox
+  ([`b1f29c4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b1f29c44b273249258a5a8681a9a9a435e0cb6ab))
+
+- Update docs
+  ([`cdc6ebb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/cdc6ebbd9fa7d5c06c6eb3611d208809151a3b83))
+
+- Update grimmory
+  ([`fa8b1f5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fa8b1f5426b2ffe451efe016f60c496feaa80c16))
+
+- Update lock
+  ([`ceaeb8b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ceaeb8bdf93c2dd2402c55f02b26623447c5f811))
+
+- Update probes to ps10rp and tailscale ps10rp endpoints
+  ([`ae3a7b5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ae3a7b5d08b2f0405417206c1bb33518da500cd0))
+
+- Update workflow
+  ([`72c730d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/72c730d81336f408ddde14b01bf0727908f2479b))
+
+
 ## v1.55.0 (2026-10-13)
 
 ### Chores
