@@ -18,14 +18,12 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | System | Postgres Backups | `0 0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
     | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `10 3 * * *` |
-    | 03:10 | System | Other Tasks | `10 3 * * *` |
     | 03:15 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `15 3 * * *` |
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
@@ -53,7 +51,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [n8n](../../Applications/cl01tl/n8n.md) | N8n Tasks | `0 5 6 * * *` |
     | 06:10 | [navidrome](../../Applications/cl01tl/navidrome.md) | Navidrome Tasks | `0 10 6 * * *` |
     | 06:15 | [ntfy](../../Applications/cl01tl/ntfy.md) | Ntfy Tasks | `0 15 6 * * *` |
-    | 06:20 | [ollama](../../Applications/pd05wd/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
+    | 06:20 | [ollama](../../Applications/cl01tl/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
     | 06:25 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | Open-archiver Tasks | `0 25 6 * * *` |
     | 06:30 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | Paperless-ngx Tasks | `0 30 6 * * *` |
     | 06:35 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Pocket-id-operator Tasks | `0 35 6 * * *` |
@@ -215,7 +213,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | System | Postgres Backups | `0 0 0 * * *` |
     | 07:35 | [streamystats](../../Applications/cl01tl/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
     | 10:15 | [memos](../../Applications/cl01tl/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
@@ -234,7 +231,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
     | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `10 3 * * *` |
-    | 03:10 | System | Other Tasks | `10 3 * * *` |
     | 03:15 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `15 3 * * *` |
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
@@ -262,7 +258,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:05 | [n8n](../../Applications/cl01tl/n8n.md) | N8n Tasks | `0 5 6 * * *` |
     | 06:10 | [navidrome](../../Applications/cl01tl/navidrome.md) | Navidrome Tasks | `0 10 6 * * *` |
     | 06:15 | [ntfy](../../Applications/cl01tl/ntfy.md) | Ntfy Tasks | `0 15 6 * * *` |
-    | 06:20 | [ollama](../../Applications/pd05wd/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
+    | 06:20 | [ollama](../../Applications/cl01tl/ollama.md) | Ollama Tasks | `0 20 6 * * *` |
     | 06:25 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | Open-archiver Tasks | `0 25 6 * * *` |
     | 06:30 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | Paperless-ngx Tasks | `0 30 6 * * *` |
     | 06:35 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Pocket-id-operator Tasks | `0 35 6 * * *` |
