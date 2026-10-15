@@ -36,11 +36,11 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 ### Model Context Protocol (MCP) Servers
 
 - **Actual Budget:** Stdio execution via `actual-budget-mcp` (`http://actual.actual:80`) using budget ID and session token from OpenBao at `/cl01tl/actual/config`.
-- **ArgoCD:** Connected via HTTP (`http://argocd-mcp.argocd:8080/mcp`) using an MCP token stored in OpenBao at `/cl01tl/argocd/credentials/mcp` (property: `mcp-token`).
+- **ArgoCD:** Connected via Streamable HTTP (`http://argocd-mcp.argocd:3000/mcp`) using an MCP token stored in OpenBao at `/cl01tl/argocd/credentials/mcp` (property: `mcp-token`).
 - **Calendar:** Connected via Streamable HTTP (`https://calendarmcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
 - **Dawarich:** Connected via Streamable HTTP (`http://dawarich.dawarich:80/api/v1/mcp`) using an API key stored in OpenBao at `/cl01tl/dawarich/key` (property: `key`).
 - **Drive:** Connected via Streamable HTTP (`https://drivemcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
-- **Gitea:** Connected via HTTP (`http://gitea-mcp.gitea:8080/mcp`) using an MCP token stored in OpenBao at `/cl01tl/gitea/mcp` (property: `mcp-token`).
+- **Gitea:** Connected via Streamable HTTP (`http://gitea-mcp.gitea:8080/mcp`) using a personal access token stored in OpenBao at `/cl01tl/gitea/users/alexlebens` (property: `librechat-cl01tl`).
 - **Gmail:** Connected via Streamable HTTP (`https://gmailmcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
 - **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
 - **Karakeep:** Stdio execution via `@karakeep/mcp` connected to Karakeep (`http://karakeep.karakeep.svc.cluster.local:3000`) using an API key from OpenBao at `/cl01tl/karakeep/librechat` (property: `api-key`).
