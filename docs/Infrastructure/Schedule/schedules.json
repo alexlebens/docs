@@ -36,6 +36,12 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-10-14T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
     "timestamp": "2026-10-14T00:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -194,7 +200,13 @@
   {
     "timestamp": "2026-10-14T03:10:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Synology NAS)",
+    "function": "S3 Bucket Backups",
+    "cron": "10 3 * * *"
+  },
+  {
+    "timestamp": "2026-10-14T03:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 3 * * *"
   },
   {
@@ -760,6 +772,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-10-14T08:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-14T08:50:00Z",
@@ -1734,6 +1752,12 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-10-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
     "timestamp": "2026-10-15T00:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -1904,7 +1928,13 @@
   {
     "timestamp": "2026-10-15T03:10:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Synology NAS)",
+    "function": "S3 Bucket Backups",
+    "cron": "10 3 * * *"
+  },
+  {
+    "timestamp": "2026-10-15T03:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 3 * * *"
   },
   {
@@ -2470,6 +2500,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-10-15T08:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-15T08:50:00Z",
@@ -3444,6 +3480,12 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-10-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
     "timestamp": "2026-10-16T00:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -3614,7 +3656,13 @@
   {
     "timestamp": "2026-10-16T03:10:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Synology NAS)",
+    "function": "S3 Bucket Backups",
+    "cron": "10 3 * * *"
+  },
+  {
+    "timestamp": "2026-10-16T03:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 3 * * *"
   },
   {
@@ -4180,6 +4228,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-10-16T08:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-16T08:50:00Z",
@@ -5142,6 +5196,12 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-10-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
     "timestamp": "2026-10-17T00:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -5306,7 +5366,13 @@
   {
     "timestamp": "2026-10-17T03:10:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Synology NAS)",
+    "function": "S3 Bucket Backups",
+    "cron": "10 3 * * *"
+  },
+  {
+    "timestamp": "2026-10-17T03:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 3 * * *"
   },
   {
@@ -5875,6 +5941,12 @@
   },
   {
     "timestamp": "2026-10-17T08:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 8 * * *"
+  },
+  {
+    "timestamp": "2026-10-17T08:50:00Z",
     "app": "houndarr",
     "function": "VolSync Backups",
     "cron": "50 8 * * *"
@@ -6372,6 +6444,12 @@
     "cron": "0 0 * * 0"
   },
   {
+    "timestamp": "2026-10-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
     "timestamp": "2026-10-18T00:10:00Z",
     "app": "talos",
     "function": "Talos Tasks",
@@ -6452,7 +6530,13 @@
   {
     "timestamp": "2026-10-18T03:10:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Synology NAS)",
+    "function": "S3 Bucket Backups",
+    "cron": "10 3 * * *"
+  },
+  {
+    "timestamp": "2026-10-18T03:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 3 * * *"
   },
   {
@@ -6820,6 +6904,12 @@
     "app": "home-assistant",
     "function": "VolSync Backups",
     "cron": "45 8 * * *"
+  },
+  {
+    "timestamp": "2026-10-18T08:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-18T08:50:00Z",
@@ -7248,6 +7338,12 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-10-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
     "timestamp": "2026-10-19T02:00:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -7310,7 +7406,13 @@
   {
     "timestamp": "2026-10-19T03:10:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Synology NAS)",
+    "function": "S3 Bucket Backups",
+    "cron": "10 3 * * *"
+  },
+  {
+    "timestamp": "2026-10-19T03:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 3 * * *"
   },
   {
@@ -7675,6 +7777,12 @@
   },
   {
     "timestamp": "2026-10-19T08:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 8 * * *"
+  },
+  {
+    "timestamp": "2026-10-19T08:50:00Z",
     "app": "houndarr",
     "function": "VolSync Backups",
     "cron": "50 8 * * *"
@@ -7768,6 +7876,12 @@
     "app": "mealie",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
+  },
+  {
+    "timestamp": "2026-10-19T09:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 9 * * 1"
   },
   {
     "timestamp": "2026-10-19T09:50:00Z",
@@ -7900,6 +8014,12 @@
     "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "45 10 * * *"
+  },
+  {
+    "timestamp": "2026-10-19T10:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 10 * * 1"
   },
   {
     "timestamp": "2026-10-19T10:50:00Z",
@@ -8100,6 +8220,12 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-10-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
     "timestamp": "2026-10-20T02:00:00Z",
     "app": "donetick",
     "function": "S3 Bucket Backups",
@@ -8114,13 +8240,19 @@
   {
     "timestamp": "2026-10-20T02:05:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Backblaze B2)",
+    "function": "S3 Bucket Backups",
     "cron": "5 2 * * 2"
   },
   {
     "timestamp": "2026-10-20T02:05:00Z",
     "app": "open-archiver",
     "function": "S3 Backups (Backblaze B2)",
+    "cron": "5 2 * * 2"
+  },
+  {
+    "timestamp": "2026-10-20T02:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "5 2 * * 2"
   },
   {
@@ -8132,13 +8264,19 @@
   {
     "timestamp": "2026-10-20T02:35:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Raspberry Pi)",
+    "function": "S3 Bucket Backups",
     "cron": "35 2 * * 2"
   },
   {
     "timestamp": "2026-10-20T02:35:00Z",
     "app": "open-archiver",
     "function": "S3 Backups (Raspberry Pi)",
+    "cron": "35 2 * * 2"
+  },
+  {
+    "timestamp": "2026-10-20T02:35:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "35 2 * * 2"
   },
   {
@@ -8168,7 +8306,13 @@
   {
     "timestamp": "2026-10-20T03:10:00Z",
     "app": "homebox",
-    "function": "S3 Backups (Synology NAS)",
+    "function": "S3 Bucket Backups",
+    "cron": "10 3 * * *"
+  },
+  {
+    "timestamp": "2026-10-20T03:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 3 * * *"
   },
   {
@@ -8530,6 +8674,12 @@
     "app": "home-assistant",
     "function": "VolSync Backups",
     "cron": "45 8 * * *"
+  },
+  {
+    "timestamp": "2026-10-20T08:50:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "50 8 * * *"
   },
   {
     "timestamp": "2026-10-20T08:50:00Z",

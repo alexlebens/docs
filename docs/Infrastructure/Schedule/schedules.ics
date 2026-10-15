@@ -44,6 +44,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:79df4f02-57fb-544e-81ce-bc465c9d209b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261014T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:da4ed2a6-b4c9-5958-9600-e3e82206c386@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261014T001000Z
@@ -226,11 +233,18 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:69351af8-479a-56df-a5dd-95bbaa8d26ed@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261014T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:6d5d6a52-442a-5afc-abc2-a90114b5c616@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:cde1e22d-0adf-598b-a631-7e74c7b57870@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261014T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:ae76d5c9-4d57-521f-aa7c-158c528ebfa6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -889,6 +903,13 @@ DURATION:PT5M
 DTSTART:20261014T085000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:7a166f3f-b1ba-521e-9561-b7104b490b61@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261014T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:e5c26e07-c9f7-57bc-8053-a3bf49ff25f6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -2025,6 +2046,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:3c16177b-f9fb-5140-a121-ae627d9a8130@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261015T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:fe9a94e3-93e8-505a-a647-568bab5657f7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261015T001000Z
@@ -2221,11 +2249,18 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:bb2ace37-6bc7-5eb8-868d-fc173d263089@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261015T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:147b252b-c250-5d5c-a170-3c0dcfa7104d@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:73f24456-3014-5718-9e03-f80fb5440c4a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261015T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:e7a4b7cd-06a6-5df6-8cdb-9b5f0639e85a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -2884,6 +2919,13 @@ DURATION:PT5M
 DTSTART:20261015T085000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:2003c902-b3a0-5d8a-8a6b-7c3f1b0e8d58@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261015T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:e1f92cfb-8e32-5536-8e92-54b27654d841@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -4020,6 +4062,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:0f26fc98-80a8-52ba-a4bd-b7c7d425740b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261016T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:a86c09b7-7947-50e3-8baf-520a953adbfe@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261016T001000Z
@@ -4216,11 +4265,18 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:7c74c088-d89f-5e4a-8c21-7948a8da31ae@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261016T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:7bfadb23-5862-5bff-9432-d14fc2c6af55@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:221722ac-d17f-545b-8deb-cbd21aca8681@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261016T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:75ec35fd-41ad-5875-b76a-be232d6ed41d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -4879,6 +4935,13 @@ DURATION:PT5M
 DTSTART:20261016T085000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:66dc9ce9-b01a-503b-a8ce-ba107494ac1e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261016T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:46829614-7f8a-54da-8f17-81b72b225cfc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -6001,6 +6064,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:ba875d8c-c01f-5366-a98f-2ab25a55b344@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261017T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:82947d60-a5ee-5a00-be8b-575d7144b4ea@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261017T001000Z
@@ -6190,11 +6260,18 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:0e9e14cb-1d42-5336-a1b5-ff33a418608e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261017T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:34ff01c1-d95c-511f-a0a5-3054895d5845@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:a87d2e04-e5da-517c-8e64-c845bb06e7d3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261017T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:a6965f52-427a-5384-9d46-17c3bee204c0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -6855,6 +6932,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:8bdbe323-1172-5a75-951f-88056fb24c9d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261017T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:b2468f8b-2aeb-592a-ba2f-199c77e2059f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
 DURATION:PT5M
 DTSTART:20261017T085000Z
@@ -7436,6 +7520,13 @@ SUMMARY:[talos] Talos Tasks
 UID:bdbfca17-b7b4-50c7-9b80-5ed20bce8e3b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261018T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:c8077872-925d-5284-a2ed-b75340fadba8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 10 0 * * 0
 DURATION:PT5M
 DTSTART:20261018T001000Z
@@ -7527,11 +7618,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:fd334342-3cd9-5b3a-aa13-360bfb6f5be9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261018T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:aef590c9-5556-59ff-857c-2c274387a1e9@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:39fdc5fb-0f52-5e3a-ae2f-5b299ba70785@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261018T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:fd9365da-db9e-53e9-b246-98309e10c628@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -7959,6 +8057,13 @@ DURATION:PT5M
 DTSTART:20261018T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:6fbf6953-61b4-5c66-9bfd-a3edb3d10aef@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261018T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:4d4bd22b-d761-5dd2-afa4-76e8c443b988@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -8458,6 +8563,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:facf26c0-4b39-59e0-b7f0-e8b427b5d404@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261019T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:e195f56b-d4ba-5628-80bd-ab8db64942d2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: 0 2 * * 1
 DURATION:PT5M
 DTSTART:20261019T020000Z
@@ -8528,11 +8640,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:02fae000-4f91-51b9-9ed5-7aca7a4db060@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261019T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:d7dfeb83-d895-521f-94ad-f6c91933db8e@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:204a00f2-460c-5eee-b9c6-49b7878d1b5e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261019T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:c2efdb55-6770-562c-91af-8843c6c6b17c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -8955,6 +9074,13 @@ SUMMARY:[home-assistant] VolSync Backups
 UID:9b6b71f0-fc0e-51b1-bb13-20f571d53c3a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261019T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:21b3a396-d799-56e3-94f3-e51f316b9eb1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
 DURATION:PT5M
 DTSTART:20261019T085000Z
@@ -9065,6 +9191,13 @@ DURATION:PT5M
 DTSTART:20261019T094500Z
 SUMMARY:[mealie] VolSync Backups
 UID:a813c410-39cd-59c0-8864-2ec0fbad7d16@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 9 * * 1
+DURATION:PT5M
+DTSTART:20261019T095000Z
+SUMMARY:[grocy] VolSync Backups
+UID:8caca1b5-cf85-5caa-8917-d5da2ebe5779@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 50 9 * * *
@@ -9219,6 +9352,13 @@ DURATION:PT5M
 DTSTART:20261019T104500Z
 SUMMARY:[qbittorrent] VolSync Backups
 UID:1db879f6-b7c5-5bd9-83d6-575b3ff56d11@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 10 * * 1
+DURATION:PT5M
+DTSTART:20261019T105000Z
+SUMMARY:[grocy] VolSync Backups
+UID:93edf535-e803-567e-a4e6-8782b2d8b5d8@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 50 10 * * 1
@@ -9452,6 +9592,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:002e25a0-ae49-5dad-82b9-2ab59865c220@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261020T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:9456e76e-ed61-5878-8072-67c4cf176a2a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: donetick\\nTask: S3 Bucket Backups\\nCron: 0 2 * * 2
 DURATION:PT5M
 DTSTART:20261020T020000Z
@@ -9466,11 +9613,11 @@ SUMMARY:[talos] Talos Tasks
 UID:226555e0-6967-524f-bb03-db1a0745ec3a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 5 2 * * 2
 DURATION:PT5M
 DTSTART:20261020T020500Z
-SUMMARY:[homebox] S3 Backups (Backblaze B2)
-UID:c1e11168-bf93-5d20-b481-ab2b2338db3e@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:9d6ac650-a3d8-5090-880b-d63638270d28@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
@@ -9480,6 +9627,13 @@ SUMMARY:[open-archiver] S3 Backups (Backblaze B2)
 UID:6d8d516d-bb1f-5fc8-8be0-45c6b01ece1e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 5 2 * * 2
+DURATION:PT5M
+DTSTART:20261020T020500Z
+SUMMARY:[unknown] Other Tasks
+UID:745b82ef-1da7-5e8c-9c91-d7a1772b86f7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: donetick\\nTask: S3 Bucket Backups\\nCron: 30 2 * * 2
 DURATION:PT5M
 DTSTART:20261020T023000Z
@@ -9487,11 +9641,11 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:4b7bd14c-0c37-578b-a049-c3ee9e22bc1e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 35 2 * * 2
 DURATION:PT5M
 DTSTART:20261020T023500Z
-SUMMARY:[homebox] S3 Backups (Raspberry Pi)
-UID:b9a4031b-0958-59ca-8b99-0082c506c440@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:fdd567a1-4805-5dba-9e60-ea7518717abc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
@@ -9499,6 +9653,13 @@ DURATION:PT5M
 DTSTART:20261020T023500Z
 SUMMARY:[open-archiver] S3 Backups (Raspberry Pi)
 UID:a8af05b9-887f-5c85-84a9-676a79dde9fc@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 2 * * 2
+DURATION:PT5M
+DTSTART:20261020T023500Z
+SUMMARY:[unknown] Other Tasks
+UID:97ef4eb4-2ab3-59b0-bbf3-71ecee643a9b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 0 3 * * *
@@ -9529,11 +9690,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:55b69ff8-56f8-5cbc-88b5-2de9ab66b383@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261020T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:a34222e1-3da7-58c7-9a5d-feb163e10965@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:bf915f16-14c5-5800-b932-98815066c753@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261020T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:27baf15e-2726-54cc-bc92-b0e4e67091d7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -9954,6 +10122,13 @@ DURATION:PT5M
 DTSTART:20261020T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:e93c6c8b-638a-5cd2-ad2e-71734364cd9e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261020T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:e93d1389-0f5a-5bbd-b073-815e74dffc05@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -10453,6 +10628,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:318e84a7-71d8-57ab-9c9c-aa8c9a790606@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261021T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:c51b3ae9-613b-5bfb-8e01-df4e532e2da8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 2 * * *
 DURATION:PT5M
 DTSTART:20261021T020000Z
@@ -10502,11 +10684,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:15bc2714-2be1-52f2-bb4a-1f4bb160f545@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261021T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:215b9f39-4775-5171-88be-ef86e3ef475c@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:851f247c-616e-5c79-bd60-c603eb80bbd1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261021T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:05ad7333-4ff2-5760-8b3e-75b4194ed286@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -10927,6 +11116,13 @@ DURATION:PT5M
 DTSTART:20261021T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:0bdeed9b-10d0-5101-9f9a-0084eccadead@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261021T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:ae6ad292-8776-5604-8855-5bcc254303e5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -11426,6 +11622,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:f0b255dd-e986-5f83-9772-6f80230c60e0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261022T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:28bfb6f9-f956-5d48-a550-093f48f376d2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Backblaze B2)\\nCron: 0 2 * * 4
 DURATION:PT5M
 DTSTART:20261022T020000Z
@@ -11489,11 +11692,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:5756841d-ccda-5e5d-88a1-cf05d8ff86c7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261022T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:4dfe54b6-fe6d-591d-abbe-9a221893a62a@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:d04701f6-caaf-502c-bd0d-1c813f26746f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261022T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:63ba26d7-27aa-5226-9fad-0d28d226a1af@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -11914,6 +12124,13 @@ DURATION:PT5M
 DTSTART:20261022T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:d57a8efc-a5a2-5a38-a665-d9d93b58d81d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261022T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:3da88e2f-27f8-5bea-962f-9581827faa64@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -12413,6 +12630,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:02958eab-f17e-5a22-8ccb-43163e8f80d6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261023T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:0920d1d9-7eb0-562e-9bdf-f6aadaa014eb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: karakeep\\nTask: S3 Backups (Backblaze B2)\\nCron: 0 2 * * 5
 DURATION:PT5M
 DTSTART:20261023T020000Z
@@ -12476,11 +12700,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:6774d8f8-b5d1-5540-bc3a-18b829439626@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261023T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:337dced1-66f8-5009-a020-8b16da57e7f1@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:9efbfe40-1bc6-5ccd-8678-df8a8f956615@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261023T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:4ea0cf63-c8f9-5112-b807-7b17cf9184ac@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -12901,6 +13132,13 @@ DURATION:PT5M
 DTSTART:20261023T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:4cccb30f-26c8-53c2-a066-42dc25019c3c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261023T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:4f1c2f96-95fa-5edd-9a43-0074667022bb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -13386,6 +13624,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:c24d5d98-3ac7-559f-8538-d4795c8c60cf@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261024T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:cd2c6e7f-5c73-597b-95be-709b993614a2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 2 * * *
 DURATION:PT5M
 DTSTART:20261024T020000Z
@@ -13442,11 +13687,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:9e3a3072-c93b-5096-8490-707b02d68a17@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261024T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:9c5289a3-db2c-525d-ba0b-6fe70361aa2d@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:cdd545d1-132b-50e9-b763-475ee29a7a60@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261024T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:580c0fb5-671a-5c6d-b35b-3d3d0a70c273@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -13867,6 +14119,13 @@ DURATION:PT5M
 DTSTART:20261024T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:621ff665-faf9-5586-95bc-36a1afd273fb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261024T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:ff0fa9ea-f72f-5429-a9ce-864d54e985c9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -14352,6 +14611,13 @@ SUMMARY:[talos] Talos Tasks
 UID:57bebacb-c2fd-5370-938c-67d86dce1477@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261025T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:b8ce5db2-4003-50ad-925e-720498c7fc91@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 10 0 * * 0
 DURATION:PT5M
 DTSTART:20261025T001000Z
@@ -14443,11 +14709,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:f863c6bb-bf5d-52dd-b585-443249aef487@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261025T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:68dc175d-a446-58ca-9d9b-ce45d158ec06@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:8c4aa0b4-a824-55af-82e2-feaf5d768bb8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261025T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:d5a64cb6-8c64-58f1-b029-2b3f4ff6e3a0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -14875,6 +15148,13 @@ DURATION:PT5M
 DTSTART:20261025T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:11e55bee-a6df-50e6-af8b-7e4797588fc5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261025T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:452ff3db-4be2-50a3-a07e-31b88d016a5d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
@@ -15374,6 +15654,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:543990f0-bd48-5ba8-898b-47427e2b3307@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261026T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:3863ff4b-56a4-5935-9457-e661625c6fee@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: 0 2 * * 1
 DURATION:PT5M
 DTSTART:20261026T020000Z
@@ -15444,11 +15731,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:0b5c49ff-c125-5151-81db-a6e874e5145e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261026T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:a148bfb2-16ca-5992-8836-9e18e48e28bc@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:3013ddb9-48da-5ddf-961a-f244e6e25a06@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261026T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:eeeba7b6-5477-5412-957b-be7a4ce5d3da@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -15871,6 +16165,13 @@ SUMMARY:[home-assistant] VolSync Backups
 UID:3d61c061-4ef8-5409-9c61-5b8ba799220a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261026T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:227593ef-0bfd-55c6-b66e-16495919a150@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *
 DURATION:PT5M
 DTSTART:20261026T085000Z
@@ -15981,6 +16282,13 @@ DURATION:PT5M
 DTSTART:20261026T094500Z
 SUMMARY:[mealie] VolSync Backups
 UID:fc9f4f0f-15b9-5225-8ecf-e4b04d0997fa@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 9 * * 1
+DURATION:PT5M
+DTSTART:20261026T095000Z
+SUMMARY:[grocy] VolSync Backups
+UID:823d8b4e-383c-526c-8683-7c180d585df1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 50 9 * * *
@@ -16135,6 +16443,13 @@ DURATION:PT5M
 DTSTART:20261026T104500Z
 SUMMARY:[qbittorrent] VolSync Backups
 UID:569a2a76-0597-58dc-a0c5-fd4b27fba006@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 10 * * 1
+DURATION:PT5M
+DTSTART:20261026T105000Z
+SUMMARY:[grocy] VolSync Backups
+UID:b66277e8-dd3e-5064-a422-0b5320e14538@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 50 10 * * 1
@@ -16368,6 +16683,13 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:cbfa8dd0-ea1d-5a4a-8d7d-76d1452f6cbc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261027T000000Z
+SUMMARY:[unknown] Postgres Backups
+UID:b0158666-e012-5960-b63c-a071b141563c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: donetick\\nTask: S3 Bucket Backups\\nCron: 0 2 * * 2
 DURATION:PT5M
 DTSTART:20261027T020000Z
@@ -16382,11 +16704,11 @@ SUMMARY:[talos] Talos Tasks
 UID:2a5e9abd-bf97-5505-af05-edcda5c745aa@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 5 2 * * 2
 DURATION:PT5M
 DTSTART:20261027T020500Z
-SUMMARY:[homebox] S3 Backups (Backblaze B2)
-UID:4d9d3b7e-a2f5-571b-9ad8-61f76cdadd53@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:4e1adf74-90a0-5c17-8d87-e571569566a3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 2
@@ -16396,6 +16718,13 @@ SUMMARY:[open-archiver] S3 Backups (Backblaze B2)
 UID:d518fe09-683c-5f0d-b029-80d2bd3583dd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 5 2 * * 2
+DURATION:PT5M
+DTSTART:20261027T020500Z
+SUMMARY:[unknown] Other Tasks
+UID:21cb5cbe-767c-5dc8-9654-0d01fc284102@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: donetick\\nTask: S3 Bucket Backups\\nCron: 30 2 * * 2
 DURATION:PT5M
 DTSTART:20261027T023000Z
@@ -16403,11 +16732,11 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:9152e14a-b035-5df5-9ae7-e29258e804ef@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 35 2 * * 2
 DURATION:PT5M
 DTSTART:20261027T023500Z
-SUMMARY:[homebox] S3 Backups (Raspberry Pi)
-UID:4da3a9a9-59bc-58a7-b562-a0525c650feb@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:9ffef247-95e9-5084-bd23-7e01403d1d19@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: open-archiver\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 2
@@ -16415,6 +16744,13 @@ DURATION:PT5M
 DTSTART:20261027T023500Z
 SUMMARY:[open-archiver] S3 Backups (Raspberry Pi)
 UID:75e4e7c4-a7f7-5e27-a078-f3617e7e0b51@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 2 * * 2
+DURATION:PT5M
+DTSTART:20261027T023500Z
+SUMMARY:[unknown] Other Tasks
+UID:183fdc7b-ef40-59ec-914c-fa4e84824f49@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 0 3 * * *
@@ -16445,11 +16781,18 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:5012ceb4-1967-5cfd-8f01-772f92a1f4e5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Backups (Synology NAS)\\nCron: 10 3 * * *
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261027T031000Z
-SUMMARY:[homebox] S3 Backups (Synology NAS)
-UID:c8cb85a1-f609-5b92-9da1-1b03f16ea3d6@alexlebens.dev
+SUMMARY:[homebox] S3 Bucket Backups
+UID:d0fb56ff-9130-512b-ad61-9aee2010f6d1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261027T031000Z
+SUMMARY:[unknown] Other Tasks
+UID:c6db64ca-0e02-58a4-9f60-015e36f58e29@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
@@ -16870,6 +17213,13 @@ DURATION:PT5M
 DTSTART:20261027T084500Z
 SUMMARY:[home-assistant] VolSync Backups
 UID:018d5a00-fac8-51d4-8e07-815d55f1da98@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261027T085000Z
+SUMMARY:[grocy] VolSync Backups
+UID:ed063c38-bf88-5c1f-aac3-4cd38cdf81e3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 50 8 * * *

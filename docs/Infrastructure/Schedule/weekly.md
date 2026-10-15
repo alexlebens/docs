@@ -105,6 +105,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 1` |
     | 09:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 9 * * 1` |
     | 09:45 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `45 9 * * 1` |
+    | 09:50 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `50 9 * * 1` |
     | 09:50 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `50 9 * * 1` |
     | 09:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 9 * * 1` |
     | 10:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 10 * * 1` |
@@ -114,6 +115,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 1` |
     | 10:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 10 * * 1` |
     | 10:45 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `45 10 * * 1` |
+    | 10:50 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `50 10 * * 1` |
     | 10:50 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `50 10 * * 1` |
     | 10:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 10 * * 1` |
     | 11:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 11 * * 1` |
@@ -125,11 +127,13 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 02:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 2 * * 2` |
-    | 02:05 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Backups (Backblaze B2) | `5 2 * * 2` |
+    | 02:05 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `5 2 * * 2` |
     | 02:05 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Backblaze B2) | `5 2 * * 2` |
+    | 02:05 | System | Other Tasks | `5 2 * * 2` |
     | 02:30 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `30 2 * * 2` |
-    | 02:35 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Backups (Raspberry Pi) | `35 2 * * 2` |
+    | 02:35 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `35 2 * * 2` |
     | 02:35 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Raspberry Pi) | `35 2 * * 2` |
+    | 02:35 | System | Other Tasks | `35 2 * * 2` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 2` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 2` |
     | 09:40 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `40 9 * * 2` |

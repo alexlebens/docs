@@ -18,12 +18,14 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
+    | 00:00 | System | Postgres Backups | `0 0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
-    | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Backups (Synology NAS) | `10 3 * * *` |
+    | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `10 3 * * *` |
+    | 03:10 | System | Other Tasks | `10 3 * * *` |
     | 03:15 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `15 3 * * *` |
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
@@ -88,6 +90,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 08:30 | [frigate](../../Applications/cl01tl/frigate.md) | VolSync Backups | `30 8 * * *` |
     | 08:40 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `40 8 * * *` |
     | 08:45 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `45 8 * * *` |
+    | 08:50 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `50 8 * * *` |
     | 08:50 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `50 8 * * *` |
     | 08:55 | [immich](../../Applications/cl01tl/immich.md) | VolSync Backups | `55 8 * * *` |
     | 09:00 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `0 9 * * *` |
@@ -161,6 +164,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 08:30 | [frigate](../../Applications/cl01tl/frigate.md) | VolSync Backups | `30 8 * * *` |
     | 08:40 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `40 8 * * *` |
     | 08:45 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `45 8 * * *` |
+    | 08:50 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `50 8 * * *` |
     | 08:50 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `50 8 * * *` |
     | 08:55 | [immich](../../Applications/cl01tl/immich.md) | VolSync Backups | `55 8 * * *` |
     | 09:00 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `0 9 * * *` |
@@ -211,6 +215,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
+    | 00:00 | System | Postgres Backups | `0 0 0 * * *` |
     | 07:35 | [streamystats](../../Applications/cl01tl/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
     | 10:15 | [memos](../../Applications/cl01tl/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
@@ -228,7 +233,8 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
-    | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Backups (Synology NAS) | `10 3 * * *` |
+    | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `10 3 * * *` |
+    | 03:10 | System | Other Tasks | `10 3 * * *` |
     | 03:15 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `15 3 * * *` |
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
