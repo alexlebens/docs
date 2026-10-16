@@ -14,7 +14,6 @@ icon: simple/karakeep
 </figure>
 
 <div align="center">
-  <a href="https://karakeep.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
   <a href="https://karakeep.alexlebens.dev" class="md-button md-button--app">Karakeep</a>
 </div>
 
@@ -22,10 +21,16 @@ icon: simple/karakeep
 
 ## Notes
 
-Used to be called 'Hoarder', new name is better. It works as a much more featured bookmarks manager than one built into a browser.
+Karakeep (formerly Hoarder) is a self-hostable bookmark-everything app designed for data hoarders. It provides advanced bookmark management, full-text search, and automated tagging and summaries.
 
-Connect to [Ollama](./ollama/) for using AI to generate the tags.
-Bookmark assets and screenshots are stored on dedicated in-cluster Tier B Garage S3 (`karakeep-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+### Key Features
+
+- **Bookmark Management:** Full-featured bookmark manager supporting links, notes, images, and PDF archiving with Chrome headless page rendering.
+- **AI Tagging & OCR:** Connects to [Ollama](./ollama.md) to automatically generate descriptive tags and summaries for clipped content with OCR extraction.
+- **Enhanced Search:** Powered by Meilisearch with vector store and vector search enabled for fast, typo-tolerant full-text search.
+- **Multi-Tier S3 Storage:** Bookmark assets and screenshots are stored on dedicated in-cluster Tier B Garage S3 (`karakeep-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+- **Authentication:** Protected behind Pocket ID (OIDC SSO) with password authentication disabled.
+- **Observability:** Monitored via Prometheus ServiceMonitor endpoints for Karakeep, Meilisearch, and Cloudflared, custom Meilisearch alerting rules, and internal/external Blackbox availability probes.
 
 ## Deployed Resources
 

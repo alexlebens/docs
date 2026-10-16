@@ -20,22 +20,27 @@ icon: material/application
 
 ## Notes
 
-Hooks into Gitea to merge issue tracking in both apps.
+Kaneo is an open-source project management and issue tracking solution designed as a modern Kanban board for homelab task and project tracking.
 
-Presents as a Kanban board and while a little more limited than Capacities, this seems better for homelab tracking.
+### Key Features
 
-Project assets and board attachments are stored on dedicated in-cluster Tier B Garage S3 (`kaneo-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+- **Kanban Board:** Interactive project management with columns, tasks, priorities, and workflow organization.
+- **Gitea Integration:** Webhook and API integration to synchronize and merge issue tracking between Kaneo and Gitea.
+- **Authentication:** Protected behind Pocket ID (OIDC SSO) with automatic user authentication.
+- **Dedicated Database & Caching:** CloudNativePG PostgreSQL 18 cluster with Valkey cache backend.
+- **Multi-Tier S3 Object Storage:** Project assets and board attachments are stored on dedicated in-cluster Tier B Garage S3 (`kaneo-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+- **Security & Hardening:** Runs as non-root (`runAsNonRoot: true`, UID/GID `1001`), drops `ALL` capabilities, and enforces `seccompProfile: { type: RuntimeDefault }`.
 
 ## Deployed Resources
 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `31m` CPU / `229Mi` Memory                             |
+| **Compute (Requests)** | `10m` CPU / `180Mi` Memory                             |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
 | **Authentication**     | Pocket ID (OIDC SSO)                                   |
-| **Observability**      | ServiceMonitor                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                         |
 
 ## Schedules & Backups
 
