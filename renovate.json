@@ -40,6 +40,13 @@
       "addLabels": ["{{{datasource}}}", "automerge"],
       "automerge": true,
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Disable automerge for python minor releases",
+      "matchPackageNames": ["python"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false,
+      "labels": ["{{{datasource}}}"]
     }
   ]
 }
