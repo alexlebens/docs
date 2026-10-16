@@ -21,16 +21,26 @@ icon: simple/kiwix
 
 ## Notes
 
-Full collections, including images, of Wikipedia and other wiki type sites.
+Kiwix is an offline content reader and server that provides full offline access to Wikipedia, Project Gutenberg, and other educational wikis and reference collections without an internet connection.
 
-[qBittorrent](./qbittorrent/) has a category that will download the Kiwix files into the directory it reads from.
+### Key Features
+
+- **Offline Content Serving:** Serves `.zim` compressed archive files over HTTP using `kiwix-serve`.
+- **Comprehensive Knowledge Base:** Hosts multi-gigabyte wiki dumps including full Wikipedia collections with media, Wiktionary, Wikisource, Wikibooks, ArchWiki, The World Factbook, and Survivor Library.
+- **Automated Ingestion via qBittorrent:** Integrates with [qBittorrent](./qbittorrent.md) using a dedicated category that downloads and seeds new and updated `.zim` files directly into the shared library storage.
+- **Hardened Read-Only Workload:** Pod runs as non-root with a read-only root filesystem, dropped Linux capabilities, and mounts the library share in read-only mode.
+
+### Architecture & Storage Topology
+
+- **Storage Backend:** Media archives are mounted via an NFS PersistentVolume (`kiwix-nfs-storage`) pointing directly to `/volume2/Data/Kiwix` on the Synology NAS (`synology-bond.alexlebens.dev`), allowing concurrent direct access and continuous seeding from qBittorrent without intermediate file copies.
+- **Search & Indexing:** `kiwix-serve` natively handles search indexing directly against the compressed `.zim` archives using internal Xapian indexes.
 
 ## Deployed Resources
 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
 | **Compute (Requests)** | `1m` CPU / `10Mi` Memory                               |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (nfs-client)                   |
+| **Storage Requested**  | 1Gi (PVC request) &mdash; NFS Mount (`/volume2/Data/Kiwix`) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`kiwix.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                         |
 
