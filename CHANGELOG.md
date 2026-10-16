@@ -2,6 +2,47 @@
 
 <!-- version list -->
 
+## v1.58.0 (2026-10-16)
+
+### Chores
+
+- **deps**: Update dependency zensical to >=0.0.71
+  ([`a070a3f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a070a3f8e65455f4bd8a007bdf8f70ddf42fd6e7))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.71
+  ([`22459b7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/22459b7b12e60f701971ce9edf30ebde3d5c8217))
+
+- **deps**: Update python to >=3.15.0
+  ([`bbaa245`](https://gitea.alexlebens.dev/alexlebens/docs/commit/bbaa24514af14e633df3d0b4203c962d4fd6a0a1))
+
+- **deps**: Update python to >=3.15.0
+  ([`4907a2c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4907a2c4ac931cf2853e33e3bab91d42ba9ea370))
+
+### Continuous Integration
+
+- Downgrade python
+  ([`4154e2f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4154e2f853b505b2f538a1a526bc01e519b22e12))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`7fe97ff`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7fe97ff43139ce43f731a6d548a53113238f0cd2))
+
+- Auto-sync documentation infrastructure
+  ([`40726a4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/40726a47546404146ddef715c863056f15e422cc))
+
+### Features
+
+- Add komodo mcp server
+  ([`6effe7a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6effe7ab2c923eeb8fdcfda80e5c194e28ac71bb))
+
+- Downgrade python to 3.14, prevent minor automerge
+  ([`43227f4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/43227f4e35f5e358e304c0c12ea26f9396860f47))
+
+- Update docs
+  ([`14db784`](https://gitea.alexlebens.dev/alexlebens/docs/commit/14db7847c1da791d67b08041f129c584612229e3))
+
+
 ## v1.57.0 (2026-10-16)
 
 ### Documentation
