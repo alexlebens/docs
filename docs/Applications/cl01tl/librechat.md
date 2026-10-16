@@ -46,6 +46,7 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 - **Home Assistant:** Connected via Streamable HTTP (`http://home-assistant.home-assistant:80/api/mcp`) using a bearer token stored in OpenBao at `/cl01tl/home-assistant/key` (property: `librechat-cl01tl`).
 - **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
 - **Karakeep:** Stdio execution via `@karakeep/mcp` connected to Karakeep (`http://karakeep.karakeep.svc.cluster.local:3000`) using an API key from OpenBao at `/cl01tl/karakeep/librechat` (property: `api-key`).
+- **Komodo:** Stdio execution via `@samik081/mcp-komodo` connected to Komodo Core (`http://komodo-main.komodo:80`) using an API key and secret from OpenBao at `/cl01tl/komodo/librechat`.
 - **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
 - **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
 - **Reactive Resume:** Connected via Streamable HTTP (`https://resume.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/reactive-resume/api-key` (property: `librechat-mcp`).
