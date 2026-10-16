@@ -35,18 +35,26 @@
       "addLabels": ["{{{datasource}}}"]
     },
     {
-      "description": "Automerge dependency patch and minor",
-      "matchUpdateTypes": ["patch", "minor", "lockFileMaintenance"],
+      "description": "Automerge dependency minor except python",
+      "matchUpdateTypes": ["minor"],
+      "matchPackageNames": ["!python"],
       "addLabels": ["{{{datasource}}}", "automerge"],
       "automerge": true,
-      "minimumReleaseAge": "7 days"
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Automerge dependency patch and lock maintenance",
+      "matchUpdateTypes": ["patch", "lockFileMaintenance"],
+      "addLabels": ["{{{datasource}}}", "automerge"],
+      "automerge": true,
+      "minimumReleaseAge": "3 days"
     },
     {
       "description": "Disable automerge for python minor releases",
       "matchPackageNames": ["python"],
+      "matchDepTypes": ["requires-python"],
       "matchUpdateTypes": ["minor"],
-      "automerge": false,
-      "labels": ["{{{datasource}}}"]
+      "automerge": false
     }
   ]
 }
