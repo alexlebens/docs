@@ -1,37 +1,38 @@
 ---
-title: Librechat
+title: LibreChat
 description: >-
-    Description for Librechat.
+    Every model, one interface. LibreChat seamlessly connects OpenAI, Anthropic, Gemini, Ollama, and local models with full multimodal, code execution, and agent support.
 icon: material/application
 ---
 
-<h1 align="center">Librechat</h1>
+<h1 align="center">LibreChat</h1>
 
 <figure markdown="span">
-  ![Librechat](/images/logos/librechat.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Librechat](/images/logos/librechat-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
-  <figcaption>Description for Librechat.</figcaption>
+  ![LibreChat](/images/logos/librechat.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![LibreChat](/images/logos/librechat-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Every model, one interface. LibreChat seamlessly connects OpenAI, Anthropic, Gemini, Ollama, and local models with full multimodal, code execution, and agent support.</figcaption>
 </figure>
 
 <div align="center">
-  <a href="https://ai.alexlebens.dev" class="md-button md-button--app">Ai</a>
+  <a href="https://ai.alexlebens.dev" class="md-button md-button--app">LibreChat</a>
 </div>
 
 </br>
 
 ## Notes
 
-LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSearch, and Garage S3 persistence.
+LibreChat provides a unified open-source conversational AI interface for interacting with diverse LLMs and multimodal models, combining remote API providers with private self-hosted inference into a single chat experience.
 
-### Integrations
+In the cluster, LibreChat is deployed with LiteLLM for routing external frontier models (e.g. Google Gemini), LibreChat RAG API with pgvector for context retrieval, Percona MongoDB for primary application state, Valkey for session and conversation caching, MeiliSearch for full-text search, and Garage S3 for multimodal media and asset persistence.
 
-- **Authentication:** OIDC via Pocket-ID (`AlexAuth`).
-- **Endpoints:**
-    - **LiteLLM:** Proxies Google Gemini models (`gemini-3.5-flash-lite`, `gemini-3.7-flash`, `gemini-3.8-flash`).
-    - **Ollama:** Remote Ollama host via Tailscale (`pd05wd`).
-- **Image Generation:** Stable Diffusion WebUI Forge on `pd05wd`.
-- **Web Search:** In-cluster [SearXNG](./searxng.md) (`searxng-api:8080`) with Tavily for markdown result extraction and scraping.
-- **Search:** Conversation and message full-text search backed by Meilisearch.
+### Key Features
+
+- **Multi-Model Orchestration:** Proxies Google Gemini frontier models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) through LiteLLM and connects to local Ollama inference hosted on `pd05wd` via Tailscale.
+- **Multimodal Generation & Web Search:** Generates imagery via Stable Diffusion WebUI Forge on `pd05wd` and executes search grounding via in-cluster [SearXNG](./searxng.md) paired with Tavily extraction.
+- **Full-Text & Vector Search:** Fast message and conversation search powered by Meilisearch, paired with document RAG powered by PostgreSQL pgvector (`n8n-postgres-pgvector-cluster`).
+- **Authentication:** Native OIDC integration with Pocket ID (`AlexAuth`) using PKCE and automatic login redirection.
+- **Object Storage & Asset Retention:** Multi-tier S3 asset bucket (`librechat-assets`) on Garage S3 with automated daily and weekly replication schedules.
+- **Observability:** Synthetic internal and external Blackbox probes on `/health`, MeiliSearch and Valkey ServiceMonitors, and MongoDB cluster metrics scraping.
 
 ### Model Context Protocol (MCP) Servers
 
@@ -57,12 +58,12 @@ LibreChat is deployed with LiteLLM, LibreChat RAG API, MongoDB, Valkey, MeiliSea
 
 | Component              | Details                                             |
 | ---------------------- | --------------------------------------------------- |
-| **Compute (Requests)** | `142m` CPU / `739Mi` Memory                         |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
+| **Compute (Requests)** | `30m` CPU / `1.5Gi` Memory                          |
+| **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
-| **Database / Cache**   | Valkey Cache                                        |
+| **Database / Cache**   | Percona MongoDB, Valkey Cache                       |
 | **Authentication**     | Pocket ID (OIDC SSO)                                |
-| **Observability**      | ServiceMonitor                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor                      |
 
 ## Schedules & Backups
 
@@ -76,12 +77,14 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v0.7.7`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
+- **Version:** `v0.8.7`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
 - **App Sources:**
     - [github.com/danny-avila/LibreChat](https://github.com/danny-avila/LibreChat)
+    - [hub.docker.com/r/dannyavila/librechat](https://hub.docker.com/r/dannyavila/librechat)
     - [github.com/BerriAI/litellm](https://github.com/BerriAI/litellm)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch](https://github.com/meilisearch/meilisearch-kubernetes/tree/main/charts/meilisearch)
     - [github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db)
