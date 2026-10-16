@@ -2,6 +2,61 @@
 
 <!-- version list -->
 
+## v1.57.0 (2026-10-16)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`9021d77`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9021d774254740264b07d7db2f3a1c942c7ed744))
+
+- Auto-sync documentation infrastructure
+  ([`ba904b2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ba904b23a991827779f96cc6d3ecc780fa3574e9))
+
+### Features
+
+- Update docs
+  ([`6be0c48`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6be0c4885d8403c01386c97c8796c1b32c26784a))
+
+- Update docs
+  ([`3648388`](https://gitea.alexlebens.dev/alexlebens/docs/commit/36483883aa187c4701953426103c56148f3e32a8))
+
+- Update docs
+  ([`d9fdbb0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d9fdbb015aca156a938f6dfdf1b7d66bef0fa34d))
+
+- Update docs
+  ([`0e5e7d5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0e5e7d5a32f7ec4a2c9a3feaf2bf0a48701fb58e))
+
+- Update docs
+  ([`b6345b5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b6345b59a2a23572e89ef8af9374a4a3420aef81))
+
+- Update docs
+  ([`613fa09`](https://gitea.alexlebens.dev/alexlebens/docs/commit/613fa09e9e0c329dc74691d3fd0bf3ce4e1faf71))
+
+- Update docs
+  ([`5d24949`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5d2494924ea4c03b3416b895bbcd85a1dc7650aa))
+
+- Update hompage docs
+  ([`7c79984`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7c79984a02a1fb7c40fe647d6f7d806a2a9b12ad))
+
+- Update houndarr
+  ([`6dc39ea`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6dc39ea1ed72b83a4450dbfb3b05a28c699de5a9))
+
+- Update jellyfin
+  ([`848d42d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/848d42dd5e8fcbe74f12273474fb17d3a2f43b17))
+
+- Update karakeep
+  ([`7825b59`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7825b5965f538486d52feabb14a162c6e789e1b3))
+
+- Update librechat docs
+  ([`48254b0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/48254b0addd5dc3406402709fb2524c5b5bf409a))
+
+- Update librechat docs
+  ([`714a823`](https://gitea.alexlebens.dev/alexlebens/docs/commit/714a8233a9885c506c3b20550c576bce498e38e1))
+
+- Update lock
+  ([`41b3e19`](https://gitea.alexlebens.dev/alexlebens/docs/commit/41b3e1963ac50979392212313f0f7eb393d41ebe))
+
+
 ## v1.56.0 (2026-10-15)
 
 ### Documentation
