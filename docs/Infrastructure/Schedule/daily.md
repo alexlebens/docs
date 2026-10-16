@@ -13,9 +13,9 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     ### Overnight (00:00 – 06:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 0 0 * * *` |
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `0 0 * * *` |
+    | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 0 0 * * *` |
+    | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
+    | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
@@ -140,13 +140,13 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:25 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [yubal](../../Applications/cl01tl/yubal.md) | VolSync Backups | `30 12 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
-    | 15:25 | [blocky](../../Applications/ps09rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps10rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
 
 === "VolSync Backups"
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `0 0 * * *` |
+    | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 07:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 7 * * *` |
     | 07:35 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `35 7 * * *` |
     | 07:40 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `40 7 * * *` |
@@ -221,8 +221,8 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 0 0 * * *` |
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
+    | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | Gitea Tasks | `0 0 0 * * *` |
+    | 00:00 | [gitea](../../Applications/ps10rp/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
@@ -275,4 +275,4 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:30 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | Sparkyfitness Tasks | `0 30 7 * * *` |
     | 07:35 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | Vaultwarden Tasks | `0 35 7 * * *` |
     | 07:40 | [yamtrack](../../Applications/cl01tl/yamtrack.md) | Yamtrack Tasks | `0 40 7 * * *` |
-    | 15:25 | [blocky](../../Applications/ps09rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps10rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |

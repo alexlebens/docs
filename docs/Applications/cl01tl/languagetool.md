@@ -21,13 +21,23 @@ icon: simple/languagetool
 
 ## Notes
 
-Provides higher level grammar and spell checking service. Used by Zettlr and a web browser extension.
+LanguageTool is an open-source grammar, style, and spell checking engine supporting English, Spanish, French, German, and over 20 other languages. It detects complex grammatical mistakes, contextual typos, and stylistic issues that traditional dictionary spell checkers miss.
+
+In the cluster, LanguageTool is deployed as a backend microservice to provide proofreading services for personal productivity applications, text editors (such as Zettlr), and browser extension integrations without relying on external cloud grammar services.
+
+### Key Features
+
+- **Multi-Language Proofreading:** Provides rule-based and statistical grammar, style, and spell checking for dozens of languages.
+- **FastText Language Detection:** Leverages FastText models (`lid.176.bin`) to accurately detect input languages automatically.
+- **N-gram Support:** Configured to support n-gram statistical language models mounted under `/ngrams` to identify word confusion and context errors.
+- **REST API:** Exposes standard LanguageTool HTTP API endpoints (`/v2/check`, `/v2/languages`, `/v2/healthcheck`) consumed by local apps and browser extensions.
+- **Observability & Probes:** Monitored across external and internal Blackbox probe targets with automated health checks on `/v2/healthcheck`.
 
 ## Deployed Resources
 
 | Component              | Details                                                       |
 | ---------------------- | ------------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `800Mi` Memory                                     |
+| **Compute (Requests)** | `10m` CPU / `850Mi` Memory                                    |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                          |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`languagetool.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                                |
@@ -44,7 +54,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `6.7`
+- **Version:** `6.8`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/languagetool)
 - **App Sources:**
     - [github.com/languagetool-org/languagetool](https://github.com/languagetool-org/languagetool)
