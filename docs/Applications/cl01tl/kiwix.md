@@ -37,12 +37,12 @@ Kiwix is an offline content reader and server that provides full offline access 
 
 ## Deployed Resources
 
-| Component              | Details                                                |
-| ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                               |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                                    |
 | **Storage Requested**  | 1Gi (PVC request) &mdash; NFS Mount (`/volume2/Data/Kiwix`) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`kiwix.alexlebens.dev`) |
-| **Observability**      | Blackbox Probe                                         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`kiwix.alexlebens.dev`)      |
+| **Observability**      | Blackbox Probe                                              |
 
 ## Schedules & Backups
 
