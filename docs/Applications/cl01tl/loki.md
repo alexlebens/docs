@@ -21,11 +21,17 @@ icon: material/text-box
 
 ## Notes
 
-Collects logs from pods and makes them available in Grafana. Uses Garage S3 for log storage.
+Loki is a horizontally scalable, multi-tenant log aggregation system inspired by Prometheus. It is designed to be cost-effective and easy to operate, indexing only metadata labels rather than full-text indexing the log payload, while delegating raw log chunk storage to high-durability object storage.
 
-Generally unused as I inspect most logs in [ArgoCD](./argocd/) or [Headlamp](./headlamp/). But this does keep them for longer retention
+Within the homelab observability stack, Loki collects and indexes logs streamed across cluster nodes via Grafana Alloy DaemonSets. Log streams are preserved with configurable retention policies and backed by Garage S3 object storage (`loki-data` bucket). Logs are directly queryable and visualized within Grafana alongside Prometheus metrics.
 
-Maybe someday will integrate AI from [Ollama](./ollama/) to monitor and report on logs.
+### Key Features
+
+- **Log Stream Aggregation:** Ingests container and pod stdout/stderr logs from all cluster nodes using node-local Grafana Alloy collectors.
+- **S3 Object Storage:** Stores compacted log chunks and TSDB index files in Garage S3 (`loki-data` bucket) for scalable, durable retention.
+- **Grafana Integration:** Native datasource integration with Grafana (`loki` datasource UID) and pre-configured operational dashboards in the `platform` folder.
+- **In-Memory Caching:** High-throughput query and chunk caching powered by dedicated Memcached instances (`chunks-cache` and `results-cache`).
+- **Observability:** Monitored via synthetic Blackbox uptime probes, Prometheus `ServiceMonitor` scraping, and automated canary probes.
 
 ## Deployed Resources
 
