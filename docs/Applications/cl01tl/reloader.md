@@ -26,14 +26,14 @@ Reloader continuously monitors changes in `ConfigMap` and `Secret` resources acr
     - `configmap.reloader.stakater.com/reload: "<configmap-name>"`: Reloads specifically when the named ConfigMap changes.
     - `secret.reloader.stakater.com/reload: "<secret-name>"`: Reloads specifically when the named Secret changes.
 - **Security & Hardening:** Runs with a hardened security context including non-root execution (`runAsUser: 65534`), read-only root filesystem (`readOnlyRootFilesystem: true`) backed by an `emptyDir` on `/tmp`, and all Linux capabilities dropped (`drop: [ALL]`).
-- **Observability:** Exposes controller metrics on `:9090/metrics` scraped by Prometheus via `ServiceMonitor`, and health status on `:9090/live` monitored by a Blackbox probe.
+- **Observability:** Exposes controller metrics on `:9090/metrics` scraped by Prometheus via `ServiceMonitor`, health status on `:9090/live` monitored by a Blackbox probe, and automated alerting via `PrometheusRule` (`ReloaderAbsent`, `ReloaderReloadFailed`).
 
 ## Deployed Resources
 
-| Component              | Details                        |
-| ---------------------- | ------------------------------ |
-| **Compute (Requests)** | `5m` CPU / `50Mi` Memory       |
-| **Observability**      | Blackbox Probe, ServiceMonitor |
+| Component              | Details                                         |
+| ---------------------- | ----------------------------------------------- |
+| **Compute (Requests)** | `5m` CPU / `50Mi` Memory                        |
+| **Observability**      | Blackbox Probe, PrometheusRule, ServiceMonitor  |
 
 ## Schedules & Backups
 
