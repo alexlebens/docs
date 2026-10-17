@@ -20,9 +20,18 @@ icon: material/music
 
 ## Notes
 
-Connects to [qbittorrent](./qbittorrent), [slskd](./slskd) with support from [Prowlarr](./prowlarr) and [Unpackerr](./unpackerr).
+Lidarr is an automated music collection manager designed for Usenet and BitTorrent users. It monitors multiple RSS feeds for new tracks and albums from favorite artists, automatically grabbing, sorting, and renaming downloaded files.
 
-Runs on nightly branch to integrate plugins.
+Within the homelab media stack, Lidarr integrates with [qBittorrent](./qbittorrent.md) and [slskd](./slskd.md) as download clients, indexers orchestrated via [Prowlarr](./prowlarr.md), post-processing extraction through [Unpackerr](./unpackerr.md), and automated backlog hunting via [Houndarr](./houndarr.md). The deployment runs on the LinuxServer `nightly` image branch to support custom community plugins and extensions.
+
+### Key Features
+
+- **Automated Music Management:** Monitors artist discographies, queues automated album grabs, and tags/renames imported audio tracks.
+- **Download Client Integration:** Routes downloads through torrent ([qBittorrent](./qbittorrent.md)) and Soulseek ([slskd](./slskd.md)) downloaders with support from [Prowlarr](./prowlarr.md).
+- **Postgres Backend:** Utilizes CloudNativePG PostgreSQL (`lidarr-main` and `lidarr-log` databases) for fast, reliable metadata querying and concurrency.
+- **Authentication & SSO:** Protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar.
+- **Tiered Backups:** Application state and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
+- **Observability:** Metrics collected via `exportarr` and OAuth2-Proxy Prometheus endpoints scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes.
 
 ## Deployed Resources
 
