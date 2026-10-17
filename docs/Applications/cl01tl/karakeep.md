@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.33.2`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
 - **App Sources:**
     - [github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep)
     - [github.com/jlandure/alpine-chrome](https://github.com/jlandure/alpine-chrome)

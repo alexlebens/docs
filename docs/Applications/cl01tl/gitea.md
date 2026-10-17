@@ -96,7 +96,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `28.1.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitea)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitea)
 - **App Sources:**
     - [github.com/go-gitea/gitea](https://github.com/go-gitea/gitea)
     - [github.com/renovatebot/renovate](https://github.com/renovatebot/renovate)

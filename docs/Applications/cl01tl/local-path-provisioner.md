@@ -35,7 +35,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.0.37`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/local-path-provisioner)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/local-path-provisioner)
 - **App Sources:**
     - [github.com/rancher/local-path-provisioner](https://github.com/rancher/local-path-provisioner)
     - [hub.docker.com/r/rancher/local-path-provisioner](https://hub.docker.com/r/rancher/local-path-provisioner)

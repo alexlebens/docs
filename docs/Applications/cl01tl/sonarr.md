@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `4.0.20.3014-ls329`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/sonarr)
 - **App Sources:**
     - [github.com/Sonarr/Sonarr](https://github.com/Sonarr/Sonarr)
     - [github.com/linuxserver/docker-sonarr](https://github.com/linuxserver/docker-sonarr)

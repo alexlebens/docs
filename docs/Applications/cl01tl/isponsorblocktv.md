@@ -44,7 +44,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.11.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/isponsorblocktv)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/isponsorblocktv)
 - **App Sources:**
     - [github.com/dmunozv04/iSponsorBlockTV](https://github.com/dmunozv04/iSponsorBlockTV)
     - [github.com/dmunozv04/iSponsorBlockTV/pkgs/container/isponsorblocktv](https://github.com/dmunozv04/iSponsorBlockTV/pkgs/container/isponsorblocktv)

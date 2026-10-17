@@ -51,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.9.5`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/democratic-csi-synology-iscsi)
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/democratic-csi-synology-iscsi)
 - **App Sources:**
     - [github.com/democratic-csi/democratic-csi](https://github.com/democratic-csi/democratic-csi)
     - [github.com/democratic-csi/charts/tree/master/stable/democratic-csi](https://github.com/democratic-csi/charts/tree/master/stable/democratic-csi)
