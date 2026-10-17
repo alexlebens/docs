@@ -30,7 +30,7 @@ Key features and architecture:
 
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `42m` CPU / `849Mi` Memory                                     |
+| **Compute (Requests)** | `47m` CPU / `893Mi` Memory                                     |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                         |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
@@ -49,7 +49,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.6.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/open-archiver)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/open-archiver)
 - **App Sources:**
     - [github.com/LogicLabs-OU/OpenArchiver](https://github.com/LogicLabs-OU/OpenArchiver)
     - [hub.docker.com/r/logiclabshq/open-archiver](https://hub.docker.com/r/logiclabshq/open-archiver)

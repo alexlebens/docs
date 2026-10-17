@@ -37,7 +37,7 @@ Manages automatic upgrades and searches for content in the Servarr apps. Designe
 
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `5m` CPU / `175Mi` Memory                                 |
+| **Compute (Requests)** | `5m` CPU / `150Mi` Memory                                 |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                      |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`houndarr.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                        |
@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.13.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/houndarr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/houndarr)
 - **App Sources:**
     - [github.com/av1155/houndarr](https://github.com/av1155/houndarr)
     - [github.com/av1155/houndarr/pkgs/container/houndarr](https://github.com/av1155/houndarr/pkgs/container/houndarr)

@@ -31,7 +31,7 @@ Document attachments and avatars are stored on dedicated in-cluster Tier B Garag
 
 | Component              | Details                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `32m` CPU / `569Mi` Memory                                                                  |
+| **Compute (Requests)** | `32m` CPU / `579Mi` Memory                                                                  |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                        |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`outline.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                    |
@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.11.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/outline)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/outline)
 - **App Sources:**
     - [github.com/outline/outline](https://github.com/outline/outline)
     - [hub.docker.com/r/outlinewiki/outline](https://hub.docker.com/r/outlinewiki/outline)

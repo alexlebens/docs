@@ -28,7 +28,7 @@ I usually just go to the UniFi page, but this is useful for historical analysis.
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `20Mi` Memory         |
+| **Compute (Requests)** | `10m` CPU / `50Mi` Memory         |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
@@ -40,7 +40,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v5.5.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpoller)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpoller)
 - **App Sources:**
     - [github.com/unpoller/unpoller](https://github.com/unpoller/unpoller)
     - [github.com/unpoller/unpoller/pkgs/container/unpoller](https://github.com/unpoller/unpoller/pkgs/container/unpoller)

@@ -29,10 +29,10 @@ In Talos Linux and standard Kubernetes clusters where kubelets run with `serverT
 
 ## Deployed Resources
 
-| Component              | Details                        |
-| ---------------------- | ------------------------------ |
-| **Compute (Requests)** | `5m` CPU / `30Mi` Memory       |
-| **Observability**      | Blackbox Probe, ServiceMonitor |
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `1m` CPU / `20Mi` Memory |
+| **Observability**      | ServiceMonitor           |
 
 ## Schedules & Backups
 
@@ -43,7 +43,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.12.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kubelet-serving-cert-approver)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kubelet-serving-cert-approver)
 - **App Sources:**
     - [github.com/alex1989hu/kubelet-serving-cert-approver](https://github.com/alex1989hu/kubelet-serving-cert-approver)
     - [github.com/alex1989hu/kubelet-serving-cert-approver/pkgs/container/kubelet-serving-cert-approver](https://github.com/alex1989hu/kubelet-serving-cert-approver/pkgs/container/kubelet-serving-cert-approver)

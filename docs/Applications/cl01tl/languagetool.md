@@ -37,7 +37,7 @@ In the cluster, LanguageTool is deployed as a backend microservice to provide pr
 
 | Component              | Details                                                       |
 | ---------------------- | ------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `850Mi` Memory                                    |
+| **Compute (Requests)** | `1m` CPU / `800Mi` Memory                                     |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                          |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`languagetool.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                                |
@@ -54,8 +54,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `6.7`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/languagetool)
+- **Version:** `6.8`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/languagetool)
 - **App Sources:**
     - [github.com/languagetool-org/languagetool](https://github.com/languagetool-org/languagetool)
     - [github.com/Erikvl87/docker-languagetool](https://github.com/Erikvl87/docker-languagetool)

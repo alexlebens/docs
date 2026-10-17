@@ -46,7 +46,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.13.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-secrets)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/external-secrets)
 - **App Sources:**
     - [github.com/external-secrets/external-secrets](https://github.com/external-secrets/external-secrets)
     - [github.com/external-secrets/external-secrets/pkgs/container/external-secrets](https://github.com/external-secrets/external-secrets/pkgs/container/external-secrets)

@@ -35,12 +35,12 @@ Kaneo is an open-source project management and issue tracking solution designed 
 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `10m` CPU / `180Mi` Memory                             |
+| **Compute (Requests)** | `31m` CPU / `239Mi` Memory                             |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
 | **Authentication**     | Pocket ID (OIDC SSO)                                   |
-| **Observability**      | Blackbox Probe, ServiceMonitor                         |
+| **Observability**      | ServiceMonitor                                         |
 
 ## Schedules & Backups
 
@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2.46.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
 - **App Sources:**
     - [kaneo.app](https://kaneo.app)
     - [github.com/usekaneo/kaneo](https://github.com/usekaneo/kaneo)

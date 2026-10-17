@@ -44,8 +44,6 @@ Planned migration to PostgreSQL when native support is upstreamed.
 | **GPU / Acceleration** | intel/i915: 1                                                |
 | **Storage Requested**  | 207Gi Total &mdash; `205Gi` (ceph-block), `2Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`jellyfin.alexlebens.dev`)    |
-| **Database / Search**  | Meilisearch                                                  |
-| **Authentication**     | Native Authentication                                        |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard            |
 
 ## Schedules & Backups
@@ -61,7 +59,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `12.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellyfin)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellyfin)
 - **App Sources:**
     - [github.com/jellyfin/jellyfin](https://github.com/jellyfin/jellyfin)
     - [github.com/jellyfin/jellyfin/pkgs/container/jellyfin](https://github.com/jellyfin/jellyfin/pkgs/container/jellyfin)

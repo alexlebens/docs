@@ -27,7 +27,7 @@ Mostly to ensure I get to keep videos that may be deleted or removed from YouTub
 
 | Component              | Details                                                                              |
 | ---------------------- | ------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `73m` CPU / `979Mi` Memory                                                           |
+| **Compute (Requests)** | `73m` CPU / `989Mi` Memory                                                           |
 | **Storage Requested**  | 42Gi Total &mdash; `41Gi` (ceph-block), `1Gi` (nfs-client)                           |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`tubearchivist.alexlebens.dev`), Gluetun VPN (Airvpn) |
 | **Database / Cache**   | Valkey Cache                                                                         |
@@ -43,7 +43,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.5.12`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tubearchivist)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/tubearchivist)
 - **App Sources:**
     - [github.com/tubearchivist/tubearchivist](https://github.com/tubearchivist/tubearchivist)
     - [github.com/Brainicism/bgutil-ytdlp-pot-provider](https://github.com/Brainicism/bgutil-ytdlp-pot-provider)

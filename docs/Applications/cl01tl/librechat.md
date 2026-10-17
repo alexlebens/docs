@@ -14,7 +14,7 @@ icon: material/application
 </figure>
 
 <div align="center">
-  <a href="https://ai.alexlebens.dev" class="md-button md-button--app">LibreChat</a>
+  <a href="https://ai.alexlebens.dev" class="md-button md-button--app">Ai</a>
 </div>
 
 </br>
@@ -58,12 +58,12 @@ In the cluster, LibreChat is deployed with LiteLLM for routing external frontier
 
 | Component              | Details                                             |
 | ---------------------- | --------------------------------------------------- |
-| **Compute (Requests)** | `30m` CPU / `1.5Gi` Memory                          |
-| **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)              |
+| **Compute (Requests)** | `142m` CPU / `749Mi` Memory                         |
+| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
-| **Database / Cache**   | Percona MongoDB, Valkey Cache                       |
+| **Database / Cache**   | Valkey Cache                                        |
 | **Authentication**     | Pocket ID (OIDC SSO)                                |
-| **Observability**      | Blackbox Probe, ServiceMonitor                      |
+| **Observability**      | ServiceMonitor                                      |
 
 ## Schedules & Backups
 
@@ -81,7 +81,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
 - **App Sources:**
     - [github.com/danny-avila/LibreChat](https://github.com/danny-avila/LibreChat)
-    - [hub.docker.com/r/dannyavila/librechat](https://hub.docker.com/r/dannyavila/librechat)
     - [github.com/BerriAI/litellm](https://github.com/BerriAI/litellm)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)

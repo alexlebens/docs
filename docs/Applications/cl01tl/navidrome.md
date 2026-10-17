@@ -34,7 +34,7 @@ While I can use [Jellyfin](./jellyfin) for music, I prefer separation for dedica
 
 | Component              | Details                                                                            |
 | ---------------------- | ---------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `92m` CPU / `419Mi` Memory                                                         |
+| **Compute (Requests)** | `92m` CPU / `429Mi` Memory                                                         |
 | **GPU / Acceleration** | intel/i915: 1                                                                      |
 | **Storage Requested**  | 15Gi Total &mdash; `11Gi` (ceph-block), `4Gi` (nfs-client)                         |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`feishin.alexlebens.dev, navidrome.alexlebens.dev`) |
@@ -55,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.42.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/navidrome)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/navidrome)
 - **App Sources:**
     - [github.com/navidrome/navidrome](https://github.com/navidrome/navidrome)
     - [github.com/jeffvli/feishin](https://github.com/jeffvli/feishin)

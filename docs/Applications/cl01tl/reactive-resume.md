@@ -31,7 +31,7 @@ I want to explore options about automating some of this. Right now I keep data i
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `31m` CPU / `199Mi` Memory                              |
+| **Compute (Requests)** | `26m` CPU / `259Mi` Memory                              |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v6.0.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
 - **App Sources:**
     - [github.com/reactive-resume/reactive-resume](https://github.com/reactive-resume/reactive-resume)
     - [hub.docker.com/r/amruthpillai/reactive-resume](https://hub.docker.com/r/amruthpillai/reactive-resume)

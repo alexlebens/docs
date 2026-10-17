@@ -37,12 +37,12 @@ Kiwix is an offline content reader and server that provides full offline access 
 
 ## Deployed Resources
 
-| Component              | Details                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                                    |
-| **Storage Requested**  | 1Gi (PVC request) &mdash; NFS Mount (`/volume2/Data/Kiwix`) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`kiwix.alexlebens.dev`)      |
-| **Observability**      | Blackbox Probe                                              |
+| Component              | Details                                                |
+| ---------------------- | ------------------------------------------------------ |
+| **Compute (Requests)** | `1m` CPU / `10Mi` Memory                               |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (nfs-client)                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`kiwix.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe                                         |
 
 ## Schedules & Backups
 
@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `3.8.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kiwix)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kiwix)
 - **App Sources:**
     - [github.com/kiwix](https://github.com/kiwix)
     - [github.com/kiwix/kiwix-tools/pkgs/container/kiwix-serve](https://github.com/kiwix/kiwix-tools/pkgs/container/kiwix-serve)

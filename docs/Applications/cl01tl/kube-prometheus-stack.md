@@ -58,12 +58,12 @@ External bare-metal hosts and standalone IoT hardware are integrated directly vi
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `516m` CPU / `6.1Gi` Memory                                                              |
-| **Storage Requested**  | 50Gi Total &mdash; `50Gi` (ceph-block)                                                   |
+| **Compute (Requests)** | `20m` CPU / `59Mi` Memory                                                                |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`alertmanager.alexlebens.dev, prometheus.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                                                             |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                       |
-| **Observability**      | Blackbox Probe, ServiceMonitor, ScrapeConfig, Grafana Dashboard                          |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                     |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |
 
 ## Schedules & Backups
 
@@ -74,7 +74,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.94.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack)
 - **App Sources:**
     - [github.com/prometheus/prometheus](https://github.com/prometheus/prometheus)
     - [github.com/prometheus-operator/kube-prometheus](https://github.com/prometheus-operator/kube-prometheus)

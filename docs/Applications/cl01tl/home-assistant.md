@@ -37,10 +37,9 @@ Currently deployed as an active standby workload with configuration seeded and r
 
 | Component              | Details                                                         |
 | ---------------------- | --------------------------------------------------------------- |
-| **Compute (Requests)** | `5m` CPU / `350Mi` Memory                                       |
+| **Compute (Requests)** | `1m` CPU / `400Mi` Memory                                       |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                            |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`home-assistant.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO)                                            |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                  |
 
 ## Schedules & Backups
@@ -56,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2026.10.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/home-assistant)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/home-assistant)
 - **App Sources:**
     - [github.com/home-assistant/core](https://github.com/home-assistant/core)
     - [github.com/home-assistant/core/pkgs/container/home-assistant](https://github.com/home-assistant/core/pkgs/container/home-assistant)

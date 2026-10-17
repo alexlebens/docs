@@ -51,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `3.5.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pigallery2)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pigallery2)
 - **App Sources:**
     - [github.com/bpatrik/pigallery2](https://github.com/bpatrik/pigallery2)
     - [hub.docker.com/r/bpatrik/pigallery2](https://hub.docker.com/r/bpatrik/pigallery2)
