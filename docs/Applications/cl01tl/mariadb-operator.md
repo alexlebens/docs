@@ -16,15 +16,23 @@ icon: simple/mariadb
 
 ## Notes
 
-Very durable, survives and heals from several node outages.
+The **MariaDB Operator** provides Kubernetes-native automation for managing highly available MariaDB and Galera database clusters, secondary replicas, users, grants, and database instances declaratively using Kubernetes CRDs.
 
-Only really used for [Grimmory](./grimmory) though.
+Within the homelab, MariaDB Operator manages database backends for services requiring MySQL/MariaDB compatibility such as [Grimmory](./grimmory.md) and [PiGallery 2](./pigallery2.md).
+
+### Key Features
+
+- **Declarative Database Lifecycle:** Deploys and manages MariaDB and Galera clusters via `MariaDB` custom resources, handling replica failovers, pod scheduling, and rolling updates.
+- **Automated Certificate & Webhook Management:** Bundles dedicated `mariadb-operator-webhook` and `mariadb-operator-cert-controller` deployments for validating/mutating admission webhooks and automated TLS CA injection.
+- **S3 Backup Storage:** Bundles the [`s3-bucket`](../../Helm%20Charts/s3-bucket.md) subchart to provision and replicate S3 storage (`mariadb-backups` bucket on Garage S3 target `a` and offsite target `d`) for logical and physical database backups.
+- **Observability:** Exposes Prometheus metrics on port 8080 across the operator controller, admission webhook, and certificate controller, each monitored via dedicated `ServiceMonitor` resources.
 
 ## Deployed Resources
 
-| Component         | Details        |
-| ----------------- | -------------- |
-| **Observability** | ServiceMonitor |
+| Component              | Details                    |
+| ---------------------- | -------------------------- |
+| **Compute (Requests)** | `20m` CPU / `220Mi` Memory |
+| **Observability**      | ServiceMonitor             |
 
 ## Schedules & Backups
 
@@ -35,7 +43,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `26.10.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/mariadb-operator)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/mariadb-operator)
 - **App Sources:**
     - [github.com/mariadb-operator/mariadb-operator](https://github.com/mariadb-operator/mariadb-operator)
     - [github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator](https://github.com/mariadb-operator/mariadb-operator/tree/main/deploy/charts/mariadb-operator)
