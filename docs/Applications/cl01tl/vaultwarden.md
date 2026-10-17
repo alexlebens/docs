@@ -43,10 +43,10 @@ Also make sure to have regular "hygiene" and maintenance of the login info and r
 
 | Job Type          | Schedule       |
 | ----------------- | -------------- |
-| Vaultwarden Tasks | `0 35 7 * * *` |
-| VolSync Backups   | `10 10 * * 3`  |
-| VolSync Backups   | `10 11 * * 3`  |
-| VolSync Backups   | `25 12 * * *`  |
+| Vaultwarden Tasks | `0 40 7 * * *` |
+| VolSync Backups   | `10 10 * * 4`  |
+| VolSync Backups   | `10 11 * * 4`  |
+| VolSync Backups   | `30 12 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
