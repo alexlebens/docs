@@ -2,6 +2,22 @@
 
 <!-- version list -->
 
+## v1.59.1 (2026-10-18)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`6580f24`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6580f2433408af4db38d284994d182cd7fe76809))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`8686b2d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8686b2d564aad032c424a35ea80b2a89a230d26a))
+
+- Auto-sync documentation infrastructure
+  ([`74083b9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/74083b9d8bcc14d4f14cf4c511291730d0e8269e))
+
+
 ## v1.59.0 (2026-10-18)
 
 ### Bug Fixes
