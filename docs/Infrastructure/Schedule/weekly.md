@@ -109,6 +109,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 9 * * 1` |
     | 10:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 10 * * 1` |
     | 10:05 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `5 10 * * 1` |
+    | 10:10 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `10 10 * * 1` |
     | 10:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 10 * * 1` |
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 1` |
     | 10:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 10 * * 1` |

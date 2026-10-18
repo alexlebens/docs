@@ -4470,6 +4470,12 @@
     "cron": "10 10 * * *"
   },
   {
+    "timestamp": "2026-10-19T10:10:00Z",
+    "app": "thingport",
+    "function": "VolSync Backups",
+    "cron": "10 10 * * 1"
+  },
+  {
     "timestamp": "2026-10-19T10:15:00Z",
     "app": "memos",
     "function": "Postgres Backups",
@@ -4630,12 +4636,6 @@
     "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "10 11 * * *"
-  },
-  {
-    "timestamp": "2026-10-19T11:10:00Z",
-    "app": "thingport",
-    "function": "VolSync Backups",
-    "cron": "10 11 * * 1"
   },
   {
     "timestamp": "2026-10-19T11:10:00Z",
