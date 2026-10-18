@@ -13,6 +13,7 @@ icon: simple/n8n
 </figure>
 
 <div align="center">
+  <a href="https://n8n.alexlebens.dev" class="md-button md-button--app">n8n</a>
 </div>
 
 </br>
@@ -31,7 +32,7 @@ Webhook endpoints are directly accessible for triggers, while the web UI and man
 
 | Component              | Details                                              |
 | ---------------------- | ---------------------------------------------------- |
-| **Compute (Requests)** | `431m` CPU / `1.1Gi` Memory                          |
+| **Compute (Requests)** | `146m` CPU / `1.9Gi` Memory                          |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)               |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`n8n.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache             |
@@ -61,6 +62,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/n8n-io/n8n-hosting/tree/main/charts/n8n](https://github.com/n8n-io/n8n-hosting/tree/main/charts/n8n)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
