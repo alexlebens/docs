@@ -36,7 +36,7 @@ MediaLyze scans and analyzes large media libraries (movies, series, music), extr
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `26m` CPU / `165Mi` Memory                                 |
+| **Compute (Requests)** | `11m` CPU / `170Mi` Memory                                 |
 | **Storage Requested**  | 2Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (nfs-client)   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`medialyze.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |

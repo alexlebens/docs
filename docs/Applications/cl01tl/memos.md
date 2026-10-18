@@ -37,7 +37,7 @@ Key features include:
 
 | Component              | Details                                                                                   |
 | ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `120Mi` Memory                                                                |
+| **Compute (Requests)** | `10m` CPU / `60Mi` Memory                                                                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
