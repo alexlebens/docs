@@ -16,19 +16,20 @@ icon: simple/n8n
 
 ## Notes
 
-Provides an isolated environment for the n8n AI Assistant to execute Python, JavaScript, and custom workflow code.
+n8n Sandbox provides a hardened, isolated runtime service allowing n8n's AI Assistant and execution workflows to run arbitrary Python, JavaScript, and custom code securely without exposing the primary application cluster or workloads.
 
-Deployed using the official `n8n-sandbox-service` Helm chart via an umbrella chart with in-cluster Docker-in-Docker runner.
+### Key Features
 
-Because the cluster runs on **Talos Linux**, the runner operates with `runner.isolation: privileged` within a dedicated namespace (`n8n-sandbox`) enforced at the Pod Security Admission `privileged` level, keeping the main `n8n` namespace unprivileged and restricted.
-
-Internal communication between the sandbox API and runner is secured via mutual TLS (mTLS) using a local cert-manager self-signed Issuer. Ingress network policies restrict HTTP API access strictly to the `n8n` application and Prometheus scraping.
+- **Isolated Code Execution:** Executes sandboxed user and AI-generated scripts in containerized Docker-in-Docker environments.
+- **Privileged Namespace Boundary:** Runs under a dedicated `n8n-sandbox` namespace with Pod Security Admission configured to `privileged` for Talos Linux compatibility, while keeping the main `n8n` namespace strictly unprivileged.
+- **Mutual TLS Communication:** All gRPC and control communication between the sandbox API service and runner instances is secured with mTLS certificates issued via cert-manager.
+- **Strict Ingress Network Policies:** Ingress network policies restrict HTTP and gRPC traffic strictly to the `n8n` namespace and Prometheus scraping endpoints.
 
 ## Deployed Resources
 
 | Component              | Details                                |
 | ---------------------- | -------------------------------------- |
-| **Compute (Requests)** | `70m` CPU / `640Mi` Memory             |
+| **Compute (Requests)** | `15m` CPU / `90Mi` Memory              |
 | **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block) |
 | **Observability**      | ServiceMonitor                         |
 

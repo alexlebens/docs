@@ -20,19 +20,20 @@ icon: simple/n8n
 
 ## Notes
 
-Self-hosted workflow automation platform used for event-based automation, integrating IoT devices, Paperless-ngx, and internal services.
+n8n is an extensible, fair-code workflow automation tool deployed to orchestrate event-driven automations across the homelab, integrating IoT hardware, notification pipelines, media automation, and paperless document indexing.
 
-Configured in Queue Mode with a dedicated CloudNative-PG PostgreSQL database and Valkey message broker for distributed worker execution.
+### Key Features
 
-Connected to in-cluster Ollama for AI Assistant workflow generation and an isolated `n8n-sandbox-service` for secure sandboxed code execution.
-
-Webhook endpoints are directly accessible for triggers, while the web UI and management API are protected behind Pocket-ID OIDC authentication via OAuth2-Proxy.
+- **Queue Mode Architecture:** Decouples the web UI/webhook ingest from execution via dedicated Valkey message brokers and asynchronous worker instances.
+- **Persistent Storage & State:** Backed by CloudNative-PG PostgreSQL clusters with pgvector support for AI vector embeddings and state persistence.
+- **Integrated AI & Sandboxing:** Leverages local LLMs via Ollama alongside a dedicated `n8n-sandbox-service` runner for isolated code execution.
+- **Authentication:** Protected behind Pocket ID (OIDC SSO) via OAuth2-Proxy with bypass rules for external webhooks and health endpoints.
 
 ## Deployed Resources
 
 | Component              | Details                                              |
 | ---------------------- | ---------------------------------------------------- |
-| **Compute (Requests)** | `146m` CPU / `1.9Gi` Memory                          |
+| **Compute (Requests)** | `146m` CPU / `1.8Gi` Memory                          |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)               |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`n8n.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache             |
