@@ -14,7 +14,6 @@ icon: simple/matrix
 </figure>
 
 <div align="center">
-  <a href="https://matrix.alexlebens.dev" class="md-button md-button--app">Matrix Synapse</a>
 </div>
 
 </br>

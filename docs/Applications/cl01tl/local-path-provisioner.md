@@ -48,6 +48,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **App Sources:**
     - [github.com/rancher/local-path-provisioner](https://github.com/rancher/local-path-provisioner)
     - [hub.docker.com/r/rancher/local-path-provisioner](https://hub.docker.com/r/rancher/local-path-provisioner)
-    - [hub.docker.com/_/busybox](https://hub.docker.com/_/busybox)
     - [github.com/containeroo/helm-charts/tree/master/charts/local-path-provisioner](https://github.com/containeroo/helm-charts/tree/master/charts/local-path-provisioner)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

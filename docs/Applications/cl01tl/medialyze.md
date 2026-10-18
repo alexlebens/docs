@@ -47,7 +47,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `0.19.1`
+- **Version:** `0.19.2`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/medialyze)
 - **App Sources:**
     - [github.com/frederikemmer/MediaLyze](https://github.com/frederikemmer/MediaLyze)

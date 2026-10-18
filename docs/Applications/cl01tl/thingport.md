@@ -60,9 +60,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thingport)
 - **App Sources:**
     - [github.com/TautvydasDerzinskas/Thingport](https://github.com/TautvydasDerzinskas/Thingport)
-    - [ghcr.io/tautvydasderzinskas/thingport-frontend](https://ghcr.io/tautvydasderzinskas/thingport-frontend)
-    - [ghcr.io/tautvydasderzinskas/thingport-backend](https://ghcr.io/tautvydasderzinskas/thingport-backend)
-    - [hub.docker.com/r/flaresolverr/flaresolverr](https://hub.docker.com/r/flaresolverr/flaresolverr)
+    - [github.com/TautvydasDerzinskas/Thingport/pkgs/container/thingport-backend](https://github.com/TautvydasDerzinskas/Thingport/pkgs/container/thingport-backend)
+    - [github.com/TautvydasDerzinskas/Thingport/pkgs/container/thingport-frontend](https://github.com/TautvydasDerzinskas/Thingport/pkgs/container/thingport-frontend)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
