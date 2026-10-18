@@ -58,6 +58,9 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/home-assistant)
 - **App Sources:**
     - [github.com/home-assistant/core](https://github.com/home-assistant/core)
+    - [github.com/hazymorning/origami](https://github.com/hazymorning/origami)
+    - [github.com/Clooos/Bubble-Card](https://github.com/Clooos/Bubble-Card)
+    - [github.com/jcwillox/lovelace-paper-buttons-row](https://github.com/jcwillox/lovelace-paper-buttons-row)
     - [github.com/home-assistant/core/pkgs/container/home-assistant](https://github.com/home-assistant/core/pkgs/container/home-assistant)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
