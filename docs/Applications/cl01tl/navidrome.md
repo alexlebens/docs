@@ -13,7 +13,7 @@ icon: material/music-box
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.dev/goto/bfoyefnfyrr40e?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/F32fd2rfb?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
   <a href="https://feishin.alexlebens.dev" class="md-button md-button--app">Feishin</a>
   <a href="https://navidrome.alexlebens.dev" class="md-button md-button--app">Navidrome</a>
 </div>
@@ -22,21 +22,22 @@ icon: material/music-box
 
 ## Notes
 
-Music server that uses the subsonic protocol.
+Navidrome is a lightweight, modern music server and streamer compatible with Subsonic/Madsonic API clients.
 
-Added plugin for [AudioMuse](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) which is a kind of AI music matcher service to generate Instant Mix and Radio for similar songs. Works with Feishin, Tempus, and Symfonium.
+### Key Features
 
-Chart also deploys a web client of [Feishin](https://github.com/jeffvli/feishin), but I mostly use the desktop app. On Android I use [Symfonium](https://symfonium.app/).
-
-While I can use [Jellyfin](./jellyfin) for music, I prefer separation for dedicated media types.
+- **Subsonic API:** Wide ecosystem compatibility with clients including Feishin, Symfonium, Tempus, DSub, and Substreamer.
+- **AudioMuse Integration:** Leverages the [AudioMuse](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) plugin for sonic analysis and AI-assisted Instant Mix / Radio generation.
+- **Feishin Web Client:** Deployed as an integrated web frontend companion to the Subsonic backend.
+- **Dedicated Media Streaming:** Segregated music collection serving independent of Jellyfin.
 
 ## Deployed Resources
 
 | Component              | Details                                                                            |
 | ---------------------- | ---------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `92m` CPU / `429Mi` Memory                                                         |
+| **Compute (Requests)** | `46m` CPU / `950Mi` Memory                                                         |
 | **GPU / Acceleration** | intel/i915: 1                                                                      |
-| **Storage Requested**  | 15Gi Total &mdash; `11Gi` (ceph-block), `4Gi` (nfs-client)                         |
+| **Storage Requested**  | 14Gi Total &mdash; `10Gi` (ceph-block), `4Gi` (nfs-client)                         |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`feishin.alexlebens.dev, navidrome.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                           |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                  |
@@ -54,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.42.2`
+- **Version:** `0.64.2`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/navidrome)
 - **App Sources:**
     - [github.com/navidrome/navidrome](https://github.com/navidrome/navidrome)
