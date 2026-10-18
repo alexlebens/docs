@@ -14,22 +14,29 @@ icon: material/multimedia
 </figure>
 
 <div align="center">
-  <a href="https://medialyze.alexlebens.dev" class="md-button md-button--app">Medialyze</a>
+  <a href="https://medialyze.alexlebens.dev" class="md-button md-button--app">MediaLyze</a>
 </div>
 
 </br>
 
 ## Notes
 
-Collects and presents metadata on all media, shows graphs and such.
+MediaLyze scans and analyzes large media libraries (movies, series, music), extracting in-depth audio/video codec metadata, bitrate statistics, and resolution profiles into a normalized SQLite database with a clean web interface.
 
-Kind of neat to see the stats, but haven't found much purpose outside of curiosity.
+### Key Features
+
+- **Media Library Analysis:** Deep technical scanning using ffprobe to index audio and video streams, codecs, container formats, bitrates, and language tracks.
+- **Library Compatibility & Quality Profiles:** Compares collection metadata against defined playback client capabilities and formats to detect playback bottlenecks.
+- **Authentication:** Protected behind Pocket ID (OIDC SSO) via OAuth2-Proxy sidecar.
+- **Persistent Storage:** Local application database stored on Ceph block storage (`medialyze-data`) with read-only access to Synology NFS media (`medialyze-nfs-storage`).
+- **Data Protection:** Multi-tier scheduled backups orchestrated by VolSync replicating configuration snapshots to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
+- **Observability:** Health monitoring via synthetic Blackbox probes and OAuth2-Proxy metrics via Prometheus ServiceMonitor.
 
 ## Deployed Resources
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `5m` CPU / `100Mi` Memory                                  |
+| **Compute (Requests)** | `26m` CPU / `165Mi` Memory                                 |
 | **Storage Requested**  | 2Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (nfs-client)   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`medialyze.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
@@ -53,5 +60,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/frederikemmer/MediaLyze](https://github.com/frederikemmer/MediaLyze)
     - [github.com/frederikemmer/MediaLyze/pkgs/container/medialyze](https://github.com/frederikemmer/MediaLyze/pkgs/container/medialyze)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -22,7 +22,7 @@ icon: material/silverware-fork-knife
 
 Mealie is a self-hosted recipe manager and meal planner designed to simplify grocery shopping and dinner planning.
 
-Key features include:
+### Key Features
 
 - **Automatic Recipe Scraper:** Import recipes seamlessly from hundreds of popular websites and food blogs using URL scraping.
 - **Fuzzy Search:** Powered by a dedicated PostgreSQL database with the `pg_trgm` extension for fast, typo-tolerant search across ingredients and recipe steps.
