@@ -30,7 +30,7 @@ icon: simple/kubernetes
 
     ***
 
-    Distributed block, shared filesystem, and object storage provided by [Rook-Ceph](rook-ceph.md) and [Democratic-CSI](democratic-csi-synology-iscsi.md).
+    Distributed block, shared filesystem, and object storage provided by [Rook-Ceph](rook-ceph.md).
 
 - :simple-prometheus:{ .lg .middle } **[Observability](kube-prometheus-stack.md)**
 
