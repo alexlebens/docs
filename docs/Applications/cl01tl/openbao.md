@@ -34,7 +34,7 @@ Very, _very_ important not to lose data. Very backed up and very tested to resto
 | Component              | Details                                                                 |
 | ---------------------- | ----------------------------------------------------------------------- |
 | **Compute (Requests)** | `74m` CPU / `180Mi` Memory                                              |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                                  |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`bao.alexlebens.dev`)                    |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                    |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                       |
