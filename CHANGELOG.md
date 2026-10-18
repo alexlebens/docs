@@ -2,6 +2,79 @@
 
 <!-- version list -->
 
+## v1.59.0 (2026-10-18)
+
+### Bug Fixes
+
+- Wrong link
+  ([`5bbab1c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5bbab1cc840a718e4277797f90861b3464fa3b7e))
+
+### Chores
+
+- **deps**: Update python
+  ([`bc5ef90`](https://gitea.alexlebens.dev/alexlebens/docs/commit/bc5ef90a053fc5c47946bf9f60c7f6af73ce1f44))
+
+### Continuous Integration
+
+- Group all python upgrades together
+  ([`2ddce4e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2ddce4e1bd199d453dafaf3961a5adff5761efc9))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`f356e5f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f356e5f62474956a1f1f5c7da1f503291123b42c))
+
+- Auto-sync documentation infrastructure
+  ([`8f9c1e5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8f9c1e519833c02a41b983384086f9d79e47a305))
+
+- Auto-sync documentation infrastructure
+  ([`db38f6e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/db38f6e5a1c6f21bc1427f1a837b22aa21c1b0c4))
+
+- Auto-sync documentation infrastructure
+  ([`27bc352`](https://gitea.alexlebens.dev/alexlebens/docs/commit/27bc35230c9ecaf4b1bbe0bf0c3f35bcf0ee3d94))
+
+### Features
+
+- Add reloader
+  ([`f04d1ac`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f04d1ac57b7ac7ad3323276f67f47adc24e0e95c))
+
+- Add thingport
+  ([`a141b32`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a141b32732e885fb3667783e7da9e09800eeb54b))
+
+- Rebalance backups schedules
+  ([`8ad1a70`](https://gitea.alexlebens.dev/alexlebens/docs/commit/8ad1a70369a2db3f96e54d36254dbbc01710c74d))
+
+- Rescedule
+  ([`74165e7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/74165e7579e7aacb81e1a75ec701c11f6eba558d))
+
+- Update docs
+  ([`330d7b4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/330d7b4cf9f10ec3c941ac84b9a1f2996e7ad1a9))
+
+- Update kublet approver
+  ([`d3a7e40`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d3a7e40094751a01e43b13a3d34ed9163ba057ea))
+
+- Update lanuage tool
+  ([`b3df9fa`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b3df9fa72c5ffbe9c2bcb6b001c8f5fe56b2960c))
+
+- Update librechat docs
+  ([`a0b2adb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a0b2adbfd524101dc88f7f54970217eb19b28216))
+
+- Update lidarr
+  ([`aa1afed`](https://gitea.alexlebens.dev/alexlebens/docs/commit/aa1afed90073e669c5aea1cd9a4c53ab3a13fe4c))
+
+- Update loki
+  ([`356c62b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/356c62bebe7e6096d1f1496bdc1f45b7f541a7d6))
+
+- Update mariadb docs
+  ([`671cf81`](https://gitea.alexlebens.dev/alexlebens/docs/commit/671cf813afd486223f7014afde24d16a29482123))
+
+- Update matris docs
+  ([`00ad4f4`](https://gitea.alexlebens.dev/alexlebens/docs/commit/00ad4f42b3698af50d382e8ee733b4f9c920bcef))
+
+- Update reloader
+  ([`60410fc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/60410fce91c44918e276265d783724e3f84cd23d))
+
+
 ## v1.58.0 (2026-10-16)
 
 ### Chores
