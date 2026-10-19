@@ -13,7 +13,6 @@ icon: simple/n8n
 </figure>
 
 <div align="center">
-  <a href="https://n8n.alexlebens.dev" class="md-button md-button--app">n8n</a>
 </div>
 
 </br>

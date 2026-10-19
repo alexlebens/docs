@@ -31,13 +31,13 @@ Very, _very_ important not to lose data. Very backed up and very tested to resto
 
 ## Deployed Resources
 
-| Component              | Details                                                                 |
-| ---------------------- | ----------------------------------------------------------------------- |
-| **Compute (Requests)** | `74m` CPU / `180Mi` Memory                                              |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                    |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`bao.alexlebens.dev`)                    |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                    |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                       |
+| Component              | Details                                              |
+| ---------------------- | ---------------------------------------------------- |
+| **Compute (Requests)** | `74m` CPU / `180Mi` Memory                           |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                 |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`bao.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                 |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard    |
 
 ## Schedules & Backups
 
