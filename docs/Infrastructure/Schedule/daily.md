@@ -142,7 +142,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
     | 12:35 | [yubal](../../Applications/cl01tl/yubal.md) | VolSync Backups | `35 12 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
-    | 15:25 | [blocky](../../Applications/cl01tl/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps09rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
 
 === "VolSync Backups"
 
@@ -279,4 +279,4 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:35 | [thingport](../../Applications/cl01tl/thingport.md) | Thingport Tasks | `0 35 7 * * *` |
     | 07:40 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | Vaultwarden Tasks | `0 40 7 * * *` |
     | 07:45 | [yamtrack](../../Applications/cl01tl/yamtrack.md) | Yamtrack Tasks | `0 45 7 * * *` |
-    | 15:25 | [blocky](../../Applications/cl01tl/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
+    | 15:25 | [blocky](../../Applications/ps09rp/blocky.md) | Blocky Tasks | `0 25 15 * * *` |
