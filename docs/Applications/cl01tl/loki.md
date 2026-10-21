@@ -50,7 +50,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `3.7.8`
+- **Version:** `3.7.9`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/loki)
 - **App Sources:**
     - [github.com/grafana/loki](https://github.com/grafana/loki)
