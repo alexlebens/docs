@@ -48,7 +48,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `0.40.9`
+- **Version:** `0.40.10`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ollama)
 - **App Sources:**
     - [github.com/ollama/ollama](https://github.com/ollama/ollama)

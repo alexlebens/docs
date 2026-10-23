@@ -73,7 +73,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v0.94.1`
+- **Version:** `v0.94.2`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack)
 - **App Sources:**
     - [github.com/prometheus/prometheus](https://github.com/prometheus/prometheus)
