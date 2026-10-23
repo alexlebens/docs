@@ -2,6 +2,122 @@
 
 <!-- version list -->
 
+## v1.60.0 (2026-10-23)
+
+### Chores
+
+- **deps**: Update actions/setup-python digest to 6d4fd22
+  ([`bb9915b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/bb9915bf2fd4b88204bf311e17526c65c78f0abb))
+
+- **deps**: Update astral-sh/setup-uv action to v10.3.2
+  ([`dfbc8c1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dfbc8c191ca5ec13c451a9333087999da526d258))
+
+- **deps**: Update dependency zensical to >=0.0.72
+  ([`3767580`](https://gitea.alexlebens.dev/alexlebens/docs/commit/37675803fdb182bac536c974347c8a46c81dc215))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.72
+  ([`30d1032`](https://gitea.alexlebens.dev/alexlebens/docs/commit/30d10325354298d83a14380f171c8b151af63852))
+
+- **deps**: Update docker/login-action action to v4.7.0
+  ([`c7c4900`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c7c4900181b1d4af122bdfa65c401a74e1d9502f))
+
+- **deps**: Update python to >=3.15.1
+  ([`5428bd3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5428bd38cf4c8f983d5c7cea4353ca247b8b9eba))
+
+### Continuous Integration
+
+- Change pin
+  ([`17f68c5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/17f68c5f76e89ebf03aa6b088770fd12fe7052a0))
+
+- Lint workflow
+  ([`2cbcc32`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2cbcc32a21ad60e395c0a5892260c46a480af29a))
+
+- Ruff script
+  ([`b651f06`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b651f06038937e835ba3929196dc2223f6361176))
+
+- Update script
+  ([`abc03d8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/abc03d8d4dbe7372048855976eeb2e3aaf496910))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`46a927a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/46a927a7c28bddf473afaab948494444ded83677))
+
+- Auto-sync documentation infrastructure
+  ([`9700d72`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9700d72e416aeb12686b1a7e491d838a0536363e))
+
+- Auto-sync documentation infrastructure
+  ([`44f756b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/44f756bd2110e13bac1d839c349906efe3546275))
+
+- Auto-sync documentation infrastructure
+  ([`3ed7c21`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3ed7c21ade34b4bf2367ebf12a707099bb5223d5))
+
+- Auto-sync documentation infrastructure
+  ([`3f5482d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3f5482d4369643c85f7be08ee962a7584929ddf6))
+
+- Auto-sync documentation infrastructure
+  ([`becede7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/becede7b7d220532555ac0270eb2791b60db504a))
+
+- Auto-sync documentation infrastructure
+  ([`fbd15da`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fbd15dadd9d170cd5cabcc13934e8ac8c42bd7e7))
+
+- Auto-sync documentation infrastructure
+  ([`595b6ca`](https://gitea.alexlebens.dev/alexlebens/docs/commit/595b6ca04b710b73ae2f579c2915b9445be5181a))
+
+### Features
+
+- Ignore token for push
+  ([`b8dfea6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b8dfea68c7b79fc3fb0af65c47232a1d99f27f0b))
+
+- Remove demo csi for synology
+  ([`74326ca`](https://gitea.alexlebens.dev/alexlebens/docs/commit/74326cade4f6f5403d919f01e2319f1ce6103ff7))
+
+- Remove link
+  ([`a0a23a7`](https://gitea.alexlebens.dev/alexlebens/docs/commit/a0a23a75fb044461a39147a696850bb0a933da6a))
+
+- Update docs
+  ([`7656269`](https://gitea.alexlebens.dev/alexlebens/docs/commit/76562696bcaf4c5d5389b4975807313b07fe1ca8))
+
+- Update docs
+  ([`c437eaa`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c437eaa5f6342e58ab1bd92663cb48c2901e8cbe))
+
+- Update docs
+  ([`b614081`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b6140810f11a887d936050fab43225ce95dc5922))
+
+- Update docs
+  ([`d7cf442`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d7cf442c880f5aef1aa569fe1deb869cd0ef6e82))
+
+- Update docs
+  ([`3d45104`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3d45104c5dc0702be278b8de408743287b336b55))
+
+- Update docs
+  ([`0dd229a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0dd229a11058917ed7748611977ec67f7855573a))
+
+- Update navidrome
+  ([`387a59b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/387a59bbb21007a9bfad99a57b7932c6a823f3ba))
+
+- Update notes
+  ([`ed98173`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ed98173845aa31bb13dbf6f3900bbf9df0ba109c))
+
+- Update notes
+  ([`e050b41`](https://gitea.alexlebens.dev/alexlebens/docs/commit/e050b41c9024273b59fe3561fcbe6ff64d1e611d))
+
+- Update ntfy
+  ([`2c140ee`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2c140eed8420c0f9b6c52a333353df6a7bb23c0c))
+
+- Update openbao
+  ([`5bdaeda`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5bdaedae68bbde0404310f553482208cdfef2b12))
+
+- Update openbao
+  ([`0368d94`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0368d94f7ef594e9bb41ea87bf4964fa7773dce6))
+
+- Update schedules
+  ([`20a5c9d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/20a5c9da52d3639f264332ef6222c68c83f2847e))
+
+- Update schedules
+  ([`b727a39`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b727a39714e9b4ffd19dd25a6839f897fb74bd6b))
+
+
 ## v1.59.1 (2026-10-18)
 
 ### Chores
