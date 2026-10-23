@@ -16,14 +16,24 @@ icon: simple/kubernetes
 
 ## Notes
 
-Background service that adds labels to nodes based on detected hardware features. Used in conjunction with nodeAffinity and other scheduling configuration to assign pods to the capable nodes.
+Node Feature Discovery (NFD) detects hardware features and system configuration flags across Kubernetes worker and control plane nodes, exposing capabilities as standard node labels, annotations, and extended resources.
+
+Used in conjunction with `nodeAffinity`, `nodeSelector`, and other scheduling constraints to automatically route hardware-dependent workloads (such as GPU-accelerated transcoding or vectorized computing) to compatible nodes.
+
+### Key Features
+
+- **Hardware Feature Detection:** Automatically discovers CPU flags (e.g., AVX-512 extensions), system kernel configurations, and PCI/USB peripheral buses on Talos Linux nodes.
+- **Custom Hardware Rules:** Custom matching rules detect Intel integrated graphics hardware (`vendor: 8086`, `class: 0300/0380/0302`), assigning the label `intel.feature.node.kubernetes.io/gpu: "true"` utilized by the [Intel Device Plugins Operator](./intel-device-plugin.md) and transcoding workloads.
+- **Node Feature Group API:** Enables `NodeFeatureGroupAPI` feature gate for advanced feature labeling and declarative CRD-based node group targeting.
+- **Garbage Collection:** Runs an automated GC controller (`nfd-gc`) to reconcile and prune obsolete node feature objects and labels when hardware or node topologies change.
 
 ## Deployed Resources
 
-| Component              | Details                   |
-| ---------------------- | ------------------------- |
-| **Compute (Requests)** | `12m` CPU / `60Mi` Memory |
-| **Observability**      | ServiceMonitor            |
+| Component              | Details                                                               |
+| ---------------------- | --------------------------------------------------------------------- |
+| **Compute (Requests)** | `12m` CPU / `60Mi` Memory                                             |
+| **Architecture**       | Deployment (`nfd-master`, `nfd-gc`), DaemonSet (`nfd-worker`)          |
+| **Observability**      | PodMonitor (`node-feature-discovery`)                                 |
 
 ## Schedules & Backups
 
