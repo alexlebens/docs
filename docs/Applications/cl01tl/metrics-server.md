@@ -16,9 +16,17 @@ icon: simple/kubernetes
 
 ## Notes
 
-Core Kubernetes service that provides basic metrics on CPU, memory, and disk that is used by Kubernetes for tooling such as scaling. Also, what is seen in [Headlamp](./headlamp) for live stats.
+Metrics Server is a cluster-wide aggregator of resource usage data in the `cl01tl` Talos Kubernetes cluster. It collects container and node metrics (CPU and memory utilization) from kubelets via the Summary API and exposes them through the Kubernetes Metrics API (`metrics.k8s.io`).
 
-Like some other services, it happily runs in the background without trouble.
+These metrics provide the primary telemetry source for core cluster autoscaling mechanisms such as the Horizontal Pod Autoscaler (HPA) and Vertical Pod Autoscaler (VPA), as well as diagnostic commands like `kubectl top nodes` and `kubectl top pods`. Real-time workload usage statistics visualized in [Headlamp](./headlamp.md) are also backed by this service.
+
+### Key Features
+
+- **Core Autoscaling Telemetry:** Serves the `metrics.k8s.io` aggregation API pipeline powering HPA, VPA, and `kubectl top`.
+- **High-Availability & Scheduling Resilience:** Deployed with 2 replicas and strict Pod Anti-Affinity across worker node hostnames (`kubernetes.io/hostname`), protected by a `PodDisruptionBudget` (`minAvailable: 1`) to guarantee continuous API availability during node maintenance.
+- **Node-Status Port & Kubelet Resolution:** Configured to resolve kubelets via internal IP, external IP, or hostname (`--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname`) with a 15-second metric scrape resolution (`--metric-resolution=15s`).
+- **Hardened Security Context:** Pods enforce a `RuntimeDefault` seccomp profile with temporary certificate storage isolated to `/tmp`.
+- **Observability:** Exposes internal metrics scraped by Prometheus via a `ServiceMonitor` in the cluster monitoring stack.
 
 ## Deployed Resources
 

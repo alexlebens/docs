@@ -40,7 +40,7 @@ Key features and architecture:
 
 | Job Type                  | Schedule       |
 | ------------------------- | -------------- |
-| Open-archiver Tasks       | `0 25 6 * * *` |
+| Postgres Backups          | `0 25 6 * * *` |
 | S3 Backups (Backblaze B2) | `5 2 * * 2`    |
 | S3 Backups (Raspberry Pi) | `35 2 * * 2`   |
 

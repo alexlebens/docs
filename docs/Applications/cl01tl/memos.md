@@ -22,7 +22,7 @@ icon: material/note-edit-outline
 
 Memos is a minimalist, open-source memo hub designed for quick capture, personal journaling, and lightweight knowledge management. Unlike full-featured workspace tools, it focuses on frictionless note-taking with Markdown support and a clean, distraction-free interface.
 
-Key features include:
+### Key Features
 
 - **Quick Capture:** Write and publish memos instantly with Markdown formatting, tags, and visibility controls.
 - **Timeline View:** Memos are displayed in a chronological stream, making it easy to browse and review past notes.

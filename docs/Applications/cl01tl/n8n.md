@@ -41,13 +41,13 @@ n8n is an extensible, fair-code workflow automation tool deployed to orchestrate
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
-| N8n Tasks       | `0 0 6 * * *` |
-| N8n Tasks       | `0 5 6 * * *` |
-| VolSync Backups | `0 10 * * *`  |
-| VolSync Backups | `50 10 * * 2` |
-| VolSync Backups | `50 9 * * 2`  |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 0 6 * * *` |
+| Postgres Backups | `0 5 6 * * *` |
+| VolSync Backups  | `0 10 * * *`  |
+| VolSync Backups  | `50 10 * * 2` |
+| VolSync Backups  | `50 9 * * 2`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

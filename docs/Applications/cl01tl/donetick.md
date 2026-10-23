@@ -48,7 +48,7 @@ Donetick is an open-source task and chore manager designed for collaborative tra
 
 | Job Type          | Schedule       |
 | ----------------- | -------------- |
-| Donetick Tasks    | `0 10 5 * * *` |
+| Postgres Backups  | `0 10 5 * * *` |
 | S3 Bucket Backups | `0 2 * * 2`    |
 | S3 Bucket Backups | `30 2 * * 2`   |
 | S3 Bucket Backups | `5 3 * * *`    |

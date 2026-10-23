@@ -44,21 +44,21 @@ Matrix Synapse provides a federated, decentralized real-time communication serve
 
 ## Schedules & Backups
 
-| Job Type             | Schedule       |
-| -------------------- | -------------- |
-| Matrix-synapse Tasks | `0 50 5 * * *` |
-| VolSync Backups      | `25 9 * * *`   |
-| VolSync Backups      | `30 9 * * *`   |
-| VolSync Backups      | `35 9 * * *`   |
-| VolSync Backups      | `40 9 * * *`   |
-| VolSync Backups      | `45 10 * * 2`  |
-| VolSync Backups      | `45 10 * * 3`  |
-| VolSync Backups      | `45 10 * * 4`  |
-| VolSync Backups      | `45 10 * * 5`  |
-| VolSync Backups      | `45 9 * * 2`   |
-| VolSync Backups      | `45 9 * * 3`   |
-| VolSync Backups      | `45 9 * * 4`   |
-| VolSync Backups      | `45 9 * * 5`   |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 50 5 * * *` |
+| VolSync Backups  | `25 9 * * *`   |
+| VolSync Backups  | `30 9 * * *`   |
+| VolSync Backups  | `35 9 * * *`   |
+| VolSync Backups  | `40 9 * * *`   |
+| VolSync Backups  | `45 10 * * 2`  |
+| VolSync Backups  | `45 10 * * 3`  |
+| VolSync Backups  | `45 10 * * 4`  |
+| VolSync Backups  | `45 10 * * 5`  |
+| VolSync Backups  | `45 9 * * 2`   |
+| VolSync Backups  | `45 9 * * 3`   |
+| VolSync Backups  | `45 9 * * 4`   |
+| VolSync Backups  | `45 9 * * 5`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

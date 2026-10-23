@@ -48,7 +48,7 @@ I've migrated to this from Capactiies to store long term notes and planning docs
 
 | Job Type          | Schedule      |
 | ----------------- | ------------- |
-| Affine Tasks      | `0 0 5 * * *` |
+| Postgres Backups  | `0 0 5 * * *` |
 | S3 Bucket Backups | `0 2 * * 0`   |
 | S3 Bucket Backups | `0 3 * * *`   |
 | S3 Bucket Backups | `30 2 * * 0`  |

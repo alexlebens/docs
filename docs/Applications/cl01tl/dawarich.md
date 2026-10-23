@@ -55,18 +55,18 @@ Dawarich serves as the homelab's self-hosted location history and geospatial tra
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
-| Dawarich Tasks  | `0 5 5 * * *` |
-| VolSync Backups | `10 8 * * *`  |
-| VolSync Backups | `15 8 * * *`  |
-| VolSync Backups | `35 10 * * 0` |
-| VolSync Backups | `35 10 * * 1` |
-| VolSync Backups | `35 10 * * 2` |
-| VolSync Backups | `35 9 * * 0`  |
-| VolSync Backups | `35 9 * * 1`  |
-| VolSync Backups | `35 9 * * 2`  |
-| VolSync Backups | `5 8 * * *`   |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 5 5 * * *` |
+| VolSync Backups  | `10 8 * * *`  |
+| VolSync Backups  | `15 8 * * *`  |
+| VolSync Backups  | `35 10 * * 0` |
+| VolSync Backups  | `35 10 * * 1` |
+| VolSync Backups  | `35 10 * * 2` |
+| VolSync Backups  | `35 9 * * 0`  |
+| VolSync Backups  | `35 9 * * 1`  |
+| VolSync Backups  | `35 9 * * 2`  |
+| VolSync Backups  | `5 8 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

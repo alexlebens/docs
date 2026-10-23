@@ -60,9 +60,9 @@ The deployment is split between the operator controller and the managed Grafana 
 
 ## Schedules & Backups
 
-| Job Type               | Schedule       |
-| ---------------------- | -------------- |
-| Grafana-operator Tasks | `0 20 5 * * *` |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 20 5 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -38,12 +38,7 @@ Accessible through Traefik ingress at `gitea.lebens-home.net` and through Tailsc
 
 ## Schedules & Backups
 
-| Job Type          | Schedule      |
-| ----------------- | ------------- |
-| Gitea Tasks       | `0 0 0 * * *` |
-| S3 Bucket Backups | `0 0 * * *`   |
-| S3 Bucket Backups | `0 0 * * 0`   |
-| VolSync Backups   | `0 0 * * *`   |
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

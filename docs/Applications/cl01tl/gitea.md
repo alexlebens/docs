@@ -86,7 +86,7 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 
 | Job Type          | Schedule      |
 | ----------------- | ------------- |
-| Gitea Tasks       | `0 0 0 * * *` |
+| Postgres Backups  | `0 0 0 * * *` |
 | S3 Bucket Backups | `0 0 * * *`   |
 | S3 Bucket Backups | `0 0 * * 0`   |
 | VolSync Backups   | `0 0 * * *`   |

@@ -47,7 +47,7 @@ Homebox is an open-source home inventory and asset management system designed fo
 
 | Job Type          | Schedule       |
 | ----------------- | -------------- |
-| Homebox Tasks     | `0 30 5 * * *` |
+| Postgres Backups  | `0 30 5 * * *` |
 | S3 Bucket Backups | `0 2 * * 3`    |
 | S3 Bucket Backups | `10 3 * * *`   |
 | S3 Bucket Backups | `30 2 * * 3`   |

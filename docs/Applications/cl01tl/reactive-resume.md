@@ -42,7 +42,7 @@ I want to explore options about automating some of this. Right now I keep data i
 
 | Job Type                  | Schedule      |
 | ------------------------- | ------------- |
-| Reactive-resume Tasks     | `0 5 7 * * *` |
+| Postgres Backups          | `0 5 7 * * *` |
 | S3 Backups (Backblaze B2) | `10 2 * * 0`  |
 | S3 Bucket Backups         | `40 2 * * 0`  |
 | S3 Bucket Backups         | `50 3 * * *`  |

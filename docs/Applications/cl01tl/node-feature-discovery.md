@@ -29,11 +29,11 @@ Used in conjunction with `nodeAffinity`, `nodeSelector`, and other scheduling co
 
 ## Deployed Resources
 
-| Component              | Details                                                               |
-| ---------------------- | --------------------------------------------------------------------- |
-| **Compute (Requests)** | `12m` CPU / `60Mi` Memory                                             |
-| **Architecture**       | Deployment (`nfd-master`, `nfd-gc`), DaemonSet (`nfd-worker`)          |
-| **Observability**      | PodMonitor (`node-feature-discovery`)                                 |
+| Component              | Details                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| **Compute (Requests)** | `12m` CPU / `60Mi` Memory                                     |
+| **Architecture**       | Deployment (`nfd-master`, `nfd-gc`), DaemonSet (`nfd-worker`) |
+| **Observability**      | PodMonitor (`node-feature-discovery`)                         |
 
 ## Schedules & Backups
 

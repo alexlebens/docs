@@ -58,12 +58,12 @@ Community extensions are automatically downloaded, extracted, and pinned directl
 
 ## Schedules & Backups
 
-| Job Type        | Schedule       |
-| --------------- | -------------- |
-| Freshrss Tasks  | `0 15 5 * * *` |
-| VolSync Backups | `25 8 * * *`   |
-| VolSync Backups | `35 10 * * 4`  |
-| VolSync Backups | `35 9 * * 4`   |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 15 5 * * *` |
+| VolSync Backups  | `25 8 * * *`   |
+| VolSync Backups  | `35 10 * * 4`  |
+| VolSync Backups  | `35 9 * * 4`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
