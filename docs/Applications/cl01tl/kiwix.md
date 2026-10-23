@@ -32,7 +32,7 @@ Kiwix is an offline content reader and server that provides full offline access 
 
 ### Architecture & Storage Topology
 
-- **Storage Backend:** Media archives are mounted via an NFS PersistentVolume (`kiwix-nfs-storage`) pointing directly to `/volume2/Data/Kiwix` on the Synology NAS (`synology-bond.alexlebens.dev`), allowing concurrent direct access and continuous seeding from qBittorrent without intermediate file copies.
+- **Storage Backend:** Media archives are mounted via an NFS PersistentVolume (`kiwix-nfs-storage`) pointing directly to `/volume1/Data/Kiwix` on the Synology NAS (`synology-bond.alexlebens.dev`), allowing concurrent direct access and continuous seeding from qBittorrent without intermediate file copies.
 - **Search & Indexing:** `kiwix-serve` natively handles search indexing directly against the compressed `.zim` archives using internal Xapian indexes.
 
 ## Deployed Resources

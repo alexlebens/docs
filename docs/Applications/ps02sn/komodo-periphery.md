@@ -24,17 +24,17 @@ On `ps02sn`, the periphery agent manages Compose stacks, executes deployments, a
 - **Host**: `ps02sn`
 - **Compose Location**: `infrastructure/hosts/ps02sn/komodo-periphery`
 - **Container**: `komodo-periphery`
-    - **Image**: `ghcr.io/moghtech/komodo-periphery:2.3.3`
+    - **Image**: `ghcr.io/moghtech/komodo-periphery:2.3.4`
     - **Port**: `8120/tcp`
     - **Environment**:
         - `PERIPHERY_PORT=8120`
         - `PERIPHERY_CORE_ADDRESS=https://komodo.alexlebens.dev`
         - `PERIPHERY_CONNECT_AS=ps02sn`
-        - `PERIPHERY_ROOT_DIRECTORY=/volume2/docker/komodo-periphery`
+        - `PERIPHERY_ROOT_DIRECTORY=/volume1/docker/komodo-periphery`
     - **Volumes**:
         - `/var/run/docker.sock:/var/run/docker.sock`: Host Docker daemon socket
         - `/proc:/proc`: Host process inspection
-        - `/volume2/docker/komodo-periphery:/volume2/docker/komodo-periphery`: Root state directory
+        - `/volume1/docker/komodo-periphery:/volume1/docker/komodo-periphery`: Root state directory
         - `keys:/config/keys`: Authentication keys
 
 ## Schedules & Backups

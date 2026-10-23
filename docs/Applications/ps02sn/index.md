@@ -8,7 +8,7 @@ icon: simple/synology
 
 ## Overview
 
-`ps02sn` is a rack-mounted [Synology RS2418RP+](../../Hardware/synology-nas.md) NAS providing centralized NFS/iSCSI storage volumes, backup repositories, and containerized Docker services.
+`ps02sn` is a rack-mounted [Synology RS2418RP+](../../Hardware/synology-nas.md) NAS providing centralized NFS storage volumes, backup repositories, and containerized Docker services.
 
 ## Applications
 

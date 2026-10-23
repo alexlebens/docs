@@ -45,13 +45,13 @@ To protect data storage systems from filesystem corruption during a power outage
 
 ## Staged Shutdown Sequence
 
-Orderly shutdown is critical to avoid data corruption: workloads and distributed storage consumers (Talos nodes writing to Ceph and iSCSI) must stop and flush writes **before** the primary storage provider (Synology NAS) unmounts its storage pools.
+Orderly shutdown is critical to avoid data corruption: workloads and distributed storage consumers (Talos nodes writing to Ceph and NFS) must stop and flush writes **before** the primary storage provider (Synology NAS) unmounts its storage pools.
 
 1. **Phase 1: Grace Period (0–4 minutes on battery)**:
     - Brief power blips are absorbed by the battery without triggering service shutdowns.
 2. **Phase 2: Compute & Workloads (~5 minutes on battery or < 50% capacity)**:
     - Talos nodes (`cl01tl`) running the `siderolabs/nut-client` extension receive notification and execute `/sbin/poweroff`.
-    - Pods are drained, Rook Ceph OSD writes are flushed to SSDs, and Democratic CSI iSCSI, and NFS mounts are cleanly disconnected.
+    - Pods are drained, Rook Ceph OSD writes are flushed to SSDs, and NFS mounts are cleanly disconnected.
 3. **Phase 3: Shared Storage (~8 minutes on battery or < 30% capacity)**:
     - The [Synology NAS](./synology-nas.md) receives the secondary signal from `ps08rp:3493` via DSM's native UPS client.
     - DSM stops storage packages and unmounts the 95TB SHR-1 volume pool, entering Safe Mode with disks spun down.

@@ -24,7 +24,7 @@ On `ps02sn` (Synology RackStation RS2418RP+), Alloy collects Docker container lo
 - **Host**: `ps02sn`
 - **Compose Location**: `infrastructure/hosts/ps02sn/alloy`
 - **Container**: `alloy`
-    - **Image**: `grafana/alloy:v1.19.2`
+    - **Image**: `grafana/alloy:v1.21.2`
     - **Ports**:
         - `1514/udp`: Syslog receiver
         - `12345/tcp`: Internal HTTP API & metrics

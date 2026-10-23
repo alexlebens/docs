@@ -29,21 +29,21 @@ Frigate serves as the homelab's real-time Network Video Recorder (NVR), handling
 - **Video Ingestion & Hardware Acceleration**: Streams are ingested via RTSP and WebRTC through `go2rtc` with Intel QuickSync / VAAPI GPU hardware acceleration (`intel/i915`) passed through to the container for efficient H.264/H.265 decoding.
 - **AI Object & Audio Detection**: Utilizes OpenVINO detectors (`ssdlite_mobilenet_v2`) for local real-time object recognition (people, cars, animals) alongside dedicated audio detection filters (speech, screaming, barking).
 - **GenAI & Semantic Search**: Integrates with the homelab's Ollama cluster (`ollama-router.ollama`) using `gemma4:e4b` for automated event descriptions and `jinav1` for semantic video search and natural language tracking.
-- **Storage & Retention**: Application configuration and SQLite metadata reside on a 5Gi `ceph-block` PVC mounted at `/config`, while continuous 24/7 video recordings, detection clips, and snapshot archives are stored on a 500Gi iSCSI volume (`frigate-media`) backed by Synology storage. Retention is managed automatically (7-day continuous, 30-day alerts/detections/snapshots) with active disk cleanup safeguards.
+- **Storage & Retention**: Application configuration and SQLite metadata reside on a 5Gi `ceph-block` PVC mounted at `/config`, while continuous 24/7 video recordings, detection clips, and snapshot archives are stored on a 50Gi `ceph-block` volume (`frigate-media`). Retention is managed automatically (7-day continuous, 30-day alerts/detections/snapshots) with active disk cleanup safeguards.
 - **Authentication & Security**: Protected by an `oauth2-proxy` sidecar authenticated via [Pocket ID](./pocket-id-operator/) (OIDC SSO), restricting access to members of the `admin` group.
 - **Alerting & Push Notifications**: Dispatches real-time webhook push alerts with interactive deep links to the internal [ntfy](./ntfy.md) server (`ntfy.ntfy:80`), with Prometheus monitoring camera FPS and uptime via `ServiceMonitor` and Alertmanager.
 - **Multi-Tier State Protection**: Configuration and SQLite database state (`/config`) are backed up via [VolSync](./volsync.md) replicating across Tier A (daily local), Tier C (weekly NAS), and Tier D (weekly Backblaze B2).
 
 ## Deployed Resources
 
-| Component              | Details                                                                 |
-| ---------------------- | ----------------------------------------------------------------------- |
-| **Compute (Requests)** | `101m` CPU / `2.0Gi` Memory                                             |
-| **GPU / Acceleration** | intel/i915: 1                                                           |
-| **Storage Requested**  | 505Gi Total &mdash; `5Gi` (ceph-block), `500Gi` (synology-iscsi-delete) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`frigate.alexlebens.dev`)                |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                      |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                       |
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `201m` CPU / `2.0Gi` Memory                              |
+| **GPU / Acceleration** | intel/i915: 1                                            |
+| **Storage Requested**  | 55Gi Total &mdash; `55Gi` (ceph-block)                   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`frigate.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard        |
 
 ## Schedules & Backups
 
