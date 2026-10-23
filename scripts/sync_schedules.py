@@ -96,7 +96,11 @@ def find_schedules():
                         elif line_stripped.endswith(":") and (
                             "volsync" in line_stripped.lower()
                             or "s3" in line_stripped.lower()
-                            or "backups" in line_stripped.lower()
+                            or "backup" in line_stripped.lower()
+                            or "postgres" in line_stripped.lower()
+                            or "cnpg" in line_stripped.lower()
+                            or "postgres" in top_section.lower()
+                            or "volsync" in top_section.lower()
                             or top_section == "s3-bucket"
                         ):
                             sub_context = line_stripped[:-1]
@@ -112,6 +116,10 @@ def find_schedules():
                                     context = "s3-bucket (Tier C Pi)"
                                 else:
                                     context = f"s3-bucket {sub_context}"
+                            elif "postgres" in top_section.lower() or "cnpg" in top_section.lower():
+                                context = f"{top_section} {sub_context}"
+                            elif "volsync" in top_section.lower():
+                                context = f"{top_section} {sub_context}"
                             else:
                                 context = sub_context
 
@@ -119,21 +127,25 @@ def find_schedules():
                         if m:
                             cron_expr = m.group(1).strip()
                             if len(cron_expr.split()) >= 5:
-                                func_name = get_function_name(rel_path, context)
-                                app = "unknown"
                                 parts = rel_path.split(os.sep)
+                                func_name = get_function_name(rel_path, context)
+                                target = parts[1] if len(parts) > 1 else ""
+                                app = "unknown"
                                 if "helm" in parts:
                                     idx = parts.index("helm")
                                     if idx + 1 < len(parts):
                                         app = parts[idx + 1]
+                                elif parts[0] == "hosts" and len(parts) >= 3:
+                                    app = parts[2]
                                 schedules.append(
                                     {
                                         "cron": cron_expr,
                                         "function": func_name,
                                         "app": app,
+                                        "target": target,
                                     }
                                 )
-    schedules.sort(key=lambda s: (s["app"], s["function"], s["cron"]))
+    schedules.sort(key=lambda s: (s["target"], s["app"], s["function"], s["cron"]))
     return schedules
 
 
@@ -162,10 +174,15 @@ def is_daily(cron_expr):
         return False
 
 
-def format_app_link(app_name):
+def format_app_link(app_name, target=""):
     if not app_name or app_name == "unknown":
         return "System"
-    for candidate in APPS_DOCS_DIR.rglob(f"{app_name}.md"):
+    if target:
+        candidate = APPS_DOCS_DIR / target / f"{app_name}.md"
+        if candidate.exists():
+            rel = os.path.relpath(candidate, OUT_DIR)
+            return f"[{app_name}]({rel})"
+    for candidate in sorted(APPS_DOCS_DIR.rglob(f"{app_name}.md")):
         rel = os.path.relpath(candidate, OUT_DIR)
         return f"[{app_name}]({rel})"
     return app_name
@@ -178,8 +195,10 @@ def render_markdown_table(rows, indent="    "):
         f"{indent}| Time | Application | Job Type | Schedule |",
         f"{indent}|---|---|---|---|",
     ]
-    for t, app, func, cron in rows:
-        app_link = format_app_link(app)
+    for row in rows:
+        t, app, func, cron = row[0], row[1], row[2], row[3]
+        target = row[4] if len(row) > 4 else ""
+        app_link = format_app_link(app, target)
         lines.append(f"{indent}| {t} | {app_link} | {func} | {cron} |")
     return "\n".join(lines) + "\n"
 
@@ -194,6 +213,7 @@ def generate_daily_table(daily_schedules):
         cron_expr = sched["cron"]
         app = sched["app"]
         func = sched["function"]
+        target = sched.get("target", "")
 
         times = []
         try:
@@ -211,10 +231,10 @@ def generate_daily_table(daily_schedules):
             pass
 
         if len(times) > 5:
-            raw_rows.append(("High Frequency", app, func, f"`{cron_expr}`"))
+            raw_rows.append(("High Frequency", app, func, f"`{cron_expr}`", target))
         else:
             for t in times:
-                raw_rows.append((t, app, func, f"`{cron_expr}`"))
+                raw_rows.append((t, app, func, f"`{cron_expr}`", target))
 
     # Deduplicate entries
     unique_rows = sorted(
@@ -223,6 +243,7 @@ def generate_daily_table(daily_schedules):
             "25:00" if r[0] == "High Frequency" else r[0],
             r[1],
             r[2],
+            r[4] if len(r) > 4 else "",
         ),
     )
 
@@ -296,6 +317,8 @@ def generate_weekly_table(weekly_schedules):
         func = sched["function"]
         app = sched["app"]
 
+        target = sched.get("target", "")
+
         try:
             if len(cron_expr.split()) == 6:
                 c = croniter(
@@ -312,7 +335,7 @@ def generate_weekly_table(weekly_schedules):
                     break
                 day_name = nxt.strftime("%A")
                 t = nxt.strftime("%H:%M")
-                occurrences[day_name].append((t, app, func, f"`{cron_expr}`"))
+                occurrences[day_name].append((t, app, func, f"`{cron_expr}`", target))
         except Exception:
             pass
 
@@ -472,10 +495,14 @@ def update_app_docs(schedules):
         return
 
     app_schedules = defaultdict(list)
+    target_app_schedules = defaultdict(list)
     for item in schedules:
         app_name = item.get("app")
+        target_name = item.get("target", "")
         if app_name and app_name != "unknown":
             app_schedules[app_name].append(item)
+            if target_name:
+                target_app_schedules[(target_name, app_name)].append(item)
 
     updated_count = 0
     for md_file in sorted(APPS_DOCS_DIR.rglob("*.md")):
@@ -483,7 +510,10 @@ def update_app_docs(schedules):
             continue
 
         app_name = md_file.stem
-        items = app_schedules.get(app_name, [])
+        target_name = md_file.parent.name
+        items = target_app_schedules.get((target_name, app_name), [])
+        if not items and not any(k[1] == app_name for k in target_app_schedules):
+            items = app_schedules.get(app_name, [])
 
         daily_rel = os.path.relpath(OUT_DIR / "daily.md", md_file.parent)
         weekly_rel = os.path.relpath(OUT_DIR / "weekly.md", md_file.parent)
