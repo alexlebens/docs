@@ -22,7 +22,7 @@ except ImportError:
     exit(1)
 
 try:
-    from ics import Calendar, Event
+    from ics import Event
 except ImportError:
     print("Please install ics: pip install ics")
     exit(1)
@@ -395,7 +395,9 @@ def generate_ics(schedules):
 
                 iso_time = nxt.strftime("%Y%m%dT%H%M%SZ")
                 # Deterministic UUID based on app, function, cron, and start time
-                event_uid = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{app}.{func}.{cron_expr}.{iso_time}"))
+                event_uid = str(
+                    uuid.uuid5(uuid.NAMESPACE_DNS, f"{app}.{func}.{cron_expr}.{iso_time}")
+                )
 
                 e = Event()
                 e.name = f"[{app}] {func}"
