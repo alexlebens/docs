@@ -13,7 +13,7 @@ icon: simple/ntfy
 </figure>
 
 <div align="center">
-  <a href="https://grafana.alexlebens.dev/goto/efoyf0e3zhnggc?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+  <a href="https://grafana.alexlebens.dev/goto/4abe772d4ad285c34395ac63?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
   <a href="https://ntfy.alexlebens.dev" class="md-button md-button--app">Ntfy</a>
 </div>
 
@@ -21,19 +21,27 @@ icon: simple/ntfy
 
 ## Notes
 
-A Pub/Sub based notification service.
+ntfy (pronounced "notify") serves as the centralized HTTP-based publish-subscribe notification service for the homelab, delivering instant push notifications and alerts across mobile devices, desktop clients, and webhooks.
 
-Very useful service that sends notifications to my phone and is widely adopted by a lot of other apps or has bridging support such as through [apprise](https://github.com/caronc/apprise).
+Widely integrated across homelab infrastructure either natively (e.g., Harbor webhook templates, Kaneo, S3 backup alerts) or bridged via Apprise for service status reports, backup alerts, and automated job events.
 
-Notification attachments and cached files are stored on dedicated in-cluster Tier B Garage S3 (`ntfy-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS) and Tier C (Raspberry Pi).
+### Key Architecture & Features
+
+- **Pub/Sub Notification Engine:** Lightweight Go daemon serving pub/sub endpoints with topic authentication, access control (`NTFY_AUTH_DEFAULT_ACCESS: "deny-all"`), rate limiting, and cached delivery.
+- **Dedicated PostgreSQL Database:** Backed by CloudNativePG (`ntfy-postgresql-18-cluster`) for persistent user state, topic permissions, and notification history.
+- **S3 Object Storage Attachments:** Caches attachments and media uploads directly in Tier B Garage S3 (`ntfy-assets` on [`garage-b`](garage-b.md)) with automated cross-tier replication to Tier A (Synology NAS) and Tier C (Raspberry Pi).
+- **Public & Remote Connectivity:** Ingress routed through Traefik gateway (`ntfy.alexlebens.dev`) with a dedicated Cloudflare Tunnel (`cloudflared`) sidecar for mobile notification delivery.
+- **Automated Webhook Templating:** Uses custom webhook notification templates mounted from a dedicated ConfigMap (`/etc/ntfy/templates`) for rich message formatting.
 
 ## Deployed Resources
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `60Mi` Memory                                                                |
+| **Compute (Requests)** | `10m` CPU / `40Mi` Memory                                                                |
+| **Storage Requested**  | S3 Object Storage (`ntfy-assets`) &mdash; Garage B + 12Gi (CloudNativePG `local-path`)   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ntfy.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                               |
+| **Database / Cache**   | CloudNativePG (PostgreSQL 18)                                                            |
+| **Authentication**     | Built-in User Auth & Access Control (`deny-all` default)                                 |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |
 
 ## Schedules & Backups
