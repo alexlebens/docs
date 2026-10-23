@@ -1,0 +1,54 @@
+---
+title: AI Gateway
+description: >-
+    High-performance AI and LLM gateway powered by Bifrost, providing unified routing, failover, and access governance across cloud and local inference models.
+icon: material/router-network
+---
+
+<h1 align="center">AI Gateway</h1>
+
+<figure markdown="span">
+  ![Bifrost](/images/logos/ollama.webp){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>High-performance AI gateway and LLM proxy powered by Bifrost.</figcaption>
+</figure>
+
+</br>
+
+## Notes
+
+AI Gateway is a centralized, high-throughput LLM gateway deployed in the `ai-gateway` namespace on `cl01tl`. Powered by [Bifrost](https://github.com/maximhq/bifrost) (written in Go), it serves as a lightweight alternative to Python-based proxies with sub-millisecond overhead.
+
+The gateway manages traffic between external frontier models (Google Gemini) and self-hosted inference nodes (`pd05wd` desktop GPU and in-cluster fallback).
+
+### Key Features
+
+- **Granular Access Governance:** Uses Bifrost Virtual Keys to enforce model and provider restrictions per client:
+    - **LibreChat Virtual Key (`vk-librechat`):** Strictly restricted to Google Gemini models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`). LibreChat is barred from accessing local inference.
+    - **Homelab Virtual Key (`vk-homelab`):** Restricted exclusively to local Ollama/llama.cpp inference (`gemma4:e4b`, `embeddinggemma:latest`, and OpenAI embedding aliases) for automated services like Paperless-ngx, Frigate, and n8n, preventing unexpected cloud API quota consumption.
+- **GitOps Declarative Configuration:** Operates in file-only mode (`config_store.enabled: false`) reading all routes and virtual keys from `config.json` via ConfigMap, eliminating database requirements.
+- **Observability:** Synthetic internal Blackbox probing monitoring `/health` on port 8080.
+
+## Deployed Resources
+
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `20m` CPU / `64Mi` Memory                                |
+| **Storage Requested**  | Stateless (0Gi requested)                                |
+| **Connectivity**       | Internal ClusterIP (`http://ai-gateway.ai-gateway:8080`) |
+| **Observability**      | Blackbox Probe                                           |
+
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+
+## Sources
+
+- **Version:** `v2.3.2`
+- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ai-gateway)
+- **App Sources:**
+    - [github.com/maximhq/bifrost](https://github.com/maximhq/bifrost)
+    - [hub.docker.com/r/maximhq/bifrost](https://hub.docker.com/r/maximhq/bifrost)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
