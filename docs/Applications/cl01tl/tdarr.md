@@ -31,7 +31,7 @@ Need to check the error queue, sometimes there are false errors.
 | ---------------------- | --------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `511m` CPU / `2.1Gi` Memory                                                       |
 | **GPU / Acceleration** | intel/i915: 1                                                                     |
-| **Storage Requested**  | 121Gi Total &mdash; `100Gi` (ceph-block), `20Gi` (local-path), `1Gi` (nfs-client) |
+| **Storage Requested**  | 201Gi Total &mdash; `100Gi` (ceph-block), `100Gi` (ceph-filesystem), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`tdarr.alexlebens.dev`)                            |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                 |
