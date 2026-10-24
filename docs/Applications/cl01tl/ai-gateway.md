@@ -25,7 +25,7 @@ The gateway manages traffic between external frontier models (Google Gemini) and
 - **Granular Access Governance:** Uses Bifrost Virtual Keys to enforce model and provider restrictions per client:
     - **LibreChat Virtual Key (`vk-librechat`):** Strictly restricted to Google Gemini models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`). LibreChat is barred from accessing local inference.
     - **Homelab Virtual Key (`vk-homelab`):** Restricted exclusively to local Ollama/llama.cpp inference (`gemma4:e4b`, `embeddinggemma:latest`, `embeddinggemma-2:latest`, and OpenAI embedding aliases) for automated services like Paperless-ngx, Frigate, and n8n, preventing unexpected cloud API quota consumption.
-- **GitOps Declarative Configuration:** Operates in file-only mode (`config_store.enabled: false`) reading all routes and virtual keys from `config.json` via ConfigMap, eliminating database requirements.
+- **GitOps Declarative Configuration:** Ingests routes, provider keys, and governance rules directly from `config.json` via ConfigMap into an ephemeral in-memory SQLite store on boot, eliminating external database dependencies.
 - **Observability:** Synthetic internal Blackbox probing monitoring `/health` on port 8080.
 
 ## Deployed Resources
