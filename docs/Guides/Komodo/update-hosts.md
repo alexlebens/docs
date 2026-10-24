@@ -7,6 +7,19 @@ icon: lucide/server
 [Komodo's Documentation](https://komo.do/docs/setup/connect-servers){ .md-button .md-button--primary }
 &nbsp;&nbsp;&nbsp;[Application Docs](../../Applications/cl01tl/komodo){ .md-button }
 
+=== "Automated (Gitea Actions)"
+
+    Periphery agent updates are automated via the [`update-komodo-periphery`](https://gitea.alexlebens.dev/alexlebens/infrastructure/actions?workflow=update-komodo-periphery.yaml) workflow in the `infrastructure` repository.
+
+    - **Automated Trigger**: Automatically runs on merge to `main` whenever changes are committed to:
+        - `hosts/**/komodo-periphery/**` (Renovate or manual Docker Compose image updates)
+        - `clusters/cl01tl/helm/komodo/**` (Komodo Core Helm chart updates)
+    - **Manual Dispatch**: Can be triggered manually via `workflow_dispatch` on the Actions page with a selectable `target_host` (`all`, `pd05wd`, `ps02sn`, `ps10rp`, `ps08rp`, or `ps09rp`).
+    - **Host Jobs**:
+        - **Docker Compose (`pd05wd`, `ps02sn`, `ps10rp`)**: SSHs into the host, pulls git updates in `/opt/compose/infrastructure`, and runs `docker compose down` and `docker compose up -d`.
+        - **Systemd (`ps08rp`, `ps09rp`)**: SSHs into the host and executes the official idempotent `setup-periphery.py` script.
+    - **Notifications**: Sends an [ntfy](https://ntfy.alexlebens.dev) status alert at the conclusion of each host's job (success or failure).
+
 === "Systemd Managed Hosts"
 
     !!! note
