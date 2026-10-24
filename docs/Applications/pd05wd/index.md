@@ -30,4 +30,12 @@ icon: material/microsoft-windows
 
     [:octicons-arrow-right-24: View Ollama Documentation](ollama.md)
 
+- :material-server-network:{ .lg .middle } **[llama-server](llama-server.md)**
+
+    ***
+
+    GPU-accelerated llama.cpp inference engine offloading models directly to NVIDIA VRAM with Flash Attention.
+
+    [:octicons-arrow-right-24: View llama-server Documentation](llama-server.md)
+
 </div>
