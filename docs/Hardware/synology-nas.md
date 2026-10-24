@@ -29,6 +29,8 @@ I do not really use any of the extra features of the NAS. Its primary purpose is
 
 The synology-bond.alexlebens.dev address is a bond of 2 10GBe ports to provide theoretically 20GBe and redundant access and should be used for any storage access.
 
+For headless Docker Compose management, non-root socket persistence, and CI/CD deployment configuration, see the [Synology Docker & GitOps Setup Guide](../Infrastructure/Configuration/synology-docker.md).
+
 ### Replacement
 
 Since Synology is not a good company I have been thinking about replacement. The number of drives plus its age make it expensive to power. Ideally shrinking to a 8 bay NAS is the goal.

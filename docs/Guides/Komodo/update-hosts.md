@@ -16,7 +16,7 @@ icon: lucide/server
         - `clusters/cl01tl/helm/komodo/**` (Komodo Core Helm chart updates)
     - **Manual Dispatch**: Can be triggered manually via `workflow_dispatch` on the Actions page with a selectable `target_host` (`all`, `pd05wd`, `ps02sn`, `ps10rp`, `ps08rp`, or `ps09rp`).
     - **Host Jobs**:
-        - **Docker Compose (`ps10rp`)**: Executed via [`.gitea/scripts/deploy-remote-compose.sh`](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/.gitea/scripts/deploy-remote-compose.sh). SSHs into the host, pulls git updates, and runs `docker compose down` and `docker compose up -d` with status checks.
+        - **Docker Compose (`ps02sn`, `ps10rp`)**: Executed via [`.gitea/scripts/deploy-remote-compose.sh`](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/.gitea/scripts/deploy-remote-compose.sh). SSHs into the host, pulls git updates, and runs `docker compose down` and `docker compose up -d` with status checks. (See the [Synology Docker & GitOps Setup Guide](../../Infrastructure/Configuration/synology-docker.md) for DSM host configuration on `ps02sn`).
         - **Systemd (`ps08rp`, `ps09rp`)**: Executed via [`.gitea/scripts/update-remote-periphery-systemd.sh`](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/.gitea/scripts/update-remote-periphery-systemd.sh). SSHs into the host and runs the official idempotent `setup-periphery.py` script with health verification.
     - **Notifications**: Sends an [ntfy](https://ntfy.alexlebens.dev) status alert at the conclusion of each host's job (success or failure).
 

@@ -19,6 +19,8 @@ Komodo Periphery is a lightweight agent deployed on remote Docker hosts to commu
 
 On `ps02sn`, the periphery agent manages Compose stacks, executes deployments, and monitors container health across Synology storage services.
 
+For host-level Docker daemon permissions, SSH user home setup, and Compose CLI upgrade on `ps02sn`, see the [Synology Docker & GitOps Setup Guide](../../Infrastructure/Configuration/synology-docker.md).
+
 ## Service Configuration
 
 - **Host**: `ps02sn`
