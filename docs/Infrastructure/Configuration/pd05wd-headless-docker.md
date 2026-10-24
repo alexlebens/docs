@@ -52,6 +52,7 @@ While Docker Desktop is standard on Windows, it requires an active GUI session, 
    sudo tee /etc/wsl.conf <<'EOF'
    [boot]
    systemd=true
+   command=ip link set dev eth0 mtu 1500
 
    [network]
    generateResolvConf=true
