@@ -25,7 +25,7 @@ Unlike multi-tenant model runtimes, `llama-server` runs dedicated, decoupled pro
 - **Dedicated Gemma 4 Chat Server:** Runs `unsloth/gemma-4-E4B-it-GGUF` (Q4_K_M quant, ~8B parameters) on port 8080 with a bounded 4096 context window and 2 CPU threads.
 - **Dedicated Embedding Server (v1):** Runs `ggml-org/embeddinggemma-300M-GGUF` (Q8_0 quant, 300M text-only embedding model) on port 8081 for backward-compatibility with existing vector stores.
 - **Dedicated Embedding Server (v2):** Runs `ggml-org/embeddinggemma-2-GGUF` (Q8_0 quant, 270M multimodal embedding backbone) on port 8082 for migration to Google's latest embedding generation.
-- **Direct Hugging Face Ingestion:** Downloads and verifies GGUF models directly on first boot, caching weights on shared CephFS volumes (`--no-mmap`) to support horizontal multi-replica scaling.
+- **Direct Hugging Face Ingestion:** Downloads and verifies GGUF models directly on first boot, caching weights on shared CephFS volumes (`--load-mode none`) to support horizontal multi-replica scaling.
 - **Deterministic Resource Footprint:** Eliminates dynamic memory swapping and runtime daemon overhead, operating within strict CPU/memory boundaries.
 - **Observability:** Synthetic internal Blackbox probing monitoring `/health` on port 8080.
 
