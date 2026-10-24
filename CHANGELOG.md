@@ -2,6 +2,40 @@
 
 <!-- version list -->
 
+## v1.61.0 (2026-10-24)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`dcbc650`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dcbc65018dd87190e615e6bc40a79e96074c98bf))
+
+- Auto-sync documentation infrastructure
+  ([`c21baa8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c21baa80e7a6e089b8bbf35e894321767d04a74c))
+
+### Features
+
+- Add ai-gateway
+  ([`272eb2f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/272eb2f1597965d9425c7f7e3808383a31a48886))
+
+- Add doc on configurating pd05wd for komodo
+  ([`6be8e74`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6be8e742857a2f63778b53d6496a878343231a65))
+
+- Add komodo for pd05wd
+  ([`1215ff6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1215ff63a95216d454e9b6dd79fcbb18171402de))
+
+- Add llama-server
+  ([`f8214d2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f8214d2bf82f0cb14e803f4f4fd2d383a71e2365))
+
+- Update docs
+  ([`96e0b27`](https://gitea.alexlebens.dev/alexlebens/docs/commit/96e0b27f0d173b3a78e3fa7438f640b146932d95))
+
+- Update lock
+  ([`3a34a94`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3a34a94e4d4c267264a06b62ac24d0cd2bdae308))
+
+- Update pd05wd docs
+  ([`26904cf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/26904cfc5e51fdb0de71ab6111c929702d029251))
+
+
 ## v1.60.0 (2026-10-23)
 
 ### Chores
