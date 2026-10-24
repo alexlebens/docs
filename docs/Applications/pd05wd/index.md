@@ -38,4 +38,12 @@ icon: material/microsoft-windows
 
     [:octicons-arrow-right-24: View llama-server Documentation](llama-server.md)
 
+- :material-server-network:{ .lg .middle } **[Komodo Periphery](komodo-periphery.md)**
+
+    ***
+
+    Edge agent managing Docker Compose stacks, container lifecycles, and deployments on pd05wd.
+
+    [:octicons-arrow-right-24: View Komodo Periphery Documentation](komodo-periphery.md)
+
 </div>
