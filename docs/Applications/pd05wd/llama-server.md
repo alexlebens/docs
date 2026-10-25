@@ -27,7 +27,7 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
     - **Image**: `ghcr.io/ggml-org/llama.cpp:server-cuda`
     - **Parameters**:
         - `--hf-repo`: `unsloth/gemma-4-12B-it-GGUF`
-        - `--hf-file`: `gemma-4-12B-it-Q4_K_XL.gguf`
+        - `--hf-file`: `gemma-4-12b-it-UD-Q4_K_XL.gguf`
         - `--alias`: `gemma4:12b`, `gemma4`
         - `--ctx-size`: `40960` (40K tokens)
         - `--cache-type-k` / `--cache-type-v`: `q4_0`
@@ -39,6 +39,8 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
         - `--temp` / `--top-p` / `--top-k` / `--repeat-penalty`: `1.0` / `0.95` / `64` / `1.0` (Gemma 4 sampling defaults)
         - `--jinja`: enabled
         - `--metrics`: enabled (scraped by in-cluster Prometheus over Tailscale HTTPS)
+        - `--api-key`: configured via `LLAMA_API_KEY` environment variable
+        - `--cors-origins`: restricted to `localhost`
     - **GPU Passthrough**: NVIDIA GPU with all capabilities reserved
 - **Tailscale Sidecar**: `tailscale-llama-server`
     - **Hostname**: `llama-server-pd05wd`
