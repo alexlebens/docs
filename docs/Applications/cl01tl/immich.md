@@ -39,7 +39,7 @@ Photos are stored internally on high-speed Ceph block storage, though a full cop
 
 | Component              | Details                                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `42m` CPU / `1.1Gi` Memory                                                                 |
+| **Compute (Requests)** | `51m` CPU / `1.0Gi` Memory                                                                 |
 | **GPU / Acceleration** | intel/i915: 1                                                                              |
 | **Storage Requested**  | 112Gi Total &mdash; `112Gi` (ceph-block)                                                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`immich.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
@@ -61,7 +61,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v3.3.5`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/immich)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/immich)
 - **App Sources:**
     - [github.com/immich-app/immich](https://github.com/immich-app/immich)
     - [github.com/ismaildakrory/immich-memories-notify](https://github.com/ismaildakrory/immich-memories-notify)

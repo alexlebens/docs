@@ -36,12 +36,12 @@ Thingport is a self-hosted personal 3D model library designed to organize, searc
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `70m` CPU / `416Mi` Memory                                 |
+| **Compute (Requests)** | `70m` CPU / `370Mi` Memory                                 |
 | **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`thingport.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL 18)                              |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
 | **Authentication**     | Pocket ID (OIDC SSO)                                       |
-| **Observability**      | Blackbox Probe                                             |
+| **Observability**      | Blackbox Probe, ServiceMonitor                             |
 
 ## Schedules & Backups
 
@@ -56,8 +56,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thingport)
+- **Version:** `1.3.1`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thingport)
 - **App Sources:**
     - [github.com/TautvydasDerzinskas/Thingport](https://github.com/TautvydasDerzinskas/Thingport)
     - [github.com/TautvydasDerzinskas/Thingport/pkgs/container/thingport-backend](https://github.com/TautvydasDerzinskas/Thingport/pkgs/container/thingport-backend)

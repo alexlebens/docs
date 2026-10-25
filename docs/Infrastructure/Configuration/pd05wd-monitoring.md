@@ -15,7 +15,7 @@ icon: simple/grafana
 
 ## Overview
 
-`pd05wd` is a dedicated Windows workstation equipped with an NVIDIA GPU for compute workloads (such as Ollama and Stable Diffusion WebUI Forge) alongside development environments in WSL 2.
+`pd05wd` is a dedicated Windows workstation equipped with an NVIDIA GPU for compute workloads (such as llama-server and Stable Diffusion WebUI Forge) alongside development environments in WSL 2.
 
 Monitoring a Windows workstation running WSL 2 poses a specific architectural challenge:
 - **The WSL 2 Virtualization Barrier:** WSL 2 runs inside a lightweight Hyper-V utility VM. Standard Linux tools (`lm-sensors`, `/proc/cpuinfo`, `sysfs`, `node_exporter`) inside WSL 2 cannot access physical motherboard sensor chips (LPC/Super I/O, ACPI thermal zones, or CPU MSRs).

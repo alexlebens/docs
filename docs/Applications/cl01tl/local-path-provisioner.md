@@ -29,11 +29,9 @@ Primarily used by distributed systems with native application-level clustering a
 
 ## Deployed Resources
 
-| Component              | Details                                           |
-| ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `20m` CPU / `30Mi` Memory                         |
-| **Storage Class**      | `local-path` (`hostPath`, `WaitForFirstConsumer`) |
-| **Host Storage Path**  | `/var/mnt/local-storage` on designated nodes      |
+| Component              | Details                   |
+| ---------------------- | ------------------------- |
+| **Compute (Requests)** | `20m` CPU / `30Mi` Memory |
 
 ## Schedules & Backups
 
@@ -44,7 +42,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.0.37`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/local-path-provisioner)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/local-path-provisioner)
 - **App Sources:**
     - [github.com/rancher/local-path-provisioner](https://github.com/rancher/local-path-provisioner)
     - [hub.docker.com/r/rancher/local-path-provisioner](https://hub.docker.com/r/rancher/local-path-provisioner)

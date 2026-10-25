@@ -39,7 +39,7 @@ Strongly considering removing this. It requires MongoDB, but currently passed th
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `90Mi` Memory                               |
+| **Compute (Requests)** | `20m` CPU / `120Mi` Memory                              |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`komodo.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |
@@ -59,7 +59,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2.3.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo)
 - **App Sources:**
     - [github.com/moghtech/komodo](https://github.com/moghtech/komodo)
     - [github.com/moghtech/komodo/pkgs/container/komodo-core](https://github.com/moghtech/komodo/pkgs/container/komodo-core)

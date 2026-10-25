@@ -27,6 +27,7 @@ Currently deployed as an active standby workload with configuration seeded and r
 ### Key Features
 
 - **Local-First Home Automation:** Privacy-centric orchestration of smart devices, state triggers, scenes, and dashboards without cloud dependencies.
+- **Voice & LLM Assist:** Integrated with [AI Gateway](./ai-gateway.md) using the Extended OpenAI Conversation integration (`gemma4` on `llama-server`) for natural language commands and entity control.
 - **Protocol & Integration Hub:** Prepared for IoT integrations covering Matter, Zigbee, MQTT, and local network device bindings.
 - **Persistent State on Ceph:** Application configuration, custom components, and SQLite event history persisted on a 5Gi Ceph block PVC (`home-assistant-config`).
 - **Data Protection:** Multi-tier scheduled backups orchestrated by VolSync replicating configuration snapshots to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
@@ -37,9 +38,10 @@ Currently deployed as an active standby workload with configuration seeded and r
 
 | Component              | Details                                                         |
 | ---------------------- | --------------------------------------------------------------- |
-| **Compute (Requests)** | `1m` CPU / `400Mi` Memory                                       |
+| **Compute (Requests)** | `5m` CPU / `350Mi` Memory                                       |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                            |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`home-assistant.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                            |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                  |
 
 ## Schedules & Backups
@@ -55,7 +57,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2026.10.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/home-assistant)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/home-assistant)
 - **App Sources:**
     - [github.com/home-assistant/core](https://github.com/home-assistant/core)
     - [github.com/hazymorning/origami](https://github.com/hazymorning/origami)

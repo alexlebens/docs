@@ -22,14 +22,6 @@ icon: material/microsoft-windows
 
     [:octicons-arrow-right-24: View Forge Documentation](forge.md)
 
-- :simple-ollama:{ .lg .middle } **[Ollama](ollama.md)**
-
-    ***
-
-    Local large language model (LLM) inference engine serving models directly to homelab tools and agents.
-
-    [:octicons-arrow-right-24: View Ollama Documentation](ollama.md)
-
 - :material-server-network:{ .lg .middle } **[llama-server](llama-server.md)**
 
     ***

@@ -39,7 +39,7 @@ Configuration of services should always be handled dynamically via Kubernetes an
 
 | Component              | Details                                               |
 | ---------------------- | ----------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `150Mi` Memory                            |
+| **Compute (Requests)** | `100m` CPU / `300Mi` Memory                           |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`home.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                        |
 
@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `vv2.7`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/homepage)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/homepage)
 - **App Sources:**
     - [github.com/gethomepage/homepage](https://github.com/gethomepage/homepage)
     - [github.com/gethomepage/homepage/pkgs/container/homepage](https://github.com/gethomepage/homepage/pkgs/container/homepage)

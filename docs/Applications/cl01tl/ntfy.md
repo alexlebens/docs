@@ -37,11 +37,9 @@ Widely integrated across homelab infrastructure either natively (e.g., Harbor we
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `40Mi` Memory                                                                |
-| **Storage Requested**  | S3 Object Storage (`ntfy-assets`) &mdash; Garage B + 12Gi (CloudNativePG `local-path`)   |
+| **Compute (Requests)** | `15m` CPU / `70Mi` Memory                                                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ntfy.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL 18)                                                            |
-| **Authentication**     | Built-in User Auth & Access Control (`deny-all` default)                                 |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                               |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |
 
 ## Schedules & Backups
@@ -57,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2.34`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ntfy)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ntfy)
 - **App Sources:**
     - [github.com/binwiederhier/ntfy](https://github.com/binwiederhier/ntfy)
     - [hub.docker.com/r/binwiederhier/ntfy](https://hub.docker.com/r/binwiederhier/ntfy)

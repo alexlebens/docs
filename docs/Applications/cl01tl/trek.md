@@ -27,7 +27,7 @@ Testing out to see if it's useful to plan and organize trips. If it works then I
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `26m` CPU / `120Mi` Memory                                                               |
+| **Compute (Requests)** | `30m` CPU / `130Mi` Memory                                                               |
 | **Storage Requested**  | 7Gi Total &mdash; `7Gi` (ceph-block)                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`trek.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                     |
@@ -49,7 +49,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v4.3.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/trek)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/trek)
 - **App Sources:**
     - [github.com/liketrek/TREK](https://github.com/liketrek/TREK)
     - [hub.docker.com/r/mauriceboe/TREK](https://hub.docker.com/r/mauriceboe/TREK)

@@ -33,7 +33,7 @@ Very, _very_ important not to lose data. Very backed up and very tested to resto
 
 | Component              | Details                                              |
 | ---------------------- | ---------------------------------------------------- |
-| **Compute (Requests)** | `74m` CPU / `180Mi` Memory                           |
+| **Compute (Requests)** | `73m` CPU / `170Mi` Memory                           |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`bao.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                 |
@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.7.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
 - **App Sources:**
     - [github.com/openbao/openbao](https://github.com/openbao/openbao)
     - [github.com/lrstanley/vault-unseal](https://github.com/lrstanley/vault-unseal)

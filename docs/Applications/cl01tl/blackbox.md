@@ -62,7 +62,7 @@ Probes are declared as Prometheus Operator `Probe` CRDs organized by functional 
 
 | Component              | Details                                           |
 | ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `6m` CPU / `60Mi` Memory                          |
+| **Compute (Requests)** | `8m` CPU / `60Mi` Memory                          |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
@@ -74,7 +74,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.29.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blackbox)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blackbox)
 - **App Sources:**
     - [github.com/prometheus/blackbox_exporter](https://github.com/prometheus/blackbox_exporter)
     - [quay.io/repository/prometheus/blackbox-exporter](https://quay.io/repository/prometheus/blackbox-exporter)

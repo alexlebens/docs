@@ -35,7 +35,7 @@ Matrix Synapse provides a federated, decentralized real-time communication serve
 
 | Component              | Details                                                                                                    |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `69m` CPU / `459Mi` Memory                                                                                 |
+| **Compute (Requests)** | `89m` CPU / `494Mi` Memory                                                                                 |
 | **Storage Requested**  | 13.5Gi Total &mdash; `13.5Gi` (ceph-block)                                                                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`alexlebens.dev, matrix.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                   |
@@ -65,7 +65,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `vv1.163.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/matrix-synapse)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/matrix-synapse)
 - **App Sources:**
     - [github.com/element-hq/synapse](https://github.com/element-hq/synapse)
     - [github.com/matrix-org/matrix-hookshot](https://github.com/matrix-org/matrix-hookshot)

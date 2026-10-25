@@ -32,12 +32,11 @@ Unlike multi-tenant model runtimes, `llama-server` runs dedicated, decoupled pro
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `300m` CPU / `7Gi` Memory                                                                                        |
-| **Storage Requested**  | 21Gi Total &mdash; `21Gi` (ceph-filesystem: 15Gi chat, 3Gi embeddings, 3Gi embeddings-2)                         |
-| **Connectivity**       | Internal ClusterIP (`llama-server-gemma:8080`, `llama-server-embeddings:8081`, `llama-server-embeddings-2:8082`) |
-| **Observability**      | ServiceMonitor, PrometheusRule, Blackbox Probe                                                                   |
+| Component              | Details                                     |
+| ---------------------- | ------------------------------------------- |
+| **Compute (Requests)** | `300m` CPU / `7.0Gi` Memory                 |
+| **Storage Requested**  | 21Gi Total &mdash; `21Gi` (ceph-filesystem) |
+| **Observability**      | Blackbox Probe, ServiceMonitor              |
 
 ## Schedules & Backups
 
@@ -48,7 +47,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `server-b11854`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/llama-server)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/llama-server)
 - **App Sources:**
     - [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)
     - [ghcr.io/ggml-org/llama.cpp](https://ghcr.io/ggml-org/llama.cpp)

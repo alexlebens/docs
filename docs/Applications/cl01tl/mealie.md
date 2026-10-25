@@ -41,7 +41,7 @@ Mealie is a self-hosted recipe manager and meal planner designed to simplify gro
 | **Connectivity**       | HTTPRoute via traefik-gateway (`mealie.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                              |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |
-| **Observability**      | Blackbox Probe                                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor                          |
 
 ## Schedules & Backups
 
@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v3.29.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/mealie)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/mealie)
 - **App Sources:**
     - [github.com/mealie-recipes/mealie](https://github.com/mealie-recipes/mealie)
     - [github.com/mealie-recipes/mealie/pkgs/container/mealie](https://github.com/mealie-recipes/mealie/pkgs/container/mealie)

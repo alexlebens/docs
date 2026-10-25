@@ -1,7 +1,7 @@
 ---
 title: LibreChat
 description: >-
-    Every model, one interface. LibreChat seamlessly connects OpenAI, Anthropic, Gemini, Ollama, and local models with full multimodal, code execution, and agent support.
+    Every model, one interface. LibreChat seamlessly connects OpenAI, Anthropic, Gemini, and local models with full multimodal, code execution, and agent support.
 icon: material/application
 ---
 
@@ -10,7 +10,7 @@ icon: material/application
 <figure markdown="span">
   ![LibreChat](/images/logos/librechat.webp#only-light){ width="300" loading=lazy .no-image-shadow }
   ![LibreChat](/images/logos/librechat-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
-  <figcaption>Every model, one interface. LibreChat seamlessly connects OpenAI, Anthropic, Gemini, Ollama, and local models with full multimodal, code execution, and agent support.</figcaption>
+  <figcaption>Every model, one interface. LibreChat seamlessly connects OpenAI, Anthropic, Gemini, and local models with full multimodal, code execution, and agent support.</figcaption>
 </figure>
 
 <div align="center">
@@ -58,12 +58,12 @@ In the cluster, LibreChat routes all model requests through [AI Gateway](./ai-ga
 
 | Component              | Details                                             |
 | ---------------------- | --------------------------------------------------- |
-| **Compute (Requests)** | `132m` CPU / `199Mi` Memory                         |
+| **Compute (Requests)** | `52m` CPU / `1.6Gi` Memory                          |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                        |
 | **Authentication**     | Pocket ID (OIDC SSO)                                |
-| **Observability**      | ServiceMonitor                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor                      |
 
 ## Schedules & Backups
 
@@ -78,7 +78,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.8.7`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
 - **App Sources:**
     - [github.com/danny-avila/LibreChat](https://github.com/danny-avila/LibreChat)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

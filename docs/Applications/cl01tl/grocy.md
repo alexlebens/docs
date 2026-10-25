@@ -40,8 +40,6 @@ Grocy is an open-source web-based ERP (Enterprise Resource Planning) software de
 | **Compute (Requests)** | `25m` CPU / `128Mi` Memory                             |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`grocy.alexlebens.dev`) |
-| **Database / Cache**   | SQLite (Embedded)                                      |
-| **Authentication**     | Native Authentication                                  |
 | **Observability**      | Blackbox Probe                                         |
 
 ## Schedules & Backups
@@ -57,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v4.7.1-ls344`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grocy)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grocy)
 - **App Sources:**
     - [grocy.info](https://grocy.info)
     - [github.com/grocy/grocy](https://github.com/grocy/grocy)

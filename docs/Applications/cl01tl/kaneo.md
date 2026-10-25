@@ -40,7 +40,7 @@ Kaneo is an open-source project management and issue tracking solution designed 
 | **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
 | **Authentication**     | Pocket ID (OIDC SSO)                                   |
-| **Observability**      | ServiceMonitor                                         |
+| **Observability**      | Blackbox Probe, ServiceMonitor                         |
 
 ## Schedules & Backups
 
@@ -55,8 +55,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `2.47.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
+- **Version:** `2.47.1`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kaneo)
 - **App Sources:**
     - [kaneo.app](https://kaneo.app)
     - [github.com/usekaneo/kaneo](https://github.com/usekaneo/kaneo)

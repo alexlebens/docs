@@ -12,6 +12,10 @@ icon: material/router-network
   <figcaption>High-performance AI gateway and LLM proxy powered by Bifrost.</figcaption>
 </figure>
 
+<div align="center">
+  <a href="https://ai-gateway.alexlebens.dev" class="md-button md-button--app">Ai Gateway</a>
+</div>
+
 </br>
 
 ## Notes
@@ -23,19 +27,17 @@ The gateway manages traffic between external frontier models (Google Gemini) and
 ### Key Features
 
 - **Granular Access Governance:** Uses Bifrost Virtual Keys to enforce model and provider restrictions per client:
-    - **LibreChat Virtual Key (`vk-librechat`):** Governs LibreChat conversational access, enabling Google Gemini frontier models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) and local Ollama inference models (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`).
-    - **Homelab Virtual Key (`vk-homelab`):** Restricted exclusively to local Ollama/llama.cpp inference (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`, `embeddinggemma:latest`, `embeddinggemma-2:latest`, and OpenAI embedding aliases) for automated services like Paperless-ngx, Frigate, and n8n, preventing unexpected cloud API quota consumption.
+    - **LibreChat Virtual Key (`vk-librechat`):** Governs LibreChat conversational access, enabling Google Gemini frontier models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) and local llama-server inference models (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`).
+    - **Homelab Virtual Key (`vk-homelab`):** Restricted exclusively to local llama-server inference (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`, `embeddinggemma:latest`, `embeddinggemma-2:latest`, and OpenAI embedding aliases) for automated services like Paperless-ngx, Frigate, and n8n, preventing unexpected cloud API quota consumption.
 - **GitOps Declarative Configuration:** Ingests routes, provider keys, and governance rules directly from `config.json` via ConfigMap into an ephemeral in-memory SQLite store on boot, eliminating external database dependencies.
 - **Observability:** Prometheus metrics scraping via ServiceMonitor on `/metrics`, consolidated Grafana Dashboard (`AI Processing & Inference`), and synthetic Blackbox probing monitoring `/health` on port 8080.
 
 ## Deployed Resources
 
-| Component              | Details                                                  |
-| ---------------------- | -------------------------------------------------------- |
-| **Compute (Requests)** | `20m` CPU / `64Mi` Memory                                |
-| **Storage Requested**  | Stateless (0Gi requested)                                |
-| **Connectivity**       | Internal ClusterIP (`http://ai-gateway.ai-gateway:8080`) |
-| **Observability**      | ServiceMonitor, GrafanaDashboard, Blackbox Probe         |
+| Component              | Details                                           |
+| ---------------------- | ------------------------------------------------- |
+| **Compute (Requests)** | `20m` CPU / `100Mi` Memory                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 
@@ -46,7 +48,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.3.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ai-gateway)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ai-gateway)
 - **App Sources:**
     - [github.com/maximhq/bifrost](https://github.com/maximhq/bifrost)
     - [hub.docker.com/r/maximhq/bifrost](https://hub.docker.com/r/maximhq/bifrost)

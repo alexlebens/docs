@@ -41,7 +41,7 @@ Homebox is an open-source home inventory and asset management system designed fo
 | **Connectivity**       | HTTPRoute via traefik-gateway (`homebox.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                               |
 | **Authentication**     | Pocket ID (OIDC SSO)                                     |
-| **Observability**      | Blackbox Probe                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor                           |
 
 ## Schedules & Backups
 
@@ -57,7 +57,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.27.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/homebox)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/homebox)
 - **App Sources:**
     - [homebox.software](https://homebox.software)
     - [github.com/sysadminsmedia/homebox](https://github.com/sysadminsmedia/homebox)

@@ -50,7 +50,7 @@ Applications in Kubernetes target Tier A by setting `target: a` or `target: a_ps
 
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `128Mi` Memory                              |
+| **Compute (Requests)** | `10m` CPU / `20Mi` Memory                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`a-ui.s3.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                     |
 | **Observability**      | Blackbox Probe                                           |
@@ -64,7 +64,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.14.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-a)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage-a)
 - **App Sources:**
     - [git.deuxfleurs.fr/Deuxfleurs/garage](https://git.deuxfleurs.fr/Deuxfleurs/garage)
     - [github.com/Noooste/garage-ui](https://github.com/Noooste/garage-ui)

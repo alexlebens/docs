@@ -25,14 +25,14 @@ n8n is an extensible, fair-code workflow automation tool deployed to orchestrate
 
 - **Queue Mode Architecture:** Decouples the web UI/webhook ingest from execution via dedicated Valkey message brokers and asynchronous worker instances.
 - **Persistent Storage & State:** Backed by CloudNative-PG PostgreSQL clusters with pgvector support for AI vector embeddings and state persistence.
-- **Integrated AI & Sandboxing:** Leverages local LLMs via Ollama alongside a dedicated `n8n-sandbox-service` runner for isolated code execution.
+- **Integrated AI & Sandboxing:** Leverages local LLMs and embeddings via [AI Gateway](./ai-gateway.md) alongside a dedicated `n8n-sandbox-service` runner for isolated code execution.
 - **Authentication:** Protected behind Pocket ID (OIDC SSO) via OAuth2-Proxy with bypass rules for external webhooks and health endpoints.
 
 ## Deployed Resources
 
 | Component              | Details                                              |
 | ---------------------- | ---------------------------------------------------- |
-| **Compute (Requests)** | `146m` CPU / `1.8Gi` Memory                          |
+| **Compute (Requests)** | `71m` CPU / `829Mi` Memory                           |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)               |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`n8n.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache             |
@@ -54,7 +54,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2.45.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
 - **App Sources:**
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)
     - [github.com/oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy)

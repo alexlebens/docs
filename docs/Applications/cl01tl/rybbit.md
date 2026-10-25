@@ -29,7 +29,7 @@ Ironically people actually do for some reason.
 
 | Component              | Details                                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `61m` CPU / `620Mi` Memory                                                                 |
+| **Compute (Requests)** | `65m` CPU / `630Mi` Memory                                                                 |
 | **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`rybbit.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                 |
@@ -49,7 +49,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.9.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/rybbit)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/rybbit)
 - **App Sources:**
     - [github.com/rybbit-io/rybbit](https://github.com/rybbit-io/rybbit)
     - [github.com/rybbit-io/rybbit/pkgs/container/rybbit-backend](https://github.com/rybbit-io/rybbit/pkgs/container/rybbit-backend)

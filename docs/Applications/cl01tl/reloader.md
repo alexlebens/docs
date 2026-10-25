@@ -30,10 +30,10 @@ Reloader continuously monitors changes in `ConfigMap` and `Secret` resources acr
 
 ## Deployed Resources
 
-| Component              | Details                                        |
-| ---------------------- | ---------------------------------------------- |
-| **Compute (Requests)** | `5m` CPU / `50Mi` Memory                       |
-| **Observability**      | Blackbox Probe, PrometheusRule, ServiceMonitor |
+| Component              | Details                        |
+| ---------------------- | ------------------------------ |
+| **Compute (Requests)** | `5m` CPU / `50Mi` Memory       |
+| **Observability**      | Blackbox Probe, ServiceMonitor |
 
 ## Schedules & Backups
 
@@ -44,7 +44,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.4.22`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reloader)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reloader)
 - **App Sources:**
     - [github.com/stakater/Reloader](https://github.com/stakater/Reloader)
     - [hub.docker.com/r/stakater/reloader](https://hub.docker.com/r/stakater/reloader)

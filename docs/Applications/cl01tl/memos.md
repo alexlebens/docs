@@ -30,14 +30,14 @@ Memos is a minimalist, open-source memo hub designed for quick capture, personal
 - **Database:** Dedicated CloudNative-PG Postgres 18 cluster with scheduled backups to Garage.
 - **Multi-Tier S3 Object Storage:** Note attachments and media stored on dedicated in-cluster Tier B Garage S3 (`memos-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
 - **Authentication:** Single Sign-On via Pocket ID OIDC, configured via a deployment-managed JSON identity provider file mounted at `/etc/secrets`.
-- **AI Integration:** OpenAI-compatible LLM endpoint configured via deployment-managed settings pointing to cluster Ollama router.
+- **AI Integration:** OpenAI-compatible LLM endpoint configured pointing to [AI Gateway](./ai-gateway.md).
 - **Connectivity:** Publicly accessible via dedicated Cloudflare Tunnel and Traefik Gateway API.
 
 ## Deployed Resources
 
 | Component              | Details                                                                                   |
 | ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `60Mi` Memory                                                                 |
+| **Compute (Requests)** | `15m` CPU / `90Mi` Memory                                                                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
@@ -57,7 +57,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.31.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/memos)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/memos)
 - **App Sources:**
     - [github.com/usememos/memos](https://github.com/usememos/memos)
     - [hub.docker.com/r/neosmemo/memos](https://hub.docker.com/r/neosmemo/memos)

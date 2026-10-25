@@ -35,9 +35,9 @@ Navidrome is a lightweight, modern music server and streamer compatible with Sub
 
 | Component              | Details                                                                            |
 | ---------------------- | ---------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `46m` CPU / `950Mi` Memory                                                         |
+| **Compute (Requests)** | `71m` CPU / `1019Mi` Memory                                                        |
 | **GPU / Acceleration** | intel/i915: 1                                                                      |
-| **Storage Requested**  | 14Gi Total &mdash; `10Gi` (ceph-block), `4Gi` (nfs-client)                         |
+| **Storage Requested**  | 15Gi Total &mdash; `11Gi` (ceph-block), `4Gi` (nfs-client)                         |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`feishin.alexlebens.dev, navidrome.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                           |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                  |
@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.64.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/navidrome)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/navidrome)
 - **App Sources:**
     - [github.com/navidrome/navidrome](https://github.com/navidrome/navidrome)
     - [github.com/jeffvli/feishin](https://github.com/jeffvli/feishin)

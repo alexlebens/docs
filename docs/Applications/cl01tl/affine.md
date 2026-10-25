@@ -30,14 +30,14 @@ I've migrated to this from Capactiies to store long term notes and planning docs
 - True canvas and document duality: switch between linear writing and infinite whiteboard canvas seamlessly.
 - S3 Object Storage backed by in-cluster dedicated Garage S3 (`affine-assets` on [`garage-b`](garage-b.md)) with automated multi-tier replication.
 - PostgreSQL database powered by CloudNativePG with `pgvector` (`VectorChord`) enabling semantic search and document embeddings.
-- AI Copilot integration configured with internal cluster access for LiteLLM router (`http://ollama-router.ollama:11434/v1`).
+- AI Copilot integration configured with internal cluster access via [AI Gateway](./ai-gateway.md).
 - SSO authentication via Pocket ID OIDC integration.
 
 ## Deployed Resources
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `71m` CPU / `369Mi` Memory                              |
+| **Compute (Requests)** | `51m` CPU / `369Mi` Memory                              |
 | **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.27.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/affine)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/affine)
 - **App Sources:**
     - [affine.pro](https://affine.pro)
     - [github.com/toeverything/AFFiNE](https://github.com/toeverything/AFFiNE)

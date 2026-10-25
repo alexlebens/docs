@@ -29,7 +29,7 @@ Haven't begun to use, but want to connect to automate posting of my blog.
 
 | Component              | Details                                                                                                                    |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `182m` CPU / `1.6Gi` Memory                                                                                                |
+| **Compute (Requests)** | `186m` CPU / `1.6Gi` Memory                                                                                                |
 | **Storage Requested**  | 13Gi Total &mdash; `13Gi` (ceph-block)                                                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`postiz-temporal.alexlebens.dev, postiz.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                                   |
@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.25.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postiz)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postiz)
 - **App Sources:**
     - [github.com/gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app)
     - [github.com/gitroomhq/postiz-app/pkgs/container/postiz-app](https://github.com/gitroomhq/postiz-app/pkgs/container/postiz-app)

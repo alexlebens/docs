@@ -38,7 +38,7 @@ Logs in with OIDC configured on Talos. Role-based access uses a customized `plat
 
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `15m` CPU / `228Mi` Memory                                |
+| **Compute (Requests)** | `10m` CPU / `90Mi` Memory                                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                      |
 | **Observability**      | Blackbox Probe                                            |
@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.46.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/headlamp)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/headlamp)
 - **App Sources:**
     - [github.com/headlamp-k8s/headlamp](https://github.com/headlamp-k8s/headlamp)
     - [github.com/headlamp-k8s/headlamp/tree/main/charts/headlamp](https://github.com/headlamp-k8s/headlamp/tree/main/charts/headlamp)

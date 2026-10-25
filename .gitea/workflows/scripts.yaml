@@ -59,7 +59,7 @@ jobs:
         env:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
-          GITEA_URL: ${{ gitea.server_url }}
+          GITEA_URL: "https://gitea.alexlebens.dev"
         run: |
           cd docs
           uv run scripts/sync_docs.py

@@ -40,7 +40,7 @@ Personal documentation site hosting architecture notes, infrastructure manifests
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `145Mi` Memory                                                                |
+| **Compute (Requests)** | `10m` CPU / `170Mi` Memory                                                               |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`docs.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                           |
 
@@ -52,8 +52,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.61.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/docs)
+- **Version:** `1.62.0`
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/docs)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/docs](https://gitea.alexlebens.dev/alexlebens/docs)
     - [zensical.org/](https://zensical.org/)

@@ -37,7 +37,7 @@ Commonly used automatic background service used by other services.
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `3m` CPU / `110Mi` Memory         |
+| **Compute (Requests)** | `15m` CPU / `280Mi` Memory        |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
@@ -49,7 +49,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.21.3`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cert-manager)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cert-manager)
 - **App Sources:**
     - [github.com/cert-manager/cert-manager](https://github.com/cert-manager/cert-manager)
     - [quay.io/repository/jetstack/cert-manager-controller](https://quay.io/repository/jetstack/cert-manager-controller)

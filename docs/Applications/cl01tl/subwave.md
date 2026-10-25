@@ -25,7 +25,7 @@ icon: material/radio
 - **AI DJ**: An LLM-driven DJ curates songs, gives intros, checks the weather, announces the time, and interacts with listener song requests in natural language.
 - **Speech & Audio**: Built-in Piper and Kokoro TTS engines provide local voice synthesis, with ducking and ending-aware crossfades over music tracks.
 - **Library Integration**: Streams music from [Navidrome](./navidrome.md) using the Subsonic API over the internal cluster network (`http://navidrome.navidrome.svc.cluster.local:80`).
-- **LLM Integration**: Configured with LiteLLM's OpenAI-compatible endpoint at `http://ollama-router.ollama:11434/v1` (or in-cluster Ollama models).
+- **LLM Integration**: Configured with [AI Gateway](./ai-gateway.md) OpenAI-compatible endpoint.
 - **Listening Clients**: Tunable via modern web browsers, PWA, desktop apps, or native mobile apps (iOS & Android) connecting directly to the stream.
 
 ## Deployed Resources
@@ -50,7 +50,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.27.0`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/subwave)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/subwave)
 - **App Sources:**
     - [github.com/perminder-klair/subwave](https://github.com/perminder-klair/subwave)
     - [github.com/perminder-klair/subwave/pkgs/container/subwave-aio](https://github.com/perminder-klair/subwave/pkgs/container/subwave-aio)

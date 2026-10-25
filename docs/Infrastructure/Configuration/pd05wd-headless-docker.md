@@ -15,7 +15,7 @@ icon: simple/docker
 
 ## Overview
 
-`pd05wd` is a dedicated Windows workstation equipped with an NVIDIA GPU for accelerated AI workloads ([Stable Diffusion WebUI Forge](../../Applications/pd05wd/forge.md), [llama-server](../../Applications/pd05wd/llama-server.md), and [Ollama](../../Applications/pd05wd/ollama.md)).
+`pd05wd` is a dedicated Windows workstation equipped with an NVIDIA GPU for accelerated AI workloads ([Stable Diffusion WebUI Forge](../../Applications/pd05wd/forge.md) and [llama-server](../../Applications/pd05wd/llama-server.md)).
 
 While Docker Desktop is standard on Windows, it requires an active GUI session, user login, and system tray execution. By replacing Docker Desktop with **native Docker Engine (`docker-ce`) inside WSL 2**, `pd05wd` operates as a **100% headless server**:
 
@@ -171,4 +171,4 @@ In Komodo Core (`https://komodo.alexlebens.dev`), register `pd05wd` using its di
 - **Server Address:** `http://10.230.0.115:8120` (or `http://pd05wd.alexlebens.dev:8120`)
 - **Fallback Address:** `http://komodo-periphery-pd05wd:8120`
 
-All local AI stacks (`llama-server`, `ollama`, `forge`) can now be deployed, restarted, and monitored remotely via Komodo with zero Docker Desktop GUI requirement.
+All local AI stacks (`llama-server`, `forge`) can now be deployed, restarted, and monitored remotely via Komodo with zero Docker Desktop GUI requirement.

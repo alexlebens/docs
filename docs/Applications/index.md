@@ -24,7 +24,7 @@ Documentation, configurations, and notes on applications running across my Kuber
 
     ***
 
-    Dedicated Windows workstation with NVIDIA GPU compute for accelerated local AI image synthesis (Stable Diffusion Forge) and LLM inference (Ollama).
+    Dedicated Windows workstation with NVIDIA GPU compute for accelerated local AI image synthesis (Stable Diffusion Forge) and LLM inference (llama-server).
 
     [:octicons-arrow-right-24: View pd05wd Applications](pd05wd/index.md)
 

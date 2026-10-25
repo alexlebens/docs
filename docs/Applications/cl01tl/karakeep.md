@@ -26,7 +26,7 @@ Karakeep (formerly Hoarder) is a self-hostable bookmark-everything app designed 
 ### Key Features
 
 - **Bookmark Management:** Full-featured bookmark manager supporting links, notes, images, and PDF archiving with Chrome headless page rendering.
-- **AI Tagging & OCR:** Connects to [Ollama](./ollama.md) to automatically generate descriptive tags and summaries for clipped content with OCR extraction.
+- **AI Tagging & OCR:** Connects to [AI Gateway](./ai-gateway.md) to automatically generate descriptive tags and summaries for clipped content with OCR extraction.
 - **Enhanced Search:** Powered by Meilisearch with vector store and vector search enabled for fast, typo-tolerant full-text search.
 - **Multi-Tier S3 Storage:** Bookmark assets and screenshots are stored on dedicated in-cluster Tier B Garage S3 (`karakeep-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
 - **Authentication:** Protected behind Pocket ID (OIDC SSO) with password authentication disabled.
@@ -36,7 +36,7 @@ Karakeep (formerly Hoarder) is a self-hostable bookmark-everything app designed 
 
 | Component              | Details                                                                                      |
 | ---------------------- | -------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `22m` CPU / `570Mi` Memory                                                                   |
+| **Compute (Requests)** | `28m` CPU / `750Mi` Memory                                                                   |
 | **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                                                       |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`karakeep.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.34.1`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
 - **App Sources:**
     - [github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep)
     - [github.com/jlandure/alpine-chrome](https://github.com/jlandure/alpine-chrome)

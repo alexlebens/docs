@@ -37,7 +37,7 @@ Within the homelab media stack, Lidarr integrates with [qBittorrent](./qbittorre
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `300Mi` Memory                                |
+| **Compute (Requests)** | `52m` CPU / `300Mi` Memory                                 |
 | **Storage Requested**  | 11Gi Total &mdash; `10Gi` (ceph-block), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`lidarr.alexlebens.dev`)    |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `3.2.0-nightly`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/lidarr)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/lidarr)
 - **App Sources:**
     - [github.com/Lidarr/Lidarr](https://github.com/Lidarr/Lidarr)
     - [github.com/linuxserver/docker-lidarr](https://github.com/linuxserver/docker-lidarr)

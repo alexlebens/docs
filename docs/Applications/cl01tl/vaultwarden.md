@@ -32,7 +32,7 @@ Also make sure to have regular "hygiene" and maintenance of the login info and r
 
 | Component              | Details                                                                                       |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `50Mi` Memory                                                                     |
+| **Compute (Requests)** | `15m` CPU / `60Mi` Memory                                                                     |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                                                          |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`passwords.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                    |
@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.37.4`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/vaultwarden)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/vaultwarden)
 - **App Sources:**
     - [github.com/dani-garcia/vaultwarden](https://github.com/dani-garcia/vaultwarden)
     - [github.com/dani-garcia/vaultwarden/pkgs/container/vaultwarden](https://github.com/dani-garcia/vaultwarden/pkgs/container/vaultwarden)

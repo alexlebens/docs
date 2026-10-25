@@ -49,7 +49,7 @@ Audiobookshelf serves as the homelab's central platform for listening to audiobo
 
 | Component              | Details                                                         |
 | ---------------------- | --------------------------------------------------------------- |
-| **Compute (Requests)** | `12m` CPU / `220Mi` Memory                                      |
+| **Compute (Requests)** | `10m` CPU / `270Mi` Memory                                      |
 | **Storage Requested**  | 15.5Gi Total &mdash; `12.5Gi` (ceph-block), `3Gi` (nfs-client)  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`audiobookshelf.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                            |
@@ -75,7 +75,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2.37.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/audiobookshelf)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/audiobookshelf)
 - **App Sources:**
     - [github.com/advplyr/audiobookshelf](https://github.com/advplyr/audiobookshelf)
     - [github.com/caronc/apprise](https://github.com/caronc/apprise)

@@ -47,7 +47,7 @@ A custom Python script mounted via ConfigMap handles continuous, idempotent sync
 
 | Component              | Details                                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `2m` CPU / `220Mi` Memory                                                                  |
+| **Compute (Requests)** | `10m` CPU / `160Mi` Memory                                                                 |
 | **Storage Requested**  | 80Gi Total &mdash; `30Gi` (ceph-block), `50Gi` (ceph-filesystem)                           |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`photos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                             |
@@ -66,7 +66,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.2.2`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/foldergram)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/foldergram)
 - **App Sources:**
     - [github.com/foldergram/foldergram](https://github.com/foldergram/foldergram)
     - [github.com/foldergram/foldergram/pkgs/container/foldergram](https://github.com/foldergram/foldergram/pkgs/container/foldergram)

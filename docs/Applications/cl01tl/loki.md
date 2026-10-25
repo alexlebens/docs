@@ -37,7 +37,7 @@ Within the homelab observability stack, Loki collects and indexes logs streamed 
 
 | Component              | Details                                               |
 | ---------------------- | ----------------------------------------------------- |
-| **Compute (Requests)** | `320m` CPU / `3.7Gi` Memory                           |
+| **Compute (Requests)** | `295m` CPU / `4.1Gi` Memory                           |
 | **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`loki.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard     |
@@ -51,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `3.7.9`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/loki)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/loki)
 - **App Sources:**
     - [github.com/grafana/loki](https://github.com/grafana/loki)
     - [github.com/grafana/alloy](https://github.com/grafana/alloy)
