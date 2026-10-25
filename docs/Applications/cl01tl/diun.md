@@ -57,7 +57,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `4.33.0`
+- **Version:** `4.33.1`
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/diun)
 - **App Sources:**
     - [github.com/crazy-max/diun](https://github.com/crazy-max/diun)

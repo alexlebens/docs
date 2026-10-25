@@ -35,7 +35,7 @@ The gateway manages traffic between external frontier models (Google Gemini) and
 | **Compute (Requests)** | `20m` CPU / `64Mi` Memory                                |
 | **Storage Requested**  | Stateless (0Gi requested)                                |
 | **Connectivity**       | Internal ClusterIP (`http://ai-gateway.ai-gateway:8080`) |
-| **Observability**      | ServiceMonitor, GrafanaDashboard, Blackbox Probe        |
+| **Observability**      | ServiceMonitor, GrafanaDashboard, Blackbox Probe         |
 
 ## Schedules & Backups
 
