@@ -26,12 +26,14 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
 - **Container**: `llama-server`
     - **Image**: `ghcr.io/ggml-org/llama.cpp:server-cuda`
     - **Parameters**:
-        - `--hf-repo`: `unsloth/gemma-4-E4B-it-GGUF`
-        - `--hf-file`: `gemma-4-E4B-it-Q4_K_M.gguf`
-        - `--alias`: `gemma4:e4b`
-        - `--ctx-size`: `8192`
+        - `--hf-repo`: `unsloth/gemma-4-12B-it-GGUF`
+        - `--hf-file`: `gemma-4-12B-it-Q4_K_M.gguf`
+        - `--alias`: `gemma4:12b`, `gemma4`
+        - `--ctx-size`: `40960` (40K tokens)
+        - `--cache-type-k` / `--cache-type-v`: `q4_0`
         - `--n-gpu-layers`: `99` (full VRAM layer offloading)
         - `--flash-attn`: enabled
+        - `--jinja`: enabled
     - **GPU Passthrough**: NVIDIA GPU with all capabilities reserved
 - **Tailscale Sidecar**: `tailscale-llama-server`
     - **Hostname**: `llama-server-pd05wd`
