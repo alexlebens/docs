@@ -27,7 +27,7 @@ In the cluster, LibreChat is deployed with LiteLLM for routing external frontier
 
 ### Key Features
 
-- **Multi-Model Orchestration:** Proxies Google Gemini frontier models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) through LiteLLM and connects to local Ollama inference hosted on `pd05wd` via Tailscale.
+- **Multi-Model Orchestration:** Consolidates Google Gemini frontier models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) and local inference models (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`) through [AI Gateway](./ai-gateway.md) with automated fallback to in-cluster CPU inference, preserving in-cluster LiteLLM during gateway evaluation.
 - **Multimodal Generation & Web Search:** Generates imagery via Stable Diffusion WebUI Forge on `pd05wd` and executes search grounding via in-cluster [SearXNG](./searxng.md) paired with Tavily extraction.
 - **Full-Text & Vector Search:** Fast message and conversation search powered by Meilisearch, paired with document RAG powered by PostgreSQL pgvector (`n8n-postgres-pgvector-cluster`).
 - **Authentication:** Native OIDC integration with Pocket ID (`AlexAuth`) using PKCE and automatic login redirection.

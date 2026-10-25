@@ -27,7 +27,8 @@ Unlike multi-tenant model runtimes, `llama-server` runs dedicated, decoupled pro
 - **Dedicated Embedding Server (v2):** Runs `ggml-org/embeddinggemma-2-GGUF` (Q8_0 quant, 270M multimodal embedding backbone) on port 8082 for migration to Google's latest embedding generation.
 - **Direct Hugging Face Ingestion:** Downloads and verifies GGUF models directly on first boot, caching weights on shared CephFS volumes (`--load-mode none`) to support horizontal multi-replica scaling.
 - **Deterministic Resource Footprint:** Eliminates dynamic memory swapping and runtime daemon overhead, operating within strict CPU/memory boundaries.
-- **Observability:** Synthetic internal Blackbox probing monitoring `/health` on port 8080.
+- **Authentication & CORS Hardening:** Enforces Bearer token authentication via OpenBao (`/cl01tl/llama-server/key`) and restricts CORS origin reflection to `localhost`, permitting strictly authorized server-to-server inference calls from AI Gateway.
+- **Observability:** Prometheus metrics scraping via ServiceMonitors on `/metrics` (`llamacpp:requests_deferred`, `requests_processing`, tokens/sec, KV cache saturation), Prometheus alerting rules for queue backups and slow throughput, and synthetic Blackbox probing on `/health`.
 
 ## Deployed Resources
 
@@ -36,7 +37,7 @@ Unlike multi-tenant model runtimes, `llama-server` runs dedicated, decoupled pro
 | **Compute (Requests)** | `300m` CPU / `7Gi` Memory                                                                                        |
 | **Storage Requested**  | 21Gi Total &mdash; `21Gi` (ceph-filesystem: 15Gi chat, 3Gi embeddings, 3Gi embeddings-2)                         |
 | **Connectivity**       | Internal ClusterIP (`llama-server-gemma:8080`, `llama-server-embeddings:8081`, `llama-server-embeddings-2:8082`) |
-| **Observability**      | Blackbox Probe                                                                                                   |
+| **Observability**      | ServiceMonitor, PrometheusRule, Blackbox Probe                                                                   |
 
 ## Schedules & Backups
 
