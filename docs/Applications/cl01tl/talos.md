@@ -38,6 +38,11 @@ Automated tooling for managing the host OS:
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
+## Guides
+
+- [Talos Upgrade 1.12.0](../../Guides/Talos/talos-upgrade-1-12-0.md)
+- [Talos Upgrade Generic](../../Guides/Talos/talos-upgrade-generic.md)
+
 ## Sources
 
 - **Version:** `v0.1.0-beta.3-7-ge8e193c`

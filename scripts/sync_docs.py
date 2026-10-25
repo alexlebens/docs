@@ -44,14 +44,25 @@ MANIFESTS_DIR = Path(
 CLUSTERS_MANIFESTS = MANIFESTS_DIR / "clusters" / CLUSTER / "manifests"
 
 
+def is_internal_url(url: str) -> bool:
+    low = url.lower()
+    return (
+        "gitea-http.gitea" in low
+        or ".svc.cluster.local" in low
+        or ":3000" in low
+        or "127.0.0.1" in low
+        or "localhost" in low
+    )
+
+
 def get_gitea_url() -> str:
-    for env_var in ["GITEA_URL", "GITEA_SERVER_URL", "GITHUB_SERVER_URL"]:
+    for env_var in ["GITEA_PUBLIC_URL", "GITEA_URL", "GITEA_SERVER_URL", "GITHUB_SERVER_URL"]:
         val = os.environ.get(env_var)
-        if val:
+        if val and not is_internal_url(val):
             return val.rstrip("/")
 
     host = os.environ.get("GITEA_HOST") or os.environ.get("GIT_HOST")
-    if host:
+    if host and not is_internal_url(host):
         return host if host.startswith("http") else f"https://{host.strip('/')}"
 
     zensical_file = DOCS_DIR / "zensical.toml"
@@ -60,7 +71,7 @@ def get_gitea_url() -> str:
             with open(zensical_file, "rb") as f:
                 config = tomllib.load(f)
                 repo_url = config.get("project", {}).get("repo_url")
-                if repo_url:
+                if repo_url and not is_internal_url(repo_url):
                     parsed = urllib.parse.urlparse(repo_url)
                     return f"{parsed.scheme}://{parsed.netloc}"
         except Exception:
