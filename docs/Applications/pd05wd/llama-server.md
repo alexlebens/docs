@@ -27,13 +27,18 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
     - **Image**: `ghcr.io/ggml-org/llama.cpp:server-cuda`
     - **Parameters**:
         - `--hf-repo`: `unsloth/gemma-4-12B-it-GGUF`
-        - `--hf-file`: `gemma-4-12B-it-Q4_K_M.gguf`
+        - `--hf-file`: `gemma-4-12B-it-Q4_K_XL.gguf`
         - `--alias`: `gemma4:12b`, `gemma4`
         - `--ctx-size`: `40960` (40K tokens)
         - `--cache-type-k` / `--cache-type-v`: `q4_0`
-        - `--n-gpu-layers`: `99` (full VRAM layer offloading)
-        - `--flash-attn`: enabled
+        - `--threads`: `6` (tuned for AMD Ryzen 7 7800X3D 3D V-Cache cores)
+        - `--parallel`: `1`
+        - `--n-gpu-layers`: `99` (full VRAM layer offloading to RTX 3080 Ti 12GB)
+        - `--flash-attn`: enabled (`on`)
+        - `--cont-batching`: enabled
+        - `--temp` / `--top-p` / `--top-k` / `--repeat-penalty`: `1.0` / `0.95` / `64` / `1.0` (Gemma 4 sampling defaults)
         - `--jinja`: enabled
+        - `--metrics`: enabled (scraped by in-cluster Prometheus over Tailscale HTTPS)
     - **GPU Passthrough**: NVIDIA GPU with all capabilities reserved
 - **Tailscale Sidecar**: `tailscale-llama-server`
     - **Hostname**: `llama-server-pd05wd`
