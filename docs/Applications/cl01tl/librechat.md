@@ -23,11 +23,11 @@ icon: material/application
 
 LibreChat provides a unified open-source conversational AI interface for interacting with diverse LLMs and multimodal models, combining remote API providers with private self-hosted inference into a single chat experience.
 
-In the cluster, LibreChat is deployed with LiteLLM for routing external frontier models (e.g. Google Gemini), LibreChat RAG API with pgvector for context retrieval, Percona MongoDB for primary application state, Valkey for session and conversation caching, MeiliSearch for full-text search, and Garage S3 for multimodal media and asset persistence.
+In the cluster, LibreChat routes all model requests through [AI Gateway](./ai-gateway.md), with LibreChat RAG API with pgvector for context retrieval, Percona MongoDB for primary application state, Valkey for session and conversation caching, MeiliSearch for full-text search, and Garage S3 for multimodal media and asset persistence.
 
 ### Key Features
 
-- **Multi-Model Orchestration:** Consolidates Google Gemini frontier models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) and local inference models (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`) through [AI Gateway](./ai-gateway.md) with automated fallback to in-cluster CPU inference, preserving in-cluster LiteLLM during gateway evaluation.
+- **Multi-Model Orchestration:** Consolidates Google Gemini frontier models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) and local inference models (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`) through [AI Gateway](./ai-gateway.md) with automated fallback to in-cluster CPU inference.
 - **Multimodal Generation & Web Search:** Generates imagery via Stable Diffusion WebUI Forge on `pd05wd` and executes search grounding via in-cluster [SearXNG](./searxng.md) paired with Tavily extraction.
 - **Full-Text & Vector Search:** Fast message and conversation search powered by Meilisearch, paired with document RAG powered by PostgreSQL pgvector (`n8n-postgres-pgvector-cluster`).
 - **Authentication:** Native OIDC integration with Pocket ID (`AlexAuth`) using PKCE and automatic login redirection.
@@ -58,7 +58,7 @@ In the cluster, LibreChat is deployed with LiteLLM for routing external frontier
 
 | Component              | Details                                             |
 | ---------------------- | --------------------------------------------------- |
-| **Compute (Requests)** | `142m` CPU / `749Mi` Memory                         |
+| **Compute (Requests)** | `132m` CPU / `199Mi` Memory                         |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                        |
@@ -81,7 +81,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/librechat)
 - **App Sources:**
     - [github.com/danny-avila/LibreChat](https://github.com/danny-avila/LibreChat)
-    - [github.com/BerriAI/litellm](https://github.com/BerriAI/litellm)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
