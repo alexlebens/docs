@@ -2,6 +2,61 @@
 
 <!-- version list -->
 
+## v1.62.0 (2026-10-25)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`9556b3d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9556b3d41513091ff12309fc7bfed6287ad5d5a2))
+
+- Auto-sync documentation infrastructure
+  ([`b958163`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b958163b48cc0b62754af0f160a39f0b1e5adc8d))
+
+- Auto-sync documentation infrastructure
+  ([`ac7c276`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ac7c276b508d0f13fcf7bde243191e6ab65f4aab))
+
+### Features
+
+- Add doc on desktop monitoring
+  ([`b792dee`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b792dee54b2fee7002115a1f513f5387888b87ec))
+
+- Remove litellm from librechat and rely entirely on ai-gateway
+  ([`c3a21de`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c3a21dee89dd3483aaed3d0400bd5e57d7224ee6))
+
+- Set mtu size in config
+  ([`df3b8c1`](https://gitea.alexlebens.dev/alexlebens/docs/commit/df3b8c1cb4218cb79fb1cee6274497cfa0104a3c))
+
+- Update details
+  ([`f95a216`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f95a216bcdfd688904ce0d179edfd94fb766e86d))
+
+- Update docs
+  ([`4d4ddc0`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4d4ddc0379c7783bcd6a7c7224d3a30b5c38556c))
+
+- Update docs
+  ([`ea18e0c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ea18e0cff90646b66ceda03e6390ce725034044d))
+
+- Update docs for komodo periphery changes for synology
+  ([`7c9b4c3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7c9b4c3a888d51b5486503f507650499f0ff2abe))
+
+- Update images
+  ([`ae54f1f`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ae54f1fb749c7ba18c2bf95147c915625bed1bba))
+
+- Update lock
+  ([`d192306`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d192306dcea2f4ad07e5e0ad2943a3a59a3216c5))
+
+- Update processing notes
+  ([`446f966`](https://gitea.alexlebens.dev/alexlebens/docs/commit/446f966d4d80d141b3263dffcc2ce78262e57e18))
+
+- Update way to update hosts
+  ([`f5d384a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f5d384a572956c56efb900cd1905f96ab48961f2))
+
+- Update way to update hosts
+  ([`1b074f5`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1b074f57aa615c846609a1e4847171b660b1f36f))
+
+- Use deployment and shared filesystem
+  ([`4e07be9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4e07be9677d62ddeb99554f8674b9f9ccab5fcc4))
+
+
 ## v1.61.0 (2026-10-24)
 
 ### Documentation
