@@ -2,6 +2,31 @@
 
 <!-- version list -->
 
+## v1.63.0 (2026-10-26)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`f82fdd8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/f82fdd84cde67649e81451e32c0388b762588be5))
+
+### Features
+
+- Add key for llama
+  ([`3c32fe6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3c32fe6d7c6315512786f764a6942e475ab16862))
+
+- Update arguments for llama
+  ([`0e67607`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0e676079c619e149f8e30857930d0b70ca7c98ac))
+
+- Update for removal of ollama and replacement by ai gateway and llama
+  ([`31cea06`](https://gitea.alexlebens.dev/alexlebens/docs/commit/31cea062fe16992608bc1033f82c1067925b8d25))
+
+- Update llamam docs
+  ([`1f9beae`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1f9beaee5fd3f815a6523c5e3e2ee799129d00cb))
+
+- Update script to use public repo
+  ([`0a11cd8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0a11cd86396b13ddbd584e6a270ac7676ade751f))
+
+
 ## v1.62.0 (2026-10-25)
 
 ### Documentation
