@@ -32,7 +32,6 @@ Eraser automatically cleans up non-running and unreferenced container images fro
 | ---------------------- | ------------------------ |
 | **Compute (Requests)** | `1m` CPU / `20Mi` Memory |
 | **Observability**      | ServiceMonitor           |
-| **Image Cleanup**      | ImageList (`imagelist`)  |
 
 ## Schedules & Backups
 

@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `12.3`
+- **Version:** `12.4`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/jellyfin)
 - **App Sources:**
     - [github.com/jellyfin/jellyfin](https://github.com/jellyfin/jellyfin)

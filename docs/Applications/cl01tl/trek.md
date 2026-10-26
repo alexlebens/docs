@@ -35,11 +35,11 @@ Trek is a self-hosted travel and itinerary planner used to organize trips, reser
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `350Mi` Memory                                                               |
+| **Compute (Requests)** | `30m` CPU / `130Mi` Memory                                                               |
 | **Storage Requested**  | 7Gi Total &mdash; `7Gi` (ceph-block)                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`trek.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                     |
-| **Observability**      | Blackbox Probe                                                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                           |
 
 ## Schedules & Backups
 
