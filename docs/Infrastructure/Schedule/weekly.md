@@ -12,7 +12,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | Audiobookshelf Tasks | `0 0 1 * *` |
     | 00:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * 0` |
     | 00:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 0 * * 0` |
