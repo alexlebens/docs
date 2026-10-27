@@ -47,7 +47,7 @@ Thingport is a self-hosted personal 3D model library designed to organize, searc
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 35 7 * * *` |
+| Postgres Backups | `0 30 7 * * *` |
 | VolSync Backups  | `10 10 * * 1`  |
 | VolSync Backups  | `10 11 * * 1`  |
 | VolSync Backups  | `15 12 * * *`  |

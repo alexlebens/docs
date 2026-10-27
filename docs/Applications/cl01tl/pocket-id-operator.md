@@ -36,7 +36,7 @@ Oh, so much better for what I need over Authentik. Very lightweight and managed 
 
 | Job Type                  | Schedule       |
 | ------------------------- | -------------- |
-| Postgres Backups          | `0 35 6 * * *` |
+| Postgres Backups          | `0 30 6 * * *` |
 | S3 Backups (Backblaze B2) | `5 2 * * 5`    |
 | S3 Backups (Raspberry Pi) | `35 2 * * 5`   |
 | S3 Backups (Synology NAS) | `45 3 * * *`   |

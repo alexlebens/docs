@@ -39,7 +39,7 @@ Anime instance of [Radarr](./radarr).
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 55 6 * * *` |
+| Postgres Backups | `0 50 6 * * *` |
 | VolSync Backups  | `0 10 * * 2`   |
 | VolSync Backups  | `0 11 * * 2`   |
 | VolSync Backups  | `10 11 * * *`  |

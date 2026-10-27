@@ -40,7 +40,7 @@ Features native Model Context Protocol (MCP) support exposed at `/mcp` (`streama
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 30 7 * * *` |
+| Postgres Backups | `0 25 7 * * *` |
 | VolSync Backups  | `5 10 * * 4`   |
 | VolSync Backups  | `5 11 * * 4`   |
 | VolSync Backups  | `55 11 * * *`  |

@@ -38,7 +38,7 @@ Anime instance of [Sonarr](./sonarr).
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 25 7 * * *` |
+| Postgres Backups | `0 20 7 * * *` |
 | VolSync Backups  | `5 10 * * 3`   |
 | VolSync Backups  | `5 11 * * 3`   |
 | VolSync Backups  | `50 11 * * *`  |

@@ -39,7 +39,7 @@ icon: simple/radarr
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 50 6 * * *` |
+| Postgres Backups | `0 45 6 * * *` |
 | VolSync Backups  | `0 10 * * 1`   |
 | VolSync Backups  | `0 11 * * 1`   |
 | VolSync Backups  | `5 11 * * *`   |

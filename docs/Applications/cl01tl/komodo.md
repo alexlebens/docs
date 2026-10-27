@@ -56,10 +56,6 @@ Strongly considering removing this. It requires MongoDB, but currently passed th
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
-## Guides
-
-- [Update Komodo Hosts](../../Guides/Komodo/update-hosts.md)
-
 ## Sources
 
 - **Version:** `2.3.4`

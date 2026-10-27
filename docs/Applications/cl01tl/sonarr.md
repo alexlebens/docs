@@ -42,7 +42,7 @@ Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 15 7 * * *` |
+| Postgres Backups | `0 10 7 * * *` |
 | VolSync Backups  | `40 11 * * *`  |
 | VolSync Backups  | `5 10 * * 1`   |
 | VolSync Backups  | `5 11 * * 1`   |

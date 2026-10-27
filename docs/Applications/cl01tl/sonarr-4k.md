@@ -38,7 +38,7 @@ icon: simple/sonarr
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 20 7 * * *` |
+| Postgres Backups | `0 15 7 * * *` |
 | VolSync Backups  | `45 11 * * *`  |
 | VolSync Backups  | `5 10 * * 2`   |
 | VolSync Backups  | `5 11 * * 2`   |
