@@ -25,7 +25,7 @@ Tube Archivist functions as the homelab's dedicated YouTube indexing and media a
 
 ### Key Workloads & Architecture
 
-- **Tube Archivist Server (`bbilly1/tubearchivist:v0.6.0`)**: Main application pod running Django and Celery background workers. In v0.6.0, media and artwork are served natively by the application on port `8000`, completely eliminating the legacy bundled Nginx server.
+- **Tube Archivist Server (`bbilly1/tubearchivist:v0.6.0`)**: Main application pod running Django and Celery background workers. In v0.6.0, media and artwork are served natively by the application on port `24000` (overriding default 8000 via `TA_PORT` to avoid conflict with Gluetun's control server), completely eliminating the legacy bundled Nginx server.
 - **Gluetun VPN Sidecar (`ghcr.io/qdm12/gluetun:v3.41.3`)**: Routes outgoing media downloads over an AirVPN WireGuard tunnel to protect cluster IP identity and mitigate YouTube rate-limiting.
 - **Proof-of-Origin Sidecar (`brainicism/bgutil-ytdlp-pot-provider:2.0.2`)**: An in-pod sidecar serving automated Proof-of-Origin (PO) tokens on port `4416` to `yt-dlp`, preventing YouTube bot-detection blocks and `403 Forbidden` errors.
 - **OAuth2 Proxy Sidecar (`quay.io/oauth2-proxy/oauth2-proxy:v7.15.5`)**: Secures incoming HTTP traffic via Pocket ID (OIDC SSO), passing authenticated identity headers (`X-Forwarded-User`) while preserving anonymous access for static assets and API tokens.
