@@ -34,10 +34,11 @@ The gateway manages traffic between external frontier models (Google Gemini) and
 
 ## Deployed Resources
 
-| Component              | Details                                           |
-| ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `20m` CPU / `100Mi` Memory                        |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `20m` CPU / `100Mi` Memory                                  |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`ai-gateway.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard           |
 
 ## Schedules & Backups
 

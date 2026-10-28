@@ -49,7 +49,7 @@ Audiobookshelf serves as the homelab's central platform for listening to audiobo
 
 | Component              | Details                                                         |
 | ---------------------- | --------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `270Mi` Memory                                      |
+| **Compute (Requests)** | `27m` CPU / `270Mi` Memory                                      |
 | **Storage Requested**  | 15.5Gi Total &mdash; `12.5Gi` (ceph-block), `3Gi` (nfs-client)  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`audiobookshelf.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                            |

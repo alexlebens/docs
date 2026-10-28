@@ -20,7 +20,7 @@ icon: material/music-box-multiple
 
 ## Notes
 
-An alternative to [yubal](./yubal.md), it collects music from multiple streaming and sharing services and organizes it for import into [Navidrome](./navidrome.md).
+This collects music from multiple streaming and sharing services and organizes it for import into [Navidrome](./navidrome.md).
 
 ### Key Features
 

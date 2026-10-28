@@ -30,7 +30,7 @@ Both [qbit-manage](https://github.com/StuffAnThings/qbit_manage) and [qui](https
 
 | Component              | Details                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `120m` CPU / `1.3Gi` Memory                                                                            |
+| **Compute (Requests)** | `520m` CPU / `2.3Gi` Memory                                                                            |
 | **Storage Requested**  | 5.5Gi Total &mdash; `2.5Gi` (ceph-block), `1Gi` (ceph-filesystem), `2Gi` (nfs-client)                  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`qbittorrent.alexlebens.dev, qui.alexlebens.dev`), Gluetun VPN (Airvpn) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                                     |

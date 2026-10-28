@@ -34,8 +34,8 @@ Unlike multi-tenant model runtimes, `llama-server` runs dedicated, decoupled pro
 
 | Component              | Details                                     |
 | ---------------------- | ------------------------------------------- |
-| **Compute (Requests)** | `300m` CPU / `7.0Gi` Memory                 |
-| **Storage Requested**  | 21Gi Total &mdash; `21Gi` (ceph-filesystem) |
+| **Compute (Requests)** | `300m` CPU / `7Gi` Memory                   |
+| **Storage Requested**  | 18Gi Total &mdash; `18Gi` (ceph-filesystem) |
 | **Observability**      | Blackbox Probe, ServiceMonitor              |
 
 ## Schedules & Backups

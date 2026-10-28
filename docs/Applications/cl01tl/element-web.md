@@ -45,7 +45,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.12.32`
+- **Version:** `v1.12.33`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/element-web)
 - **App Sources:**
     - [github.com/element-hq/element-web](https://github.com/element-hq/element-web)

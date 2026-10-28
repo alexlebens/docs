@@ -58,7 +58,7 @@ In the cluster, LibreChat routes all model requests through [AI Gateway](./ai-ga
 
 | Component              | Details                                             |
 | ---------------------- | --------------------------------------------------- |
-| **Compute (Requests)** | `52m` CPU / `1.6Gi` Memory                          |
+| **Compute (Requests)** | `42m` CPU / `1.0Gi` Memory                          |
 | **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                        |

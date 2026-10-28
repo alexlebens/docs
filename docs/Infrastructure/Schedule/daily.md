@@ -139,7 +139,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:20 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `20 12 * * *` |
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
-    | 12:35 | [yubal](../../Applications/cl01tl/yubal.md) | VolSync Backups | `35 12 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../../Applications/cl01tl/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
@@ -209,7 +208,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:20 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `20 12 * * *` |
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
-    | 12:35 | [yubal](../../Applications/cl01tl/yubal.md) | VolSync Backups | `35 12 * * *` |
 
 === "Postgres Backups"
 

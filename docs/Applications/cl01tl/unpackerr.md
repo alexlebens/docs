@@ -41,7 +41,7 @@ Starting in version 1.0.0, Unpackerr features a native Web UI and HTTP API for i
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (nfs-client)                       |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`unpackerr.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard          |
 
 ## Schedules & Backups
 
