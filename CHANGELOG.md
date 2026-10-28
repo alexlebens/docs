@@ -2,6 +2,65 @@
 
 <!-- version list -->
 
+## v1.64.0 (2026-10-28)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`9b8318d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9b8318dacf2926c0b6db3eb136f317dba1020e1e))
+
+- **deps**: Lock file maintenance
+  ([`4afd884`](https://gitea.alexlebens.dev/alexlebens/docs/commit/4afd884b4de53899d30f543b714a627bf3319b92))
+
+- **deps**: Update dependency zensical to >=0.0.73
+  ([`0322fbe`](https://gitea.alexlebens.dev/alexlebens/docs/commit/0322fbeee5f9cf5d8b4b4e7fc7c7fe789743bc6e))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.73
+  ([`fc1152e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/fc1152e2c63fa8dfb4e200c7657e39ba8e9db02f))
+
+- **deps**: Update python to >=3.15.2
+  ([`4845591`](https://gitea.alexlebens.dev/alexlebens/docs/commit/48455910a0f8489ac2e58625d4e6fb85404321da))
+
+### Continuous Integration
+
+- Update python version
+  ([`9c896bd`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9c896bd66c25525287ddc4da1a97d64691f18b13))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`013c3ea`](https://gitea.alexlebens.dev/alexlebens/docs/commit/013c3ea33cb9d267ad233c11512fab6adef9705c))
+
+- Auto-sync documentation infrastructure
+  ([`b90a31c`](https://gitea.alexlebens.dev/alexlebens/docs/commit/b90a31c518480decfacb702fa2030a8d5c7bf5be))
+
+### Features
+
+- Change port
+  ([`ecf33ec`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ecf33ec42c6082b754726a47a6338e307f790873))
+
+- Sync docs
+  ([`866a70b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/866a70bbcdd91187b3d8397b184dc5700d5856c5))
+
+- Update docs
+  ([`70481ac`](https://gitea.alexlebens.dev/alexlebens/docs/commit/70481ac47daeeee321d0647af6e6cceec7c62648))
+
+- Update eraser
+  ([`882f304`](https://gitea.alexlebens.dev/alexlebens/docs/commit/882f304984a350fbad8f5e1b52aaf9aee176fda7))
+
+- Update lock
+  ([`7f953c3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7f953c3789e9d63362c201a48917908ffed54be8))
+
+- Update schedules
+  ([`d9daadf`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d9daadf261efeb462dc0ae437d2d69dbaceea699))
+
+- Update standards for trek
+  ([`faa40bd`](https://gitea.alexlebens.dev/alexlebens/docs/commit/faa40bd33877df3313057a3df5d3341dcb30a4fc))
+
+- Update tubearchivist
+  ([`eab3d12`](https://gitea.alexlebens.dev/alexlebens/docs/commit/eab3d129d4265581714ee501cd7459d52d5ed8b4))
+
+
 ## v1.63.0 (2026-10-26)
 
 ### Documentation
