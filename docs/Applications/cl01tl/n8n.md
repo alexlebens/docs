@@ -53,12 +53,13 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `2.46.0`
+- **Version:** `3.0.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
 - **App Sources:**
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)
     - [github.com/oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy)
     - [hub.docker.com/r/n8nio/n8n](https://hub.docker.com/r/n8nio/n8n)
+    - [hub.docker.com/r/n8nio/runners](https://hub.docker.com/r/n8nio/runners)
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/n8n-io/n8n-hosting/tree/main/charts/n8n](https://github.com/n8n-io/n8n-hosting/tree/main/charts/n8n)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

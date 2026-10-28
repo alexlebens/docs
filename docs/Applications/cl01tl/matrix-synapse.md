@@ -64,7 +64,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `vv1.164.0`
+- **Version:** `vv1.164.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/matrix-synapse)
 - **App Sources:**
     - [github.com/element-hq/synapse](https://github.com/element-hq/synapse)
