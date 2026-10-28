@@ -63,7 +63,7 @@ External bare-metal hosts and standalone IoT hardware are integrated directly vi
 | **Connectivity**       | HTTPRoute via traefik-gateway (`alertmanager.alexlebens.dev, prometheus.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                                                             |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                     |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor, PrometheusRule, Grafana Dashboard                        |
 
 ## Schedules & Backups
 
