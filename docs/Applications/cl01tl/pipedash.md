@@ -24,7 +24,7 @@ Pipedash is a self-hosted unified CI/CD pipeline dashboard built in Rust that ag
 
 ### Key Features
 
-- **Multi-Provider CI/CD Aggregation:** Monitors and manages workflows across [GitHub Actions](https://github.com/alexlebens/helm-charts), [Gitea Actions](gitea.md) (`infrastructure`, `docs`, and `helm-charts`), and [Argo CD](argocd.md) GitOps applications from a single dashboard.
+- **Multi-Provider CI/CD Aggregation:** Monitors and manages workflows across [GitHub Actions](https://github.com/alexlebens/helm-charts), [Gitea Actions](gitea.md) (`infrastructure`, `docs`, `helm-charts`, and `blog`), [Argo CD](argocd.md) GitOps applications, and [Komodo](komodo.md) stacks from a single dashboard.
 - **Declarative Provider Configuration:** Providers, polling intervals, and repository/application filters are declaratively provisioned via `config.toml` and automatically synchronized with the database on startup.
 - **Encrypted Credential Storage & Vault Lock:** Provider API tokens are injected from [OpenBao](openbao.md) via `ExternalSecret` and stored encrypted at rest using the Pipedash vault key (`PIPEDASH_VAULT_PASSWORD`), which also protects the web UI and REST API via Bearer token authentication.
 - **Database & Storage:** Backed by a dedicated CloudNativePG PostgreSQL 18 cluster with automated S3 object store backups, paired with a 2Gi Ceph-block PVC (`pipedash-data`) backed up across Tier A, Tier C, and Tier D via VolSync.
