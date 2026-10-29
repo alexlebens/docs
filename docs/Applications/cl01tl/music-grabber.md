@@ -36,7 +36,7 @@ This collects music from multiple streaming and sharing services and organizes i
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
 | **Compute (Requests)** | `11m` CPU / `115Mi` Memory                                     |
-| **Storage Requested**  | 2Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (nfs-client)       |
+| **Storage Requested**  | 11Gi Total &mdash; `10Gi` (ceph-block), `1Gi` (nfs-client)     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`music-grabber.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                             |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                 |

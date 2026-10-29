@@ -779,6 +779,13 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:3feb0bd9-cc2f-5acd-b4d8-f3d16288160e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261029T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:466b0160-b513-57d5-b621-d8160626d6cb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
 DURATION:PT5M
 DTSTART:20261029T075000Z
@@ -1512,6 +1519,13 @@ DURATION:PT5M
 DTSTART:20261029T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:7fd64535-359a-54d7-b41f-ad6c047660ca@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261029T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:44f2ceea-0006-5c7a-8230-7ec8a7342f05@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -2781,6 +2795,13 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:047d4c12-453b-5e24-80da-cecd87970a46@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261030T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:fa9e85a9-1020-5878-9c3b-3c663ca40b27@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
 DURATION:PT5M
 DTSTART:20261030T075000Z
@@ -3145,6 +3166,13 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:a62999db-632e-518f-acf2-8187283c3cd3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 10 10 * * 5
+DURATION:PT5M
+DTSTART:20261030T101000Z
+SUMMARY:[pipedash] VolSync Backups
+UID:b02235c1-3497-57de-b392-7c581b675371@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: memos\\nTask: Postgres Backups\\nCron: 0 15 10 * * *
 DURATION:PT5M
 DTSTART:20261030T101500Z
@@ -3327,6 +3355,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:47c23c5f-6f46-500f-bdee-117f6ee1bf00@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 10 11 * * 5
+DURATION:PT5M
+DTSTART:20261030T111000Z
+SUMMARY:[pipedash] VolSync Backups
+UID:93436065-1e5c-5a70-9107-6ed4be442574@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: radarr-anime\\nTask: VolSync Backups\\nCron: 10 11 * * *
 DURATION:PT5M
 DTSTART:20261030T111000Z
@@ -3500,6 +3535,13 @@ DURATION:PT5M
 DTSTART:20261030T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:1afe4ab7-eefe-5568-be80-87e1cbb38ee8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261030T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:f6c88957-4bf1-5d8e-a42c-cb1e02c8661d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -4762,6 +4804,13 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:92891a6f-fbab-59da-9ab5-4b912d94d5a6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261031T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:65404d95-9b21-572c-b1da-308e66d06109@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
 DURATION:PT5M
 DTSTART:20261031T075000Z
@@ -5474,6 +5523,13 @@ DURATION:PT5M
 DTSTART:20261031T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:85ebbfaa-0ce4-58cb-a7b7-0bc431e9aa30@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261031T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:bd4692ec-6ba5-517b-a26b-0c1e1b6f325b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -6806,6 +6862,13 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:0f8423e2-4d4b-512e-a23e-3a9d7e7d05c0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261101T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:a7bff385-526b-5b90-aa70-9d6f36ec9deb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
 DURATION:PT5M
 DTSTART:20261101T075000Z
@@ -7485,6 +7548,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:53bb3d60-33b5-5d14-99b8-f676472a5621@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261101T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:abcf59cd-cf34-5b22-837d-4e9081765721@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
 DURATION:PT5M
 DTSTART:20261101T151000Z
@@ -7952,6 +8022,13 @@ DURATION:PT5M
 DTSTART:20261102T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:4bbb4e15-0715-58af-8813-d9047b724e97@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261102T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:5991676f-c748-5e70-a2d6-6fe611093cb5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -8486,6 +8563,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:d98d66b4-cc78-5bd1-8816-feac2e90c353@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261102T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:1461dfd0-ce38-5469-8ec8-2bad772f8b6f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
 DURATION:PT5M
 DTSTART:20261102T151000Z
@@ -8946,6 +9030,13 @@ DURATION:PT5M
 DTSTART:20261103T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:33d99d79-9b56-5331-9393-403fb43ac2aa@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261103T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:81689231-dc63-5bf6-a03c-c16418f985d6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -9480,6 +9571,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:62a9983c-3867-559d-a9f3-5d6c53e5fba0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261103T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:6b68e10b-89d7-5322-bdbd-dc3c63d5595a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
 DURATION:PT5M
 DTSTART:20261103T151000Z
@@ -9940,6 +10038,13 @@ DURATION:PT5M
 DTSTART:20261104T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:dc397477-df0c-5aee-873d-f24cd9f9ae1e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261104T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:66dbc6f3-b6f0-5656-9a55-a8eeb45c371e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -10474,6 +10579,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:69f5699a-5b44-54fa-986b-ba9fa1f3aa2d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261104T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:b70ebaa4-3614-518a-8b93-1746ea7a630e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
 DURATION:PT5M
 DTSTART:20261104T151000Z
@@ -10934,6 +11046,13 @@ DURATION:PT5M
 DTSTART:20261105T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:752f1f5d-62b3-5402-8228-3d0f24cfb803@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261105T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:717fae0f-f11f-513c-85a4-75bf5905235a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -11468,6 +11587,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:68c1ff34-365c-5f1c-a360-21ddda825e13@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261105T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:4d077368-2daf-51a4-ae63-141c66bd9ae6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
 DURATION:PT5M
 DTSTART:20261105T151000Z
@@ -11930,6 +12056,13 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:b8c065cb-515f-557e-a8dd-2532d39700d2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261106T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:8aab0705-630d-5530-aba6-966168b73505@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
 DURATION:PT5M
 DTSTART:20261106T075000Z
@@ -12189,6 +12322,13 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:8ba95212-1a05-5379-a43a-4658a079c9c9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 10 10 * * 5
+DURATION:PT5M
+DTSTART:20261106T101000Z
+SUMMARY:[pipedash] VolSync Backups
+UID:0bb7548e-c409-5513-81d5-f9c67b8c1089@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: memos\\nTask: Postgres Backups\\nCron: 0 15 10 * * *
 DURATION:PT5M
 DTSTART:20261106T101500Z
@@ -12329,6 +12469,13 @@ SUMMARY:[subwave] VolSync Backups
 UID:20947e14-c96f-5a9c-8515-779e07278e9a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 10 11 * * 5
+DURATION:PT5M
+DTSTART:20261106T111000Z
+SUMMARY:[pipedash] VolSync Backups
+UID:09284359-dc98-5a31-9c54-93fe62e6d8cc@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: radarr-anime\\nTask: VolSync Backups\\nCron: 10 11 * * *
 DURATION:PT5M
 DTSTART:20261106T111000Z
@@ -12446,6 +12593,13 @@ DURATION:PT5M
 DTSTART:20261106T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:3b3fca1a-fd5c-5690-8456-39e8a07dac8a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261106T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:035c421f-f207-57b2-a97f-04bedb5e4a89@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
@@ -12901,6 +13055,13 @@ DURATION:PT5M
 DTSTART:20261107T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:675fb90c-fea9-5378-b31b-8f6d3d0c29d3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261107T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:d1c6aa6f-337a-5623-a4ce-d8a91e59feb1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -13412,6 +13573,13 @@ DURATION:PT5M
 DTSTART:20261107T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:81d0b7aa-d5d5-5db5-b73f-0695f9cf6c0f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261107T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:ed7f739f-b416-5d7b-90a7-38e10e7c879f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
@@ -13930,6 +14098,13 @@ DURATION:PT5M
 DTSTART:20261108T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:96770112-efd5-5fee-9501-6b46d13b9888@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261108T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:906bf903-2da5-58b8-9066-b012c3ececdb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -14464,6 +14639,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:6185fd29-ce94-598d-9200-9b584ef808ee@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261108T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:cbda3717-dae4-5cfa-8c91-fc02e1b5b365@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
 DURATION:PT5M
 DTSTART:20261108T151000Z
@@ -14931,6 +15113,13 @@ DURATION:PT5M
 DTSTART:20261109T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:945a33ef-3426-5367-975d-d76cccf724d2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261109T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:049e09fb-2cd1-5acf-aed7-0827d494c6a3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -15465,6 +15654,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:abf8274a-e131-5df9-bb25-3a58de46829d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261109T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:08427db2-dc75-52b2-bd25-a8887dc44242@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
 DURATION:PT5M
 DTSTART:20261109T151000Z
@@ -15925,6 +16121,13 @@ DURATION:PT5M
 DTSTART:20261110T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:28e3a9bd-9221-5d1a-94a3-e32f629e0995@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261110T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:5ca152b1-3ffb-5453-bf64-722b637d61a3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -16459,6 +16662,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:f3dd848c-92eb-5f7e-86f6-dfb0e63a133b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261110T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:eae192b9-ac66-598d-aec7-7871b0af9dd7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *
 DURATION:PT5M
 DTSTART:20261110T151000Z
@@ -16919,6 +17129,13 @@ DURATION:PT5M
 DTSTART:20261111T074500Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:6a83e090-d6c2-56c7-ba8b-808cbfba5e29@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261111T074500Z
+SUMMARY:[pipedash] Postgres Backups
+UID:e2e7db75-c75f-5db8-a896-015677cc2656@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 50 7 * * *
@@ -17451,6 +17668,13 @@ DURATION:PT5M
 DTSTART:20261111T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:373604a3-29a4-5fea-9fda-f84afac6bef8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261111T123500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:5dca0825-4f10-57f3-a5f8-8926e68f2ce7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 10 15 * * *

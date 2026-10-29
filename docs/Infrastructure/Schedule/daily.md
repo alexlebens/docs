@@ -77,6 +77,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:40 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `40 7 * * *` |
     | 07:40 | [yamtrack](../../Applications/cl01tl/yamtrack.md) | Postgres Backups | `0 40 7 * * *` |
     | 07:45 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `45 7 * * *` |
+    | 07:45 | [pipedash](../../Applications/cl01tl/pipedash.md) | Postgres Backups | `0 45 7 * * *` |
     | 07:50 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `50 7 * * *` |
     | 07:55 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `55 7 * * *` |
     | 08:00 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `0 8 * * *` |
@@ -139,6 +140,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:20 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `20 12 * * *` |
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
+    | 12:35 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `35 12 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../../Applications/cl01tl/blocky.md) | Postgres Backups | `0 25 15 * * *` |
 
@@ -208,6 +210,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:20 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `20 12 * * *` |
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
+    | 12:35 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `35 12 * * *` |
 
 === "Postgres Backups"
 
@@ -248,6 +251,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:35 | [streamystats](../../Applications/cl01tl/streamystats.md) | Postgres Backups | `0 35 7 * * *` |
     | 07:35 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | Postgres Backups | `0 35 7 * * *` |
     | 07:40 | [yamtrack](../../Applications/cl01tl/yamtrack.md) | Postgres Backups | `0 40 7 * * *` |
+    | 07:45 | [pipedash](../../Applications/cl01tl/pipedash.md) | Postgres Backups | `0 45 7 * * *` |
     | 10:15 | [memos](../../Applications/cl01tl/memos.md) | Postgres Backups | `0 15 10 * * *` |
     | 15:10 | [outline](../../Applications/cl01tl/outline.md) | Postgres Backups | `0 10 15 * * *` |
     | 15:25 | [blocky](../../Applications/cl01tl/blocky.md) | Postgres Backups | `0 25 15 * * *` |

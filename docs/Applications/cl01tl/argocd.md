@@ -37,6 +37,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
     - [Gitea](./gitea/): Uses `role:ci-diff` to inspect and sync application diffs during CI pipelines.
     - [Homepage](./homepage/): Uses `role:readonly` to power cluster status and deployment metrics on the dashboard.
     - [LibreChat](./librechat/): Connects via the companion `argocd-mcp` (Model Context Protocol) service using dedicated API and MCP auth tokens.
+    - [Pipedash](./pipedash/): Uses `role:ci-diff` and `role:readonly` to monitor application sync statuses, inspect resource trees, and trigger syncs from the unified CI/CD dashboard.
 
 ### High Availability & Caching
 
