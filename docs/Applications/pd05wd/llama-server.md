@@ -15,9 +15,9 @@ icon: material/server-network
 
 ## Notes
 
-`llama-server` on `pd05wd` provides dedicated, GPU-accelerated LLM inference using [llama.cpp](https://github.com/ggml-org/llama.cpp) with CUDA compilation. It offloads all transformer layers to the host NVIDIA GPU (`--n-gpu-layers 99`) and enables Flash Attention for fast token generation.
+`llama-server` on `pd05wd` provides dedicated, GPU-accelerated LLM inference and embeddings using [llama.cpp](https://github.com/ggml-org/llama.cpp) with CUDA compilation. It offloads all transformer layers for both models to the host NVIDIA GPU (`--n-gpu-layers 99`) and enables Flash Attention for fast token generation and embedding computation.
 
-It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl01tl` Kubernetes cluster over Tailscale (`llama-server-pd05wd`).
+It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl01tl` Kubernetes cluster over Tailscale (`llama-server-pd05wd`), serving text completions on port 8080 and embeddings on port 8081 with path-based routing via Tailscale Serve.
 
 ## Service Configuration
 
@@ -29,7 +29,8 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
         - `--hf-repo`: `unsloth/gemma-4-12B-it-GGUF`
         - `--hf-file`: `gemma-4-12b-it-UD-Q4_K_XL.gguf`
         - `--alias`: `gemma4:12b`, `gemma4`
-        - `--ctx-size`: `40960` (40K tokens)
+        - `--port`: `8080`
+        - `--ctx-size`: `16384` (16K tokens, sized to allow concurrent embedding model on 12GB VRAM)
         - `--cache-type-k` / `--cache-type-v`: `q4_0`
         - `--threads`: `6` (tuned for AMD Ryzen 7 7800X3D 3D V-Cache cores)
         - `--parallel`: `1`
@@ -42,9 +43,29 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
         - `--api-key`: configured via `LLAMA_API_KEY` environment variable
         - `--cors-origins`: restricted to `localhost`
     - **GPU Passthrough**: NVIDIA GPU with all capabilities reserved
+- **Container**: `llama-server-embedding`
+    - **Image**: `ghcr.io/ggml-org/llama.cpp:server-cuda`
+    - **Parameters**:
+        - `--hf-repo`: `ggml-org/embeddinggemma-2-GGUF`
+        - `--hf-file`: `embeddinggemma-2-Q8_0.gguf`
+        - `--alias`: `embeddinggemma-2:latest`, `embeddinggemma-2`
+        - `--port`: `8081`
+        - `--embeddings`: enabled
+        - `--pooling`: `mean`
+        - `--embd-normalize`: `2`
+        - `--ctx-size`: `8192` (8K tokens)
+        - `--batch-size` / `--ubatch-size`: `2048` / `512`
+        - `--threads` / `--threads-batch`: `4` / `4`
+        - `--n-gpu-layers`: `99` (full VRAM layer offloading to RTX 3080 Ti 12GB)
+        - `--flash-attn`: enabled (`on`)
+        - `--metrics`: enabled
+        - `--api-key`: configured via `LLAMA_API_KEY` environment variable
+        - `--cors-origins`: restricted to `localhost`
+    - **Network**: Attaches to `llama-server` container network namespace (`network_mode: service:llama-server`)
+    - **GPU Passthrough**: NVIDIA GPU with all capabilities reserved
 - **Tailscale Sidecar**: `tailscale-llama-server`
     - **Hostname**: `llama-server-pd05wd`
-    - **Configuration**: Exposes API over tailnet using `serve.json`
+    - **Configuration**: Exposes unified HTTPS API over tailnet using `serve.json` (`/v1/embeddings` & `/embedding` &rarr; `8081`, `/` &rarr; `8080`)
 - **Storage Volumes**:
     - `models`: Persists Hugging Face cache and GGUF weights at `/models/cache`
 
