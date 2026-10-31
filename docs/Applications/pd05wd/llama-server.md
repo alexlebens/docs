@@ -54,8 +54,9 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
         - `--pooling`: `mean`
         - `--embd-normalize`: `2`
         - `--ctx-size`: `8192` (8K tokens)
-        - `--batch-size` / `--ubatch-size`: `2048` / `512`
+        - `--batch-size` / `--ubatch-size`: `4096` / `4096`
         - `--threads` / `--threads-batch`: `4` / `4`
+        - `--parallel`: `2`
         - `--n-gpu-layers`: `99` (full VRAM layer offloading to RTX 3080 Ti 12GB)
         - `--flash-attn`: enabled (`on`)
         - `--metrics`: enabled
