@@ -13,22 +13,27 @@ icon: material/tools
 </figure>
 
 <div align="center">
-  <a href="https://omni-tools.alexlebens.dev" class="md-button md-button--app">Omni Tools</a>
+  <a href="https://omni-tools.alexlebens.dev" class="md-button md-button--app">OmniTools</a>
 </div>
 
 </br>
 
 ## Notes
 
-A variety of useful tools for random things. No need to search obscure websites or download various different apps.
+OmniTools provides a variety of useful browser-based utilities for everyday tasks across images, video, audio, text, math, conversions, and developer tools. No need to search obscure websites or install multiple single-purpose apps.
 
-The hardest part is remembering the things it can do. Images, video, audio, text, math, etc.
+### Key Features
+
+- **Media & Conversion:** Image resizing, formatting, audio/video tools, and document utilities.
+- **Developer & Text Tools:** JSON formatting, hashing, encoding/decoding, regex testing, and diffing.
+- **Math & Utilities:** Unit conversions, calculators, and generators.
+- **Authentication:** Protected behind Pocket ID (OIDC SSO) via OAuth2-Proxy sidecar.
 
 ## Deployed Resources
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `10Mi` Memory                                   |
+| **Compute (Requests)** | `2m` CPU / `30Mi` Memory                                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`omni-tools.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                          |
 | **Observability**      | Blackbox Probe, ServiceMonitor                              |
@@ -49,4 +54,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [hub.docker.com/r/iib0011/omni-tools](https://hub.docker.com/r/iib0011/omni-tools)
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
