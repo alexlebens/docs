@@ -18,7 +18,7 @@ icon: simple/mongodb
 
 The **Percona Server for MongoDB Operator** (PSMDB Operator) provides Kubernetes-native automation for managing highly available, enterprise-grade MongoDB replica sets.
 
-### Key Capabilities
+### Key Features
 
 - **Cluster-Wide Management:** Deployed with `watchAllNamespaces: true` to discover and reconcile `PerconaServerMongoDB` Custom Resources across all application namespaces.
 - **Privacy & Telemetry:** Telemetry reporting is disabled (`disableTelemetry: true`).
@@ -26,13 +26,12 @@ The **Percona Server for MongoDB Operator** (PSMDB Operator) provides Kubernetes
 - **Application Workloads:** Powers database storage for stateful applications such as [Komodo](./komodo.md), which uses a 3-member replica set (`rs0`) with Percona Backup for MongoDB (PBM) streaming automated snapshots to S3.
 - **Monitoring & Observability:** Database instances deploy `percona/mongodb_exporter` sidecars scraped via Prometheus `PodMonitor` resources, feeding an in-depth Grafana dashboard (`mongodb-overview`) tracking active client locks, WiredTiger cache pressure, replication lag, and network throughput.
 
----
-
 ## Deployed Resources
 
-| Component         | Details           |
-| ----------------- | ----------------- |
-| **Observability** | Grafana Dashboard |
+| Component              | Details                     |
+| ---------------------- | --------------------------- |
+| **Compute (Requests)** | `100m` CPU / `150Mi` Memory |
+| **Observability**      | Grafana Dashboard           |
 
 ## Schedules & Backups
 
