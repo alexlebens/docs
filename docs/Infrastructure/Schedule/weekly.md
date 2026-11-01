@@ -214,7 +214,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:40 | [karakeep](../../Applications/cl01tl/karakeep.md) | VolSync Backups | `40 9 * * 5` |
     | 09:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 9 * * 5` |
     | 09:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 9 * * 5` |
-    | 09:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 9 * * 5` |
     | 10:00 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `0 10 * * 5` |
     | 10:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 10 * * 5` |
     | 10:10 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `10 10 * * 5` |
@@ -223,7 +222,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:40 | [karakeep](../../Applications/cl01tl/karakeep.md) | VolSync Backups | `40 10 * * 5` |
     | 10:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 10 * * 5` |
     | 10:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 10 * * 5` |
-    | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * 5` |
     | 11:00 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `0 11 * * 5` |
     | 11:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 11 * * 5` |
     | 11:10 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `10 11 * * 5` |

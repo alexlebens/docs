@@ -1255,13 +1255,6 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:79ebb65a-017a-5fe8-80ec-1c384f09b917@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261031T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:809a16b2-ce16-54a2-b5f4-079a0eae311b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 10 * * 6
 DURATION:PT5M
 DTSTART:20261031T105500Z
@@ -3327,13 +3320,6 @@ SUMMARY:[medialyze] VolSync Backups
 UID:c6d54973-7241-5586-b28a-179ebbdd47b2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261101T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:392fad7c-0fc0-5cb1-9f99-8cf79ca20e31@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 10 * * 0
 DURATION:PT5M
 DTSTART:20261101T105500Z
@@ -5350,13 +5336,6 @@ SUMMARY:[music-grabber] VolSync Backups
 UID:e98d85c0-2788-567c-aace-e017c94f542a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261102T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:1a342f07-2a07-5ab7-b8cb-f13dd31f73fc@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 10 * * 1
 DURATION:PT5M
 DTSTART:20261102T105500Z
@@ -7366,13 +7345,6 @@ SUMMARY:[n8n] VolSync Backups
 UID:6b381a42-4d44-5a0b-8bbb-761435fd3ae7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261103T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:e970d269-61e4-5f9c-9fa8-19230042ebb0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 10 * * 2
 DURATION:PT5M
 DTSTART:20261103T105500Z
@@ -8388,13 +8360,6 @@ SUMMARY:[navidrome] VolSync Backups
 UID:879c228f-7927-59b1-960c-6b334a6f9bcb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261104T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:04e17ea8-dcb3-53a5-924a-3a2544954fa1@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 55 10 * * 3
 DURATION:PT5M
 DTSTART:20261104T105500Z
@@ -9396,13 +9361,6 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:2e55d64b-e0dc-536f-9a62-6338599363e9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261105T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:35899778-f492-5835-8e0d-845bdb44efa5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 10 * * *
 DURATION:PT5M
 DTSTART:20261105T105500Z
@@ -10264,13 +10222,6 @@ SUMMARY:[music-grabber] VolSync Backups
 UID:072c9815-28e3-5a96-bc2b-f2ade58dc3dd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 9 * * 5
-DURATION:PT5M
-DTSTART:20261106T095500Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:57270d86-24ab-5a9a-b8de-f93624b27bc0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: n8n\\nTask: VolSync Backups\\nCron: 0 10 * * *
 DURATION:PT5M
 DTSTART:20261106T100000Z
@@ -10404,25 +10355,11 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:49560ddb-2c84-5972-962f-6173cbca18fc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261106T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:9825068a-1e49-511e-9090-1566d0414f24@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 10 * * *
 DURATION:PT5M
 DTSTART:20261106T105500Z
 SUMMARY:[qbittorrent] VolSync Backups
 UID:8ed93f1f-a075-5b37-bce8-d2dcdc07e30a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 10 * * 5
-DURATION:PT5M
-DTSTART:20261106T105500Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:98d79b74-577a-5e09-92ed-ab26d896e155@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: VolSync Backups\\nCron: 0 11 * * *
@@ -11389,13 +11326,6 @@ DURATION:PT5M
 DTSTART:20261107T105000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:951f2339-1eb9-5d08-95e5-7f780d5651cd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261107T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:9cc72b21-4fa8-5dea-988d-a8170630f739@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 10 * * *
@@ -12448,13 +12378,6 @@ SUMMARY:[medialyze] VolSync Backups
 UID:80a9bbf9-6560-514d-af3e-6a040838849d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261108T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:043180e7-abc7-563d-8058-fc0bdb6929c2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 10 * * 0
 DURATION:PT5M
 DTSTART:20261108T105500Z
@@ -13463,13 +13386,6 @@ SUMMARY:[music-grabber] VolSync Backups
 UID:9c5dc926-fefe-5889-b21c-29723c9111be@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261109T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:fd48c1cb-4af3-5916-9485-2c6e34ee69b3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 10 * * 1
 DURATION:PT5M
 DTSTART:20261109T105500Z
@@ -14469,13 +14385,6 @@ DURATION:PT5M
 DTSTART:20261110T105000Z
 SUMMARY:[n8n] VolSync Backups
 UID:2745d2e9-7455-5ecd-8572-b76e2711957e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261110T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:59c1bdea-fe32-58e1-8f1d-fe73b10c60ef@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 10 * * 2
@@ -15479,13 +15388,6 @@ SUMMARY:[navidrome] VolSync Backups
 UID:8d9b27c1-9fdd-576c-9879-0e03c89159e3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261111T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:75f9478c-fe69-5d9b-806d-8ffb6cf82298@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 55 10 * * 3
 DURATION:PT5M
 DTSTART:20261111T105500Z
@@ -16487,13 +16389,6 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:28ebcf50-9f69-5cc2-ae6c-44e959d5f6c3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261112T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:655e0d31-3612-593b-bf9d-38a1f5aeb281@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 10 * * 4
 DURATION:PT5M
 DTSTART:20261112T105500Z
@@ -17355,13 +17250,6 @@ SUMMARY:[music-grabber] VolSync Backups
 UID:f9aa6751-65ae-5dff-b618-e2b72699bcad@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 9 * * 5
-DURATION:PT5M
-DTSTART:20261113T095500Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:243a3e31-6804-507c-9dc6-76c3eba08aa4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: n8n\\nTask: VolSync Backups\\nCron: 0 10 * * *
 DURATION:PT5M
 DTSTART:20261113T100000Z
@@ -17495,25 +17383,11 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:712b46f3-d52d-556f-9816-9efe8f5e182a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261113T105000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:a418e42a-0145-5ea0-9a6f-010d61b75935@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 10 * * *
 DURATION:PT5M
 DTSTART:20261113T105500Z
 SUMMARY:[qbittorrent] VolSync Backups
 UID:94d5af82-1677-5b71-8cd0-000adb582a81@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 55 10 * * 5
-DURATION:PT5M
-DTSTART:20261113T105500Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:ebbd5902-0646-5a5e-9f0c-778d178864b3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: VolSync Backups\\nCron: 0 11 * * *

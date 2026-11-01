@@ -41,20 +41,17 @@ Both [qbit-manage](https://github.com/StuffAnThings/qbit_manage) and [qui](https
 | Job Type        | Schedule      |
 | --------------- | ------------- |
 | VolSync Backups | `45 10 * * *` |
-| VolSync Backups | `50 10 * * *` |
 | VolSync Backups | `55 10 * * *` |
 | VolSync Backups | `55 10 * * 4` |
-| VolSync Backups | `55 10 * * 5` |
 | VolSync Backups | `55 10 * * 6` |
 | VolSync Backups | `55 9 * * 4`  |
-| VolSync Backups | `55 9 * * 5`  |
 | VolSync Backups | `55 9 * * 6`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `5.2.1_v2.0.12-ls459`
+- **Version:** `5.2.3_v2.0.13-ls466`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/qbittorrent)
 - **App Sources:**
     - [github.com/qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent)

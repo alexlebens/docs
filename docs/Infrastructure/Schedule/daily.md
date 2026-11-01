@@ -115,7 +115,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:35 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `35 10 * * *` |
     | 10:40 | [prowlarr](../../Applications/cl01tl/prowlarr.md) | VolSync Backups | `40 10 * * *` |
     | 10:45 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `45 10 * * *` |
-    | 10:50 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `50 10 * * *` |
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * *` |
     | 11:00 | [radarr](../../Applications/cl01tl/radarr.md) | VolSync Backups | `0 11 * * *` |
     | 11:05 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `5 11 * * *` |
@@ -189,7 +188,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:35 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `35 10 * * *` |
     | 10:40 | [prowlarr](../../Applications/cl01tl/prowlarr.md) | VolSync Backups | `40 10 * * *` |
     | 10:45 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `45 10 * * *` |
-    | 10:50 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `50 10 * * *` |
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * *` |
     | 11:00 | [radarr](../../Applications/cl01tl/radarr.md) | VolSync Backups | `0 11 * * *` |
     | 11:05 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `5 11 * * *` |
