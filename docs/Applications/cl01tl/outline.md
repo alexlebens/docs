@@ -13,7 +13,6 @@ icon: simple/outline
 </figure>
 
 <div align="center">
-  <a href="https://outline.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
   <a href="https://outline.alexlebens.dev" class="md-button md-button--app">Outline</a>
 </div>
 
@@ -21,11 +20,14 @@ icon: simple/outline
 
 ## Notes
 
-Used to use Outline in before transitioning to this docs site. Works as a kind of note-taking app.
+A fast, collaborative team knowledge base and wiki built using React and Node.js.
 
-Backup in case I want to migrate away from Capacities. I prefer the object types in Capacities, but can work too.
+### Key Features
 
-Document attachments and avatars are stored on dedicated in-cluster Tier B Garage S3 (`outline-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+- **Document Collaboration & Editing:** Fast, markdown-compatible rich text editing with real-time multiplayer support.
+- **Authentication:** Protected behind Pocket ID via native OIDC SSO.
+- **Storage Topology:** Document attachments, avatars, and file uploads are stored on dedicated in-cluster Tier B Garage S3 (`outline-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
+- **Caching & Database:** Backed by CloudNativePG (PostgreSQL) and Valkey for high-performance session and collaboration state.
 
 ## Deployed Resources
 
@@ -57,6 +59,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/outline/outline](https://github.com/outline/outline)
     - [hub.docker.com/r/outlinewiki/outline](https://hub.docker.com/r/outlinewiki/outline)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
