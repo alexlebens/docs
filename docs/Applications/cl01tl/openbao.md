@@ -21,13 +21,23 @@ icon: simple/openbao
 
 ## Notes
 
-Retrieved by either [External Secrets](./external-secrets/) or [Secrets CSI](./secrets-store-csi-driver.md) for making them available in cluster.
+OpenBao operates as the foundational secret management and encryption-as-a-service engine for the homelab infrastructure. It provides centralized storage for sensitive application tokens, database credentials, encryption keys, and S3 credentials, acting as the primary root-of-trust across the `cl01tl` Kubernetes cluster.
 
-Can store other secrets, but primarily used for cluster secrets.
+### Key Features
 
-And by 'secrets' this means passwords, keys, etc, that are confidential and non-public.
+- **High Availability & Raft Storage:** Deployed as a 3-node HA cluster utilizing Integrated Raft storage backed by high-performance Ceph block storage (`ceph-block`).
+- **Automated Shamir Unsealing:** Auto-unsealed across nodes via three independent `vault-unseal` deployments managing Shamir shards (threshold 3 of 5).
+- **Cluster-Wide Secret Delivery:** Exposes a KV v2 secrets engine (`secret/`) consumed by workloads via the External Secrets Operator (`ClusterSecretStore: openbao`) and Secrets Store CSI Driver.
+- **Multi-Tier Scheduled Backups:** Daily automated snapshot agent (`0 4 * * *`) pushing snapshots to Garage S3 Tier A (`s3://openbao-backups`), with secondary offsite S3 replications to Raspberry Pi (Tier C) and Backblaze B2 (Tier D).
+- **Authentication Engines:** Integrated with Pocket ID via native OIDC SSO for web UI access, alongside Kubernetes ServiceAccount authentication for automated workload secret injection.
+- **Observability:** Monitored with Prometheus metrics (`/v1/sys/metrics`), ServiceMonitor telemetry, Grafana platform dashboard, and synthetic health probes via Prometheus Blackbox exporter (`common-helpers`) internally (`http://openbao.openbao:8200`) and externally (`https://bao.alexlebens.dev`).
 
-Very, _very_ important not to lose data. Very backed up and very tested to restore.
+### Architecture & Secret Delivery
+
+Workloads across the cluster access secrets through two primary integration paths:
+
+- **[External Secrets Operator](./external-secrets.md):** Continuously reconciles secrets from OpenBao into native Kubernetes `Secret` resources for declarative environment and volume injection.
+- **[Secrets Store CSI Driver](./secrets-store-csi-driver.md):** Mounts secret objects directly into container volumes from OpenBao at pod startup, avoiding persistent storage of sensitive plaintext tokens in etcd.
 
 ## Deployed Resources
 
@@ -51,7 +61,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v2.7.2`
+- **Version:** `2.7.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
 - **App Sources:**
     - [github.com/openbao/openbao](https://github.com/openbao/openbao)
@@ -64,3 +74,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
