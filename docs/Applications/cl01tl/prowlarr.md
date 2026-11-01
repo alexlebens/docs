@@ -20,9 +20,16 @@ icon: material/transit-connection-variant
 
 ## Notes
 
-Manages and automates configuration of trackers for the Servarr instances.
+Prowlarr serves as the centralized indexer management proxy for the homelab's media stack. It aggregates and manages both Usenet indexers and Torrent trackers, automatically synchronizing indexer settings, credentials, and search capabilities across client Servarr applications ([Radarr](./radarr/), [Sonarr](./sonarr/), [Lidarr](./lidarr/), and [Readarr](./grimmory/)).
 
-Setup once here and all the others work.
+### Key Features
+
+- **Centralized Indexer Sync**: Configures torrent and Usenet indexers in a single location and automatically synchronizes them via API to downstream apps like [Radarr](./radarr/), [Sonarr](./sonarr/), and [Lidarr](./lidarr/).
+- **Indexer Proxy & Management**: Proxies indexer requests with support for custom search capabilities, category mappings, and rate limiting to avoid indexer bans.
+- **Authentication & Access Control**: Secured with an `oauth2-proxy` sidecar integrated with [Pocket ID](./pocket-id-operator/) (OIDC SSO), restricting dashboard access to members of the `admin` group.
+- **Storage & State**: Application configuration, indexer profiles, and SQLite state reside on a 5Gi `ceph-block` persistent volume mounted at `/config`.
+- **Automated Backup Tiering**: SQLite database and configuration files are protected using [VolSync](./volsync.md) with automated snapshots across Tier A (daily local), Tier C (weekly NAS), and Tier D (weekly Backblaze B2).
+- **Observability & Health Checks**: Exposes Prometheus metrics via an [exportarr](https://github.com/onedr0p/exportarr) sidecar on port 9792 and OAuth proxy metrics on port 44180 via a `ServiceMonitor`, paired with multi-target synthetic Blackbox probes.
 
 ## Deployed Resources
 
