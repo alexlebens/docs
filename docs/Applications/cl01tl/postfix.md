@@ -32,9 +32,10 @@ Protected by a dedicated Kubernetes NetworkPolicy that restricts ingress access 
 
 ## Deployed Resources
 
-| Component              | Details                  |
-| ---------------------- | ------------------------ |
-| **Compute (Requests)** | `5m` CPU / `32Mi` Memory |
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `52Mi` Memory         |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 

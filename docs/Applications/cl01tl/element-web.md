@@ -13,6 +13,7 @@ icon: simple/element
 </figure>
 
 <div align="center">
+  <a href="https://chat.alexlebens.dev" class="md-button md-button--app">Chat</a>
 </div>
 
 </br>

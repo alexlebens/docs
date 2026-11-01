@@ -14,6 +14,7 @@ icon: simple/karakeep
 </figure>
 
 <div align="center">
+  <a href="https://karakeep.alexlebens.dev/signin" class="md-button md-button--app">Karakeep</a>
   <a href="https://karakeep.alexlebens.dev" class="md-button md-button--app">Karakeep</a>
 </div>
 

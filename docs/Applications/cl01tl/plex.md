@@ -34,14 +34,13 @@ Plex is a personal media streaming server deployed on the `cl01tl` cluster that 
 
 ## Deployed Resources
 
-| Component              | Details                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `1000Mi` Memory                                                              |
-| **GPU / Acceleration** | `gpu.intel.com/i915: 1`                                                                   |
-| **Storage Requested**  | 201Gi Total &mdash; `200Gi` (ceph-block), `1Gi` (nfs-client)                              |
-| **Connectivity**       | LoadBalancer (`10.234.0.33:32400`), HTTPRoute via traefik-gateway (`plex.alexlebens.dev`) |
-| **Authentication**     | Plex.tv Cloud Auth / Native                                                               |
-| **Observability**      | Blackbox Probe                                                                            |
+| Component              | Details                                                      |
+| ---------------------- | ------------------------------------------------------------ |
+| **Compute (Requests)** | `100m` CPU / `700Mi` Memory                                  |
+| **GPU / Acceleration** | intel/i915: 1                                                |
+| **Storage Requested**  | 201Gi Total &mdash; `200Gi` (ceph-block), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`plex.alexlebens.dev`)        |
+| **Observability**      | Blackbox Probe                                               |
 
 ## Schedules & Backups
 
@@ -54,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Version:** `1.43.5.11079-b3b13e506-ls330`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/plex)
 - **App Sources:**
-    - [www.plex.tv](https://www.plex.tv/)
+    - [www.plex.tv/](https://www.plex.tv/)
     - [github.com/linuxserver/docker-plex](https://github.com/linuxserver/docker-plex)
     - [github.com/linuxserver/docker-plex/pkgs/container/plex](https://github.com/linuxserver/docker-plex/pkgs/container/plex)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

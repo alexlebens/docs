@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `26.10`
+- **Version:** `26.11`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/memos)
 - **App Sources:**
     - [github.com/usememos/memos](https://github.com/usememos/memos)

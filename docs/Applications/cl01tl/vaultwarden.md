@@ -15,6 +15,7 @@ icon: simple/vaultwarden
 
 <div align="center">
   <a href="https://passwords.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://passwords.alexlebens.dev/" class="md-button md-button--app">Passwords</a>
   <a href="https://passwords.alexlebens.dev" class="md-button md-button--app">Passwords</a>
 </div>
 

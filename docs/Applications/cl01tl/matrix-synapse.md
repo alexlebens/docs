@@ -14,6 +14,7 @@ icon: simple/matrix
 </figure>
 
 <div align="center">
+  <a href="https://matrix.alexlebens.dev/_matrix/client/versions" class="md-button md-button--app">Matrix</a>
 </div>
 
 </br>
