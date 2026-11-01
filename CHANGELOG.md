@@ -2,6 +2,22 @@
 
 <!-- version list -->
 
+## v1.65.1 (2026-11-01)
+
+### Chores
+
+- **deps**: Update dependency zensical to >=0.0.74
+  ([`c174489`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c174489a12a875cdabbc1302594c554e23c2f5c6))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.0.74
+  ([`5d0135d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5d0135d6ee3ca23b48e5caff3e22db96017291bc))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`9cf9d1d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9cf9d1d02e4821c47572770a9e5f3035cf2e24e6))
+
+
 ## v1.65.0 (2026-11-01)
 
 ### Chores
