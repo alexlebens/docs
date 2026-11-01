@@ -24,7 +24,7 @@ Manages certificates inside the Kubernetes cluster. Configured to issue certs fr
 
 Commonly used automatic background service used by other services.
 
-### Key Architecture & Features
+### Key Features
 
 - **Core Controllers:** Runs the main `cert-manager` controller (certificate lifecycle and renewal orchestration), `cainjector` (injecting CA bundles into webhooks and CRDs), and admission `webhook` (CRD validation and mutation).
 - **ACME DNS-01 Solver:** Uses Let's Encrypt ACME v2 production directory with Cloudflare DNS-01 challenge solving, allowing automated issuance and renewal for both internal and external cluster hostnames without opening inbound HTTP ports.

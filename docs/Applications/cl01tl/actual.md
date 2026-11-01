@@ -24,7 +24,7 @@ Actual Budget provides a private, self-hosted financial management and envelope 
 
 I'm using [SimpleFIN](https://beta-bridge.simplefin.org/) to setup bank sync. While not as pretty as something like Quicken, it is selfhosted and cheaper to pay SimpleFIN. Plus I have metrics and maybe setup alerts or other kinds of connections with that.
 
-### Key Architecture & Features
+### Key Features
 
 - **Envelope Budgeting & Account Tracking**: Manages personal financial accounts across checking, savings, and investment accounts with zero-based envelope budgeting.
 - **Authentication & SSO**: Integrated with [Pocket ID](./pocket-id-operator/) via OpenID Connect (OIDC) for single sign-on.

@@ -22,7 +22,7 @@ icon: material/dns
 
 The in-cluster DNS server for the `cl01tl` Talos Kubernetes cluster, handling `cluster.local` resolution for pod and service discovery. Managed via Helm for custom zone configuration beyond what the default Talos-bundled CoreDNS provides.
 
-### Key Architecture & Features
+### Key Features
 
 - **Three-Zone Server Configuration:** Runs three server blocks on port 53: a default catch-all zone (`.`) for general Kubernetes DNS with kubernetes, cache, loop, and loadbalance plugins; an `alexlebens.dev` zone forwarded to [Blocky](./blocky.md) / PowerDNS (`10.111.232.172`) for internal cluster service names managed by [External-DNS](./external-dns.md); and a `ts.net` zone forwarded to the [Tailscale operator](./tailscale-operator.md) DNS server (`10.97.20.219`) for Tailnet hostname resolution.
 - **High-Availability Deployment:** Runs 3 replicas with `system-cluster-critical` priority class and tolerations for both control-plane and uninitialized cloud-provider nodes, ensuring DNS remains available during node upgrades and cluster recovery.

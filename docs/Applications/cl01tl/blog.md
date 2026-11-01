@@ -27,7 +27,7 @@ icon: material/post
 
 Personal portfolio, photography gallery, and technical blog built with [Astro](https://astro.build) and served via a standalone [Bun](https://bun.sh) container runtime. Content is authored directly in local [MDX](https://mdxjs.com) (migrated away from headless CMS Directus) with fully automated CI/CD and container delivery.
 
-### Key Architecture & Features
+### Key Features
 
 - **Frontend & Styling:** Built on Astro with **Tailwind CSS v4** (`@tailwindcss/vite`), Fontsource Inter, and **Swup** (`@swup/astro`) enabling smooth, animated client-side page transitions, route prefetching, and asset caching.
 - **Content Pipeline:** Local MDX collections with automated reading time estimation, Shiki syntax highlighting, and dynamic RSS/sitemap feeds.

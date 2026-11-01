@@ -21,7 +21,7 @@ icon: simple/element
 
 Element Web provides the primary browser-based client interface for decentralized communication across the [Matrix-Synapse](./matrix-synapse/) homeserver.
 
-### Key Architecture & Features
+### Key Features
 
 - **Homeserver Integration:** Pre-configured to route directly to the internal [Matrix-Synapse](./matrix-synapse/) homeserver (`https://matrix.alexlebens.dev`) with homeserver discovery (`alexlebens.dev`).
 - **Single Sign-On (SSO):** Configured with immediate SSO redirection (`sso_redirect_options.immediate: true`) integrated with Pocket ID / AlexAuth.

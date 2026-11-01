@@ -25,7 +25,7 @@ Backrest provides a centralized, web-accessible backup orchestrator and manageme
 
 The backup plans are configured primarily for protecting irreplaceable files, personal documents, and core application state. To conserve storage and bandwidth, heavy video and media collections are intentionally excluded from Backrest backup plans.
 
-### Key Architecture & Workloads
+### Key Features
 
 - **Restic Orchestration**: Manages repositories and backup plans with automated cron execution, retention policies (forget and prune), and integrity checks without relying on ad-hoc host cron scripts.
 - **Backup Targets & Destinations**: Configured for multi-destination redundancy, targeting remote offsite storage (the offsite PiBox) and cloud storage via Backblaze B2 S3-compatible buckets.

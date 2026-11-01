@@ -26,7 +26,7 @@ Deployments run in-cluster (`cl01tl`), on Raspberry Pis ([ps08rp](../ps08rp/bloc
 
 Serves standard DNS (port 53 UDP/TCP), DNS-over-TLS (port 853), and DNS-over-HTTPS (port 443) using automated Let's Encrypt TLS certificates. Upstream queries use DNS-over-TLS to Cloudflare with aggressive ad and tracking blocking.
 
-### Key Architecture & Features
+### Key Features
 
 - **High-Availability DNS Proxy:** Runs 3 replicas with rolling update strategy and Cilium LoadBalancer IPAM (`10.234.0.32`), exposed over Tailscale (`tailscale.com/expose: "true"`) with automated Let's Encrypt TLS certificates (`blocky-tls`).
 - **PowerDNS Authoritative Backend:** Bundles 3 replicas of PowerDNS (`pdns-auth-51`) handling the `alexlebens.dev` zone and API integration for automated record creation.

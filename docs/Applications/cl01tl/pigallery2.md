@@ -23,7 +23,7 @@ icon: material/image-multiple
 
 PiGallery2 is a self-hosted photo gallery that reads directly from a directory structure, automatically scanning and indexing photos without any manual import step.
 
-Key features:
+### Key Features
 
 - **Automatic Scanning:** The Synology NAS `Storage/Pictures` directory is mounted read-only at `/app/data/images` and scanned automatically on startup and periodically — no manual import needed.
 - **Directory-Based Browsing:** Albums are derived directly from folder structure; no curation or import workflow required.

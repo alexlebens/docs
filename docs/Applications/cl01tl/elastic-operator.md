@@ -18,7 +18,7 @@ icon: simple/elasticsearch
 
 Elastic Cloud on Kubernetes (ECK) automates the deployment, lifecycle management, and operational orchestration of Elasticsearch clusters and Elastic stack components on Kubernetes.
 
-### Key Architecture & Workloads
+### Key Features
 
 - **Target Workloads:** Primarily provisions and manages the dedicated Elasticsearch index cluster supporting [TubeArchivist](./tubearchivist/) for fast video search, indexing, and transcript retrieval.
 - **Scoped Management:** Configured with `managedNamespaces: [tubearchivist]` to restrict operator watch scope and enforce least-privilege isolation.

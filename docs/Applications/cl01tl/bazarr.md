@@ -22,7 +22,7 @@ icon: material/subtitles
 
 Bazarr manages and automates subtitle downloads for media indexed across the homelab's [Sonarr](./sonarr/) and [Radarr](./radarr/) instances. It monitors existing video files and automatically fetches matching subtitle tracks based on preferred languages, providers, and audio sync requirements.
 
-### Key Architecture & Workloads
+### Key Features
 
 - **Subtitle Automation**: Interacts with the APIs of [Sonarr](./sonarr/) and [Radarr](./radarr/) to detect new media releases and missing subtitle tracks, saving subtitle files directly alongside media assets.
 - **Media Storage & Mounts**: Homelab media libraries are mounted from NFS (`bazarr-nfs-storage`) at `/mnt/store` for subtitle file management, while application configuration and SQLite state reside on a 5Gi `ceph-block` PVC mounted at `/config`.

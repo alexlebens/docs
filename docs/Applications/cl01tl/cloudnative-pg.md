@@ -23,7 +23,7 @@ icon: simple/postgresql
 
 The foundation for all PostgreSQL workloads in the cluster. Many core services depend on CNPG-managed databases, making it critical infrastructure on par with the CNI and storage layers.
 
-### Key Architecture & Features
+### Key Features
 
 - **Operator Model:** Installs the `cloudnative-pg` operator and the `plugin-barman-cloud` sidecar plugin as separate controllers. The operator manages `Cluster` CRDs for lifecycle, failover, and rolling upgrades; the Barman Cloud plugin handles WAL archiving and physical base backups without requiring pg_basebackup wrappers.
 - **Cluster Deployments:** Individual PostgreSQL clusters are provisioned via the custom [postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster) Helm chart, which wraps CNPG `Cluster` CRDs with sane defaults and consistent configuration.

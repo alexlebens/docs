@@ -23,7 +23,7 @@ icon: material/earth
 
 Dawarich serves as the homelab's self-hosted location history and geospatial tracking platform, acting as a privacy-respecting alternative to Google Timeline (Google Location History). It visualizes visited places, routes, and travel statistics over time.
 
-### Key Workloads & Architecture
+### Key Features
 
 - **Web Server (`main`)**: Rails application container handling HTTP API endpoints, map rendering, and timeline navigation.
 - **Background Worker (`sidekiq`)**: Dedicated Sidekiq container handling asynchronous point ingestion, reverse geocoding lookups, and batch imports from tracking devices.

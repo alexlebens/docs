@@ -22,7 +22,7 @@ icon: material/dns
 
 ExternalDNS automatically synchronizes exposed Kubernetes Services, Gateway API HTTPRoutes, Traefik IngressRoutes, and custom `DNSEndpoint` CRDs with multiple internal and network-level DNS providers.
 
-### Key Architecture & Features
+### Key Features
 
 - **Multi-Provider High-Availability Sync:** Runs four parallel synchronizers to maintain authoritative DNS records across the homelab infrastructure:
     - **UniFi Webhook (`external-dns-unifi`):** Syncs hostnames directly to the UniFi Gateway (`https://192.168.1.1`) via the `external-dns-unifi-webhook` sidecar.

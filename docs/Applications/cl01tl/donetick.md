@@ -22,7 +22,7 @@ icon: material/checkbox-marked-circle-outline
 
 Donetick is an open-source task and chore manager designed for collaborative tracking, scheduling, and habit management across individuals, families, and teams.
 
-### Key Architecture & Features
+### Key Features
 
 - **Collaborative Circles:** Organize tasks into dedicated circles with role-based member assignments (admin, manager, member) and shared chore tracking.
 - **Natural Language Parsing:** Automatically parses dates, recurrences, and priorities from phrases (e.g., _"Take out the recycling every Tuesday at 7pm"_).

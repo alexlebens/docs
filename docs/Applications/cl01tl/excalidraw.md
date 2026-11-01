@@ -20,7 +20,7 @@ icon: simple/excalidraw
 
 Excalidraw provides an open-source virtual hand-drawn style whiteboard for creating diagrams, wireframes, and architecture sketches used across documentation and blog posts.
 
-### Key Architecture & Features
+### Key Features
 
 - **Authentication via OAuth2-Proxy & Pocket ID:** Protected by an OAuth2-Proxy sidecar running alongside the Excalidraw frontend container, authenticating users against Pocket ID using standard OpenID Connect (OIDC) with PKCE.
 - **Client-Side State:** Excalidraw runs as a stateless client-side web application where drawing canvases and diagrams are processed and stored locally in browser storage or exported directly to image/file formats.

@@ -22,7 +22,7 @@ icon: material/key-chain
 
 External Secrets Operator (ESO) automates the retrieval, decryption, and lifecycle management of sensitive credentials by synchronizing values from [OpenBao](./openbao.md) directly into native Kubernetes `Secret` resources across all cluster namespaces.
 
-### Architecture & Key Features
+### Key Features
 
 - **Cluster-Wide Secret Store (`ClusterSecretStore`):** Configures an authenticated `openbao` backend pointing to `http://openbao-internal.openbao:8200` using Kubernetes ServiceAccount token projection (`role: external-secrets`, `audience: openbao`).
 - **Declarative Synchronization (`ExternalSecret`):** Workloads define target secrets, refresh intervals, and key mappings declaratively without exposing raw secrets in Git repositories.

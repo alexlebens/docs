@@ -25,7 +25,7 @@ ntfy (pronounced "notify") serves as the centralized HTTP-based publish-subscrib
 
 Widely integrated across homelab infrastructure either natively (e.g., Harbor webhook templates, Kaneo, S3 backup alerts) or bridged via Apprise for service status reports, backup alerts, and automated job events.
 
-### Key Architecture & Features
+### Key Features
 
 - **Pub/Sub Notification Engine:** Lightweight Go daemon serving pub/sub endpoints with topic authentication, access control (`NTFY_AUTH_DEFAULT_ACCESS: "deny-all"`), rate limiting, and cached delivery.
 - **Dedicated PostgreSQL Database:** Backed by CloudNativePG (`ntfy-postgresql-18-cluster`) for persistent user state, topic permissions, and notification history.

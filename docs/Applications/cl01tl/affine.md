@@ -25,7 +25,7 @@ AFFiNE combines docs, whiteboards, and database views into an integrated, offlin
 
 I've migrated to this from Capactiies to store long term notes and planning docs for personal use.
 
-### Key Architecture & Features
+### Key Features
 
 - True canvas and document duality: switch between linear writing and infinite whiteboard canvas seamlessly.
 - S3 Object Storage backed by in-cluster dedicated Garage S3 (`affine-assets` on [`garage-b`](garage-b.md)) with automated multi-tier replication.

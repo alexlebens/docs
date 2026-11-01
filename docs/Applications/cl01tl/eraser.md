@@ -18,7 +18,7 @@ icon: simple/eraser
 
 Eraser automatically cleans up non-running and unreferenced container images from all Kubernetes nodes in the cluster on a scheduled interval.
 
-### Key Architecture & Features
+### Key Features
 
 - **Automated Node Pruning:** Schedules non-running image scanning and cleanup across all cluster nodes every 4 hours (`scheduling.repeatInterval: 4h`, `beginImmediately: true`) using an `ImageList` resource targeting all non-running images (`*`).
 - **Collector & Remover Architecture:** Uses dedicated collector and remover DaemonSet components with direct node container runtime access (`/run/containerd/containerd.sock` CRI socket) to discover and prune orphaned container layers.

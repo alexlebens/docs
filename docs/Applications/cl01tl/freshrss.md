@@ -24,7 +24,7 @@ icon: simple/freshrss
 
 FreshRSS serves as the homelab's self-hosted RSS and Atom feed aggregator, providing a centralized hub for following news outlets, blogs, and software release feeds across web and mobile readers.
 
-### Key Architecture & Integrations
+### Key Features
 
 - **Web Server (`main`)**: PHP/Apache container serving the FreshRSS web interface and Google Reader API (`/api/greader.php`) endpoints for mobile clients (e.g. FocusReader, Read You, FeedMe).
 - **Scheduled Feed Refresh**: Built-in cron execution (`CRON_MIN: "13,43"`) periodically fetching new articles and keeping feeds synchronized twice per hour.

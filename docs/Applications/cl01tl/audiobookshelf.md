@@ -22,7 +22,7 @@ icon: simple/audiobookshelf
 
 Audiobookshelf serves as the homelab's central platform for listening to audiobooks and maintaining an archive of subscribed podcast feeds. It also serves as a secondary backup library for ebooks, while [Grimmory](./grimmory.md) remains the primary ebook server.
 
-### Key Workloads & Architecture
+### Key Features
 
 - **Audiobookshelf Server**: Deployed as the main container (`2.37.1`) managing audio streams, library metadata, and listening progress synchronization across web and mobile clients.
 - **Apprise Notification Sidecar**: Runs alongside the main server in a stateless, in-memory mode (`apprise:v1.5.4`) to dispatch library and system alert events to the homelab's `ntfy` service.

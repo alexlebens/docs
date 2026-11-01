@@ -29,7 +29,7 @@ Its this very site!
 
 Personal documentation site hosting architecture notes, infrastructure manifests, and application configurations for the homelab. Built with [Zensical](https://zensical.org) (the modern successor to Material for MkDocs) and served via Python web server.
 
-### Key Architecture & Features
+### Key Features
 
 - **Static Generation & Engine:** Built using Zensical with custom Material markdown extensions, alerts, mermaid diagrams, and interactive components.
 - **Runtime & Deployment:** Deployed with 3 rolling replicas behind Traefik Gateway (`docs.alexlebens.dev`) and Cloudflare Tunnel (`cloudflared`).

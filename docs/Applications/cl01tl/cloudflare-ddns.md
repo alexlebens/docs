@@ -18,7 +18,7 @@ icon: simple/cloudflare
 
 Keeps the `ddns.alexlebens.dev` A record continuously in sync with the cluster's public residential IP address. This is essential for external services that need a stable hostname to reach the homelab directly, such as Unifi's VPN service and Let's Encrypt ACME DNS-01 challenge verification.
 
-### Key Architecture & Features
+### Key Features
 
 - **IPv4-Only Updates:** Only resolves and publishes an IPv4 address (`IP6_PROVIDER: none`), matching the homelab's single-stack public connectivity.
 - **Cloudflare API Integration:** Authenticates against the Cloudflare API using a scoped API token synced from [OpenBao](./openbao.md) via an `ExternalSecret`, updating the DNS A record for the `ddns.alexlebens.dev` domain.

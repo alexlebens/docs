@@ -25,7 +25,7 @@ Foldergram is a local-only photo and video gallery application with an Instagram
 
 In this homelab setup, Foldergram automatically syncs photos marked as "Favorites" in Immich on a weekly schedule using a dedicated Kubernetes CronJob, displaying them in a curated feed.
 
-### Key Architecture & Features
+### Key Features
 
 - **Immich Favorites Sync:** Automated weekly CronJob querying the Immich API to download new favorites and prune un-favorited items.
 - **Shared Gallery Storage:** CephFS volume (`ReadWriteMany`) allowing concurrent access between the web application and the sync CronJob.

@@ -24,7 +24,7 @@ icon: simple/frigate
 
 Frigate serves as the homelab's real-time Network Video Recorder (NVR), handling IP camera video ingestion, hardware-accelerated video decoding, on-device AI object and audio detection, GenAI-assisted event review, and continuous recording storage.
 
-### Key Architecture & Workloads
+### Key Features
 
 - **Video Ingestion & Hardware Acceleration**: Streams are ingested via RTSP and WebRTC through `go2rtc` with Intel QuickSync / VAAPI GPU hardware acceleration (`intel/i915`) passed through to the container for efficient H.264/H.265 decoding.
 - **AI Object & Audio Detection**: Utilizes OpenVINO detectors (`ssdlite_mobilenet_v2`) for local real-time object recognition (people, cars, animals) alongside dedicated audio detection filters (speech, screaming, barking).
