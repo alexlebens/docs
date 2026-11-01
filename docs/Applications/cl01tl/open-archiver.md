@@ -7,6 +7,12 @@ icon: material/email-fast-outline
 
 <h1 align="center">OpenArchiver</h1>
 
+<figure markdown="span">
+  ![OpenArchiver](/images/logos/open-archiver.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![OpenArchiver](/images/logos/open-archiver-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>Continuous email archiving and indexing platform.</figcaption>
+</figure>
+
 <div align="center">
   <a href="https://open-archiver.alexlebens.dev" class="md-button md-button--app">Open Archiver</a>
 </div>
@@ -17,21 +23,21 @@ icon: material/email-fast-outline
 
 OpenArchiver is an open-source, self-hosted platform for continuously archiving, indexing, and searching emails from mailbox providers. It replaces local mail client archival (e.g. Thunderbird) with an automated, resilient in-cluster service.
 
-Key features and architecture:
+### Key Features
 
 - **Ingestion**: Continuous email synchronization via IMAP with Google App Passwords (`imap.gmail.com:993` via TLS).
 - **Search & Indexing**: Meilisearch backend providing instant search across email subjects, headers, bodies, and attachment content.
 - **Attachment Extraction**: Apache Tika sidecar container extracts text from PDFs, Office documents, and binary attachments for full-text indexing.
 - **Object Storage**: Raw email message files (`.eml`) and attachments are stored directly in Garage S3 (`open-archiver-assets`).
 - **Database & Cache**: Relational metadata stored in PostgreSQL (CloudNativePG), and background job queues handled by Valkey.
-- **Dashboard Discovery**: Automatically surfaced on Homepage under `Tools > Background` via HTTPRoute discovery annotations.
+- **Dashboard Discovery**: Automatically surfaced on Homepage under `Background` via HTTPRoute discovery annotations.
 
 ## Deployed Resources
 
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `47m` CPU / `893Mi` Memory                                     |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                         |
+| **Compute (Requests)** | `115m` CPU / `3.8Gi` Memory                                    |
+| **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                         |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                 |
