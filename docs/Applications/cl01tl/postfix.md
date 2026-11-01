@@ -12,6 +12,10 @@ icon: simple/gmail
   <figcaption>Internal SMTP relay forwarding outbound cluster notifications and transactional emails through Gmail SMTP.</figcaption>
 </figure>
 
+<div align="center">
+  <a href="https://grafana.alexlebens.dev/goto/h36Havfik?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
+</div>
+
 </br>
 
 ## Notes
@@ -24,7 +28,7 @@ Exposes internal cluster ports on port `25` (SMTP) and port `587` (Submission), 
 
 Authentication credentials and app passwords are synchronized from OpenBao into `postfix-credentials` via ExternalSecrets.
 
-Protected by a dedicated Kubernetes NetworkPolicy that restricts ingress access on ports 25 and 587 strictly to authorized client workloads (including Gitea, Vaultwarden, Immich, Audiobookshelf, Pocket-ID, Dawarich, Outline, Home Assistant, and Postiz).
+Protected by a dedicated Kubernetes NetworkPolicy that restricts ingress access on ports 25 and 587 strictly to authorized client workloads (including Gitea, Vaultwarden, Immich, Audiobookshelf, Pocket-ID, Dawarich, Outline, Home Assistant, and Postiz) and allows Prometheus metrics scraping on port 9154.
 
 ## Deployed Resources
 
