@@ -2,6 +2,81 @@
 
 <!-- version list -->
 
+## v1.65.0 (2026-11-01)
+
+### Chores
+
+- **deps**: Update astral-sh/setup-uv action to v10.3.3
+  ([`3756ae8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3756ae898a77a81cc9ba1d74ca59d925fb98fd42))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`2d5ba2e`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2d5ba2e85c4e45cb535ae50bc5612dcabbb1ec63))
+
+- Auto-sync documentation infrastructure
+  ([`ac170fa`](https://gitea.alexlebens.dev/alexlebens/docs/commit/ac170fabce40d4cbe2774324debf376a4a8115de))
+
+- Auto-sync documentation infrastructure
+  ([`dfb4bcb`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dfb4bcb469ab0baaa50007e339b12eaf130b8006))
+
+- Auto-sync documentation infrastructure
+  ([`982f95b`](https://gitea.alexlebens.dev/alexlebens/docs/commit/982f95b524f57f78a5859c0b2aee8af867160af2))
+
+### Features
+
+- Add pipedash
+  ([`3eb9ac6`](https://gitea.alexlebens.dev/alexlebens/docs/commit/3eb9ac684d0faf1e8ef48af308be15261135f15f))
+
+- Add prom rules for disk issues on external nodes
+  ([`04a8bd3`](https://gitea.alexlebens.dev/alexlebens/docs/commit/04a8bd3b75b25e6b12da3c71d0568ac94bc15de3))
+
+- Incrase limits
+  ([`494b74a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/494b74ae60c50e50a810d07588375a55bf788604))
+
+- No kill on docker compose
+  ([`2089dd9`](https://gitea.alexlebens.dev/alexlebens/docs/commit/2089dd90c73a53ec7edd61a5aef68733efc0e9e1))
+
+- Split keys for desktop models
+  ([`7a0105d`](https://gitea.alexlebens.dev/alexlebens/docs/commit/7a0105d78e7c14045dea477b296e54d32f2da21a))
+
+- Update docs
+  ([`d7197c8`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d7197c850162e32695a7235952bf4a687b0accb8))
+
+- Update docs
+  ([`c1d7930`](https://gitea.alexlebens.dev/alexlebens/docs/commit/c1d7930d76cfa29055126ef3e3faabd31b2eec83))
+
+- Update docs
+  ([`d375fdc`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d375fdc0a3e6ed7d9b45f070ebf546c1f1c4492e))
+
+- Update docs for komodo periphery deployment
+  ([`992f8df`](https://gitea.alexlebens.dev/alexlebens/docs/commit/992f8df77c0096f4265c6ad392c981d6248211e1))
+
+- Update llama docs
+  ([`2344441`](https://gitea.alexlebens.dev/alexlebens/docs/commit/23444412f4d7319303ba6cbd1156a3da46ba7294))
+
+- Update llamam docs
+  ([`6713959`](https://gitea.alexlebens.dev/alexlebens/docs/commit/6713959ce29809a6570372fb9b56ed939b5ceb1f))
+
+- Update lock
+  ([`9e8b347`](https://gitea.alexlebens.dev/alexlebens/docs/commit/9e8b3474fdc9ec1b13f8f24647da470f8238b7a3))
+
+- Update omnitools
+  ([`1a82923`](https://gitea.alexlebens.dev/alexlebens/docs/commit/1a829239b358d63d01847103f674b9c6bdee80b0))
+
+- Update open-archiver
+  ([`5832a5a`](https://gitea.alexlebens.dev/alexlebens/docs/commit/5832a5a54b7a03612ef0fa484f79ba32afd34983))
+
+- Update outline
+  ([`d5b8846`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d5b88466e0ede709bb4ab3e0895bc8261ef0c304))
+
+- Update qbitorrent
+  ([`dcb73b2`](https://gitea.alexlebens.dev/alexlebens/docs/commit/dcb73b2cb5db1a44224614a60835a20359a3c03f))
+
+- Update to latest standard
+  ([`d174699`](https://gitea.alexlebens.dev/alexlebens/docs/commit/d17469971811d6b8a3c7c1bdbeec8ee40f2fbb5f))
+
+
 ## v1.64.0 (2026-10-28)
 
 ### Chores
