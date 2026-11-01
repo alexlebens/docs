@@ -13,7 +13,6 @@ icon: simple/postiz
 </figure>
 
 <div align="center">
-  <a href="https://postiz.alexlebens.dev/auth" class="md-button md-button--app">Postiz</a>
   <a href="https://postiz.alexlebens.dev" class="md-button md-button--app">Postiz</a>
 </div>
 
@@ -37,8 +36,8 @@ Postiz is an open-source social media management and scheduling application depl
 
 | Component              | Details                                                                                                                    |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `186m` CPU / `1.6Gi` Memory                                                                                                |
-| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (ceph-block)                                                                                     |
+| **Compute (Requests)** | `186m` CPU / `2.1Gi` Memory                                                                                                |
+| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (ceph-block)                                                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`postiz-temporal.alexlebens.dev, postiz.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                                   |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                                                       |
@@ -74,4 +73,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
