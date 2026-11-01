@@ -46,9 +46,9 @@ Pipedash is a self-hosted unified CI/CD pipeline dashboard built in Rust that ag
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
 | Postgres Backups | `0 45 7 * * *` |
-| VolSync Backups  | `10 10 * * 5`  |
-| VolSync Backups  | `10 11 * * 5`  |
-| VolSync Backups  | `35 12 * * *`  |
+| VolSync Backups  | `30 10 * * *`  |
+| VolSync Backups  | `55 10 * * 1`  |
+| VolSync Backups  | `55 9 * * 1`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

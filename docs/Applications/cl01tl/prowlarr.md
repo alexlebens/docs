@@ -38,9 +38,9 @@ Setup once here and all the others work.
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `40 10 * * *` |
-| VolSync Backups | `55 10 * * 3` |
-| VolSync Backups | `55 9 * * 3`  |
+| VolSync Backups | `45 10 * * *` |
+| VolSync Backups | `55 10 * * 4` |
+| VolSync Backups | `55 9 * * 4`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
