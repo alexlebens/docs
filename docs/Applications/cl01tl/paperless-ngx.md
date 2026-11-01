@@ -21,11 +21,17 @@ icon: simple/paperlessngx
 
 ## Notes
 
-Designed to scan in and run OCR on files, integrate AI, as well as upload digital documents or by hooking into email.
+Paperless-ngx is an open-source document management system deployed on the `cl01tl` cluster that transforms physical documents into a searchable, organized digital archive. It ingests documents via web uploads, network shares, automated email polling, or scanning pipelines, performing optical character recognition (OCR) and automated metadata tagging.
 
-Based around tagging instead of folders.
+### Key Features
 
-Has a decent community, but the UI feels a bit older.
+- **Document Ingestion & OCR:** Ingests PDFs, images, and office documents with built-in OCR and full-text indexing powered by Gotenberg and Apache Tika sidecars.
+- **AI-Powered Tagging & Search:** Integrated with the cluster's AI Gateway using OpenAI-compatible endpoints (`gemma4` LLM and `embeddinggemma-2` embeddings) alongside VectorChord vector search for semantic classification.
+- **Tag-Centric Organization:** Organizes records using metadata, document types, correspondents, and custom tags rather than rigid folder hierarchies.
+- **Asynchronous Task Architecture:** Uses Valkey (Redis-compatible) as an asynchronous message broker for Celery background ingestion, document indexing, and parsing tasks.
+- **Dedicated Storage Topology:** Persists state across isolated Ceph block PVCs (`data`, `media`, `export`, and `consume`) backed up off-site with daily and weekly VolSync replication schedules.
+- **Authentication:** Protected by Pocket ID (`AlexAuth`) OpenID Connect SSO via `django-allauth` integration with automatic user onboarding and permission mapping.
+- **Observability:** Monitored via Blackbox availability probes checking internal and external endpoints, with Prometheus metrics scraped via `ServiceMonitor`.
 
 ## Deployed Resources
 
@@ -60,7 +66,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `3.3.4`
+- **Version:** `3.4.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
 - **App Sources:**
     - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
@@ -70,7 +76,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [hub.docker.com/r/gotenberg/gotenberg](https://hub.docker.com/r/gotenberg/gotenberg)
     - [hub.docker.com/r/apache/tika](https://hub.docker.com/r/apache/tika)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

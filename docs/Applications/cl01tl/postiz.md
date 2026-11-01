@@ -13,7 +13,7 @@ icon: simple/postiz
 </figure>
 
 <div align="center">
-  <a href="https://postiz.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
+  <a href="https://postiz.alexlebens.dev/auth" class="md-button md-button--app">Postiz</a>
   <a href="https://postiz.alexlebens.dev" class="md-button md-button--app">Postiz</a>
 </div>
 
@@ -21,9 +21,17 @@ icon: simple/postiz
 
 ## Notes
 
-So dumb and complex to set up, has hard dependency on [Temporal](https://github.com/temporalio).
+Postiz is an open-source social media management and scheduling application deployed on the `cl01tl` cluster. Designed to create, schedule, and automate posts across multiple social networks and blogs, Postiz delegates complex multi-step workflows, retry logic, and deferred scheduling to a distributed Temporal orchestrator backend.
 
-Haven't begun to use, but want to connect to automate posting of my blog.
+### Key Features
+
+- **Omnichannel Social Scheduling:** Manages content scheduling, rich media posts, audience engagement, and publishing pipelines across multiple platforms.
+- **Temporal Workflow Orchestration:** Offloads scheduling routines, external API interactions, rate limiting, and publishing tasks to a dedicated Temporal server cluster backed by PostgreSQL persistence.
+- **Temporal Web UI:** Features an integrated Temporal Web dashboard accessible via `postiz-temporal.alexlebens.dev` for visual workflow monitoring and execution tracing.
+- **High-Performance Caching & Queuing:** Uses Valkey as an in-memory key-value store and caching layer for responsive web dashboard operations.
+- **Ceph Block Persistence:** Stores application state and uploaded media across dedicated Ceph block storage volumes (`postiz-config` and `postiz-uploads`) protected by daily and weekly VolSync replication schedules.
+- **Authentication:** Protected by Pocket ID (`AlexAuth`) Single Sign-On across both Postiz and the Temporal UI via OIDC authentication.
+- **Secure Public & Internal Access:** Routes public traffic through Cloudflare Zero Trust tunnels and cluster ingress via Traefik Gateway HTTPRoutes, with transactional notifications handled by Postfix SMTP.
 
 ## Deployed Resources
 

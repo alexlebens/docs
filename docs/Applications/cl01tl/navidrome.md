@@ -22,14 +22,16 @@ icon: material/music-box
 
 ## Notes
 
-Navidrome is a lightweight, modern music server and streamer compatible with Subsonic/Madsonic API clients.
+Navidrome is an open-source, lightweight web-based music server and audio streamer deployed on the `cl01tl` cluster. Compatible with the Subsonic/Madsonic API ecosystem, it serves personal digital music collections across mobile and desktop clients while preserving local control over music libraries.
 
 ### Key Features
 
-- **Subsonic API:** Wide ecosystem compatibility with clients including Feishin, Symfonium, Tempus, DSub, and Substreamer.
-- **AudioMuse Integration:** Leverages the [AudioMuse](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) plugin for sonic analysis and AI-assisted Instant Mix / Radio generation.
-- **Feishin Web Client:** Deployed as an integrated web frontend companion to the Subsonic backend.
-- **Dedicated Media Streaming:** Segregated music collection serving independent of Jellyfin.
+- **Subsonic API Compatibility:** Provides broad compatibility with Subsonic clients including Feishin, Symfonium, Tempus, DSub, and Substreamer.
+- **Feishin Web Companion:** Deployed alongside an integrated Feishin web frontend client routed through Traefik Gateway (`feishin.alexlebens.dev`).
+- **AI-Assisted Audio Analysis:** Integrates the AudioMuse AI backend and custom Navidrome C++ plugin for deep audio analysis, music embeddings, and dynamic Instant Mix / Radio generation.
+- **Dynamic Plugin Subsystem:** Automatically downloads and mounts runtime plugins on startup, including AudioMuse AI, lyrics scraping (`nd-lyrics`), and Ntfy notifications for playback events.
+- **Hybrid Storage & Transcoding:** Mounts primary music libraries and automated downloader folders read-only directly from Synology NFS (`/volume1/Storage/Music`), storing database metadata on Ceph block storage with an Intel GPU passed through (`gpu.intel.com/i915: 1`) for hardware-accelerated transcoding.
+- **Observability:** Monitored via Blackbox probes and ServiceMonitor Prometheus metrics scraping, paired with a dedicated [Grafana Dashboard](https://grafana.alexlebens.dev/goto/F32fd2rfb?orgId=1).
 
 ## Deployed Resources
 
