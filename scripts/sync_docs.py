@@ -116,7 +116,9 @@ def extract_info(app_name, app_dir):
         endpoints = []
         if isinstance(data, dict):
             for k, v in data.items():
-                if k == "hostnames" and isinstance(v, list):
+                if k in ("appUrl", "targetUrl") and isinstance(v, str) and "." in v:
+                    endpoints.append(v)
+                elif k == "hostnames" and isinstance(v, list):
                     for item in v:
                         if isinstance(item, str) and "." in item:
                             endpoints.append(item)
@@ -302,7 +304,8 @@ def update_docs():
                     continue
                 seen_urls.add(url)
 
-                hostname = e.split(".")[0]
+                parsed_host = urllib.parse.urlparse(url).netloc or e
+                hostname = parsed_host.split(".")[0]
                 label = hostname.replace("-", " ").title()
 
                 endpoints_html.append(
