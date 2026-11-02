@@ -59,11 +59,6 @@ Workloads across the cluster access secrets through two primary integration path
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
-## Guides
-
-- [OpenBao SSH Certificate Authority](../../Guides/OpenBao/bao-ssh-ca.md)
-- [Using Secret Store CSI with OpenBao](../../Guides/OpenBao/secret-store-csi.md)
-
 ## Sources
 
 - **Version:** `2.7.2`
