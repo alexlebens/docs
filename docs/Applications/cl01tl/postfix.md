@@ -45,7 +45,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `5.2.0`
+- **Version:** `5.2.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/postfix)
 - **App Sources:**
     - [github.com/bokysan/docker-postfix](https://github.com/bokysan/docker-postfix)
