@@ -21,22 +21,12 @@ on:
 
 jobs:
   test-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-runner
     steps:
       - name: Checkout
         uses: builtin:checkout
         with:
           ref: ${{ inputs.ref || '' }}
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          enable-cache: true
-          # renovate: datasource=python-version depName=python
-          python-version: "3.15"
-          cache-dependency-glob: |
-            uv.lock
-            pyproject.toml
 
       - name: Run Build
         run: uv run zensical build --strict
@@ -62,7 +52,7 @@ jobs:
           image: true
 
   guarddog:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-runner
     steps:
       - name: Checkout
         uses: builtin:checkout

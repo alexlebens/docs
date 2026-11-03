@@ -11,39 +11,21 @@ on:
       - ".gitea/workflows/test-python-scripts.yaml"
       - ".pre-commit-config.yaml"
 
-env:
-  RUFF_VERSION: "0.17.0"
-
 jobs:
   lint-python:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-runner
     steps:
       - name: Checkout
         uses: builtin:checkout
         with:
           fetch-depth: 1
 
-      - name: Set Up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.12"
-
-      - name: Cache Pip & Ruff
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-ruff-${{ env.RUFF_VERSION }}
-
-      - name: Install Ruff
-        run: |
-          pip install "ruff==${{ env.RUFF_VERSION }}"
-
-      - name: Ruff Check Python Scripts
+      - name: Check Python Scripts (ruff)
         run: |
           echo ">> Running Ruff check on scripts/*.py ..."
           ruff check scripts/*.py
 
-      - name: Ruff Format Check Python Scripts
+      - name: Format Check Python Scripts (ruff)
         run: |
           echo ">> Running Ruff format check on scripts/*.py ..."
           ruff format --check scripts/*.py

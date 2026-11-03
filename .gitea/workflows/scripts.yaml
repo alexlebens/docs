@@ -4,16 +4,16 @@ on:
   schedule:
     - cron: "0 5 * * *"
 
-  workflow_dispatch:
-
   workflow_call:
+
+  workflow_dispatch:
 
 env:
   DOCS_URL: "https://docs.alexlebens.dev"
 
 jobs:
   scripts:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-runner
     steps:
       - name: Checkout Docs
         uses: builtin:checkout
@@ -27,16 +27,6 @@ jobs:
           repository: alexlebens/infrastructure
           path: infrastructure
           token: ${{ secrets.BOT_TOKEN }}
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          enable-cache: true
-          # renovate: datasource=python-version depName=python
-          python-version: "3.15"
-          cache-dependency-glob: |
-            docs/uv.lock
-            docs/pyproject.toml
 
       - name: Run Validate Docs
         id: validate_docs
@@ -91,16 +81,12 @@ jobs:
           git config --global user.name "gitea-bot"
           git config --global user.email "gitea-bot@alexlebens.dev"
           git add docs/
-
           if [ -d "archive" ]; then git add -A archive/; fi
-
           if git diff --cached --quiet; then
             echo "No changes to commit"
-
           else
             git commit -m "docs: auto-sync documentation infrastructure"
             git push origin main
-
           fi
 
       - name: ntfy Validate Docs Failed
