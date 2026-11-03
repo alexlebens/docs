@@ -51,7 +51,7 @@ jobs:
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=test-build.yaml", "clear": true}]'
           image: true
 
-  guarddog:
+  security:
     runs-on: ubuntu-runner
     steps:
       - name: Checkout
@@ -59,14 +59,9 @@ jobs:
         with:
           ref: ${{ inputs.ref || '' }}
 
-      - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          enable-cache: true
-          python-version: "3.12"
-
-      - name: Run GuardDog
-        run: uvx guarddog pypi scan ./
+      - name: Run Trivy Scan
+        run: |
+          trivy fs . --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
@@ -74,11 +69,11 @@ jobs:
         with:
           url: "${{ secrets.NTFY_URL }}"
           topic: "${{ vars.NTFY_TOPIC }}"
-          title: "🚨 Docs - Guarddog Failure"
+          title: "🚨 Docs - Security Failure"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: "Guarddog scan failed for ${{ github.repository }}"
+          details: "Security scan failed for ${{ github.repository }}"
           icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/alexlebens/docs/actions?workflow=test-build.yaml", "clear": true}]'
           image: true
