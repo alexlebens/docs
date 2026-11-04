@@ -23,6 +23,7 @@ match = "main"
 domain = "gitea.alexlebens.dev"
 type = "gitea"
 ignore_token_for_push = true
+insecure = true
 
 [tool.pyright]
 extraPaths = ["scripts"]
