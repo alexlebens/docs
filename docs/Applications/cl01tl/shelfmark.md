@@ -46,7 +46,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.6.0`
+- **Version:** `v1.6.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/shelfmark)
 - **App Sources:**
     - [github.com/calibrain/shelfmark](https://github.com/calibrain/shelfmark)
