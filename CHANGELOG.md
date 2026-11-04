@@ -2,6 +2,83 @@
 
 <!-- version list -->
 
+## v1.66.0 (2026-11-04)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`9198c03`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9198c03041df5dcfccc62aa35568768a3890b683))
+
+- **deps**: Update azure/k8s-set-context digest to 8698eba
+  ([`da7152b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/da7152b0c32bc84ecb59e6d11064d0f849dac56b))
+
+### Continuous Integration
+
+- Replace guarddog with trivy
+  ([`3441392`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3441392d6ef5b704e8b723b50b2de7ae3efa8561))
+
+- Use config for actionlint
+  ([`1d856d0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1d856d018973eb048cce7af71f8c0929d9a9a801))
+
+- Use insecure
+  ([`a4486d4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a4486d480f2371a68d00371f01c3911701850b5d))
+
+- Use ubuntu-runner and built in tools
+  ([`c713709`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c713709a5bd1623771c3afcc72704a0353c213e5))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`5b06e34`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5b06e34cc5deb5ff76aaecc19ee68691e88327e7))
+
+- Auto-sync documentation infrastructure
+  ([`d12d059`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d12d059037dff287ed5ead0e830765687f9e8775))
+
+- Auto-sync documentation infrastructure
+  ([`05d4e8a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/05d4e8afb634220296a6b4a73504d8abd5c5c740))
+
+### Features
+
+- Add agents for rules
+  ([`aef8437`](http://gitea.alexlebens.dev/alexlebens/docs/commit/aef8437ee1de2d9a91823810c5fdb89d50da338f))
+
+- Include appUrl
+  ([`36e39a7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/36e39a7bad78bd249f99e5872987b76e76940fba))
+
+- Standardize naming
+  ([`2c4beaa`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2c4beaa3b94c1577660281aef569dba2e6736848))
+
+- Update docs
+  ([`a577d59`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a577d5912d3d598be635c5c6b19429a32195708a))
+
+- Update docs
+  ([`88623be`](http://gitea.alexlebens.dev/alexlebens/docs/commit/88623be713deead8c668087db493001c79a971ca))
+
+- Update gitignore
+  ([`175ef2c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/175ef2c165c32e164ff5622d785ba6963cacc764))
+
+- Update lock
+  ([`a51d628`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a51d6281a08ce69d62c4e57ec83df383b2ead140))
+
+- Update plex
+  ([`3f5cc49`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3f5cc49ada9c35ebe7ff9d814b5858bf871793b4))
+
+- Update postfix
+  ([`6dd3654`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6dd3654f362b8263e8bac6c62508d560029de018))
+
+- Update postfix
+  ([`45c3c97`](http://gitea.alexlebens.dev/alexlebens/docs/commit/45c3c97a3d1a6cb5eb3139a56072bbc421808706))
+
+- Update postiz
+  ([`61329bd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/61329bd52e3f5146e2dcc0ec5b543677d1dce10c))
+
+- Update prowlarr
+  ([`5ceeef7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5ceeef77ee94a6eacbe6180eade18e52513c0e92))
+
+- Update psmdb
+  ([`5223c0b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5223c0bd2326991a5c9a836ea0cb94ca0f2a65ea))
+
+
 ## v1.65.1 (2026-11-01)
 
 ### Chores
