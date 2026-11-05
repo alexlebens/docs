@@ -22,9 +22,23 @@ icon: simple/qbittorrent
 
 ## Notes
 
-Runs behind [gluetun](https://github.com/qdm12/gluetun).
+qBittorrent is the central BitTorrent client for the homelab, orchestrating automated downloads across all Servarr applications including [Radarr](./radarr.md), [Sonarr](./sonarr.md), and [Lidarr](./lidarr.md). All torrent peer-to-peer traffic is routed through a dedicated Gluetun VPN container using WireGuard tunnels connected to AirVPN, guaranteeing that external torrent traffic remains isolated and kill-switched from direct homelab egress.
 
-Both [qbit-manage](https://github.com/StuffAnThings/qbit_manage) and [qui](https://github.com/autobrr/qui) running alongside to automate management of the files. Both of these have dramatically reduced time spent maintaining this.
+The deployment operates three distinct controllers working in concert:
+
+- **`main` Controller:** Runs qBittorrent behind Gluetun VPN with an OAuth2-Proxy sidecar for SSO authentication, an `esanchezm/prometheus-qbittorrent-exporter` sidecar for telemetry, and a log streaming container.
+- **`qbit-manage` Controller:** Automated torrent management daemon that cleans unregistered torrents, removes stalled trackers, manages tags/categories, harmonizes cross-seeding, and sends notification webhooks via an embedded Apprise API container.
+- **`qui` Controller:** Modern alternative web frontend ([qUI](https://github.com/autobrr/qui)) with native Pocket ID OIDC integration, providing a responsive interface for managing active torrents.
+
+### Key Features
+
+- **Isolated VPN Networking:** Torrents download exclusively through a Gluetun WireGuard tunnel configured with AirVPN port forwarding and built-in killswitch firewall rules.
+- **Automated Torrent Curation:** [qbit-manage](https://github.com/StuffAnThings/qbit_manage) continuously monitors downloads, cleans up orphans, categorizes releases, and enforces ratio/seeding rules.
+- **Alternative Web Interface:** Deploys [qUI](https://github.com/autobrr/qui) alongside the native WebUI, enabling quick mobile-friendly management and unified instance inspection.
+- **Authentication & SSO:** Native Web UI access is protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar, while qUI utilizes native OIDC SSO against Pocket ID.
+- **Notification Pipeline:** Dispatches alert webhooks through an Apprise container integrated with the homelab notification mesh.
+- **Tiered Backups:** Application configurations and torrent resume states backed up across Ceph storage using VolSync targets across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
+- **Observability:** Prometheus metrics collected from `prometheus-qbittorrent-exporter`, `oauth2-proxy`, and `qui` endpoints, scraped via dedicated `ServiceMonitor` definitions and visualized in Grafana.
 
 ## Deployed Resources
 
