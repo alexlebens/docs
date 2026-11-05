@@ -543,9 +543,13 @@ def update_app_docs(schedules):
         section_content = "\n".join(lines)
 
         content = md_file.read_text()
-        pattern = re.compile(r"\n*## Schedules & Backups.*?(?=\n## Sources|\Z)", re.DOTALL)
+        pattern = re.compile(
+            r"\n*## Schedules & Backups.*?(?=\n## Guides|\n## Sources|\Z)", re.DOTALL
+        )
         if pattern.search(content):
             content = pattern.sub(f"\n\n{section_content}", content)
+        elif "## Guides" in content:
+            content = content.replace("## Guides", f"{section_content}\n\n## Guides", 1)
         elif "## Sources" in content:
             content = content.replace("## Sources", f"{section_content}\n\n## Sources", 1)
         else:
