@@ -20,15 +20,15 @@ icon: simple/gmail
 
 ## Notes
 
-Centralized SMTP relay service used by applications across the cluster to dispatch transactional emails, alerts, and notifications.
+Centralized SMTP relay service used by applications across the cluster to dispatch transactional emails, alerts, and notifications without requiring individual workloads to manage external credentials or direct outbound internet connectivity.
 
-Relays outbound mail through Google SMTP (`[smtp.gmail.com]:587`) enforced with strict TLS verification (`POSTFIX_smtp_tls_security_level: verify`, `POSTFIX_smtp_tls_mandatory_protocols: >=TLSv1.2`, high ciphers).
+### Key Features
 
-Exposes internal cluster ports on port `25` (SMTP) and port `587` (Submission), eliminating the need for individual workloads to manage external credentials or direct outbound internet connectivity for email delivery.
-
-Authentication credentials and app passwords are synchronized from OpenBao into `postfix-credentials` via ExternalSecrets.
-
-Protected by a dedicated Kubernetes NetworkPolicy that restricts ingress access on ports 25 and 587 strictly to authorized client workloads (including Gitea, Vaultwarden, Immich, Audiobookshelf, Pocket-ID, Dawarich, Outline, Home Assistant, and Postiz) and allows Prometheus metrics scraping on port 9154.
+- **Google SMTP Relay:** Relays outbound mail through Google SMTP (`[smtp.gmail.com]:587`) enforced with strict TLS verification (`POSTFIX_smtp_tls_security_level: verify`, `POSTFIX_smtp_tls_mandatory_protocols: >=TLSv1.2`, high ciphers).
+- **Cluster Submission Ports:** Exposes internal cluster listeners on port `25` (SMTP) and port `587` (Submission) for authorized client workloads.
+- **OpenBao Secrets Sync:** Synchronizes authentication credentials and app passwords securely from OpenBao into `postfix-credentials` via ExternalSecrets.
+- **Restricted Network Policy:** Dedicated Kubernetes NetworkPolicy restricts ingress access on ports 25 and 587 strictly to authorized client workloads (including Gitea, Vaultwarden, Immich, Audiobookshelf, Pocket-ID, Dawarich, Outline, Home Assistant, and Postiz).
+- **Observability & Health:** Monitored via Prometheus metrics scraping on port 9154 (`ServiceMonitor`) and visualized through a dedicated Grafana Dashboard.
 
 ## Deployed Resources
 
