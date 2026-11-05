@@ -22,11 +22,19 @@ icon: simple/radarr
 
 ## Notes
 
-Should rarely be access, manage through [Seerr](./seerr/)
+Radarr is an automated movie collection manager and PVR for Usenet and BitTorrent users. It monitors RSS feeds for new movies, tracks releases, and automatically grabs, downloads, and renames video files once available. In the homelab architecture, routine requests and user discovery are handled upstream via [Seerr](./seerr.md), minimizing direct interaction with the Radarr interface.
 
-Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr) and [unpackerr](./unpackerr).
+Within the media processing stack, this standard HD/1080p Radarr instance coordinates with [qBittorrent](./qbittorrent.md) as the download client, [Prowlarr](./prowlarr.md) for automated indexer sync, and [Unpackerr](./unpackerr.md) for post-download archive extraction before importing media into `/mnt/store/media/movies`. It operates as part of a four-instance Radarr topology alongside [Radarr 4K](./radarr-4k.md), [Radarr Anime](./radarr-anime.md), and [Radarr Standup](./radarr-standup.md).
 
-4 separate instances for different media types.
+### Key Features
+
+- **Automated Movie Management:** Tracks movie releases, monitors watchlists and RSS feeds, and automatically renames and organizes downloads into standard library folder hierarchies.
+- **Download Client & Indexer Integration:** Interacts directly with [qBittorrent](./qbittorrent.md) for download management, with indexers managed and synchronized via [Prowlarr](./prowlarr.md).
+- **Automated Extraction:** Coordinates with [Unpackerr](./unpackerr.md) to extract multi-part archives upon torrent completion before finalizing imports.
+- **Postgres Backend:** Powered by dedicated CloudNativePG PostgreSQL databases (`radarr-main` and `radarr-log`) for improved performance and atomic metadata storage.
+- **Authentication & SSO:** Protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar enforcing authenticated single sign-on.
+- **Tiered Backups:** Application state and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
+- **Observability:** Metrics collected via `exportarr` and OAuth2-Proxy Prometheus endpoints scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes.
 
 ## Deployed Resources
 
@@ -63,6 +71,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/onedr0p/exportarr/pkgs/container/exportarr](https://github.com/onedr0p/exportarr/pkgs/container/exportarr)
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

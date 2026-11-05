@@ -80,6 +80,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:50 | [medialyze](../../Applications/cl01tl/medialyze.md) | VolSync Backups | `50 9 * * 0` |
     | 09:55 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `55 9 * * 0` |
     | 10:00 | [radarr](../../Applications/cl01tl/radarr.md) | VolSync Backups | `0 10 * * 0` |
+    | 10:00 | System | Other Tasks | `0 10 * * 0` |
     | 10:05 | [shelfmark](../../Applications/cl01tl/shelfmark.md) | VolSync Backups | `5 10 * * 0` |
     | 10:10 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `10 10 * * 0` |
     | 10:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 10 * * 0` |
@@ -89,6 +90,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:50 | [medialyze](../../Applications/cl01tl/medialyze.md) | VolSync Backups | `50 10 * * 0` |
     | 10:55 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `55 10 * * 0` |
     | 11:00 | [radarr](../../Applications/cl01tl/radarr.md) | VolSync Backups | `0 11 * * 0` |
+    | 11:00 | System | Other Tasks | `0 11 * * 0` |
     | 11:05 | [shelfmark](../../Applications/cl01tl/shelfmark.md) | VolSync Backups | `5 11 * * 0` |
     | 11:10 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `10 11 * * 0` |
 
@@ -105,19 +107,25 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 1` |
     | 09:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 9 * * 1` |
     | 09:45 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `45 9 * * 1` |
+    | 09:45 | System | Other Tasks | `45 9 * * 1` |
     | 09:50 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `50 9 * * 1` |
     | 09:55 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `55 9 * * 1` |
     | 10:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 10 * * 1` |
+    | 10:00 | System | Other Tasks | `0 10 * * 1` |
     | 10:05 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `5 10 * * 1` |
+    | 10:05 | System | Other Tasks | `5 10 * * 1` |
     | 10:10 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `10 10 * * 1` |
     | 10:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 10 * * 1` |
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 1` |
     | 10:40 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `40 10 * * 1` |
     | 10:45 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `45 10 * * 1` |
+    | 10:45 | System | Other Tasks | `45 10 * * 1` |
     | 10:50 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `50 10 * * 1` |
     | 10:55 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `55 10 * * 1` |
     | 11:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 11 * * 1` |
+    | 11:00 | System | Other Tasks | `0 11 * * 1` |
     | 11:05 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `5 11 * * 1` |
+    | 11:05 | System | Other Tasks | `5 11 * * 1` |
     | 11:10 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `10 11 * * 1` |
 
 === "Tuesday"
@@ -135,7 +143,9 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:50 | [n8n](../../Applications/cl01tl/n8n.md) | VolSync Backups | `50 9 * * 2` |
     | 09:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 9 * * 2` |
     | 10:00 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | VolSync Backups | `0 10 * * 2` |
+    | 10:00 | System | Other Tasks | `0 10 * * 2` |
     | 10:05 | [sonarr-4k](../../Applications/cl01tl/sonarr-4k.md) | VolSync Backups | `5 10 * * 2` |
+    | 10:05 | System | Other Tasks | `5 10 * * 2` |
     | 10:10 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `10 10 * * 2` |
     | 10:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 10 * * 2` |
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 2` |
@@ -144,7 +154,9 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:50 | [n8n](../../Applications/cl01tl/n8n.md) | VolSync Backups | `50 10 * * 2` |
     | 10:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 10 * * 2` |
     | 11:00 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | VolSync Backups | `0 11 * * 2` |
+    | 11:00 | System | Other Tasks | `0 11 * * 2` |
     | 11:05 | [sonarr-4k](../../Applications/cl01tl/sonarr-4k.md) | VolSync Backups | `5 11 * * 2` |
+    | 11:05 | System | Other Tasks | `5 11 * * 2` |
     | 11:10 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `10 11 * * 2` |
 
 === "Wednesday"
@@ -162,7 +174,9 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:50 | [navidrome](../../Applications/cl01tl/navidrome.md) | VolSync Backups | `50 9 * * 3` |
     | 09:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 9 * * 3` |
     | 10:00 | [radarr-standup](../../Applications/cl01tl/radarr-standup.md) | VolSync Backups | `0 10 * * 3` |
+    | 10:00 | System | Other Tasks | `0 10 * * 3` |
     | 10:05 | [sonarr-anime](../../Applications/cl01tl/sonarr-anime.md) | VolSync Backups | `5 10 * * 3` |
+    | 10:05 | System | Other Tasks | `5 10 * * 3` |
     | 10:10 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `10 10 * * 3` |
     | 10:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 10 * * 3` |
     | 10:35 | [foldergram](../../Applications/cl01tl/foldergram.md) | VolSync Backups | `35 10 * * 3` |
@@ -171,7 +185,9 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:50 | [navidrome](../../Applications/cl01tl/navidrome.md) | VolSync Backups | `50 10 * * 3` |
     | 10:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 10 * * 3` |
     | 11:00 | [radarr-standup](../../Applications/cl01tl/radarr-standup.md) | VolSync Backups | `0 11 * * 3` |
+    | 11:00 | System | Other Tasks | `0 11 * * 3` |
     | 11:05 | [sonarr-anime](../../Applications/cl01tl/sonarr-anime.md) | VolSync Backups | `5 11 * * 3` |
+    | 11:05 | System | Other Tasks | `5 11 * * 3` |
     | 11:10 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `10 11 * * 3` |
 
 === "Thursday"

@@ -38,7 +38,7 @@ Postiz is an open-source social media management and scheduling application depl
 | Component              | Details                                                                                                                    |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `186m` CPU / `2.1Gi` Memory                                                                                                |
-| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (ceph-block)                                                                                     |
+| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (ceph-block)                                                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`postiz-temporal.alexlebens.dev, postiz.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                                   |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                                                       |

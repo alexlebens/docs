@@ -1,7 +1,7 @@
 ---
 title: Sonarr Anime
 description: >-
-    Sonarr Anime
+    Sonarr Anime is a dedicated Sonarr instance for managing anime television series.
 icon: simple/sonarr
 ---
 
@@ -9,7 +9,7 @@ icon: simple/sonarr
 
 <figure markdown="span">
   ![Sonarr Anime](/images/logos/sonarr.webp){ width="300" loading=lazy .no-image-shadow }
-  <figcaption>Sonarr Anime</figcaption>
+  <figcaption>Sonarr Anime television series manager for Japanese animation and serials.</figcaption>
 </figure>
 
 <div align="center">
@@ -21,7 +21,21 @@ icon: simple/sonarr
 
 ## Notes
 
-Anime instance of [Sonarr](./sonarr).
+Sonarr Anime is an independent instance of [Sonarr](./sonarr.md) tailored specifically for anime television series, simulcasts, and season-based Japanese animated shows. Operating a dedicated anime instance accommodates absolute episode numbering, anime release group tagging, and audio/subtitle preferences without altering standard television naming conventions. Routine requests are managed upstream via [Seerr](./seerr.md).
+
+The instance shares download infrastructure with [qBittorrent](./qbittorrent.md), [Prowlarr](./prowlarr.md), and [Unpackerr](./unpackerr.md), importing media into `/mnt/store/media/anime-shows`. It operates alongside [Sonarr](./sonarr.md) and [Sonarr 4K](./sonarr-4k.md).
+
+### Key Features
+
+- **Anime-Specific Series Management:** Configured to handle absolute episode numbering, standard seasons, and anime release groups with customized score rankings.
+- **Dual-Audio & Subtitle Scoring:** Prioritizes dual-audio releases, original Japanese audio tracks, and high-quality fan subbing groups.
+- **Dedicated Library Path:** Moves completed episodes into `/mnt/store/media/anime-shows`, maintaining clean separation from western TV series.
+- **Download Client & Indexer Integration:** Interacts directly with [qBittorrent](./qbittorrent.md) for episode downloads, with anime-specific indexers synchronized via [Prowlarr](./prowlarr.md).
+- **Automated Extraction:** Coordinates with [Unpackerr](./unpackerr.md) to extract multi-part archives upon torrent completion before finalizing imports.
+- **Postgres Backend:** Powered by dedicated CloudNativePG PostgreSQL databases (`sonarr-anime-main` and `sonarr-anime-log`) for atomic state persistence and high-performance querying.
+- **Authentication & SSO:** Protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar enforcing authenticated single sign-on.
+- **Tiered Backups:** Application state and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
+- **Observability:** Metrics collected via `exportarr` and OAuth2-Proxy Prometheus endpoints scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes.
 
 ## Deployed Resources
 
@@ -58,6 +72,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/onedr0p/exportarr/pkgs/container/exportarr](https://github.com/onedr0p/exportarr/pkgs/container/exportarr)
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

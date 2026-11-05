@@ -21,11 +21,19 @@ icon: simple/sonarr
 
 ## Notes
 
-Should rarely be access, manage through [Seerr](./seerr/)
+Sonarr is an automated television series management tool and PVR for Usenet and BitTorrent users. It monitors RSS feeds for new episodes of favorite shows, queues downloads when available, and automatically renames and organizes imported episodes. Routine requests and media discovery in the homelab are orchestrated via [Seerr](./seerr.md), minimizing direct administrative interaction.
 
-Connects to [qbittorrent](./qbittorrent) with support from [prowlarr](./prowlarr) and [unpackerr](./unpackerr).
+Within the media stack, this standard HD/1080p Sonarr instance communicates with [qBittorrent](./qbittorrent.md) as its download client, [Prowlarr](./prowlarr.md) for indexer coordination, and [Unpackerr](./unpackerr.md) for archive extraction prior to moving files into `/mnt/store/media/tv`. It forms part of a three-instance Sonarr cluster alongside [Sonarr 4K](./sonarr-4k.md) and [Sonarr Anime](./sonarr-anime.md).
 
-3 separate instances for different media types.
+### Key Features
+
+- **Automated Series Management:** Tracks television series releases, monitors episode air dates and seasons, and automatically manages episode upgrades based on defined quality profiles.
+- **Download Client & Indexer Integration:** Interacts directly with [qBittorrent](./qbittorrent.md) for episode downloads, with torrent and Usenet indexers synchronized via [Prowlarr](./prowlarr.md).
+- **Automated Extraction:** Coordinates with [Unpackerr](./unpackerr.md) to extract multi-part archives upon torrent completion before finalizing imports.
+- **Postgres Backend:** Powered by dedicated CloudNativePG PostgreSQL databases (`sonarr-main` and `sonarr-log`) for atomic state persistence and high-performance querying.
+- **Authentication & SSO:** Protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar enforcing authenticated single sign-on.
+- **Tiered Backups:** Application state and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
+- **Observability:** Metrics collected via `exportarr` and OAuth2-Proxy Prometheus endpoints scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes.
 
 ## Deployed Resources
 
@@ -62,6 +70,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/onedr0p/exportarr/pkgs/container/exportarr](https://github.com/onedr0p/exportarr/pkgs/container/exportarr)
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

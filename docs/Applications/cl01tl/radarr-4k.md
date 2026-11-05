@@ -1,7 +1,7 @@
 ---
 title: Radarr 4K
 description: >-
-    Radarr 4K
+    Radarr 4K is a dedicated Radarr instance for managing 4K / Ultra-HD movie collections.
 icon: simple/radarr
 ---
 
@@ -10,7 +10,7 @@ icon: simple/radarr
 <figure markdown="span">
   ![Radarr 4K](/images/logos/radarr.webp#only-light){ width="300" loading=lazy .no-image-shadow }
   ![Radarr 4K](/images/logos/radarr-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
-  <figcaption>Radarr 4K</figcaption>
+  <figcaption>Radarr 4K movie collection manager for Ultra-HD releases.</figcaption>
 </figure>
 
 <div align="center">
@@ -22,7 +22,20 @@ icon: simple/radarr
 
 ## Notes
 
-4K instance of [Radarr](./radarr).
+Radarr 4K is an independent instance of [Radarr](./radarr.md) dedicated exclusively to tracking, downloading, and managing 4K UHD and HDR high-bitrate movie releases. Separating 4K content into an independent instance prevents quality profile crossover with standard 1080p media and isolates the distinct disk footprint and bandwidth requirements of UHD media. Direct requests are orchestrated upstream via [Seerr](./seerr.md).
+
+The instance shares download infrastructure with [qBittorrent](./qbittorrent.md), [Prowlarr](./prowlarr.md), and [Unpackerr](./unpackerr.md), importing verified media files into `/mnt/store/media/movies-4k`. It is part of the four-instance Radarr cluster alongside [Radarr](./radarr.md), [Radarr Anime](./radarr-anime.md), and [Radarr Standup](./radarr-standup.md).
+
+### Key Features
+
+- **Dedicated 4K / UHD Profile Management:** Enforces strict 4K HDR, Dolby Vision, and UHD custom format scoring without impacting standard 1080p release profiles.
+- **Separate Library Path:** Organizes content into `/mnt/store/media/movies-4k` to ensure Plex/Jellyfin libraries can clearly delineate 4K streams from standard streams.
+- **Download Client & Indexer Integration:** Interacts directly with [qBittorrent](./qbittorrent.md) for download management, with indexers managed and synchronized via [Prowlarr](./prowlarr.md).
+- **Automated Extraction:** Coordinates with [Unpackerr](./unpackerr.md) to extract multi-part archives upon torrent completion before finalizing imports.
+- **Postgres Backend:** Utilizes CloudNativePG PostgreSQL databases (`radarr-4k-main` and `radarr-4k-log`) for atomic state persistence and fast query handling.
+- **Authentication & SSO:** Protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar enforcing authenticated single sign-on.
+- **Tiered Backups:** Application state and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
+- **Observability:** Metrics exported via `exportarr` and OAuth2-Proxy Prometheus endpoints scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes.
 
 ## Deployed Resources
 
@@ -59,6 +72,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/onedr0p/exportarr/pkgs/container/exportarr](https://github.com/onedr0p/exportarr/pkgs/container/exportarr)
     - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
