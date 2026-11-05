@@ -135,10 +135,19 @@ jobs:
           driver: kubernetes
           driver-opts: |
             namespace=gitea
+            replicas=1
+            nodeselector=kubernetes.io/arch=amd64
+            requests.cpu=500m
+            requests.memory=512Mi
+            limits.cpu=4
+            limits.memory=4Gi
             qemu.install=true
           buildkitd-config-inline: |
+            [worker.oci]
+              max-parallelism = 4
             [registry."docker.io"]
               mirrors = ["harbor.alexlebens.dev/proxy-hub.docker/"]
+          cleanup: true
 
       - name: Available Platforms
         run: echo ${{ steps.buildx.outputs.platforms }}
