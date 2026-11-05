@@ -15,7 +15,7 @@ icon: lucide/hard-drive
 
 ## Notes
 
-Intel NUC 10 Performance NUC10i7FNHN Barebone System. Used as a node in the Talos Kubernetes cluster.
+Intel NUC 10 Performance NUC10i7FNHN Barebone System. Used as a node in the Talos Kubernetes cluster (`10.232.1.23`, physically located on the right).
 
 [PiKVM](../Raspberry%20Pi/pikvm) is used for IP KVM access.
 
