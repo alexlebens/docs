@@ -39,7 +39,7 @@ The deployment runs four parallel exporter controllers:
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `4m` CPU / `80Mi` Memory          |
+| **Compute (Requests)** | `40m` CPU / `80Mi` Memory         |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

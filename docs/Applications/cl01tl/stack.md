@@ -16,9 +16,13 @@ icon: simple/argo
 
 ## Notes
 
-[App of Apps](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#app-of-apps) Application to manage deployments through [ArgoCD](./argocd).
+Root [App of Apps](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#app-of-apps) application managing cluster deployments through [ArgoCD](./argocd.md).
 
-Be very, very careful making changes. Consider this the 'root' for all deployments.
+### Key Features
+
+- **App-of-Apps Pattern:** Orchestrates foundational cluster applications and infrastructure components declaratively.
+- **ApplicationSet Automation:** Discovers and synchronizes homelab Helm charts from the Git repository.
+- **GitOps Root:** Serves as the central entry point for all deployment reconciliation on `cl01tl`.
 
 ## Schedules & Backups
 

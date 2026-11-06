@@ -22,6 +22,8 @@ icon: material/radio
 
 [Subwave](https://github.com/perminder-klair/subwave) is a self-hosted personal internet radio station. Unlike a playlist shuffle, every listener tunes into a single shared Icecast broadcast.
 
+### Key Features
+
 - **AI DJ**: An LLM-driven DJ curates songs, gives intros, checks the weather, announces the time, and interacts with listener song requests in natural language.
 - **Speech & Audio**: Built-in Piper and Kokoro TTS engines provide local voice synthesis, with ducking and ending-aware crossfades over music tracks.
 - **Library Integration**: Streams music from [Navidrome](./navidrome.md) using the Subsonic API over the internal cluster network (`http://navidrome.navidrome.svc.cluster.local:80`).

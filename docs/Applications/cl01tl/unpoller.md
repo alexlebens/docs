@@ -20,9 +20,13 @@ icon: simple/ubiquiti
 
 ## Notes
 
-Scrapes Unifi for metrics into a [Grafana](./grafana-operator.md) dashboard.
+Unpoller connects to the UniFi controller API to poll network devices, client associations, wireless radio health, and traffic statistics for Prometheus metric collection.
 
-I usually just go to the UniFi page, but this is useful for historical analysis.
+### Key Features
+
+- **UniFi Telemetry Polling:** Polls gateways, switches, and access points for bandwidth usage, port statuses, and client connection details.
+- **Prometheus Exporter:** Exposes structured Prometheus `/metrics` on port `9130` scraped via `ServiceMonitor`.
+- **Grafana Visualization:** Pre-configured with dedicated UniFi network dashboards visualized in [Grafana](./grafana-operator.md).
 
 ## Deployed Resources
 

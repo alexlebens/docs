@@ -36,7 +36,7 @@ Media requests submitted through Seerr are automatically routed to [Radarr](./ra
 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `50m` CPU / `550Mi` Memory                             |
+| **Compute (Requests)** | `20m` CPU / `400Mi` Memory                             |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`seerr.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                         |

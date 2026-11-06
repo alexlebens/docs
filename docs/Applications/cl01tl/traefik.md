@@ -20,9 +20,14 @@ icon: simple/traefikproxy
 
 ## Notes
 
-Gateway for the cluster, enables external access of the web pages for both host routing and TLS.
+Traefik acts as the primary ingress controller and Gateway API implementation for `cl01tl`, routing inbound traffic to homelab services and managing TLS termination.
 
-Really want to swap it out for Cillium's built-in Gateway implementation. But it does work just fine.
+### Key Features
+
+- **Kubernetes Gateway API:** Serves as the `Gateway` (`traefik-gateway`) matching and routing `HTTPRoute` resources across namespaces.
+- **TLS Termination & Cert-Manager:** Automatically provisions wildcard and domain TLS certificates via Let's Encrypt DNS-01 ACME challenges.
+- **HTTP/3 & Modern Protocols:** Configured with HTTP/3 support and trusted proxy header forwarding.
+- **Observability:** Metrics collected via Prometheus `ServiceMonitor` with traffic and latency visualization dashboards in Grafana.
 
 ## Deployed Resources
 

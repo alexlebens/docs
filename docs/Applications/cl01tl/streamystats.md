@@ -20,13 +20,16 @@ icon: material/chart-box-outline
 
 ## Notes
 
-Hooks into [Jellyfin](./jellyfin) via its REST API to collect playback activity, watch history, and library statistics without requiring legacy reporting plugins.
+Streamystats is an analytics and visualization platform for Jellyfin that monitors user activity, stream health, and library playback trends without requiring legacy reporting plugins.
 
-Key features:
+It connects to [Jellyfin](./jellyfin.md) via its REST API to collect playback activity, watch history, and library statistics.
 
-- Interactive dashboard for viewing habits, top played items, and watch time trends.
-- Vector search and watch recommendations based on watch history using VectorChord (`pgvector`).
-- Multi-user and client breakdown with session duration tracking.
+### Key Features
+
+- **Interactive Analytics Dashboard:** Visualizes viewing habits, top-played movies and shows, and watch time trends across devices.
+- **AI Recommendations via VectorChord:** Leverages PostgreSQL pgvector embeddings (`VectorChord`) to generate tailored watch recommendations based on historical viewing behavior.
+- **Multi-User & Device Breakdown:** Detailed session metrics tracking active transcodes, bitrates, audio codecs, and client devices.
+- **PostgreSQL Vector Storage:** High-performance database cluster storing structured stats and embeddings with automated daily backups.
 
 ## Deployed Resources
 

@@ -21,17 +21,17 @@ icon: simple/tailscale
 
 ## Notes
 
-Manages the main subnet router, provides inter-workload connections, and facilitates bidirectional connectivity between the Kubernetes cluster and tailnet nodes.
+The Tailscale Kubernetes Operator automates WireGuard-based mesh networking between the `cl01tl` cluster and the wider homelab tailnet. It handles ingress/egress proxying, HA subnet routing, and MagicDNS resolution for in-cluster workloads.
 
-### Remote Tailnet Egress & S3 Ingress Routing
+### Key Features
 
-The operator provisions cluster `ExternalName` and proxy backend services mapping to remote Tailscale endpoints across homelab hosts:
-
-- **Garage Tier C (`ps10rp`)**: Proxies inbound Tailscale traffic to `garage-ps10rp` (port `3900`) and `garage-ui-ps10rp` (port `8080`) on the PiBox host (`ps10rp`).
-- **Cluster Gateway Ingress**: Routes public/cluster HTTPRoute ingress traffic through `traefik-gateway` directly to Tier C backends:
-    - **S3 API Endpoint**: `https://c.s3.alexlebens.dev` and `*.c.s3.alexlebens.dev` &rarr; forwarded to `garage-ps10rp-backend:3900`
-    - **Garage Web UI**: `https://c-ui.s3.alexlebens.dev` &rarr; forwarded to `garage-ui-ps10rp-backend:8080`
-- **Additional Tailnet Backends**: Exposes external services including `gitea-ps10rp`, `home-ps10rp`, `node-exporter-ps10rp`, `blackbox-exporter-ps10rp`, `alloy-ps10rp`, `llama-server-pd05wd`, and `forge-pd05wd`.
+- **High-Availability Subnet Router:** Deploys a redundant 2-replica `Connector` (`subnet-router-local`) advertising cluster and local network CIDRs (`192.168.1.0/24`, `10.230.0.0/24`, `10.232.0.0/22`) to all tailnet nodes.
+- **Cluster MagicDNS Integration (`DNSConfig`):** Runs an in-cluster nameserver (`tailscale/k8s-nameserver`) with a dedicated static ClusterIP (`10.97.20.219`) allowing pods to resolve `.boreal-beaufort.ts.net` MagicDNS hostnames directly.
+- **Standardized ProxyClass Configuration:** Defines a cluster-wide `default` `ProxyClass` enforcing `RuntimeDefault` seccomp profiles, non-root security contexts, resource requests, and automated Prometheus metric scraping via `ServiceMonitor`.
+- **Remote Host Tailnet Egress:** Automatically provisions `ExternalName` and proxy endpoints for off-cluster nodes, including monitoring agents (`alloy-ps10rp`, `node-exporter-ps10rp`, `blackbox-exporter-ps10rp`), LLM servers (`llama-server-pd05wd`, `forge-pd05wd`), and remote services (`gitea-ps10rp`, `home-ps10rp`).
+- **S3 Ingress Gateway for Tier C (PiBox):** Proxies traffic across Tailscale to off-cluster Garage S3 storage on `ps10rp`, exposing public endpoints via Traefik Gateway:
+    - **S3 API:** `https://c.s3.alexlebens.dev` and `*.c.s3.alexlebens.dev` &rarr; forwarded to `garage-ps10rp-backend:3900`
+    - **Garage Web UI:** `https://c-ui.s3.alexlebens.dev` &rarr; forwarded to `garage-ui-ps10rp-backend:8080` (integrated into Homepage under *Storage*).
 
 ## Deployed Resources
 

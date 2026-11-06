@@ -20,10 +20,13 @@ icon: simple/talos
 
 ## Notes
 
-Automated tooling for managing the host OS:
+Automated tooling and scheduled tasks for maintaining the underlying immutable Talos Linux host OS across control plane and worker nodes.
 
-- Runs backups of the etcd database for disaster recovery.
-- Runs regular defragmentation of etcd.
+### Key Features
+
+- **Automated etcd Backups:** Generates regular snapshots of the etcd database and syncs them across multi-tier S3 storage buckets for disaster recovery.
+- **Automated Defragmentation:** Executes periodic maintenance jobs to defragment etcd database storage across control plane nodes.
+- **Observability:** Tracks etcd cluster health, storage usage, and leader elections with automated alerts and Grafana dashboards.
 
 ## Schedules & Backups
 
@@ -45,7 +48,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v0.1.0-beta.3-7-ge8e193c`
+- **Version:** `v0.1.0-beta.3-10-gb9fd478`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/talos)
 - **App Sources:**
     - [github.com/siderolabs/talos](https://github.com/siderolabs/talos)

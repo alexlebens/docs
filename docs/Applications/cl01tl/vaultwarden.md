@@ -14,7 +14,6 @@ icon: simple/vaultwarden
 </figure>
 
 <div align="center">
-  <a href="https://passwords.alexlebens.dev" class="md-button md-button--primary">Public URL</a>
   <a href="https://passwords.alexlebens.dev/" class="md-button md-button--app">Passwords</a>
   <a href="https://passwords.alexlebens.dev" class="md-button md-button--app">Passwords</a>
 </div>
@@ -23,11 +22,14 @@ icon: simple/vaultwarden
 
 ## Notes
 
-Sync to browser and Android app. Can also store passkeys, but that defeats their purpose.
+Vaultwarden is an alternative, lightweight Bitwarden-compatible password and secrets manager written in Rust. It synchronizes credentials, secure notes, TOTP tokens, and passkeys across desktop browsers and mobile clients.
 
-Very critical to keep backups of, just like OpenBao.
+### Key Features
 
-Also make sure to have regular "hygiene" and maintenance of the login info and rotate passwords.
+- **Bitwarden Client Compatibility:** Integrates with official Bitwarden browser extensions, desktop applications, and mobile apps.
+- **Single Sign-On (SSO):** Authenticates via native OpenID Connect (OIDC) against Pocket ID with PKCE and email matching.
+- **PostgreSQL Database Backend:** Persists vaults to CloudNativePG PostgreSQL 18 with automated daily S3 backups.
+- **Dual Ingress Connectivity:** Exposed through Traefik Gateway (`passwords.alexlebens.dev`) and Cloudflare Tunnels (`cloudflared`).
 
 ## Deployed Resources
 
@@ -60,6 +62,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/dani-garcia/vaultwarden/pkgs/container/vaultwarden](https://github.com/dani-garcia/vaultwarden/pkgs/container/vaultwarden)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -20,15 +20,20 @@ icon: material/database-eye
 
 ## Notes
 
-Connects to PostgreSQL as a GUI for reviewing databases. Used if I need to see specific data or manipulate the database content. I generally prefer this to running SQL commands for short stuff.
+WhoDB is a lightweight next-generation database explorer supporting PostgreSQL, MySQL, SQLite, MongoDB, Redis/Valkey, MariaDB, Elasticsearch, and ClickHouse through a modern visual interface and conversational query assistant.
 
-Has AI features, but I don't know why.
+### Key Features
+
+- **Multi-Engine Database Exploration:** Visualizes schemas, tables, relations, and records with inline query execution.
+- **Conversational AI Assistant:** Integrated with cluster [AI Gateway](./ai-gateway.md) to generate and explain database queries from natural language prompts.
+- **Authentication & RBAC:** Protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar restricted to `platform-admin` users.
+- **Observability:** Monitored with synthetic Blackbox uptime probes and OAuth2-Proxy metrics scraped via `ServiceMonitor`.
 
 ## Deployed Resources
 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `1m` CPU / `20Mi` Memory                               |
+| **Compute (Requests)** | `2m` CPU / `40Mi` Memory                               |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`whodb.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                     |
 | **Observability**      | Blackbox Probe, ServiceMonitor                         |
@@ -47,4 +52,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/clidey/whodb](https://github.com/clidey/whodb)
     - [hub.docker.com/r/clidey/whodb](https://hub.docker.com/r/clidey/whodb)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

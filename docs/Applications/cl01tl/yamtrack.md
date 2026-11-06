@@ -20,11 +20,16 @@ icon: material/folder-multiple-image
 
 ## Notes
 
-Hooks into [Jellyfin](./jellyfin) for keeping track of watch history.
+Yamtrack is a self-hosted media tracker for keeping track of watch history, ratings, and wishlists across movies, TV shows, and books.
 
-Also where I keep my watch list for movies, tv, and even books I want to watch/read in the future.
+It synchronizes seamlessly with [Jellyfin](./jellyfin.md) to record viewing sessions and maintain personal watchlists.
 
-I really like the UI for some reason.
+### Key Features
+
+- **Media Tracking & Lists:** Manages progress, ratings, and custom watchlists across films, shows, and reading lists.
+- **Jellyfin Sync:** Ingests live playback sessions and history directly from Jellyfin via webhooks and API polling.
+- **Authentication:** Native OpenID Connect (OIDC) integration against Pocket ID via Django Allauth.
+- **Database & Cache:** Backed by CloudNativePG PostgreSQL 18 with automated daily S3 backups, paired with a high-performance Valkey cache cluster.
 
 ## Deployed Resources
 
@@ -53,6 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/FuzzyGrim/Yamtrack](https://github.com/FuzzyGrim/Yamtrack)
     - [github.com/FuzzyGrim/Yamtrack/pkgs/container/yamtrack](https://github.com/FuzzyGrim/Yamtrack/pkgs/container/yamtrack)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

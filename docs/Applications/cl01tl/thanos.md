@@ -16,12 +16,15 @@ icon: simple/prometheus
 
 ## Notes
 
-Provides long-term storage offloading for Prometheus metrics using local Garage S3 (`garage-cluster-a`).
+Thanos provides highly available, long-term metric storage offloading for Prometheus metrics into local Garage S3 (`garage-cluster-a`).
 
-- **Thanos Sidecar**: Ships 2-hour TSDB blocks from Prometheus to the `prometheus-data` S3 bucket.
-- **Thanos Store Gateway**: Queries historical TSDB blocks directly from S3.
-- **Thanos Querier**: Exposes a unified PromQL endpoint queried by Grafana, fanning out queries to Prometheus (for recent data) and Store Gateway (for historical data).
-- **Thanos Compactor**: Compacts historical blocks, generates 5m and 1h downsampled resolutions, and enforces bucket retention policies (90d raw, 1y 5m, indefinite 1h).
+### Key Features
+
+- **Thanos Sidecar:** Ships 2-hour TSDB blocks from Prometheus to the `prometheus-data` S3 bucket.
+- **Thanos Store Gateway:** Queries historical TSDB blocks directly from S3 object storage.
+- **Thanos Querier:** Exposes a unified PromQL endpoint, fanning out queries to Prometheus (for recent data) and Store Gateway (for historical data).
+- **Thanos Query Frontend:** Caching and query-splitting proxy sitting in front of the Querier; accelerates Grafana dashboard range queries with 24h parallel splitting and snappy-compressed in-memory caching.
+- **Thanos Compactor:** Compacts historical blocks, generates 5m and 1h downsampled resolutions, and enforces bucket retention policies (90d raw, 1y 5m, indefinite 1h).
 
 ## Deployed Resources
 

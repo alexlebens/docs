@@ -20,9 +20,14 @@ icon: material/folder-sync
 
 ## Notes
 
-Backups Persistent Volumes to S3. Generally backups to [Garage](./garage-operator.md) Cluster A, Garage Remote, and Backblaze.
+VolSync is a Kubernetes operator that asynchronously replicates and backs up persistent volumes (PVCs) across multi-tier storage repositories using Restic.
 
-Used in conjunction with [this chart](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target) as an easy way to add backups to any PVC. Just name the PVC and schedule.
+### Key Features
+
+- **Multi-Tier PVC Replication:** Replicates volume snapshots to Tier A (local Garage S3 on `ps02sn`), Tier C (remote Garage on `ps10rp`), and Tier D (offsite Backblaze B2).
+- **Restic Snapshots:** Automates point-in-time incremental snapshots, pruning, and deduplication for stateful application volumes.
+- **Standardized Target Subchart:** Integrated across application charts via the `volsync-target` subchart defining declarative `ReplicationSource` resources and scheduling.
+- **Observability:** Telemetry scraped by Prometheus via `ServiceMonitor` and visualized on dedicated Grafana replication dashboards.
 
 ## Deployed Resources
 

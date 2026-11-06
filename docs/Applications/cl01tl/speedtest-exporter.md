@@ -25,9 +25,13 @@ icon: simple/speedtest
 
 ## Notes
 
-Tests internet speed and generates metrics.
+Speedtest Exporter is a lightweight Prometheus exporter that executes automated internet bandwidth and latency tests using the official Ookla Speedtest CLI.
 
-Exports metrics to Prometheus.
+### Key Features
+
+- **Automated Network Benchmarking:** Regularly executes upload, download, and ping tests to monitor WAN link health.
+- **Prometheus Metrics:** Exposes structured Prometheus metrics scraped via `ServiceMonitor` for historical graphing and alerting.
+- **Grafana Dashboard:** Visualized in Grafana with latency trends, jitter, and bandwidth graphs.
 
 ## Deployed Resources
 

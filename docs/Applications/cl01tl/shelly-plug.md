@@ -35,7 +35,7 @@ Plugs are connected to the homelab UPS and desktop surge protector to monitor to
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `2m` CPU / `40Mi` Memory          |
+| **Compute (Requests)** | `4m` CPU / `60Mi` Memory          |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

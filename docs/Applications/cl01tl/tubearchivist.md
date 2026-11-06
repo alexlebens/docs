@@ -23,7 +23,7 @@ icon: simple/youtube
 
 Tube Archivist functions as the homelab's dedicated YouTube indexing and media archiving server. It is primarily deployed to automatically preserve subscribed channels, download queues, and selected videos locally—safeguarding against content takedowns, unlisted/deleted videos, or creator channel removals.
 
-### Key Workloads & Architecture
+### Key Features
 
 - **Tube Archivist Server (`bbilly1/tubearchivist:v0.6.0`)**: Main application pod running Django and Celery background workers. In v0.6.0, media and artwork are served natively by the application on port `24000` (overriding default 8000 via `TA_PORT` to avoid conflict with Gluetun's control server), completely eliminating the legacy bundled Nginx server.
 - **Gluetun VPN Sidecar (`ghcr.io/qdm12/gluetun:v3.41.3`)**: Routes outgoing media downloads over an AirVPN WireGuard tunnel to protect cluster IP identity and mitigate YouTube rate-limiting.

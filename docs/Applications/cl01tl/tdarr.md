@@ -21,9 +21,14 @@ icon: material/play-network
 
 ## Notes
 
-Runs health checks on media files through ffmpeg on either CPU or GPU, but GPU generates more false errors.
+Tdarr is a distributed transcoding automation system and media health checker designed to process audio and video libraries across multiple worker nodes using FFmpeg and HandBrake.
 
-Need to check the error queue, sometimes there are false errors.
+### Key Features
+
+- **Distributed Node Transcoding:** Distributes encoding workloads across cluster nodes utilizing hardware acceleration (Intel QuickSync via `gpu.intel.com/i915`).
+- **Media Library Health Checks:** Analyzes video and audio files for corruption, bad frames, or unreadable streams.
+- **Authentication & SSO:** Native integration with Pocket ID (OIDC SSO).
+- **Observability:** Telemetry scraped by Prometheus via `tdarr-exporter` and visual dashboards in Grafana.
 
 ## Deployed Resources
 
@@ -33,7 +38,7 @@ Need to check the error queue, sometimes there are false errors.
 | **GPU / Acceleration** | intel/i915: 1                                                                           |
 | **Storage Requested**  | 201Gi Total &mdash; `100Gi` (ceph-block), `100Gi` (ceph-filesystem), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`tdarr.alexlebens.dev`)                                  |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                      |
+| **Authentication**     | Pocket ID (Native OIDC)                                                                 |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                       |
 
 ## Schedules & Backups
@@ -60,6 +65,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/users/haveagitgat/packages/container/package/tdarr_node](https://github.com/users/haveagitgat/packages/container/package/tdarr_node)
     - [hub.docker.com/r/homeylab/tdarr-exporter](https://hub.docker.com/r/homeylab/tdarr-exporter)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [github.com/homeylab/helm-charts/tree/main/charts/tdarr-exporter](https://github.com/homeylab/helm-charts/tree/main/charts/tdarr-exporter)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -19,11 +19,19 @@ icon: material/weight-lifter
 
 ## Notes
 
-Fitness and health tracker with an Android app that syncs for Google Fit integration.
+SparkyFitness is a self-hostable, family-oriented fitness and health tracking platform with mobile app synchronization (including Google Fit support) and AI-driven data exploration.
 
-I don't really use it over Google Health right now, but like [Dawarich](./dawarich.md), it's better at least archive my own data.
+I don't actively rely on it as my primary daily tracker over Google Health, but like [Dawarich](./dawarich.md), it provides an independent, self-hosted archive of personal fitness and biometric metrics.
 
-Features native Model Context Protocol (MCP) support exposed at `/mcp` (`streamable-http`) for AI agents such as LibreChat.
+### Key Features
+
+- **Activity & Workout Tracking:** Logs workouts, exercise routines, strength training, and daily physical activity metrics.
+- **Nutrition, Macros & Water Intake:** Comprehensive food tracking with caloric breakdowns, macronutrient distribution, and hydration logging.
+- **Mobile App Sync:** Integrates with the SparkyFitness Android mobile client with OAuth deep linking (`sparkyfitnessmobile://oauth-callback`) and Google Fit synchronization.
+- **Native Model Context Protocol (MCP):** Exposes an MCP server at `/mcp` (`streamable-http`) enabling AI agents (such as LibreChat) to query, inspect, and analyze personal fitness history conversationally.
+- **Single Sign-On (SSO):** Native OpenID Connect authentication via Pocket ID (`AlexAuth`) with group-controlled access.
+- **Database Architecture:** Backed by a dedicated CloudNativePG PostgreSQL 18 HA cluster with `uuid-ossp`, `pgcrypto`, and `pg_stat_statements` extensions enabled.
+- **Transactional Email:** Routes notifications and system alerts through the in-cluster [Postfix](./postfix.md) SMTP relay.
 
 ## Deployed Resources
 
@@ -56,6 +64,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/CodeWithCJ/SparkyFitness/pkgs/container/sparkyfitness-server](https://github.com/CodeWithCJ/SparkyFitness/pkgs/container/sparkyfitness-server)
     - [github.com/CodeWithCJ/SparkyFitness/pkgs/container/sparkyfitness-frontend](https://github.com/CodeWithCJ/SparkyFitness/pkgs/container/sparkyfitness-frontend)
     - [github.com/CodeWithCJ/SparkyFitness/tree/main/helm/chart](https://github.com/CodeWithCJ/SparkyFitness/tree/main/helm/chart)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
