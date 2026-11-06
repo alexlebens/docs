@@ -50,7 +50,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `3.5.2`
+- **Version:** `3.5.2-debian-trixie`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pigallery2)
 - **App Sources:**
     - [github.com/bpatrik/pigallery2](https://github.com/bpatrik/pigallery2)
