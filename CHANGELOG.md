@@ -2,6 +2,64 @@
 
 <!-- version list -->
 
+## v1.67.0 (2026-11-06)
+
+### Bug Fixes
+
+- Bug in script causing race condition on adding links to guides
+  ([`36eeb40`](http://gitea.alexlebens.dev/alexlebens/docs/commit/36eeb4038c0fad951d3b06ee97df7a621bcb7bbf))
+
+### Chores
+
+- **deps**: Update actions/cache digest to 55cc834
+  ([`6dc66c5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6dc66c509e81a968dd2ec7be70c4387c1a08d451))
+
+### Continuous Integration
+
+- Use builtin command
+  ([`94844c7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/94844c76bb8f47a1feb702e7faff7ffb9c464ffd))
+
+- Use slim image
+  ([`6de17dd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6de17ddc1713d47fee33ee1b7a3906c27e3a5e48))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`0ca945f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0ca945fa6a6ff57e451fdadc7eaf404cb5ad04e2))
+
+- Auto-sync documentation infrastructure
+  ([`9a4a826`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9a4a82658a0fbde11c0c6eee512fa7dcd256075d))
+
+- Auto-sync documentation infrastructure
+  ([`9cb56be`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9cb56beca2bbcb1d5dc4e408dcef814e7963c52f))
+
+### Features
+
+- Add AGENTS.md
+  ([`455c143`](http://gitea.alexlebens.dev/alexlebens/docs/commit/455c14369c229f64cdd57555b49c5d9d40230077))
+
+- Add build limits
+  ([`7d2c716`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7d2c71679b85077792115284175e3ad290cea06a))
+
+- Add location info
+  ([`c3d9c7d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c3d9c7dfdfa9e984362868a822110807211dff6f))
+
+- Update docs
+  ([`09bc049`](http://gitea.alexlebens.dev/alexlebens/docs/commit/09bc049df326002a471a0267fb40ca2c386fdd2b))
+
+- Update docs
+  ([`7713fdc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7713fdc51a49c42a0fbf2f188c4b2ab2a9d00445))
+
+- Update docs
+  ([`2232498`](http://gitea.alexlebens.dev/alexlebens/docs/commit/223249857454749381e50a07335dd31dd3990d7a))
+
+- Update docs
+  ([`425c2c6`](http://gitea.alexlebens.dev/alexlebens/docs/commit/425c2c66063a27914817ca3d8e3d6e00f5efcd6f))
+
+- Update postfix
+  ([`b0bb118`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b0bb1186830958622cfbb9b12981ad6c6336faa3))
+
+
 ## v1.66.0 (2026-11-04)
 
 ### Chores
