@@ -16,9 +16,16 @@ icon: simple/kubernetes
 
 ## Notes
 
-Snapshots are point in time "pictures" of storage volumes. They are not the same as backups, they are just the state of the volume at a given moment. This is very useful for creating backups as the file system in a snapshot will not be modified by the application at that moment and creating an inconsistent state.
+Snapshots capture atomic, point-in-time states of persistent block and filesystem storage volumes without taking workloads offline. In Kubernetes, the external snapshotter controller monitors snapshot CustomResourceDefinitions (`VolumeSnapshot`, `VolumeSnapshotContent`, `VolumeSnapshotClass`) and orchestrates storage volume snapshots with compatible CSI drivers.
 
-[Rook Ceph](./rook-ceph) supports snapshots and is used by [Volsync](./volsync) for creating backups.
+Within the homelab storage architecture, [Rook Ceph](./rook-ceph.md) provides CSI snapshot support for CephBlockPool (RBD) and CephFilesystem (CephFS) volumes, which in turn are leveraged by [VolSync](./volsync.md) to generate crash-consistent local and remote backup archives.
+
+### Key Features
+
+- **CSI Volume Snapshots:** Watches Kubernetes `VolumeSnapshot` objects and calls CSI `CreateSnapshot`/`DeleteSnapshot` RPCs against backend storage plugins.
+- **VolSync Integration:** Acts as the underlying snapshot engine allowing [VolSync](./volsync.md) restic and rsync movers to back up live persistent volumes safely.
+- **High Availability & Election:** Deployed across multiple replicas with active leader election to ensure continuous snapshot reconciliation.
+- **Observability:** Metrics scraped via Prometheus `ServiceMonitor` for controller reconciliation rates and snapshot operations.
 
 ## Deployed Resources
 
@@ -35,7 +42,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `vv8.7.0`
+- **Version:** `v8.7.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/snapshot-controller)
 - **App Sources:**
     - [github.com/kubernetes-csi/external-snapshotter](https://github.com/kubernetes-csi/external-snapshotter)

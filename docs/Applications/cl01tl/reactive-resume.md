@@ -21,11 +21,18 @@ icon: material/file-account
 
 ## Notes
 
-Self-hosted resume builder used to create, manage, and export tailored resumes.
+Reactive Resume is a self-hosted, privacy-respecting resume builder designed to simplify creating, versioning, and exporting modern resumes in PDF format.
 
-Integrates with [PostgreSQL](./cloudnative-pg.md) for data storage, [Valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey) for caching, and [Garage](./garage-b.md) S3 for storing rendered PDF exports and uploads.
+The platform stores application documents and metadata within a dedicated [CloudNativePG](./cloudnative-pg.md) PostgreSQL database, uses [Valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey) for session and high-speed data caching, and persists rendered PDF exports and profile assets directly to [Garage](./garage-b.md) S3 object storage.
 
-I want to explore options about automating some of this. Right now I keep data in my blog for career, but I would like a single source of truth for some of this.
+### Key Features
+
+- **Dynamic Resume Creation:** Provides modular section templates, custom styling, multi-language support, and atomic versioning.
+- **Microservices & Database Tier:** High-performance database operations powered by CloudNativePG with continuous WAL archiving and daily S3 snapshots.
+- **S3 Object Storage Integration:** Uploaded profile photos, user assets, and generated PDF exports stored in dedicated Garage S3 buckets.
+- **Authentication & SSO:** Protected via native OpenID Connect (OIDC) single sign-on through Pocket ID.
+- **Tiered Backups:** Comprehensive backup coverage across PostgreSQL database tiers and tiered S3 object backups across local NAS (Tier A), off-site Pi (Tier C), and Backblaze B2 (Tier D).
+- **Observability:** Synthetic Blackbox probes monitor health and route availability across cluster and satellite probe runners.
 
 ## Deployed Resources
 

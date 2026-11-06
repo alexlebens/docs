@@ -16,11 +16,15 @@ icon: simple/kubernetes
 
 ## Notes
 
-Provides a way to mount secrets from an external provider into a pod.
+The Secrets Store CSI driver mounts secrets, keys, and certificates stored in enterprise secret management backends directly into Kubernetes pod volumes. Once the volume is attached, the data is decrypted and mounted into the pod's file system without persisting plaintext values to etcd.
 
-Used with [OpenBao](./openbao/) to usually mount file secrets, such as json or yaml files.
+In the cl01tl homelab cluster, the driver is paired with the OpenBao provider to mount sensitive structured configuration files (such as YAML and JSON files) into applications like [SearXNG](./searxng.md) and [slskd](./slskd.md).
 
-This is a lot more secure than using ENV, but most containers use ENV config.
+### Key Features
+
+- **Direct Secret Volume Mounting:** Mounts secrets directly from external providers into container filesystems without exposing cleartext values in Kubernetes Secret objects.
+- **OpenBao Integration:** Facilitates identity-based secret access using cluster service account tokens against [OpenBao](./openbao.md).
+- **DaemonSet Architecture:** Operates as a node daemonset interacting directly with the Kubelet plugin registration socket.
 
 ## Deployed Resources
 
@@ -36,7 +40,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.6.1`
+- **Version:** `v1.6.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/secrets-store-csi-driver)
 - **App Sources:**
     - [github.com/kubernetes-sigs/secrets-store-csi-driver](https://github.com/kubernetes-sigs/secrets-store-csi-driver)

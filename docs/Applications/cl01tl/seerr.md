@@ -20,11 +20,17 @@ icon: material/image-search-outline
 
 ## Notes
 
-Recently updated as a merger from Overseer and Jellyseer. Manages requests of media to make them available in Jellyfin.
+Seerr is the central media request and discovery platform for the homelab, unifying user-facing search and automated acquisition across [Jellyfin](./jellyfin.md). It serves as the primary gateway for users to discover movies and television series, automatically delegating approved requests to downstream media management daemons.
 
-Pending integration of [Lidarr](./lidarr/), currently just for the [Radarr](./radarr/) and [Sonarr](./sonarr/) services.
+Media requests submitted through Seerr are automatically routed to [Radarr](./radarr.md) for movies and [Sonarr](./sonarr.md) for TV shows, which in turn manage automated download tracking via [qBittorrent](./qbittorrent.md).
 
-Credentials are from [Jellyfin](./jellyfin/).
+### Key Features
+
+- **Media Request Management:** User-friendly frontend for searching, requesting, and tracking movies and TV shows across the media library.
+- **Downstream Automation:** Automatically dispatches approved requests to [Radarr](./radarr.md), [Radarr 4K](./radarr-4k.md), [Sonarr](./sonarr.md), and [Sonarr 4K](./sonarr-4k.md).
+- **Authentication:** Integrated directly with Jellyfin user accounts for seamless single-account authentication and request quota tracking.
+- **Tiered Backups:** Application database and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
+- **Observability:** Synthetic Blackbox probes monitor health and route availability across cluster and satellite probe runners.
 
 ## Deployed Resources
 

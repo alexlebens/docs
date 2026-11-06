@@ -20,9 +20,16 @@ icon: simple/shelly
 
 ## Notes
 
-Can provide historical wattage use and dynamic electricity cost calculations for Shelly plugs (such as `it05sp` and `it07sp`) monitoring homelab devices and servers. Rates dynamically adjust according to Xcel Energy Minnesota Time-of-Use schedules (On-Peak vs. Off-Peak). Metrics are scraped and evaluated by [Prometheus](./kube-prometheus-stack.md) with a neat dashboard in [Grafana](./grafana-operator.md).
+Can provide historical wattage use and dynamic electricity cost calculations for Shelly plugs (such as `it05sp` and `it07sp`) monitoring homelab devices and servers. Rates dynamically adjust according to Xcel Energy Minnesota Time-of-Use schedules (On-Peak vs. Off-Peak). Metrics are scraped and evaluated by [Prometheus](./kube-prometheus-stack.md) with a dedicated dashboard in [Grafana](./grafana-operator.md).
 
 Plugs are connected to the homelab UPS and desktop surge protector to monitor total power consumption of each set of devices.
+
+### Key Features
+
+- **Energy Telemetry & Cost Modeling:** Collects live wattage, voltage, and cumulative kilowatt-hour usage, applying time-of-use cost calculations.
+- **Dedicated Exporter Controllers:** Runs parallel PHP-based scrapers targeting discrete physical smart plugs across the internal network.
+- **External Routing:** Exposes Shelly web administration interfaces over Traefik IngressRoutes.
+- **Observability:** Metrics scraped via `ServiceMonitor` definitions and visualized via automated Grafana operator dashboards and alerts.
 
 ## Deployed Resources
 

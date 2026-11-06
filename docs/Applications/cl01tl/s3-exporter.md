@@ -20,9 +20,20 @@ icon: material/server-network
 
 ## Notes
 
-Mostly to monitor storage consumption of all my S3 targets. Garage Clusters A and B, Garage Remote, and Backblaze. Important for Backblaze to monitor cost.
+S3 Exporter provides continuous telemetry and capacity tracking across all S3 storage backends and tiers in the homelab. It queries bucket APIs periodically to report total object counts and byte volume, enabling capacity planning and egress/storage cost monitoring.
 
-Metrics are scraped by [Prometheus](./kube-prometheus-stack.md) with a neat dashboard in [Grafana](./grafana-operator.md).
+The deployment runs four parallel exporter controllers:
+
+- **`a-ps02sn`:** Monitors Garage S3 storage cluster A hosted on the Synology NAS (`ps02sn`).
+- **`b-cl01tl`:** Monitors Garage S3 storage cluster B hosted on Kubernetes worker nodes (`cl01tl`).
+- **`c-ps10rp`:** Monitors off-site Garage S3 storage cluster C running on Raspberry Pi hardware (`ps10rp`).
+- **`d-cs01bb`:** Monitors off-site cloud cold-storage buckets hosted on Backblaze B2 (`cs01bb`).
+
+### Key Features
+
+- **Multi-Target S3 Capacity Telemetry:** Tracks storage consumption, bucket quotas, and object growth rates across both local NVMe/HDD storage clusters and cloud tiers.
+- **Dedicated Exporter Controllers:** Runs independent exporter daemons per storage tier to prevent API rate-limiting or latency contention.
+- **Observability:** Prometheus metrics collected via `ServiceMonitor` definitions with custom scrape intervals (30 minutes for local tiers, 6 hours for Backblaze B2) and visualized in Grafana.
 
 ## Deployed Resources
 

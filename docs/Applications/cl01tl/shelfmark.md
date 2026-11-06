@@ -20,9 +20,18 @@ icon: material/book-open-page-variant-outline
 
 ## Notes
 
-Uploads to [Grimmory](./grimmory/) and [Audiobookshelf](./audiobookshelf/)
+Shelfmark is an all-in-one web application for exploring, requesting, and automatically downloading ebooks and audiobooks. It integrates with external metadata providers and coordinates with upstream indexers and torrent downloaders across the media automation stack.
 
-Gets help from [qBittorrent](./qbittorrent/)
+Once files are downloaded and processed, Shelfmark automatically categorizes and ingests books into [Grimmory](./grimmory.md) (Calibre-Web) and audiobooks into [Audiobookshelf](./audiobookshelf.md), with automated download jobs orchestrated by [qBittorrent](./qbittorrent.md) and search indexing managed via [Prowlarr](./prowlarr.md).
+
+### Key Features
+
+- **Universal Book & Audiobook Search:** Queries metadata providers (Open Library) and automated torrent indexers to locate book releases and audiobooks.
+- **Automated Ingestion Pipelines:** Automatically organizes and dispatches downloaded releases directly into [Grimmory](./grimmory.md) and [Audiobookshelf](./audiobookshelf.md).
+- **Download Client Coordination:** Connects with [qBittorrent](./qbittorrent.md) with dedicated categories for books and audiobooks.
+- **Authentication & SSO:** Protected via native OpenID Connect (OIDC) authentication against Pocket ID.
+- **Tiered Backups:** Application state and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
+- **Observability:** Synthetic Blackbox probes monitor health and route availability across cluster and satellite probe runners.
 
 ## Deployed Resources
 
@@ -52,5 +61,6 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/calibrain/shelfmark](https://github.com/calibrain/shelfmark)
     - [github.com/calibrain/shelfmark/pkgs/container/shelfmark](https://github.com/calibrain/shelfmark/pkgs/container/shelfmark)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

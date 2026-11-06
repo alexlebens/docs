@@ -22,13 +22,16 @@ icon: simple/ceph
 
 ## Notes
 
-Clustered storage that runs on the SSDs in cluster to provide durable and reliable block and file system volumes.
+Rook Ceph turns distributed local NVMe/SSD storage drives across cl01tl Talos Linux worker nodes into a fault-tolerant, self-healing software-defined storage cluster. It provisions persistent storage for all stateful workloads in Kubernetes via Ceph Block Devices (`ceph-block` / RBD) and Ceph Filesystems (`ceph-filesystem` / CephFS).
 
-Runs [Ceph](https://ceph.io/en/) underneath and managed by Rook pods.
+The cluster is managed declaratively by the Rook operator, which orchestrates Ceph MONs, MGRs, OSDs, and CSI driver plugins.
 
-Ensure this system is healthy before any upgrades and restarts.
+### Key Features
 
-One of the main pressures to increase node count is to expand host and disk count of this cluster for more space as well as durability during node outages. Right now prioritizing migrating the control plan to something like N150 based mini PCs that have extra storage in them.
+- **Distributed Block & File Storage:** Provides dynamic volume provisioning for `ReadWriteOnce` block volumes (`ceph-block`) and `ReadWriteMany` shared filesystems (`ceph-filesystem`).
+- **Storage CSI Snapshotting:** Native integration with [Snapshot Controller](./snapshot-controller.md) and [VolSync](./volsync.md) to generate point-in-time snapshots for off-site backups.
+- **Ceph Management Dashboard:** Web administration interface protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar.
+- **Observability:** Comprehensive telemetry scraped by Prometheus `ServiceMonitor` resources and visualized on dedicated Grafana Ceph dashboards.
 
 ## Deployed Resources
 
