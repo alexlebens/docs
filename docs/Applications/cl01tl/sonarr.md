@@ -39,7 +39,7 @@ Within the media stack, this standard HD/1080p Sonarr instance communicates with
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `250Mi` Memory                                |
+| **Compute (Requests)** | `102m` CPU / `250Mi` Memory                                |
 | **Storage Requested**  | 21Gi Total &mdash; `20Gi` (ceph-block), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`sonarr.alexlebens.dev`)    |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |

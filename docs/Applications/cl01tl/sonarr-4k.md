@@ -40,7 +40,7 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `200Mi` Memory                                 |
+| **Compute (Requests)** | `12m` CPU / `200Mi` Memory                                 |
 | **Storage Requested**  | 21Gi Total &mdash; `20Gi` (ceph-block), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`sonarr-4k.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |

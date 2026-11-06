@@ -40,7 +40,7 @@ Within the media processing stack, this standard HD/1080p Radarr instance coordi
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `600Mi` Memory                                |
+| **Compute (Requests)** | `102m` CPU / `350Mi` Memory                                |
 | **Storage Requested**  | 21Gi Total &mdash; `20Gi` (ceph-block), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`radarr.alexlebens.dev`)    |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |

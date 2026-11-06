@@ -40,7 +40,7 @@ The deployment consists of two distinct controllers:
 
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
-| **Compute (Requests)** | `32m` CPU / `410Mi` Memory                               |
+| **Compute (Requests)** | `22m` CPU / `360Mi` Memory                               |
 | **Storage Requested**  | 15Gi Total &mdash; `15Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`searxng.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                       |

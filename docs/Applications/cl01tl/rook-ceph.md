@@ -60,4 +60,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/rook/rook/tree/master/deploy/charts/rook-ceph](https://github.com/rook/rook/tree/master/deploy/charts/rook-ceph)
     - [github.com/rook/rook/tree/master/deploy/charts/rook-ceph-cluster](https://github.com/rook/rook/tree/master/deploy/charts/rook-ceph-cluster)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

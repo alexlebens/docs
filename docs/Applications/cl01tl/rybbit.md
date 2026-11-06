@@ -46,7 +46,7 @@ The system is deployed with a decoupled microservice architecture:
 | **Compute (Requests)** | `65m` CPU / `630Mi` Memory                                                                 |
 | **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                                                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`rybbit.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), ClickHouse                                                     |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                 |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                             |
 
 ## Schedules & Backups
