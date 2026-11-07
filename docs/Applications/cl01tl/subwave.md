@@ -34,7 +34,7 @@ icon: material/radio
 
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `300Mi` Memory                               |
+| **Compute (Requests)** | `50m` CPU / `400Mi` Memory                               |
 | **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`subwave.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                           |
