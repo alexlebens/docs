@@ -234,7 +234,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 9 * * 6` |
     | 09:35 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `35 9 * * 6` |
     | 09:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 9 * * 6` |
-    | 09:40 | System | Other Tasks | `40 9 * * 6` |
     | 09:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 9 * * 6` |
     | 09:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 9 * * 6` |
     | 10:00 | [seerr](../../Applications/cl01tl/seerr.md) | VolSync Backups | `0 10 * * 6` |
@@ -242,7 +241,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 10 * * 6` |
     | 10:35 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `35 10 * * 6` |
     | 10:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 10 * * 6` |
-    | 10:40 | System | Other Tasks | `40 10 * * 6` |
     | 10:45 | [mealie](../../Applications/cl01tl/mealie.md) | VolSync Backups | `45 10 * * 6` |
     | 10:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 10 * * 6` |
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * 6` |

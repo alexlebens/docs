@@ -18,10 +18,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | System | Postgres Backups | `0 0 0 * * *` |
-    | 00:00 | System | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
-    | 02:00 | System | Other Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
@@ -38,7 +35,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:55 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Synology NAS) | `55 3 * * *` |
     | 04:00 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
-    | 04:00 | System | Other Tasks | `0 4 * * *` |
     | 05:00 | [affine](../../Applications/cl01tl/affine.md) | Postgres Backups | `0 0 5 * * *` |
     | 05:05 | [dawarich](../../Applications/cl01tl/dawarich.md) | Postgres Backups | `0 5 5 * * *` |
     | 05:10 | [donetick](../../Applications/cl01tl/donetick.md) | Postgres Backups | `0 10 5 * * *` |
@@ -99,7 +95,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:00 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `0 9 * * *` |
     | 09:05 | [karakeep](../../Applications/cl01tl/karakeep.md) | VolSync Backups | `5 9 * * *` |
     | 09:10 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `10 9 * * *` |
-    | 09:10 | System | Other Tasks | `10 9 * * *` |
     | 09:20 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `20 9 * * *` |
     | 09:25 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `25 9 * * *` |
     | 09:30 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `30 9 * * *` |
@@ -218,7 +213,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Postgres Backups | `0 0 0 * * *` |
-    | 00:00 | System | Postgres Backups | `0 0 0 * * *` |
     | 05:00 | [affine](../../Applications/cl01tl/affine.md) | Postgres Backups | `0 0 5 * * *` |
     | 05:05 | [dawarich](../../Applications/cl01tl/dawarich.md) | Postgres Backups | `0 5 5 * * *` |
     | 05:10 | [donetick](../../Applications/cl01tl/donetick.md) | Postgres Backups | `0 10 5 * * *` |
@@ -265,9 +259,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | System | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
-    | 02:00 | System | Other Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
@@ -284,5 +276,3 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:55 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Synology NAS) | `55 3 * * *` |
     | 04:00 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
-    | 04:00 | System | Other Tasks | `0 4 * * *` |
-    | 09:10 | System | Other Tasks | `10 9 * * *` |
