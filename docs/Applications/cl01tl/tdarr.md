@@ -34,11 +34,11 @@ Tdarr is a distributed transcoding automation system and media health checker de
 
 | Component              | Details                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `511m` CPU / `2.1Gi` Memory                                                             |
+| **Compute (Requests)** | `111m` CPU / `670Mi` Memory                                                             |
 | **GPU / Acceleration** | intel/i915: 1                                                                           |
 | **Storage Requested**  | 201Gi Total &mdash; `100Gi` (ceph-block), `100Gi` (ceph-filesystem), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`tdarr.alexlebens.dev`)                                  |
-| **Authentication**     | Pocket ID (Native OIDC)                                                                 |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                    |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                       |
 
 ## Schedules & Backups

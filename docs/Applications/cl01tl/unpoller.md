@@ -32,7 +32,7 @@ Unpoller connects to the UniFi controller API to poll network devices, client as
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `50Mi` Memory         |
+| **Compute (Requests)** | `10m` CPU / `30Mi` Memory         |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

@@ -36,7 +36,7 @@ I'm using [SimpleFIN](https://beta-bridge.simplefin.org/) to setup bank sync. Wh
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `26m` CPU / `140Mi` Memory                              |
+| **Compute (Requests)** | `41m` CPU / `200Mi` Memory                              |
 | **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`actual.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |

@@ -37,7 +37,7 @@ I've migrated to this from Capactiies to store long term notes and planning docs
 
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `51m` CPU / `369Mi` Memory                              |
+| **Compute (Requests)** | `46m` CPU / `429Mi` Memory                              |
 | **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |

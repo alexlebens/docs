@@ -29,7 +29,7 @@ In the cluster, LanguageTool is deployed as a backend microservice to provide pr
 
 - **Multi-Language Proofreading:** Provides rule-based and statistical grammar, style, and spell checking for dozens of languages.
 - **FastText Language Detection:** Leverages FastText models (`lid.176.bin`) to accurately detect input languages automatically.
-- **N-gram Support:** Configured to support n-gram statistical language models mounted under `/ngrams` to identify word confusion and context errors.
+- **N-gram Support:** An `init-ngrams` init container automatically provisions and extracts English n-gram statistical language models (`ngrams-en-20150817.zip`) into `/ngrams` when missing, enabling context-aware word confusion detection.
 - **REST API:** Exposes standard LanguageTool HTTP API endpoints (`/v2/check`, `/v2/languages`, `/v2/healthcheck`) consumed by local apps and browser extensions.
 - **Observability & Probes:** Monitored across external and internal Blackbox probe targets with automated health checks on `/v2/healthcheck`.
 
@@ -44,11 +44,7 @@ In the cluster, LanguageTool is deployed as a backend microservice to provide pr
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
-| VolSync Backups | `15 9 * * *`  |
-| VolSync Backups | `45 10 * * 0` |
-| VolSync Backups | `45 9 * * 0`  |
+_No automated backup schedules configured for this application._
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -61,5 +57,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/Erikvl87/docker-languagetool](https://github.com/Erikvl87/docker-languagetool)
     - [hub.docker.com/r/erikvl87/languagetool](https://hub.docker.com/r/erikvl87/languagetool)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

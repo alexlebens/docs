@@ -35,7 +35,7 @@ It synchronizes seamlessly with [Jellyfin](./jellyfin.md) to record viewing sess
 
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `36m` CPU / `473Mi` Memory                                |
+| **Compute (Requests)** | `41m` CPU / `439Mi` Memory                                |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                      |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`yamtrack.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                  |

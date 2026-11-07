@@ -38,7 +38,7 @@ Weekly execution schedules can also be reviewed in [Weekly Schedules](../../Infr
 | Component         | Details                                                     |
 | ----------------- | ----------------------------------------------------------- |
 | **Connectivity**  | HTTPRoute via traefik-gateway (`web-assets.alexlebens.dev`) |
-| **Observability** | Blackbox Probe, Grafana Dashboard                           |
+| **Observability** | Blackbox Probe                                              |
 
 ## Schedules & Backups
 
@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `0.8.1`
+- **Version:** `1.0.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/web-assets)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)

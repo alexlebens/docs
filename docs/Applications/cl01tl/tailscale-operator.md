@@ -31,14 +31,15 @@ The Tailscale Kubernetes Operator automates WireGuard-based mesh networking betw
 - **Remote Host Tailnet Egress:** Automatically provisions `ExternalName` and proxy endpoints for off-cluster nodes, including monitoring agents (`alloy-ps10rp`, `node-exporter-ps10rp`, `blackbox-exporter-ps10rp`), LLM servers (`llama-server-pd05wd`, `forge-pd05wd`), and remote services (`gitea-ps10rp`, `home-ps10rp`).
 - **S3 Ingress Gateway for Tier C (PiBox):** Proxies traffic across Tailscale to off-cluster Garage S3 storage on `ps10rp`, exposing public endpoints via Traefik Gateway:
     - **S3 API:** `https://c.s3.alexlebens.dev` and `*.c.s3.alexlebens.dev` &rarr; forwarded to `garage-ps10rp-backend:3900`
-    - **Garage Web UI:** `https://c-ui.s3.alexlebens.dev` &rarr; forwarded to `garage-ui-ps10rp-backend:8080` (integrated into Homepage under *Storage*).
+    - **Garage Web UI:** `https://c-ui.s3.alexlebens.dev` &rarr; forwarded to `garage-ui-ps10rp-backend:8080` (integrated into Homepage under _Storage_).
 
 ## Deployed Resources
 
-| Component         | Details                                                                                              |
-| ----------------- | ---------------------------------------------------------------------------------------------------- |
-| **Connectivity**  | HTTPRoute via traefik-gateway (`*.c.s3.alexlebens.dev, c-ui.s3.alexlebens.dev, c.s3.alexlebens.dev`) |
-| **Observability** | Blackbox Probe, Grafana Dashboard                                                                    |
+| Component              | Details                                                                                              |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `5m` CPU / `50Mi` Memory                                                                             |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`*.c.s3.alexlebens.dev, c-ui.s3.alexlebens.dev, c.s3.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe, Grafana Dashboard                                                                    |
 
 ## Schedules & Backups
 

@@ -33,7 +33,7 @@ WhoDB is a lightweight next-generation database explorer supporting PostgreSQL, 
 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `2m` CPU / `40Mi` Memory                               |
+| **Compute (Requests)** | `6m` CPU / `120Mi` Memory                              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`whodb.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                     |
 | **Observability**      | Blackbox Probe, ServiceMonitor                         |

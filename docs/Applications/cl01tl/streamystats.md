@@ -35,7 +35,7 @@ It connects to [Jellyfin](./jellyfin.md) via its REST API to collect playback ac
 
 | Component              | Details                                                       |
 | ---------------------- | ------------------------------------------------------------- |
-| **Compute (Requests)** | `30m` CPU / `400Mi` Memory                                    |
+| **Compute (Requests)** | `20m` CPU / `300Mi` Memory                                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`streamystats.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                    |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                |
