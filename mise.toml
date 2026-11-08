@@ -1,0 +1,70 @@
+[env]
+CLUSTER = "{{ env.CLUSTER | default(value='cl01tl') }}"
+DOCS_DIR = "{{ config_root }}"
+INFRA_DIR = "{{ env.INFRA_DIR | default(value=config_root ~ '/../infrastructure') }}"
+MANIFESTS_DIR = "{{ env.MANIFESTS_DIR | default(value=config_root ~ '/../infrastructure-manifests') }}"
+DOCS_URL = "{{ env.DOCS_URL | default(value='https://docs.alexlebens.dev') }}"
+GITEA_URL = "{{ env.GITEA_URL | default(value='https://gitea.alexlebens.dev') }}"
+
+[tools]
+actionlint = "1.7.12"
+bats = "1.14.0"
+lychee = "0.24.2"
+python = "3.15.2"
+ruff = "0.17.4"
+shellcheck = "0.11.0"
+trivy = "0.76.2"
+uv = "0.13.7"
+
+# -- Site Development & Build
+[tasks.serve]
+description = "Start local Zensical development server on http://localhost:8000"
+run = "uv run zensical serve"
+
+[tasks.build]
+description = "Build static documentation site with Zensical"
+run = "uv run zensical build --strict"
+
+# -- Sync & Automation
+[tasks."sync:docs"]
+description = "Synchronize application docs, versions, endpoints, and deployed resources"
+run = "uv run python .mise/tasks/sync/docs"
+
+[tasks."sync:schedules"]
+description = "Synchronize backup/job schedules, tables, iCal feed, and Grafana JSON"
+run = "uv run python .mise/tasks/sync/schedules"
+
+[tasks."sync:all"]
+description = "Run all documentation synchronization tasks (docs and schedules)"
+depends = ["sync:docs", "sync:schedules"]
+
+# -- Validation & Checks
+[tasks."check:docs"]
+description = "Validate application documentation parity, Chart.yaml home links, and relative links"
+run = "uv run python .mise/tasks/check/docs"
+
+[tasks."check:links"]
+description = "Check built static site for broken links using lychee"
+run = ".mise/tasks/check/links"
+
+[tasks."check:trivy"]
+description = "Scan repository filesystem with Trivy for security vulnerabilities"
+run = ".mise/tasks/check/trivy"
+
+[tasks."check:python"]
+description = "Lint and format-check Python scripts and libraries with Ruff"
+run = ".mise/tasks/check/python"
+
+[tasks."check:workflows"]
+description = "Validate Gitea Actions workflow YAML files with actionlint"
+run = ".mise/tasks/check/workflows"
+
+[tasks."check:all"]
+description = "Run full validation suite (docs parity, python lint, workflows, build, links, trivy)"
+depends = ["check:docs", "check:python", "check:workflows", "build", "check:links", "check:trivy"]
+
+# -- Testing
+[tasks.test]
+description = "Run Bats test suite for .mise tasks and libraries"
+run = "bats .mise/tests/bash/"
+
