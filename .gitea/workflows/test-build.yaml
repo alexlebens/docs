@@ -32,7 +32,7 @@ jobs:
         run: uv run zensical build --strict
 
       - name: Check for Broken Links
-        run: lychee --offline --root-dir ./site './site/**/*.html'
+        run: ./.mise/tasks/check/links
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
@@ -58,8 +58,7 @@ jobs:
           ref: ${{ inputs.ref || '' }}
 
       - name: Run Trivy Scan
-        run: |
-          trivy fs . --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+        run: ./.mise/tasks/check/trivy
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
