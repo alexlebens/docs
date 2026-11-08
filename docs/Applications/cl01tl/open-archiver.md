@@ -36,8 +36,8 @@ OpenArchiver is an open-source, self-hosted platform for continuously archiving,
 
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `341m` CPU / `4.0Gi` Memory                                    |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                         |
+| **Compute (Requests)** | `391m` CPU / `4.5Gi` Memory                                    |
+| **Storage Requested**  | 23Gi Total &mdash; `11Gi` (ceph-block), `12Gi` (local-path)    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`open-archiver.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                 |

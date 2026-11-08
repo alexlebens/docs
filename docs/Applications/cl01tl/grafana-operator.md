@@ -50,13 +50,14 @@ The deployment is split between the operator controller and the managed Grafana 
 
 ## Deployed Resources
 
-| Component              | Details                                           |
-| ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `47m` CPU / `179Mi` Memory                        |
-| **Storage Requested**  | 2Gi Total &mdash; `2Gi` (ceph-block)              |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache          |
-| **Authentication**     | Pocket ID (OIDC SSO)                              |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `121m` CPU / `935Mi` Memory                                |
+| **Storage Requested**  | 14Gi Total &mdash; `2Gi` (ceph-block), `12Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`grafana.alexlebens.dev`)   |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                   |
+| **Authentication**     | Pocket ID (OIDC SSO)                                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard          |
 
 ## Schedules & Backups
 

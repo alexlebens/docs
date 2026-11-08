@@ -37,7 +37,8 @@ Widely integrated across homelab infrastructure either natively (e.g., Harbor we
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `15m` CPU / `70Mi` Memory                                                                |
+| **Compute (Requests)** | `40m` CPU / `326Mi` Memory                                                               |
+| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (local-path)                                                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ntfy.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                               |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                        |

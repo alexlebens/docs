@@ -37,8 +37,8 @@ I don't actively rely on it as my primary daily tracker over Google Health, but 
 
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `20m` CPU / `270Mi` Memory                                     |
-| **Storage Requested**  | 15Gi Total &mdash; `15Gi` (ceph-block)                         |
+| **Compute (Requests)** | `45m` CPU / `526Mi` Memory                                     |
+| **Storage Requested**  | 27Gi Total &mdash; `15Gi` (ceph-block), `12Gi` (local-path)    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`sparkyfitness.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                     |
 | **Authentication**     | Pocket ID (OIDC SSO)                                           |

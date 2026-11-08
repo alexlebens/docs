@@ -33,8 +33,8 @@ A fast, collaborative team knowledge base and wiki built using React and Node.js
 
 | Component              | Details                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `36m` CPU / `319Mi` Memory                                                                  |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                                                        |
+| **Compute (Requests)** | `61m` CPU / `575Mi` Memory                                                                  |
+| **Storage Requested**  | 13Gi Total &mdash; `1Gi` (ceph-block), `12Gi` (local-path)                                  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`outline.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                    |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                        |

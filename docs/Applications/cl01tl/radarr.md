@@ -38,14 +38,14 @@ Within the media processing stack, this standard HD/1080p Radarr instance coordi
 
 ## Deployed Resources
 
-| Component              | Details                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `102m` CPU / `350Mi` Memory                                |
-| **Storage Requested**  | 21Gi Total &mdash; `20Gi` (ceph-block), `1Gi` (nfs-client) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`radarr.alexlebens.dev`)    |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard          |
+| Component              | Details                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `152m` CPU / `862Mi` Memory                                                     |
+| **Storage Requested**  | 33Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`radarr.alexlebens.dev`)                         |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                              |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                               |
 
 ## Schedules & Backups
 

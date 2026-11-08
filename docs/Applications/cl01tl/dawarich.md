@@ -44,14 +44,14 @@ Dawarich serves as the homelab's self-hosted location history and geospatial tra
 
 ## Deployed Resources
 
-| Component              | Details                                                   |
-| ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `41m` CPU / `859Mi` Memory                                |
-| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (ceph-block)                    |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`dawarich.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                  |
-| **Authentication**     | Pocket ID (OIDC SSO)                                      |
-| **Observability**      | Blackbox Probe, ServiceMonitor                            |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `91m` CPU / `1.3Gi` Memory                                  |
+| **Storage Requested**  | 24Gi Total &mdash; `12Gi` (ceph-block), `12Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`dawarich.alexlebens.dev`)   |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                    |
+| **Authentication**     | Pocket ID (OIDC SSO)                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                              |
 
 ## Schedules & Backups
 

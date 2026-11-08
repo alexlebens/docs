@@ -37,13 +37,14 @@ Strongly considering removing this. It requires MongoDB, but currently passed th
 
 ## Deployed Resources
 
-| Component              | Details                                                 |
-| ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `20m` CPU / `120Mi` Memory                              |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                  |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`komodo.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO)                                    |
-| **Observability**      | Blackbox Probe, ServiceMonitor                          |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `520m` CPU / `1.2Gi` Memory                                 |
+| **Storage Requested**  | 21Gi Total &mdash; `11Gi` (ceph-block), `10Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`komodo.alexlebens.dev`)     |
+| **Database / Cache**   | Percona MongoDB                                             |
+| **Authentication**     | Pocket ID (OIDC SSO)                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                              |
 
 ## Schedules & Backups
 

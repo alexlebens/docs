@@ -51,9 +51,9 @@ Tube Archivist functions as the homelab's dedicated YouTube indexing and media a
 | Component              | Details                                                                              |
 | ---------------------- | ------------------------------------------------------------------------------------ |
 | **Compute (Requests)** | `82m` CPU / `1.1Gi` Memory                                                           |
-| **Storage Requested**  | 42Gi Total &mdash; `41Gi` (ceph-block), `1Gi` (nfs-client)                           |
+| **Storage Requested**  | 52Gi Total &mdash; `51Gi` (ceph-block), `1Gi` (nfs-client)                           |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`tubearchivist.alexlebens.dev`), Gluetun VPN (Airvpn) |
-| **Database / Cache**   | Valkey Cache                                                                         |
+| **Database / Cache**   | Elasticsearch, Valkey Cache                                                          |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                   |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                       |
 

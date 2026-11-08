@@ -39,14 +39,14 @@ Storage is backed by [Garage](./garage-b.md), which is NVMe backed.
 
 ## Deployed Resources
 
-| Component              | Details                                                 |
-| ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `696m` CPU / `584Mi` Memory                             |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)                  |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`harbor.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
-| **Authentication**     | Pocket ID (OIDC SSO)                                    |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard       |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `746m` CPU / `1.6Gi` Memory                                 |
+| **Storage Requested**  | 23Gi Total &mdash; `11Gi` (ceph-block), `12Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`harbor.alexlebens.dev`)     |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                    |
+| **Authentication**     | Pocket ID (OIDC SSO)                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard           |
 
 ## Schedules & Backups
 

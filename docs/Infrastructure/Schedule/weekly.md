@@ -15,10 +15,13 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 00:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * 0` |
     | 00:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 0 * * 0` |
+    | 00:00 | System | Other Tasks | `0 0 * * 0` |
     | 00:10 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:10 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `10 0 * * 0` |
+    | 00:10 | System | Other Tasks | `10 0 * * 0` |
     | 00:20 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:20 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `20 0 * * 0` |
+    | 00:20 | System | Other Tasks | `20 0 * * 0` |
     | 00:30 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:40 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:50 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
@@ -123,8 +126,10 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 02:00 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `0 2 * * 2` |
+    | 02:00 | System | Other Tasks | `0 2 * * 2` |
     | 02:05 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Backblaze B2) | `5 2 * * 2` |
     | 02:30 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `30 2 * * 2` |
+    | 02:30 | System | Other Tasks | `30 2 * * 2` |
     | 02:35 | [open-archiver](../../Applications/cl01tl/open-archiver.md) | S3 Backups (Raspberry Pi) | `35 2 * * 2` |
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 2` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 2` |
@@ -215,6 +220,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 9 * * 5` |
     | 10:00 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `0 10 * * 5` |
     | 10:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 10 * * 5` |
+    | 10:05 | System | Other Tasks | `5 10 * * 5` |
     | 10:30 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `30 10 * * 5` |
     | 10:35 | [frigate](../../Applications/cl01tl/frigate.md) | VolSync Backups | `35 10 * * 5` |
     | 10:40 | [karakeep](../../Applications/cl01tl/karakeep.md) | VolSync Backups | `40 10 * * 5` |
@@ -223,6 +229,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * 5` |
     | 11:00 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `0 11 * * 5` |
     | 11:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 11 * * 5` |
+    | 11:05 | System | Other Tasks | `5 11 * * 5` |
 
 === "Saturday"
 
@@ -234,6 +241,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 9 * * 6` |
     | 09:35 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `35 9 * * 6` |
     | 09:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 9 * * 6` |
+    | 09:40 | System | Other Tasks | `40 9 * * 6` |
     | 09:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 9 * * 6` |
     | 09:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 9 * * 6` |
     | 10:00 | [seerr](../../Applications/cl01tl/seerr.md) | VolSync Backups | `0 10 * * 6` |
@@ -241,6 +249,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:30 | [bazarr](../../Applications/cl01tl/bazarr.md) | VolSync Backups | `30 10 * * 6` |
     | 10:35 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `35 10 * * 6` |
     | 10:40 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `40 10 * * 6` |
+    | 10:40 | System | Other Tasks | `40 10 * * 6` |
     | 10:45 | [mealie](../../Applications/cl01tl/mealie.md) | VolSync Backups | `45 10 * * 6` |
     | 10:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 10 * * 6` |
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * 6` |

@@ -34,14 +34,14 @@ Thingport is a self-hosted personal 3D model library designed to organize, searc
 
 ## Deployed Resources
 
-| Component              | Details                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `15m` CPU / `160Mi` Memory                                 |
-| **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                     |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`thingport.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
-| **Authentication**     | Pocket ID (OIDC SSO)                                       |
-| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `40m` CPU / `416Mi` Memory                                  |
+| **Storage Requested**  | 32Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`thingport.alexlebens.dev`)  |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                  |
+| **Authentication**     | Pocket ID (OIDC SSO)                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                              |
 
 ## Schedules & Backups
 

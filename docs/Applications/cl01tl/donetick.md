@@ -38,7 +38,8 @@ Donetick is an open-source task and chore manager designed for collaborative tra
 
 | Component              | Details                                                                                      |
 | ---------------------- | -------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `60Mi` Memory                                                                    |
+| **Compute (Requests)** | `35m` CPU / `316Mi` Memory                                                                   |
+| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (local-path)                                                       |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`donetick.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                   |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                         |

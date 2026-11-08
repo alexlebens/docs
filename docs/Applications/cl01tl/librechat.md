@@ -56,14 +56,14 @@ In the cluster, LibreChat routes all model requests through [AI Gateway](./ai-ga
 
 ## Deployed Resources
 
-| Component              | Details                                             |
-| ---------------------- | --------------------------------------------------- |
-| **Compute (Requests)** | `42m` CPU / `1.0Gi` Memory                          |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)              |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`) |
-| **Database / Cache**   | Valkey Cache                                        |
-| **Authentication**     | Pocket ID (OIDC SSO)                                |
-| **Observability**      | Blackbox Probe, ServiceMonitor                      |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `542m` CPU / `2.1Gi` Memory                                 |
+| **Storage Requested**  | 21Gi Total &mdash; `11Gi` (ceph-block), `10Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`)         |
+| **Database / Cache**   | Percona MongoDB, Valkey Cache                               |
+| **Authentication**     | Pocket ID (OIDC SSO)                                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor                              |
 
 ## Schedules & Backups
 

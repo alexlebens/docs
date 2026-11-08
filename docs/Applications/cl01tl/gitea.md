@@ -74,14 +74,14 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 
 ## Deployed Resources
 
-| Component              | Details                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `583m` CPU / `1.8Gi` Memory                                                               |
-| **Storage Requested**  | 58Gi Total &mdash; `8Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default)         |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                  |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                      |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                         |
+| Component              | Details                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `683m` CPU / `3.8Gi` Memory                                                                            |
+| **Storage Requested**  | 70Gi Total &mdash; `8Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default), `12Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)              |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                               |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                                   |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                      |
 
 ## Schedules & Backups
 

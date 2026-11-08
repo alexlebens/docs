@@ -37,8 +37,9 @@ PiGallery2 is a self-hosted photo gallery that reads directly from a directory s
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
 | **Compute (Requests)** | `10m` CPU / `150Mi` Memory                               |
-| **Storage Requested**  | 2Gi Total &mdash; `2Gi` (nfs-client)                     |
+| **Storage Requested**  | 7Gi Total &mdash; `5Gi` (local-path), `2Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`gallery.alexlebens.dev`) |
+| **Database / Cache**   | MariaDB                                                  |
 | **Authentication**     | Pocket ID (OIDC SSO)                                     |
 | **Observability**      | Blackbox Probe                                           |
 

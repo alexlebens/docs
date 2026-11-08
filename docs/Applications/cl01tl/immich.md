@@ -39,9 +39,9 @@ Photos are stored internally on high-speed Ceph block storage, though a full cop
 
 | Component              | Details                                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `51m` CPU / `1.0Gi` Memory                                                                 |
+| **Compute (Requests)** | `76m` CPU / `1.3Gi` Memory                                                                 |
 | **GPU / Acceleration** | intel/i915: 1                                                                              |
-| **Storage Requested**  | 112Gi Total &mdash; `112Gi` (ceph-block)                                                   |
+| **Storage Requested**  | 124Gi Total &mdash; `112Gi` (ceph-block), `12Gi` (local-path)                              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`immich.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                   |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                       |

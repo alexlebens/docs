@@ -36,14 +36,14 @@ The platform stores application documents and metadata within a dedicated [Cloud
 
 ## Deployed Resources
 
-| Component              | Details                                                 |
-| ---------------------- | ------------------------------------------------------- |
-| **Compute (Requests)** | `26m` CPU / `259Mi` Memory                              |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
-| **Authentication**     | Pocket ID (OIDC SSO)                                    |
-| **Observability**      | Blackbox Probe, ServiceMonitor                          |
+| Component              | Details                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| **Compute (Requests)** | `51m` CPU / `515Mi` Memory                                 |
+| **Storage Requested**  | 13Gi Total &mdash; `1Gi` (ceph-block), `12Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`)    |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                   |
+| **Authentication**     | Pocket ID (OIDC SSO)                                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                             |
 
 ## Schedules & Backups
 

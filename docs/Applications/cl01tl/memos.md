@@ -37,7 +37,8 @@ Memos is a minimalist, open-source memo hub designed for quick capture, personal
 
 | Component              | Details                                                                                   |
 | ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `15m` CPU / `90Mi` Memory                                                                 |
+| **Compute (Requests)** | `40m` CPU / `346Mi` Memory                                                                |
+| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (local-path)                                                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`memos.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                      |

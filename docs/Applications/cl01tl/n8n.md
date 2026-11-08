@@ -30,14 +30,14 @@ n8n is an extensible, fair-code workflow automation tool deployed to orchestrate
 
 ## Deployed Resources
 
-| Component              | Details                                              |
-| ---------------------- | ---------------------------------------------------- |
-| **Compute (Requests)** | `81m` CPU / `893Mi` Memory                           |
-| **Storage Requested**  | 11Gi Total &mdash; `11Gi` (ceph-block)               |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`n8n.alexlebens.dev`) |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache             |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                   |
-| **Observability**      | Blackbox Probe, ServiceMonitor                       |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `156m` CPU / `1.9Gi` Memory                                 |
+| **Storage Requested**  | 35Gi Total &mdash; `11Gi` (ceph-block), `24Gi` (local-path) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`n8n.alexlebens.dev`)        |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                    |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                          |
+| **Observability**      | Blackbox Probe, ServiceMonitor                              |
 
 ## Schedules & Backups
 
