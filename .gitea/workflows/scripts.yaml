@@ -14,6 +14,9 @@ env:
 jobs:
   scripts:
     runs-on: ubuntu-runner
+    defaults:
+      run:
+        working-directory: docs
     steps:
       - name: Checkout Docs
         uses: builtin:checkout
@@ -34,15 +37,11 @@ jobs:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
           DOCS_URL: ${{ env.DOCS_URL }}
-        run: |
-          cd docs
-          uv run scripts/validate_docs.py
+        run: uv run python ./.mise/tasks/check/docs
 
       - name: Run Build
         id: validate_docs_build
-        run: |
-          cd docs
-          uv run zensical build --strict
+        run: uv run zensical build --strict
 
       - name: Run Sync Docs
         id: sync_docs
@@ -50,34 +49,25 @@ jobs:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
           GITEA_URL: "https://gitea.alexlebens.dev"
-        run: |
-          cd docs
-          uv run scripts/sync_docs.py
+        run: uv run python ./.mise/tasks/sync/docs
 
       - name: Run Build
         id: sync_docs_build
-        run: |
-          cd docs
-          uv run zensical build --strict
+        run: uv run zensical build --strict
 
       - name: Run Sync Schedules
         id: sync_schedules
         env:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
-        run: |
-          cd docs
-          uv run scripts/sync_schedules.py
+        run: uv run python ./.mise/tasks/sync/schedules
 
       - name: Run Build
         id: sync_schedules_build
-        run: |
-          cd docs
-          uv run zensical build --strict
+        run: uv run zensical build --strict
 
       - name: Commit and Push
         run: |
-          cd docs
           git config --global user.name "gitea-bot"
           git config --global user.email "gitea-bot@alexlebens.dev"
           git add docs/
