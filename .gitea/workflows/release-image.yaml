@@ -6,9 +6,6 @@ on:
 
   workflow_dispatch:
 
-env:
-  SEMANTIC_VERSION: "10.7.0"
-
 jobs:
   scripts:
     uses: ./.gitea/workflows/scripts.yaml
@@ -41,27 +38,23 @@ jobs:
           git config --global user.name "gitea-bot"
           git config --global user.email "gitea-bot@alexlebens.dev"
 
-      - name: Install Semantic Release
-        run: |
-          uv tool install python-semantic-release==${{ env.SEMANTIC_VERSION }} --with 'gitpython<3.1.44'
-
       - name: Run Semantic Release
         id: semver
         env:
           GITEA_TOKEN: ${{ secrets.BOT_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
-          semantic-release version
+          uv run semantic-release version
           NEW_TAG=$(git tag --points-at HEAD)
           if [ -n "$NEW_TAG" ]; then
-            echo "A new release was created: $NEW_TAG"
+            echo ">> A new release was created: $NEW_TAG"
             echo "released=true" >> "$GITHUB_OUTPUT"
             VERSION=${NEW_TAG#v}
             echo "version=$VERSION" >> "$GITHUB_OUTPUT"
             echo "tag=$NEW_TAG" >> "$GITHUB_OUTPUT"
-            semantic-release publish
+            uv run semantic-release publish
           else
-            echo "No new release was created."
+            echo ">> No new release was created."
             echo "released=false" >> "$GITHUB_OUTPUT"
           fi
 
