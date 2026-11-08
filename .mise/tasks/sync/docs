@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+# MISE description="Synchronize application docs, versions, endpoints, and deployed resources"
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
@@ -18,22 +20,25 @@ import yaml
 import zensical
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
+DEFAULT_DOCS_DIR = (
+    SCRIPT_DIR.parent.parent.parent
+    if SCRIPT_DIR.parent.parent.name == ".mise"
+    else SCRIPT_DIR.parent
+)
+DOCS_DIR = Path(
+    os.environ.get("DOCS_DIR", os.environ.get("MISE_PROJECT_ROOT", DEFAULT_DOCS_DIR))
+).resolve()
+
+LIB_DIR = DOCS_DIR / ".mise" / "lib"
+if str(LIB_DIR) not in sys.path:
+    sys.path.insert(0, str(LIB_DIR))
 
 try:
     from extract_resources import extract_app_resources, format_resources_markdown
 except ImportError:
-    try:
-        from scripts.extract_resources import (
-            extract_app_resources,
-            format_resources_markdown,
-        )
-    except ImportError:
-        extract_app_resources = None
-        format_resources_markdown = None
+    extract_app_resources = None
+    format_resources_markdown = None
 
-DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
 INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
 CLUSTER = os.environ.get("CLUSTER", "cl01tl")
 HELM_DIR = INFRA_DIR / "clusters" / CLUSTER / "helm"
@@ -157,22 +162,24 @@ def archive_orphaned_docs():
                 print(f"Archived orphaned doc: {md_file.name} to {archive_dir.name}/")
 
 
-def update_docs():
+def update_docs(target_apps=None):
     if not HELM_DIR.exists():
         print(f"Error: Helm directory {HELM_DIR} not found.")
         return
 
-    for app_dir in HELM_DIR.iterdir():
+    for app_dir in sorted(HELM_DIR.iterdir()):
         if not app_dir.is_dir() or app_dir.name.startswith("."):
             continue
         app_name = app_dir.name
+        if target_apps and app_name not in target_apps:
+            continue
 
         info = extract_info(app_name, app_dir)
 
         md_file = APPS_DOCS_DIR / f"{app_name}.md"
 
         if not md_file.exists():
-            template_file = DOCS_DIR / "scripts" / "_template.md"
+            template_file = LIB_DIR / "_template.md"
             if template_file.exists():
                 app_title = app_name.replace("-", " ").title()
 
@@ -237,13 +244,13 @@ def update_docs():
 
             if target_folder:
                 homelab_docs = []
-                for md_file in sorted(target_folder.rglob("*.md")):
-                    if md_file.name == "index.md":
+                for md_guide in sorted(target_folder.rglob("*.md")):
+                    if md_guide.name == "index.md":
                         continue
 
-                    title = md_file.stem.replace("-", " ").title()
+                    title = md_guide.stem.replace("-", " ").title()
                     try:
-                        content_head = md_file.read_text()[:1000]
+                        content_head = md_guide.read_text()[:1000]
                         match = re.search(
                             r"^title:\s*['\"]?(.+?)['\"]?$", content_head, re.MULTILINE
                         )
@@ -252,7 +259,7 @@ def update_docs():
                     except Exception:
                         pass
 
-                    rel_path_str = os.path.relpath(md_file, APPS_DOCS_DIR)
+                    rel_path_str = os.path.relpath(md_guide, APPS_DOCS_DIR)
                     homelab_docs.append(f"- [{title}]({rel_path_str})")
 
                 if homelab_docs:
@@ -298,7 +305,7 @@ def update_docs():
         endpoints_html = []
         seen_urls = set()
         if info["endpoints"]:
-            for i, e in enumerate(sorted(info["endpoints"])):
+            for e in sorted(info["endpoints"]):
                 url = e if e.startswith("http") else f"https://{e}"
                 if url in seen_urls:
                     continue
@@ -349,14 +356,29 @@ def update_docs():
         with open(target_file, "w") as f:
             f.write(content)
 
-    archive_orphaned_docs()
+    if not target_apps:
+        archive_orphaned_docs()
 
     print("\nRunning prettier on updated files...")
     try:
-        subprocess.run(["npx", "--yes", "prettier", "--write", str(APPS_DOCS_DIR)], check=True)
+        if target_apps:
+            prettier_targets = [
+                str(APPS_DOCS_DIR / f"{a}.md")
+                for a in target_apps
+                if (APPS_DOCS_DIR / f"{a}.md").exists()
+            ]
+        else:
+            prettier_targets = [str(APPS_DOCS_DIR)]
+
+        if prettier_targets:
+            subprocess.run(["npx", "--yes", "prettier", "--write", *prettier_targets], check=True)
     except Exception as e:
         print(f"Failed to run prettier: {e}")
 
 
 if __name__ == "__main__":
-    update_docs()
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print("Usage: mise run sync:docs [app-name...]")
+        sys.exit(0)
+    update_docs(set(args) if args else None)

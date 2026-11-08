@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+#MISE description="Scan repository filesystem with Trivy for security vulnerabilities"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd -P)"
+REPO_ROOT="${MISE_PROJECT_ROOT:-$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || (cd -- "$SCRIPT_DIR/../../.." &>/dev/null && pwd -P))}"
+# shellcheck source=../../lib/log.sh
+source "${REPO_ROOT}/.mise/lib/log.sh"
+
+TARGET_DIR="${TARGET_DIR:-${REPO_ROOT}}"
+SEVERITY="${SEVERITY:-HIGH,CRITICAL}"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --target)
+      TARGET_DIR="$2"
+      shift 2
+      ;;
+    --severity)
+      SEVERITY="$2"
+      shift 2
+      ;;
+    -h|--help)
+      echo "Usage: mise run check:trivy [--target <dir>] [--severity <HIGH,CRITICAL>]"
+      echo "Scans repository filesystem with Trivy for security vulnerabilities."
+      exit 0
+      ;;
+    *)
+      if [[ "$1" != -* ]]; then
+        TARGET_DIR="$1"
+        shift
+      else
+        log_fatal "Unknown argument: $1"
+      fi
+      ;;
+  esac
+done
+
+if [ ! -e "${TARGET_DIR}" ]; then
+  log_fatal "Error: Target path '${TARGET_DIR}' not found."
+fi
+
+log_step "Running Trivy filesystem scan on ${TARGET_DIR}"
+trivy fs "${TARGET_DIR}" --severity "${SEVERITY}" --ignore-unfixed --exit-code 1
+log_success "Trivy security scan passed!"
+

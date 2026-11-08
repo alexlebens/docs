@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+# MISE description="Validate application documentation parity, Chart.yaml home links, and relative links"
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
@@ -14,7 +16,14 @@ from pathlib import Path
 import yaml
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
+DEFAULT_DOCS_DIR = (
+    SCRIPT_DIR.parent.parent.parent
+    if SCRIPT_DIR.parent.parent.name == ".mise"
+    else SCRIPT_DIR.parent
+)
+DOCS_DIR = Path(
+    os.environ.get("DOCS_DIR", os.environ.get("MISE_PROJECT_ROOT", DEFAULT_DOCS_DIR))
+).resolve()
 INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
 CLUSTER = os.environ.get("CLUSTER", "cl01tl")
 HELM_DIR = INFRA_DIR / "clusters" / CLUSTER / "helm"
@@ -147,4 +156,7 @@ def report_and_exit(errors, warnings):
 
 
 if __name__ == "__main__":
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print("Usage: mise run check:docs")
+        sys.exit(0)
     validate_docs()

@@ -13,7 +13,12 @@ from typing import Any
 import yaml
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-DOCS_DIR = Path(os.environ.get("DOCS_DIR", SCRIPT_DIR.parent)).resolve()
+DEFAULT_DOCS_DIR = (
+    SCRIPT_DIR.parent.parent if SCRIPT_DIR.parent.name == ".mise" else SCRIPT_DIR.parent
+)
+DOCS_DIR = Path(
+    os.environ.get("DOCS_DIR", os.environ.get("MISE_PROJECT_ROOT", DEFAULT_DOCS_DIR))
+).resolve()
 MANIFESTS_DIR = Path(
     os.environ.get("MANIFESTS_DIR", DOCS_DIR.parent / "infrastructure-manifests")
 ).resolve()
@@ -537,3 +542,4 @@ if __name__ == "__main__":
             print(f"=== {app} ===")
             print(format_resources_markdown(res))
             print()
+

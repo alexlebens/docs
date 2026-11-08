@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+#MISE description="Lint and format-check Python scripts and libraries with Ruff"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd -P)"
+REPO_ROOT="${MISE_PROJECT_ROOT:-$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || (cd -- "$SCRIPT_DIR/../../.." &>/dev/null && pwd -P))}"
+# shellcheck source=../../lib/log.sh
+source "${REPO_ROOT}/.mise/lib/log.sh"
+
+FIX=false
+TARGETS=()
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --fix)
+      FIX=true
+      shift
+      ;;
+    -h|--help)
+      echo "Usage: mise run check:python [--fix] [file...]"
+      echo "Runs Ruff lint and format checks on Python task and library scripts."
+      exit 0
+      ;;
+    *)
+      if [[ "$1" != -* ]]; then
+        TARGETS+=("$1")
+        shift
+      else
+        log_fatal "Unknown argument: $1"
+      fi
+      ;;
+  esac
+done
+
+if [ ${#TARGETS[@]} -eq 0 ]; then
+  TARGETS=(
+    "${REPO_ROOT}/.mise/lib/extract_resources.py"
+    "${REPO_ROOT}/.mise/tasks/sync/docs"
+    "${REPO_ROOT}/.mise/tasks/sync/schedules"
+    "${REPO_ROOT}/.mise/tasks/check/docs"
+  )
+fi
+
+log_step "Running Ruff check on Python scripts"
+if [ "${FIX}" = "true" ]; then
+  ruff check --fix "${TARGETS[@]}"
+  log_step "Running Ruff format on Python scripts"
+  ruff format "${TARGETS[@]}"
+else
+  ruff check "${TARGETS[@]}"
+  log_step "Running Ruff format check on Python scripts"
+  ruff format --check "${TARGETS[@]}"
+fi
+
+log_success "All Python scripts passed Ruff checks!"
+
