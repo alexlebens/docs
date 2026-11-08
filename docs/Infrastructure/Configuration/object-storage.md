@@ -205,6 +205,6 @@ Disaster recovery is decoupled from the storage daemons and handled via `CronJob
     - **Cloud DR S3 Backups (Tier D Backblaze B2)**: Scheduled at `02:00 UTC` (`08:00 PM CST`), staggered by 5 minutes.
     - S3 backup windows are cleanly separated from database backups (01:00 UTC) and VolSync storage snapshots (00:00 UTC).
 5. **Schedule Documentation Sync**:
-   The centralized backup matrix in documentation is automatically kept up to date using `scripts/sync_schedules.py`, which discovers `s3-bucket` targets and indexes them by storage tier.
+   The centralized backup matrix in documentation is automatically kept up to date using `mise run sync:schedules` (`.mise/tasks/sync/schedules`), which discovers `s3-bucket` targets and indexes them by storage tier.
 6. **Automated Pruning**: Optional retention rules run `rclone delete --min-age <duration>` to clean up old offsite archives.
 7. **Monitoring & Alerts**: Results (bytes transferred, error logs) are automatically dispatched to the internal `ntfy` topic (`rclone`).
