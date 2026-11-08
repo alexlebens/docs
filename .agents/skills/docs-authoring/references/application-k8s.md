@@ -1,3 +1,16 @@
+# Kubernetes Application Page Template (`docs/Applications/cl01tl/<app>.md`)
+
+Pages under `docs/docs/Applications/cl01tl/` document workloads deployed via Helm on the `cl01tl` Talos Kubernetes cluster.
+
+## Automation Rules
+
+- **Scaffold / Sync**: Run `mise run sync:docs <app>` to scaffold a new page from `.mise/lib/_template.md` or refresh managed sections (`<div align="center">` app buttons, `## Deployed Resources`, `## Guides`, `## Sources`).
+- **Schedules**: Run `mise run sync:schedules` to refresh `## Schedules & Backups`.
+- **Hand-Edited Sections**: Only edit frontmatter (`title`, `description`, `icon`), `<figure>`, Grafana button link, and `## Notes` (including `### Key Features` and architecture subsections).
+
+## Reference Template
+
+```markdown
 ---
 title: <Application Display Name>
 description: >-
@@ -30,7 +43,8 @@ icon: <icon identifier, e.g. simple/<brand> or material/<icon>>
 - **<Feature 2>:** <Details>
 - **Authentication:** Protected behind Pocket ID (OIDC SSO) via OAuth2-Proxy sidecar / native OIDC.
 
-### <Additional Subsections> *(Optional / As Appropriate)*
+### <Additional Subsections> _(Optional / As Appropriate)_
+
 <!-- Add additional H3 subsections under Notes as appropriate for the workload, such as:
      - ### Architecture & Storage Topology
      - ### Configuration & Environment
@@ -40,30 +54,32 @@ icon: <icon identifier, e.g. simple/<brand> or material/<icon>>
 
 ## Deployed Resources
 
-| Component              | Details                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `<cpu>` CPU / `<memory>` Memory                            |
-| **Storage Requested**  | `<size>` Total &mdash; `<size>` (ceph-block / nfs-client)   |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`<app>.alexlebens.dev`)     |
-| **Database / Cache**   | CloudNativePG (PostgreSQL) / Dragonfly / Redis             |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `<cpu>` CPU / `<memory>` Memory                           |
+| **Storage Requested**  | `<size>` Total &mdash; `<size>` (ceph-block / nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`<app>.alexlebens.dev`)    |
+| **Database / Cache**   | CloudNativePG (PostgreSQL) / Valkey Cache                 |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                        |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard         |
 
 ## Schedules & Backups
 
-| Job Type        | Schedule       |
-| --------------- | -------------- |
-| VolSync Backups | `0 11 * * *`   |
+| Job Type        | Schedule     |
+| --------------- | ------------ |
+| VolSync Backups | `0 11 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
-*(Note: The table above is automatically managed and updated by docs/scripts/sync_schedules.py. Run the script rather than editing by hand).*
+## Guides
+
+- [<Guide Title>](../../Guides/<Folder>/<guide>.md)
 
 ## Sources
 
 - **Version:** `<pinned-image-tag>`
-- **Chart Source:** [Link](http://gitea-http.gitea:3000/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/<app>)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/<app>)
 - **App Sources:**
     - [github.com/<upstream>/<repo>](https://github.com/<upstream>/<repo>)
     - [hub.docker.com/r/<repo>](https://hub.docker.com/r/<repo>)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/<chart>](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/<chart>)
+```
