@@ -1,7 +1,6 @@
 # Agent Guidelines (Docs)
 
-- **Standards & Rules**: Always read and adhere to [`.agents/rules/docs-core.md`](.agents/rules/docs-core.md) and load the `docs-authoring` skill ([`.agents/skills/docs-authoring/SKILL.md`](.agents/skills/docs-authoring/SKILL.md)) when creating or modifying documentation.
-- **Cross-Repo Sync**: Ensure any changes to applications, charts, hosts, hardware, schedules, or architecture in sibling repos (`infrastructure/`, `helm-charts/`, `talos-config/`) are reflected here.
-- **Automation First**: Never manually edit script-managed sections (`## Deployed Resources`, `## Schedules & Backups`, `## Guides`, `## Sources`, `daily.md`, `weekly.md`, `schedules.ics`, `schedules.json`). Run `mise run sync:docs [app]` (which uses `.mise/lib/extract_resources.py` against `infrastructure-manifests/`) or `mise run sync:schedules` (or globally via `mrd`) when updating managed sections, and maintain the scripts when upstream schemas or layouts change.
-- **Section Layouts**: Follow the modular reference templates in `.agents/skills/docs-authoring/references/` for each documentation section (`Applications/cl01tl`, `Applications/<host>`, `Hardware`, `Helm Charts`, `Infrastructure/Configuration`, `Guides`, `Code Snippets`).
-- **Validation**: Validate with `mise run check:docs`, `mise run build`, and `mise run check:links` (or `mise run check:all`). Run `mise run check:python`, `mise run check:workflows`, and `mise run test` when modifying `.mise/` scripts or workflows.
+- **Git & State**: Read-only git (`status`, `diff`, `log`). Never edit `site/` directly. Use `tmp/` for scratch files.
+- **Rules & Skills**: Follow `.agents/rules/docs-core.md`. Load `docs-authoring` skill for page layouts and modular templates (`references/`).
+- **Automation**: Sync managed sections via `mise run sync:docs [app]` or `mise run sync:schedules` (`mrd` globally); never hand-edit generated blocks. Update `.mise/lib/extract_resources.py` or `.mise/tasks/sync/*` for new upstream schemas.
+- **Validation**: Run `mise run check:docs`, `mise run build`, and `mise run check:links` (`mise run check:all` / `test` for `.mise/` or `.gitea/` changes).

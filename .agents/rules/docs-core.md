@@ -1,8 +1,7 @@
-# Documentation Standards & Guidelines
+# Documentation Standards
 
-- **Cross-Repo Sync**: Any addition, modification, or removal of applications, Helm charts, hosts, hardware, schedules, or architecture in sibling repos (`infrastructure/`, `helm-charts/`, `talos-config/`) **must** be reflected in `docs/`.
-- **Automation First**: Never manually hand-edit script-managed sections (`## Deployed Resources`, `## Schedules & Backups`, `## Guides`, `## Sources`, `daily.md`, `weekly.md`, `schedules.ics`, `schedules.json`). Run the `mise` tasks first (`mise run sync:docs [app]` or `mise run sync:schedules`, or globally via `mrd sync:docs` / `mrd sync:schedules`).
-- **Maintain Automation Scripts**: When introducing new Operator CRDs, workload kinds, or schedule categories in `infrastructure/`, actively update [`.mise/lib/extract_resources.py`](../../.mise/lib/extract_resources.py), [`.mise/tasks/sync/docs`](../../.mise/tasks/sync/docs), or [`.mise/tasks/sync/schedules`](../../.mise/tasks/sync/schedules) rather than making manual workarounds.
-- **Targeted Execution**: Do not run `sync:docs` or `sync:schedules` on every single iteration—only invoke them when updating sections or applications they explicitly manage, and run them _before_ making manual prose edits.
-- **Section Layouts & Templates**: Load the `docs-authoring` skill ([`.agents/skills/docs-authoring/SKILL.md`](../skills/docs-authoring/SKILL.md)) and consult its section-specific `references/` (`application-k8s.md`, `application-host.md`, `hardware.md`, `helm-chart.md`, `infrastructure-config.md`, `guide.md`, `snippets-and-indexes.md`) when creating or restructuring markdown pages.
-- **Validation**: Verify parity and relative links (`mise run check:docs`), build cleanly (`mise run build`), and ensure zero broken links (`mise run check:links`). When modifying `.mise/` tasks or `.gitea/workflows/`, run `mise run check:python`, `mise run check:workflows`, and `mise run test`.
+- Reflect all `infrastructure/`, `helm-charts/`, and `talos-config/` changes (apps, charts, hosts, hardware, schedules) in `docs/`.
+- Never hand-edit generated sections (`## Deployed Resources`, `## Schedules & Backups`, `## Guides`, `## Sources`, `daily.md`, `weekly.md`, `schedules.ics`, `schedules.json`). Run `mise run sync:docs [app]` or `mise run sync:schedules` before manual prose edits, only when modifying managed targets.
+- Update `.mise/lib/extract_resources.py`, `.mise/tasks/sync/docs`, or `.mise/tasks/sync/schedules` when introducing new CRDs, workloads, or schedule types instead of manual workarounds.
+- Load the `docs-authoring` skill when creating, restructuring, or templating documentation pages.
+- Validate changes with `mise run check:docs`, `mise run build`, and `mise run check:links` (plus `check:python`, `check:workflows`, and `test` when modifying `.mise/` or `.gitea/`).
