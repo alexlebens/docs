@@ -8,6 +8,7 @@
 import os
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -85,7 +86,7 @@ def extract_app_resources(app_name, manifests_dir=None):
     if not app_dir.exists() or not app_dir.is_dir():
         return None
 
-    info = {
+    info: dict[str, Any] = {
         "workloads": [],
         "total_cpu_req": 0.0,
         "total_mem_req": 0,
@@ -101,11 +102,68 @@ def extract_app_resources(app_name, manifests_dir=None):
         "has_pocket_id": False,
         "has_oauth2_proxy": False,
         "has_valkey": False,
+        "has_mariadb": False,
+        "has_mongodb": False,
+        "has_elasticsearch": False,
         "cnpg_clusters": [],
         "has_probe": False,
         "has_servicemonitor": False,
         "has_dashboard": False,
     }
+
+    def add_compute(resources_dict):
+        if not isinstance(resources_dict, dict):
+            return
+        requests = resources_dict.get("requests") or {}
+        if not isinstance(requests, dict):
+            return
+        if requests.get("cpu"):
+            info["total_cpu_req"] += parse_cpu(requests["cpu"])
+        if requests.get("memory"):
+            info["total_mem_req"] += parse_memory_bytes(requests["memory"])
+        for k, v in requests.items():
+            if "gpu" in str(k).lower():
+                gpu_name = str(k).replace("gpu.", "").replace(".com", "")
+                info["gpus"].append(f"{gpu_name}: {v}")
+
+    def add_storage(pvc_name, sc, req_storage):
+        if not req_storage:
+            return
+        sc = sc or "default"
+        bytes_val = parse_memory_bytes(req_storage)
+        if bytes_val <= 0:
+            return
+        info["pvcs"].append(
+            {
+                "name": pvc_name,
+                "storageClass": sc,
+                "storage": req_storage,
+                "bytes": bytes_val,
+            }
+        )
+        info["storage_classes"][sc] += bytes_val
+        info["total_storage_bytes"] += bytes_val
+
+    def inspect_containers(containers_list):
+        if not isinstance(containers_list, list):
+            return
+        for c in containers_list:
+            if not isinstance(c, dict):
+                continue
+            c_name = c.get("name", "")
+            c_image = c.get("image", "")
+
+            if "cloudflared" in c_name.lower() or "cloudflared" in c_image.lower():
+                info["has_cloudflared"] = True
+            if "oauth2-proxy" in c_name.lower() or "oauth2-proxy" in c_image.lower():
+                info["has_oauth2_proxy"] = True
+            if "gluetun" in c_name.lower() or "gluetun" in c_image.lower():
+                info["has_gluetun"] = True
+                for env_var in c.get("env") or []:
+                    if isinstance(env_var, dict) and env_var.get("name") == "VPN_SERVICE_PROVIDER":
+                        info["gluetun_vpn"] = env_var.get("value")
+
+            add_compute(c.get("resources") or {})
 
     yaml_files = sorted(app_dir.glob("*.yaml"))
 
@@ -123,12 +181,12 @@ def extract_app_resources(app_name, manifests_dir=None):
             kind = doc.get("kind", "")
             metadata = doc.get("metadata", {})
             name = metadata.get("name", "")
-            spec = doc.get("spec", {})
+            spec = doc.get("spec", {}) or {}
 
             # Observability
             if kind == "Probe":
                 info["has_probe"] = True
-            elif kind == "ServiceMonitor" or kind == "PodMonitor":
+            elif kind in ("ServiceMonitor", "PodMonitor"):
                 info["has_servicemonitor"] = True
             elif kind == "GrafanaDashboard":
                 info["has_dashboard"] = True
@@ -137,9 +195,200 @@ def extract_app_resources(app_name, manifests_dir=None):
             elif kind == "PocketIDOIDCClient":
                 info["has_pocket_id"] = True
 
+            # PocketIDInstance (pocket-id-operator)
+            elif kind == "PocketIDInstance":
+                info["workloads"].append(f"{kind}/{name}")
+                info["has_pocket_id"] = True
+                add_compute(spec.get("resources") or {})
+                route_spec = spec.get("route") or {}
+                if route_spec.get("enabled"):
+                    for pref in route_spec.get("parentRefs") or []:
+                        if isinstance(pref, dict) and pref.get("name"):
+                            info["gateways"].add(pref["name"])
+                    app_url = spec.get("appUrl", "")
+                    if app_url:
+                        host = app_url.replace("https://", "").replace("http://", "").split("/")[0]
+                        if host:
+                            info["http_routes"].append(host)
+
             # CNPG Database
             elif kind == "Cluster" and "postgresql" in doc.get("apiVersion", ""):
+                info["workloads"].append(f"{kind}/{name}")
                 info["cnpg_clusters"].append(name)
+                add_compute(spec.get("resources") or {})
+                storage = spec.get("storage") or {}
+                if isinstance(storage, dict) and storage.get("size"):
+                    add_storage(
+                        f"{name}-storage",
+                        storage.get("storageClass", "local-path"),
+                        storage.get("size"),
+                    )
+                wal_storage = spec.get("walStorage") or {}
+                if isinstance(wal_storage, dict) and wal_storage.get("size"):
+                    add_storage(
+                        f"{name}-wal",
+                        wal_storage.get("storageClass", "local-path"),
+                        wal_storage.get("size"),
+                    )
+
+            # MariaDB Operator
+            elif kind == "MariaDB":
+                info["workloads"].append(f"{kind}/{name}")
+                info["has_mariadb"] = True
+                add_compute(spec.get("resources") or {})
+                storage = spec.get("storage") or {}
+                if isinstance(storage, dict) and storage.get("size"):
+                    add_storage(
+                        f"{name}-storage",
+                        storage.get("storageClassName", "local-path"),
+                        storage.get("size"),
+                    )
+
+            # Percona Server MongoDB
+            elif kind == "PerconaServerMongoDB":
+                info["workloads"].append(f"{kind}/{name}")
+                info["has_mongodb"] = True
+                for rs in spec.get("replsets") or []:
+                    if not isinstance(rs, dict):
+                        continue
+                    add_compute(rs.get("resources") or {})
+                    inspect_containers(rs.get("sidecars") or [])
+                    vspec_pvc = (rs.get("volumeSpec") or {}).get("persistentVolumeClaim") or {}
+                    req_storage = ((vspec_pvc.get("resources") or {}).get("requests") or {}).get(
+                        "storage", ""
+                    )
+                    if req_storage:
+                        add_storage(
+                            f"{name}-{rs.get('name', 'rs0')}",
+                            vspec_pvc.get("storageClassName", "local-path"),
+                            req_storage,
+                        )
+                    for sub_key in ("hidden", "nonvoting", "arbiter"):
+                        sub = rs.get(sub_key) or {}
+                        if isinstance(sub, dict) and sub.get("enabled"):
+                            add_compute(sub.get("resources") or {})
+                            sub_pvc = (sub.get("volumeSpec") or {}).get(
+                                "persistentVolumeClaim"
+                            ) or {}
+                            sub_storage = (
+                                (sub_pvc.get("resources") or {}).get("requests") or {}
+                            ).get("storage", "")
+                            if sub_storage:
+                                add_storage(
+                                    f"{name}-{sub_key}",
+                                    sub_pvc.get("storageClassName", "local-path"),
+                                    sub_storage,
+                                )
+                sharding = spec.get("sharding") or {}
+                if isinstance(sharding, dict) and sharding.get("enabled"):
+                    cfg_rs = sharding.get("configsvrReplSet") or {}
+                    add_compute(cfg_rs.get("resources") or {})
+                    mongos = sharding.get("mongos") or {}
+                    add_compute(mongos.get("resources") or {})
+                logcollector = spec.get("logcollector") or {}
+                if isinstance(logcollector, dict) and logcollector.get("enabled"):
+                    add_compute(logcollector.get("resources") or {})
+
+            # Elasticsearch (ECK)
+            elif kind == "Elasticsearch":
+                info["workloads"].append(f"{kind}/{name}")
+                info["has_elasticsearch"] = True
+                for ns in spec.get("nodeSets") or []:
+                    if not isinstance(ns, dict):
+                        continue
+                    pod_spec = ((ns.get("podTemplate") or {}).get("spec")) or {}
+                    inspect_containers(
+                        (pod_spec.get("containers") or []) + (pod_spec.get("initContainers") or [])
+                    )
+                    for vct in ns.get("volumeClaimTemplates") or []:
+                        vct_spec = vct.get("spec") or {}
+                        req_storage = ((vct_spec.get("resources") or {}).get("requests") or {}).get(
+                            "storage", ""
+                        )
+                        vct_name = (vct.get("metadata") or {}).get("name", name)
+                        add_storage(
+                            vct_name,
+                            vct_spec.get("storageClassName", "default"),
+                            req_storage,
+                        )
+
+            # Grafana (Grafana Operator)
+            elif kind == "Grafana":
+                info["workloads"].append(f"{kind}/{name}")
+                dep_spec = ((spec.get("deployment") or {}).get("spec")) or {}
+                tmpl_spec = ((dep_spec.get("template") or {}).get("spec")) or {}
+                inspect_containers(
+                    (tmpl_spec.get("containers") or []) + (tmpl_spec.get("initContainers") or [])
+                )
+                hr_spec = ((spec.get("httpRoute") or {}).get("spec")) or {}
+                if hr_spec:
+                    info["http_routes"].extend(hr_spec.get("hostnames") or [])
+                    for pref in hr_spec.get("parentRefs") or []:
+                        if isinstance(pref, dict) and pref.get("name"):
+                            info["gateways"].add(pref["name"])
+
+            # Prometheus & Alertmanager (Prometheus Operator)
+            elif kind in ("Prometheus", "Alertmanager"):
+                info["workloads"].append(f"{kind}/{name}")
+                add_compute(spec.get("resources") or {})
+                inspect_containers(
+                    (spec.get("containers") or []) + (spec.get("initContainers") or [])
+                )
+                vct_spec = (
+                    ((spec.get("storage") or {}).get("volumeClaimTemplate") or {}).get("spec")
+                ) or {}
+                if vct_spec:
+                    req_storage = ((vct_spec.get("resources") or {}).get("requests") or {}).get(
+                        "storage", ""
+                    )
+                    add_storage(
+                        f"{name}-db",
+                        vct_spec.get("storageClassName", "default"),
+                        req_storage,
+                    )
+
+            # GarageCluster (Garage Operator)
+            elif kind == "GarageCluster":
+                info["workloads"].append(f"{kind}/{name}")
+                storage = spec.get("storage") or {}
+                add_compute(storage.get("resources") or spec.get("resources") or {})
+                meta = storage.get("metadata") or {}
+                if isinstance(meta, dict) and meta.get("size"):
+                    add_storage(
+                        f"{name}-metadata",
+                        meta.get("storageClassName", "local-path"),
+                        meta.get("size"),
+                    )
+                data_vol = storage.get("data") or {}
+                if isinstance(data_vol, dict) and data_vol.get("size"):
+                    add_storage(
+                        f"{name}-data",
+                        data_vol.get("storageClassName", "local-path"),
+                        data_vol.get("size"),
+                    )
+
+            # Rook Ceph (CephCluster & CephFilesystem)
+            elif kind == "CephCluster":
+                info["workloads"].append(f"{kind}/{name}")
+                res_map = spec.get("resources") or {}
+                # Only count persistent daemon components (exclude one-shot jobs like cleanup/prepareosd/cmd-reporter)
+                for daemon_key in (
+                    "mgr",
+                    "mgr-sidecar",
+                    "mon",
+                    "osd",
+                    "crashcollector",
+                    "logcollector",
+                    "exporter",
+                ):
+                    if isinstance(res_map.get(daemon_key), dict):
+                        add_compute(res_map[daemon_key])
+
+            elif kind == "CephFilesystem":
+                info["workloads"].append(f"{kind}/{name}")
+                mds = spec.get("metadataServer") or {}
+                if isinstance(mds, dict):
+                    add_compute(mds.get("resources") or {})
 
             # HTTPRoute
             elif kind == "HTTPRoute":
@@ -153,17 +402,7 @@ def extract_app_resources(app_name, manifests_dir=None):
             elif kind == "PersistentVolumeClaim":
                 sc = spec.get("storageClassName", "default")
                 req_storage = spec.get("resources", {}).get("requests", {}).get("storage", "")
-                bytes_val = parse_memory_bytes(req_storage)
-                info["pvcs"].append(
-                    {
-                        "name": name,
-                        "storageClass": sc,
-                        "storage": req_storage,
-                        "bytes": bytes_val,
-                    }
-                )
-                info["storage_classes"][sc] += bytes_val
-                info["total_storage_bytes"] += bytes_val
+                add_storage(name, sc, req_storage)
 
             # Workloads (Deployment, StatefulSet, DaemonSet)
             elif kind in ("Deployment", "StatefulSet", "DaemonSet"):
@@ -180,56 +419,14 @@ def extract_app_resources(app_name, manifests_dir=None):
                         req_storage = ((vct_spec.get("resources") or {}).get("requests") or {}).get(
                             "storage", ""
                         )
-                        bytes_val = parse_memory_bytes(req_storage)
                         vct_name = (vct.get("metadata") or {}).get("name", name)
-                        info["pvcs"].append(
-                            {
-                                "name": vct_name,
-                                "storageClass": sc,
-                                "storage": req_storage,
-                                "bytes": bytes_val,
-                            }
-                        )
-                        info["storage_classes"][sc] += bytes_val
-                        info["total_storage_bytes"] += bytes_val
+                        add_storage(vct_name, sc, req_storage)
 
                 # Container inspections
                 template_spec = (spec.get("template") or {}).get("spec") or {}
                 containers = template_spec.get("containers") or []
                 init_containers = template_spec.get("initContainers") or []
-
-                for c in containers + init_containers:
-                    if not isinstance(c, dict):
-                        continue
-                    c_name = c.get("name", "")
-                    c_image = c.get("image", "")
-
-                    if "cloudflared" in c_name.lower() or "cloudflared" in c_image.lower():
-                        info["has_cloudflared"] = True
-                    if "oauth2-proxy" in c_name.lower() or "oauth2-proxy" in c_image.lower():
-                        info["has_oauth2_proxy"] = True
-                    if "gluetun" in c_name.lower() or "gluetun" in c_image.lower():
-                        info["has_gluetun"] = True
-                        for env_var in c.get("env") or []:
-                            if (
-                                isinstance(env_var, dict)
-                                and env_var.get("name") == "VPN_SERVICE_PROVIDER"
-                            ):
-                                info["gluetun_vpn"] = env_var.get("value")
-
-                    resources = c.get("resources") or {}
-                    requests = resources.get("requests") or {}
-
-                    if requests.get("cpu"):
-                        info["total_cpu_req"] += parse_cpu(requests["cpu"])
-                    if requests.get("memory"):
-                        info["total_mem_req"] += parse_memory_bytes(requests["memory"])
-
-                    # Check GPUs
-                    for k, v in requests.items():
-                        if "gpu" in str(k).lower():
-                            gpu_name = str(k).replace("gpu.", "").replace(".com", "")
-                            info["gpus"].append(f"{gpu_name}: {v}")
+                inspect_containers(containers + init_containers)
 
     # Remove duplicates
     info["http_routes"] = sorted(list(set(info["http_routes"])))
@@ -282,6 +479,12 @@ def format_resources_markdown(info):
     data_items = []
     if info["cnpg_clusters"]:
         data_items.append("CloudNativePG (PostgreSQL)")
+    if info.get("has_mariadb"):
+        data_items.append("MariaDB")
+    if info.get("has_mongodb"):
+        data_items.append("Percona MongoDB")
+    if info.get("has_elasticsearch"):
+        data_items.append("Elasticsearch")
     if info["has_valkey"]:
         data_items.append("Valkey Cache")
     if data_items:
