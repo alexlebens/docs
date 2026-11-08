@@ -15,26 +15,6 @@
   "separateMinorPatch": true,
   "customManagers": [
     {
-      "description": "Update Sematic version in GitHub Actions env",
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.gitea/workflows/.*\\.ya?ml$/"],
-      "matchStrings": ["SEMANTIC_VERSION: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
-      "depNameTemplate": "python-semantic-release",
-      "datasourceTemplate": "pypi",
-      "versioningTemplate": "semver"
-    },
-    {
-      "description": "Update Python version in GitHub Actions workflows",
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.gitea/workflows/.*\\.ya?ml$/"],
-      "matchStrings": [
-        "#\\s*renovate:\\s*datasource=python-version\\s+depName=python\\s*\\n\\s*python-version:\\s*[\"']?(?<currentValue>\\d+\\.\\d+)[\"']?"
-      ],
-      "depNameTemplate": "python",
-      "datasourceTemplate": "python-version",
-      "versioningTemplate": "python"
-    },
-    {
       "description": "Update Prettier version in pre-commit additional_dependencies",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)\\.pre-commit-config\\.ya?ml$/"],
