@@ -2,6 +2,57 @@
 
 <!-- version list -->
 
+## v1.68.0 (2026-11-08)
+
+### Chores
+
+- **deps**: Update dependency zensical to >=0.1.0
+  ([`c987bf8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c987bf820449591ce06bd358a76420ec06d97b5f))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.1.0
+  ([`81aa6e4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/81aa6e4a618f44638f6f3b44863c1ee74bfe156a))
+
+- **deps**: Update docker/login-action action to v4.8.0
+  ([`5fb25d4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5fb25d4ccb4ebd72928fffa57b00e81cfb585385))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`8c3ed25`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8c3ed252aae743e0046f26426cc541a9362cc3c1))
+
+- Auto-sync documentation infrastructure
+  ([`ced4d14`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ced4d141fcf1b4f04f0fe9007de7815d569e56d0))
+
+### Features
+
+- Update api versions docs
+  ([`963c47b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/963c47b1ef7deef429e3983c7a4933f497c7eae0))
+
+- Update docs
+  ([`a201b34`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a201b34e1d63d24c60d1a10913898c27382f19ff))
+
+- Update docs
+  ([`928941f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/928941fb675426844869b6888d5e38629133ff18))
+
+- Update docs
+  ([`12e9c17`](http://gitea.alexlebens.dev/alexlebens/docs/commit/12e9c17608daba813ec410a38a22bfaa2387c80c))
+
+- Update docs
+  ([`bc4b719`](http://gitea.alexlebens.dev/alexlebens/docs/commit/bc4b719cf313c8ca6b547045832bb7ccfccf08eb))
+
+- Update extract resources to include CRDs
+  ([`203bb83`](http://gitea.alexlebens.dev/alexlebens/docs/commit/203bb83188b336351d979add47196417895d2a1e))
+
+- Update subwave
+  ([`49eb3cd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/49eb3cd3c20f85072d3ef725c4dfb843ad6a19e6))
+
+- Update tailscale
+  ([`2c0fe93`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2c0fe93fb851740873bcdff745e2764e0ed3c66f))
+
+- Update version
+  ([`7c03a8b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7c03a8b1a10d7596600fb4ceefa58e253052a444))
+
+
 ## v1.67.0 (2026-11-06)
 
 ### Bug Fixes
