@@ -542,4 +542,3 @@ if __name__ == "__main__":
             print(f"=== {app} ===")
             print(format_resources_markdown(res))
             print()
-
