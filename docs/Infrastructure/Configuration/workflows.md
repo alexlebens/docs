@@ -113,7 +113,7 @@ Every pull request that modifies a Helm chart under `clusters/cl01tl/helm/` trig
     - Consults both global `.trivyignore` and chart-level `.trivyignore` rules for approved exemptions.
 6. **Schema Validation (`kubeconform-validate.sh`)**:
     - Validates all manifests against the target Kubernetes version schema (`KUBECONFORM_VERSION: 0.8.0`) and custom CRD schemas.
-    - Caches cluster CRD schemas dynamically based on a SHA256 hash of CRD names and generations (`kubectl-get-crd-hash.sh`), automatically busting cache when CRD specs change.
+    - Caches cluster CRD schemas dynamically based on a SHA256 fingerprint of the cluster's `/openapi/v3` discovery schema index, automatically busting cache when CRD specs or cluster API versions change.
 7. **Server-Side Dry-Run (`kubectl-validate-server-side.sh`)**:
     - Submits manifests to the live Kubernetes API server with `--dry-run=server` to verify that field values, RBAC rules, admission webhooks, and resource specifications succeed without server errors.
 8. **ArgoCD Diff Inspection (`argocd-diff.sh`)**:
