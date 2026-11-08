@@ -11,6 +11,7 @@
     "enabled": true
   },
   "baseBranchPatterns": ["main"],
+  "ignorePaths": [".mise/tests/bash/test_helper/**"],
   "separateMinorPatch": true,
   "customManagers": [
     {
@@ -32,6 +33,15 @@
       "depNameTemplate": "python",
       "datasourceTemplate": "python-version",
       "versioningTemplate": "python"
+    },
+    {
+      "description": "Update Prettier version in pre-commit additional_dependencies",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)\\.pre-commit-config\\.ya?ml$/"],
+      "matchStrings": ["-\\s+prettier@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "prettier",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
@@ -44,6 +54,13 @@
       "description": "Label dependency",
       "matchPackageNames": ["*"],
       "addLabels": ["{{{datasource}}}"]
+    },
+    {
+      "description": "Group mise.toml updates per tool and delay 3 days",
+      "matchManagers": ["mise"],
+      "matchFileNames": ["mise.toml"],
+      "groupName": "{{replace '^.*/' '' depName}} tool update",
+      "minimumReleaseAge": "3 days"
     },
     {
       "description": "Group Python updates into a single PR",
