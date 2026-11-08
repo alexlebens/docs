@@ -10,57 +10,56 @@ This repository contains my personal documentation site, built using [Zensical](
 
 ## Features
 
-- **Automated Application Synchronization**: Custom Python scripts automatically syncs application versions, ingress endpoints, deployment sources, schedules, and more directly from the main infrastructure repository, ensuring documentation is always accurate.
+- **Automated Application Synchronization**: Custom Python tasks (`.mise/tasks/sync/docs` and `.mise/tasks/sync/schedules`) automatically sync application versions, ingress endpoints, deployed resources, deployment sources, schedules, and more directly from the main `infrastructure` and `infrastructure-manifests` repositories.
 - **Automated Archiving**: Detects when applications are removed from the live infrastructure and seamlessly moves their documentation to an `archive/` folder, preventing the site from getting cluttered with orphaned apps.
 - **Broken Link Detection**: Enforces documentation integrity via `lychee`, ensuring no dead links across the site.
+- **Mise Task Automation**: Unified tool version management and task execution via `mise.toml` and `.mise/tasks/`.
 - **Dockerized Builds**: Multi-stage `Dockerfile` to build and serve the static files via a lightweight web server.
 
 ## Prerequisites
 
 To work with this project locally, you will need the following installed:
 
-- **Python**: `>=3.14`
-- **[uv](https://github.com/astral-sh/uv)**: Used for extremely fast dependency management and virtual environments.
+- **[mise](https://mise.jdx.dev/)**: Manages tool versions (`python`, `uv`, `lychee`, `ruff`, `shellcheck`, `actionlint`, `bats`, `trivy`) and runs project tasks.
+- **[uv](https://github.com/astral-sh/uv)**: Used for fast Python dependency management and virtual environments.
 
-## Local Development Setup
+## Local Development & Tasks
 
-1. **Clone the repository:**
-
-    ```bash
-    git clone https://gitea.alexlebens.dev/alexlebens/docs
-    cd docs
-    ```
-
-2. **Sync the environment using `uv`:**
+1. **Install tools and sync the Python environment:**
 
     ```bash
+    mise install
     uv sync
     ```
 
-3. **Serve the documentation locally:**
+2. **Serve the documentation locally:**
+
     ```bash
-    # Starts a local development server with live-reloading
-    uv run zensical serve
+    # Starts a local development server with live-reloading on http://localhost:8000
+    mise run serve
     ```
-    The site should now be accessible locally at `http://localhost:8000`.
 
-## Building for Production
-
-To generate the static HTML files for the documentation site:
-
-```bash
-uv run zensical build
-```
-
-This will output the compiled static site content to the configured output directory (usually `site/`).
+3. **Available `mise` tasks (`mise tasks` or globally via `mrd <task>`):**
+    - `mise run serve` — Start local Zensical dev server (`http://localhost:8000`)
+    - `mise run build` — Build static documentation site with `--strict` validation
+    - `mise run sync:docs [app...]` — Sync application versions, buttons, deployed resources, guides, and sources
+    - `mise run sync:schedules` — Sync backup/job schedules, tables, iCal feed, and Grafana JSON
+    - `mise run sync:all` — Run both `sync:docs` and `sync:schedules`
+    - `mise run check:docs` — Validate app doc parity, `Chart.yaml` home links, and relative links
+    - `mise run check:links` — Check built static site for broken links using `lychee`
+    - `mise run check:python` — Lint and format-check Python scripts with `ruff`
+    - `mise run check:workflows` — Validate Gitea Actions workflows with `actionlint`
+    - `mise run check:trivy` — Scan repository filesystem with `trivy`
+    - `mise run check:all` — Run the full validation suite
+    - `mise run test` — Run BATS test suite for `.mise` tasks and libraries
 
 ## Deployment & CI/CD
 
 This project leverages **Gitea Actions** for continuous integration and delivery:
 
-- **Automated Builds**: Pushes to the `main` branch trigger workflows that build the documentation.
-- **Automated Sync**: A scheduled workflow frequently syncs the docs with the upstream infrastructure repository to keep app versions current.
-- **Releases**: Managed automatically via `semantic-release`. Docker images are automatically built and published to Harbor and Gitea Container Registry on new releases.
+- **Automated Builds & Checks (`test-build.yaml`, `test-mise.yaml`, `test-python-scripts.yaml`, `test-workflows.yaml`)**: Pull requests and pushes to `main` validate the site build, links, scripts, and security scans.
+- **Automated Sync (`scripts.yaml`)**: Scheduled workflow syncs docs and schedules with the upstream `infrastructure` repository.
+- **Releases (`release-image.yaml`)**: Managed automatically via `semantic-release`. Docker images are automatically built and published to Harbor and Gitea Container Registry on new releases.
 
 ## License
 
