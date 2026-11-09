@@ -14,6 +14,8 @@ on:
       - ".gitea/workflows/test-python-scripts.yaml"
       - ".pre-commit-config.yaml"
 
+  workflow_dispatch:
+
 jobs:
   lint-python:
     runs-on: ubuntu-runner
