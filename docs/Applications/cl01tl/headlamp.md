@@ -28,7 +28,7 @@ Logs in with OIDC configured on Talos. Role-based access uses a customized `plat
 ### Key Features
 
 - **Cluster Visualization & Management:** Comprehensive views of Pods, Deployments, StatefulSets, CRDs, Helm releases, and node statuses with live streaming logs and terminal exec.
-- **Plugin Ecosystem:** Built-in plugins manager running cert-manager and External Secrets Operator plugins for first-class dashboard introspection of certificates and secret synchronization.
+- **Plugin Ecosystem:** Built-in plugins manager running cert-manager, External Secrets Operator, and AI Assistant plugins for first-class dashboard introspection of certificates, secret synchronization, and LLM-assisted cluster operations.
 - **OIDC Authentication & SSO:** Native OIDC integration via Pocket ID passing ID tokens directly to the Talos Kubernetes API server.
 - **RBAC Governance:** Granular access controls mapping authenticated `platform-admin` users to scoped ClusterRoles that permit workload management while restricting destructive node-level operations.
 - **Hardened Deployment:** Deployed with a read-only root filesystem, dropped capabilities (`drop: [ALL]`), non-root execution (UID/GID `1000`), and a default RuntimeDefault seccomp profile.
