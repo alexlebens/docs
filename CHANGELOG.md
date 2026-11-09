@@ -2,6 +2,124 @@
 
 <!-- version list -->
 
+## v1.69.0 (2026-11-09)
+
+### Bug Fixes
+
+- Tailing whitespace
+  ([`c97b5a4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c97b5a46cc8a0f6a0bfeebd8caf897293c931cd4))
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`0200f15`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0200f150618e3c03d11dca3a25756e53a0990449))
+
+- **deps**: Pin dependencies
+  ([`55b11ed`](http://gitea.alexlebens.dev/alexlebens/docs/commit/55b11ed9b0356dfa0e9cf95674bac0c235c520e6))
+
+- **deps**: Pin python to ==3.15.2
+  ([`0908bee`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0908bee911f2dfb3eb8a7271b6bcd32ef72c0003))
+
+- **deps**: Update dependency gitpython to <3.2.2
+  ([`3507bf8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3507bf8bb7bc732230c0f94fdf30d9e0cf630fe8))
+
+- **deps**: Update dependency gitpython to v3.1.62
+  ([`d02b7ff`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d02b7ff263aff0d6237ffa822edcf21b78d1bbb3))
+
+- **deps**: Update dependency gitpython to v3.2.1
+  ([`1cc236c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1cc236ceac4a5f46d3a7e363e43af1d334965ef9))
+
+- **deps**: Update dependency prettier to v3.9.10
+  ([`681660c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/681660cb162e22468af5a57123924cebdb1262b1))
+
+### Continuous Integration
+
+- Add test mise workflow
+  ([`6c15358`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6c153582c02df1cfb2fdd07742648170ffc537dc))
+
+- Execute directly with mise
+  ([`37de7cc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/37de7cc6ffdbd16b424426327d3f9f356777217e))
+
+- Explicit pin to version
+  ([`433c79f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/433c79fd0c8935b9b15f7fb3c50e930ab5929d01))
+
+- Ignore certain mise files
+  ([`ea345b7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ea345b7f4bad356c747ba5781166a9b903425879))
+
+- Ignore certain shellcheck errors
+  ([`317ecdd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/317ecddf24530ccfaf39c8463fc73151fa1e356f))
+
+- Manage versions with pyproject, mise, and uv
+  ([`8947d28`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8947d282b59b193d1ad6ec80158ee558ff20da84))
+
+- Minor tweaks to formatting
+  ([`eb04645`](http://gitea.alexlebens.dev/alexlebens/docs/commit/eb04645b87c96ec195a3134e40c8ea4e470ed48c))
+
+- Run with mise tasks
+  ([`93d935c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/93d935c687f0e4b1749af8686a21887b5e733541))
+
+- Run with uv and mise tasks
+  ([`8acad2f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8acad2f9114cfa9d63b5c5c30eef7850070d081e))
+
+- Update precommit
+  ([`e14e125`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e14e125b17ab99e328e2dd666cc3e895bd23210b))
+
+- Update to test mise scripts
+  ([`3ea0a6f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3ea0a6fcb619bee90939924ab84c91d68a9d09a3))
+
+- Use uv to run semantic release
+  ([`1a71982`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1a7198261c8c767809cbcc40cf22fa206d9bbca8))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`b57576b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b57576b07317eb32a8e9633743c4b862703ec48a))
+
+- Auto-sync documentation infrastructure
+  ([`25de711`](http://gitea.alexlebens.dev/alexlebens/docs/commit/25de711b4c62435d4ebac3d482c29fef8cfeb79a))
+
+### Features
+
+- Add mise files
+  ([`a57ace4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a57ace4332d39c06a94c895a0a2c725190f7d470))
+
+- Add pyright paths to mise
+  ([`0d96e90`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0d96e9047eace6c11277dbf9de108a3df385a79e))
+
+- Move scripts to mise tasks
+  ([`3f6bbef`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3f6bbefa4ecf68582fc0ea351340020225d322df))
+
+- Reduce for token efficency
+  ([`adbf16d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/adbf16da8dc98b68e3391c4bdf8277c47ef1abbe))
+
+- Remove workspace file from tracking
+  ([`14a9839`](http://gitea.alexlebens.dev/alexlebens/docs/commit/14a9839963c9e7c9a68b3b310c2af0047402a075))
+
+- Run using mise tasks
+  ([`cc2bbca`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cc2bbcaa3281cbd541dc1114420b353112bfd1b2))
+
+- Separte rules and skills for doc authoring
+  ([`4f6e114`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4f6e114ed80c34b4ab560928461d6708e9010700))
+
+- Sync docs
+  ([`d186317`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d186317108372f24cf871724af18101209c9fecb))
+
+- Track prettier and mise
+  ([`42d7d6c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/42d7d6c9d48ff3e805297e294608f9cf662797a4))
+
+- Update AGENTS
+  ([`99573e2`](http://gitea.alexlebens.dev/alexlebens/docs/commit/99573e2462baf3bd478b6ba8cfcbca21940f1603))
+
+- Update docs
+  ([`cb767d1`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cb767d1508990ab084be411497047690ca0292fa))
+
+- Update lock
+  ([`b5594de`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b5594de835cbe01f0f7d96acf87083c4128ac26b))
+
+- Update README
+  ([`3b600af`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3b600afb29c0636e84417250b03eb71fdab86f28))
+
+
 ## v1.68.0 (2026-11-08)
 
 ### Chores
