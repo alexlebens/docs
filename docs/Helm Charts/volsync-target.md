@@ -220,22 +220,61 @@ d:
 
 ## Restoring from a Backup
 
-To restore data onto a new PersistentVolumeClaim, create a VolSync `ReplicationDestination` CR referencing the same Restic repository and secret:
+### Restore via GitOps (`ReplicationDestination`)
+
+Each enabled tier can render a `ReplicationDestination` that restores from that tier's Restic repository. Shared defaults live under the top-level `restore` key and can be overridden per tier under `<tier>.restore`.
 
 ```yaml
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationDestination
-metadata:
-    name: data-restore
-spec:
-    trigger:
-        manual: restore-2026-09-16
-    restic:
-        repository: data-backup-restic-secret
-        destinationPVC: data
-        copyMethod: Direct
-        storageClassName: ceph-block
+# values.yaml
+pvcTarget: data
+
+a:
+    enabled: true
+    restore:
+        enabled: true
+        manual: restore-2026-11-08 # change the token to run another restore
 ```
+
+| Parameter                       | Default       | Description                                                          |
+| :------------------------------ | :------------ | :------------------------------------------------------------------- |
+| `<tier>.restore.enabled`        | `false`       | Render the `ReplicationDestination` for this tier.                   |
+| `<tier>.restore.manual`         | `""`          | Required trigger token; change it to re-run the restore.             |
+| `restore.destinationPVC`        | `pvcTarget`   | PVC to restore into.                                                 |
+| `restore.copyMethod`            | `Direct`      | `Direct` or `Snapshot`.                                              |
+| `restore.restoreAsOf`           | `""`          | Restore the latest snapshot at or before this RFC-3339 timestamp.    |
+| `restore.previous`              | `""`          | Skip this many snapshots back.                                       |
+| `restore.storageClassName`      | `ceph-block`  | Storage class for the destination volume.                            |
+
+Any `restore.*` key can also be set under `<tier>.restore`. Disable (or pause) the matching backup source while restoring into a live PVC.
+
+---
+
+## Repairing a Restic Repository
+
+Set `<tier>.repair.enabled` and change `<tier>.repair.token` to run a one-off Kubernetes `Job` that executes restic against that tier's remote repository, using the tier's repository secret. The token is part of the Job name, so changing it creates a new Job; finished Jobs are removed after `repair.ttlSecondsAfterFinished`.
+
+```yaml
+a:
+    enabled: true
+    repair:
+        enabled: true
+        token: 2026-11-08
+        repairSnapshots: false
+        readDataSubset: 10%
+```
+
+| Parameter                   | Default                      | Description                                                              |
+| :-------------------------- | :--------------------------- | :----------------------------------------------------------------------- |
+| `repair.image.repository`   | `docker.io/restic/restic`    | Image running restic.                                                    |
+| `repair.image.tag`          | `0.18.1`                     | Image tag.                                                               |
+| `repair.unlock`             | `true`                       | Run `restic unlock`.                                                     |
+| `repair.repairIndex`        | `true`                       | Run `restic repair index`.                                               |
+| `repair.repairSnapshots`    | `false`                      | Run `restic repair snapshots --forget` (rewrites damaged snapshots).     |
+| `repair.check`              | `true`                       | Run `restic check` afterwards.                                           |
+| `repair.readDataSubset`     | `""`                         | `--read-data-subset` value for the check (e.g. `10%`).                   |
+| `repair.extraArgs`          | `[]`                         | Extra args appended to each restic command.                              |
+
+Shared `repair.*` keys can be overridden per tier under `<tier>.repair`.
 
 ---
 
