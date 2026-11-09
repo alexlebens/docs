@@ -141,6 +141,12 @@ When deployed, the chart exposes standard Kubernetes Services:
 
 ---
 
+## Testing
+
+The chart ships `helm-unittest` suites in `charts/valkey/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders its helm-unittest suites. Run everything with `mise run check-chart valkey` from `helm-charts/`.
+
+---
+
 ## Sources & References
 
 - **Chart Repository:** [charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)

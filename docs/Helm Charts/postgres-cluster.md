@@ -203,6 +203,12 @@ databases:
 
 ---
 
+## Testing
+
+The chart ships `helm-unittest` suites in `charts/postgres-cluster/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders its helm-unittest suites. Run everything with `mise run check-chart postgres-cluster` from `helm-charts/`.
+
+---
+
 ## Sources & References
 
 - **Chart Repository:** [charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)

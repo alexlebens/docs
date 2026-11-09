@@ -272,6 +272,9 @@ a:
 | `repair.repairSnapshots`    | `false`                      | Run `restic repair snapshots --forget` (rewrites damaged snapshots).     |
 | `repair.check`              | `true`                       | Run `restic check` afterwards.                                           |
 | `repair.readDataSubset`     | `""`                         | `--read-data-subset` value for the check (e.g. `10%`).                   |
+| `repair.podSecurityContext` | non-root `65532`, `RuntimeDefault` seccomp | Pod security context for the repair Job. |
+| `repair.securityContext`    | no privilege escalation, read-only root FS, drop `ALL` | Container security context; restic uses an `emptyDir` at `/tmp` for its cache. |
+| `repair.resources`          | requests `50m` CPU / `128Mi` memory | Repair Job resource requests. |
 | `repair.extraArgs`          | `[]`                         | Extra args appended to each restic command.                              |
 
 Shared `repair.*` keys can be overridden per tier under `<tier>.repair`.

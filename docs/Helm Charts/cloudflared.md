@@ -179,6 +179,12 @@ secret:
 
 ---
 
+## Testing
+
+The chart ships `helm-unittest` suites in `charts/cloudflared/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders `ci/probe-values.yaml`. Run everything with `mise run check-chart cloudflared` from `helm-charts/`.
+
+---
+
 ## Sources & References
 
 - **Chart Repository:** [charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)

@@ -148,7 +148,7 @@ name: my-app
 version: 1.0.0
 dependencies:
     - name: common-helpers
-      version: 0.6.0
+      version: 1.2.1
       repository: https://alexlebens.github.io/helm-charts/
       # Or OCI registry:
       # repository: oci://harbor.alexlebens.dev/helm-charts
@@ -180,6 +180,12 @@ spec:
                 port:
                   number: 80
 ```
+
+---
+
+## Testing
+
+The chart ships `helm-unittest` suites in `charts/common-helpers/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders `ci/probes-values.yaml`. Run everything with `mise run check-chart common-helpers` from `helm-charts/`.
 
 ---
 

@@ -145,6 +145,12 @@ externalSecret:
 
 ---
 
+## Testing
+
+The chart ships `helm-unittest` suites in `charts/pocket-id-client/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders the `ci/*.yaml` scenarios for each mode. Run everything with `mise run check-chart pocket-id-client` from `helm-charts/`.
+
+---
+
 ## Sources & References
 
 - **Chart Repository:** [charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
