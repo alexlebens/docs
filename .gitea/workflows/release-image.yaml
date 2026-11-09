@@ -38,6 +38,9 @@ jobs:
           git config --global user.name "gitea-bot"
           git config --global user.email "gitea-bot@alexlebens.dev"
 
+      - name: Setup Tools (mise)
+        run: mise install
+
       - name: Run Semantic Release
         id: semver
         env:

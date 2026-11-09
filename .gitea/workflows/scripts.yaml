@@ -31,17 +31,20 @@ jobs:
           path: infrastructure
           token: ${{ secrets.BOT_TOKEN }}
 
+      - name: Setup Tools (mise)
+        run: mise install
+
       - name: Run Validate Docs
         id: validate_docs
         env:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
           DOCS_URL: ${{ env.DOCS_URL }}
-        run: uv run python ./.mise/tasks/check/docs
+        run: mise run check:docs
 
       - name: Run Build
         id: validate_docs_build
-        run: uv run zensical build --strict
+        run: mise run build
 
       - name: Run Sync Docs
         id: sync_docs
@@ -49,22 +52,22 @@ jobs:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
           GITEA_URL: "https://gitea.alexlebens.dev"
-        run: uv run python ./.mise/tasks/sync/docs
+        run: mise run sync:docs
 
       - name: Run Build
         id: sync_docs_build
-        run: uv run zensical build --strict
+        run: mise run build
 
       - name: Run Sync Schedules
         id: sync_schedules
         env:
           INFRA_DIR: ../infrastructure
           DOCS_DIR: .
-        run: uv run python ./.mise/tasks/sync/schedules
+        run: mise run sync:schedules
 
       - name: Run Build
         id: sync_schedules_build
-        run: uv run zensical build --strict
+        run: mise run build
 
       - name: Commit and Push
         run: |

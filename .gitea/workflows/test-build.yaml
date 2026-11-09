@@ -28,11 +28,14 @@ jobs:
         with:
           ref: ${{ inputs.ref || '' }}
 
+      - name: Setup Tools (mise)
+        run: mise install
+
       - name: Run Build
-        run: uv run zensical build --strict
+        run: mise run build
 
       - name: Check for Broken Links
-        run: ./.mise/tasks/check/links
+        run: mise run check:links
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
@@ -57,8 +60,11 @@ jobs:
         with:
           ref: ${{ inputs.ref || '' }}
 
+      - name: Setup Tools (mise)
+        run: mise install
+
       - name: Run Trivy Scan
-        run: ./.mise/tasks/check/trivy
+        run: mise run check:trivy
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
