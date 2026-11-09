@@ -25,7 +25,7 @@ This repository hosts a curated collection of custom Helm charts used across my 
 
 All charts in this repository follow these operational standards:
 
-- **Automated CI/CD:** Charts are validated with `helm lint`, tested, packaged, and released automatically via Gitea Actions workflows.
+- **Automated CI/CD:** Charts are validated with `helm lint`, schema-checked with `kubeconform`, security-scanned with `trivy`, tested, packaged, and released automatically via Gitea Actions workflows.
 - **Dependency Automation:** Fully monitored and kept up-to-date with Renovate for both upstream container image tags and base chart dependencies.
 - **GitOps Readiness:** Built specifically to integrate cleanly with ArgoCD, supporting declarative configurations without unexpected drift.
 - **Rootless & Hardened Defaults:** Pods run as non-root users (`runAsNonRoot: true`, `readOnlyRootFilesystem: true`, capabilities dropped) by default wherever supported.
