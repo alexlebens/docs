@@ -8,12 +8,12 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-  "zensical>=0.1.0",
-  "croniter",
-  "ics",
-  "pyyaml",
-  "python-semantic-release>=10.7.0",
-  "gitpython<3.2.2",
+  "zensical==0.1.0",
+  "croniter==6.2.4",
+  "ics==0.7.3",
+  "pyyaml==6.0.3",
+  "python-semantic-release==10.7.0",
+  "gitpython==3.1.43",
 ]
 
 [tool.semantic_release]
