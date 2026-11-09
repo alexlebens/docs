@@ -603,8 +603,6 @@ if __name__ == "__main__":
     try:
         subprocess.run(
             [
-                "npx",
-                "--yes",
                 "prettier",
                 "--write",
                 str(OUT_DIR / "daily.md"),

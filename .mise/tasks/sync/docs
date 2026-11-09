@@ -371,7 +371,7 @@ def update_docs(target_apps=None):
             prettier_targets = [str(APPS_DOCS_DIR)]
 
         if prettier_targets:
-            subprocess.run(["npx", "--yes", "prettier", "--write", *prettier_targets], check=True)
+            subprocess.run(["prettier", "--write", *prettier_targets], check=True)
     except Exception as e:
         print(f"Failed to run prettier: {e}")
 

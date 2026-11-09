@@ -10,6 +10,7 @@ GITEA_URL = "{{ env.GITEA_URL | default(value='https://gitea.alexlebens.dev') }}
 actionlint = "1.7.12"
 bats = "1.14.0"
 lychee = "0.24.2"
+prettier = "3.9.10"
 python = "3.15.2"
 ruff = "0.17.4"
 shellcheck = "0.11.0"
@@ -67,4 +68,3 @@ depends = ["check:docs", "check:python", "check:workflows", "build", "check:link
 [tasks.test]
 description = "Run Bats test suite for .mise tasks and libraries"
 run = "bats .mise/tests/bash/"
-

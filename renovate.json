@@ -13,17 +13,6 @@
   "baseBranchPatterns": ["main"],
   "ignorePaths": [".mise/tests/bash/test_helper/**"],
   "separateMinorPatch": true,
-  "customManagers": [
-    {
-      "description": "Update Prettier version in pre-commit additional_dependencies",
-      "customType": "regex",
-      "managerFilePatterns": ["/(^|/)\\.pre-commit-config\\.ya?ml$/"],
-      "matchStrings": ["-\\s+prettier@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
-      "depNameTemplate": "prettier",
-      "datasourceTemplate": "npm",
-      "versioningTemplate": "semver"
-    }
-  ],
   "packageRules": [
     {
       "description": "Do not pin digest for renovate image, track floating major tag",
@@ -41,6 +30,11 @@
       "matchFileNames": ["mise.toml"],
       "groupName": "{{replace '^.*/' '' depName}} tool update",
       "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Group Prettier updates",
+      "matchPackageNames": ["prettier"],
+      "groupName": "prettier"
     },
     {
       "description": "Group Python updates into a single PR",

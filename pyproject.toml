@@ -35,6 +35,9 @@ insecure = true
 [tool.pyright]
 extraPaths = [".mise/lib", ".mise/tasks"]
 
+[tool.ty.environment]
+extra-paths = [".mise/lib", ".mise/tasks"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

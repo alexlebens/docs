@@ -6,26 +6,27 @@ repos:
       - id: trailing-whitespace
       - id: check-merge-conflict
       - id: check-json
-  - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1-1
+  - repo: local
     hooks:
       - id: shellcheck
-        language_version: /opt/homebrew/opt/python@3.13/bin/python3.13
+        name: shellcheck
+        entry: mise exec -- shellcheck
+        language: system
         files: ^\.mise/(lib/.*\.sh|tasks/check/(links|trivy|python|workflows))$
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.0
-    hooks:
       - id: ruff
-        language_version: /opt/homebrew/opt/python@3.13/bin/python3.13
+        name: ruff
+        entry: mise exec -- ruff check --force-exclude --fix
+        language: system
         files: ^\.mise/(lib/.*\.py|tasks/(sync/.*|check/docs))$
-        args: [--fix]
       - id: ruff-format
-        language_version: /opt/homebrew/opt/python@3.13/bin/python3.13
+        name: ruff-format
+        entry: mise exec -- ruff format --force-exclude
+        language: system
         files: ^\.mise/(lib/.*\.py|tasks/(sync/.*|check/docs))$
-  - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.12
-    hooks:
       - id: actionlint
+        name: actionlint
+        entry: mise exec -- actionlint
+        language: system
         files: ^\.gitea/workflows/.*\.ya?ml$
         args:
           - -config-file
@@ -34,11 +35,7 @@ repos:
           - 'specifying action "builtin:checkout" in invalid format'
           - -ignore
           - 'undefined variable "gitea"'
-  - repo: local
-    hooks:
       - id: prettier
         name: prettier
-        entry: prettier --write --ignore-unknown --ignore-path .prettierignore
-        language: node
-        additional_dependencies:
-          - prettier@3.9.10
+        entry: mise exec -- prettier --write --ignore-unknown --ignore-path .prettierignore
+        language: system
