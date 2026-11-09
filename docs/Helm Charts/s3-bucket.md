@@ -76,7 +76,7 @@ To enable S3 object storage for an application, add `s3-bucket` to `Chart.yaml`:
 dependencies:
     - name: s3-bucket
       repository: oci://harbor.alexlebens.dev/helm-charts
-      version: 0.8.0
+      version: 0.10.1
 ```
 
 Configure the bucket and replication in `values.yaml`:
@@ -102,6 +102,8 @@ s3-bucket:
             schedule: '0 3 * * *'
             destination:
                 bucketName: my-app-assets
+            exclude:
+                - '*.tmp' # rendered as --exclude=*.tmp
         c:
             enabled: true
             schedule: '0 4 * * *'
@@ -127,6 +129,12 @@ When `s3-bucket` is enabled, an `ExternalSecret` renders `<bucket-name>-secret`:
 | `AWS_REGION` / `region`                       | S3 Region Identifier | `garage` / `us-east-005`         |
 | `endpoint` / `ENDPOINT`                       | S3 Service Endpoint  | `http://cluster-b.garage-b:3900` |
 | `bucket-name` / `BUCKET_NAME`                 | Bucket Name          | `my-app-assets`                  |
+
+---
+
+## Testing
+
+The chart ships `helm-unittest` suites in `charts/s3-bucket/tests/` and a `ci/backups-values.yaml` scenario that enables every backup tier. A `values.schema.json` validates value types. Run them with `mise run check-chart s3-bucket` from `helm-charts/`.
 
 ---
 

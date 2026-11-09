@@ -266,7 +266,7 @@ a:
 | Parameter                   | Default                      | Description                                                              |
 | :-------------------------- | :--------------------------- | :----------------------------------------------------------------------- |
 | `repair.image.repository`   | `docker.io/restic/restic`    | Image running restic.                                                    |
-| `repair.image.tag`          | `0.18.1`                     | Image tag.                                                               |
+| `repair.image.tag`          | `0.19.1`                     | Image tag.                                                               |
 | `repair.unlock`             | `true`                       | Run `restic unlock`.                                                     |
 | `repair.repairIndex`        | `true`                       | Run `restic repair index`.                                               |
 | `repair.repairSnapshots`    | `false`                      | Run `restic repair snapshots --forget` (rewrites damaged snapshots).     |
@@ -275,6 +275,12 @@ a:
 | `repair.extraArgs`          | `[]`                         | Extra args appended to each restic command.                              |
 
 Shared `repair.*` keys can be overridden per tier under `<tier>.repair`.
+
+---
+
+## Testing
+
+The chart ships `helm-unittest` suites in `charts/volsync-target/tests/` and a `ci/all-tiers-values.yaml` scenario that enables every tier with restore and repair. A `values.schema.json` validates value types. Run them with `mise run check-chart volsync-target` from `helm-charts/`.
 
 ---
 
