@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v0.35.0`
+- **Version:** `v0.36.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blocky)
 - **App Sources:**
     - [github.com/0xERR0R/blocky](https://github.com/0xERR0R/blocky)

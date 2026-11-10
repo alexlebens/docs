@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `2026.11.0`
+- **Version:** `2026.11.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/home-assistant)
 - **App Sources:**
     - [github.com/home-assistant/core](https://github.com/home-assistant/core)

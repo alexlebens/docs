@@ -49,6 +49,12 @@ icon: material/account-voice
 | **Connectivity**       | HTTPRoute via traefik-gateway (`pocket-tts.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                              |
 
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.4.11`
