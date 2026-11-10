@@ -30,7 +30,7 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
         - `--hf-file`: `gemma-4-12b-it-UD-Q4_K_XL.gguf`
         - `--alias`: `gemma4:12b`, `gemma4`
         - `--port`: `8080`
-        - `--ctx-size`: `16384` (16K tokens, sized to allow concurrent embedding model on 12GB VRAM)
+        - `--ctx-size`: `32768` (32K tokens, sized to fit concurrent embedding model on 12GB VRAM with q4_0 KV cache)
         - `--cache-type-k` / `--cache-type-v`: `q4_0`
         - `--threads`: `6` (tuned for AMD Ryzen 7 7800X3D 3D V-Cache cores)
         - `--parallel`: `1`
@@ -53,10 +53,10 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
         - `--embeddings`: enabled
         - `--pooling`: `mean`
         - `--embd-normalize`: `2`
-        - `--ctx-size`: `8192` (8K tokens)
-        - `--batch-size` / `--ubatch-size`: `4096` / `4096`
+        - `--ctx-size`: `2048` (2K tokens)
+        - `--batch-size` / `--ubatch-size`: `2048` / `512`
         - `--threads` / `--threads-batch`: `4` / `4`
-        - `--parallel`: `2`
+        - `--parallel`: `1`
         - `--n-gpu-layers`: `99` (full VRAM layer offloading to RTX 3080 Ti 12GB)
         - `--flash-attn`: enabled (`on`)
         - `--metrics`: enabled
