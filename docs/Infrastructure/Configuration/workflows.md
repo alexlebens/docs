@@ -39,13 +39,15 @@ flowchart TD
         TestRenovate["test-renovate.yaml\n(renovate-config-validator)"]
         TestBash["test-workflow-scripts.yaml\n(ShellCheck, BATS)"]
         TestPython["test-python-scripts.yaml\n(Ruff Check & Format)"]
-        TofuPlan["tofu-plan.yaml\n(OpenTofu Plan + PR Comment)"]
+        TofuBucketsPlan["tofu-buckets-plan.yaml\n(OpenTofu Bucket Plan + PR Comment)"]
+        TofuHarborPlan["tofu-harbor-plan.yaml\n(OpenTofu Harbor Plan + PR Comment)"]
         Prettier["prettier.yaml\n(Code formatting)"]
     end
 
     subgraph GitOps["Deployment & Automation"]
         Render["render-manifests.yaml\n(Render Helm -> Push to infrastructure-manifests)"]
-        TofuApply["tofu-buckets.yaml\n(OpenTofu S3 Bucket Provisioning)"]
+        TofuBucketsApply["tofu-buckets-apply.yaml\n(OpenTofu S3 Bucket Provisioning)"]
+        TofuHarborApply["tofu-harbor-apply.yaml\n(OpenTofu Harbor Projects)"]
         Rebalance["rebalance-backup-schedules.yaml\n(Automated schedule staggering)"]
         Renovate["renovate.yaml\n(Automated dependency updates)"]
     end
@@ -56,16 +58,19 @@ flowchart TD
     PR --> TestRenovate
     PR --> TestBash
     PR --> TestPython
-    PR --> TofuPlan
+    PR --> TofuBucketsPlan
+    PR --> TofuHarborPlan
     PR --> Prettier
 
     Merge --> Render
-    Merge --> TofuApply
+    Merge --> TofuBucketsApply
+    Merge --> TofuHarborApply
 
     Cron --> Rebalance
     Cron --> Render
     Cron --> Renovate
-    Manual --> TofuApply
+    Manual --> TofuBucketsApply
+    Manual --> TofuHarborApply
     Manual --> Render
 ```
 
@@ -80,8 +85,10 @@ The following table summarizes all active workflows configured under `.gitea/wor
 | **Test Chart**                 | `test-chart.yaml`                 | `pull_request` (`clusters/cl01tl/helm/**`)                                     | Comprehensive PR validation pipeline for Helm charts. Detects changed charts, executes linting, validates schemas, verifies/warms Harbor cache, runs security scans, and performs server-side dry-run application. | Helm, Kubectl, Kubeconform, Crane, Trivy, ArgoCD |
 | **Render Manifests**           | `render-manifests.yaml`           | `pull_request` (closed/merged), `schedule` (`0 15 * * *`), `workflow_dispatch` | GitOps rendering pipeline. Renders all Helm charts into standalone raw YAML manifests and commits them directly to the `manifests` branch in `infrastructure-manifests` for ArgoCD sync.                           | Helm, yq, Git                                    |
 | **Test OpenTofu**              | `test-tofu.yaml`                  | `pull_request` (`tofu/**`, `test-tofu.yaml`, `.pre-commit-config.yaml`)        | Continuous static analysis and validation for OpenTofu IaC. Verifies HCL code formatting (`tofu fmt`), checks syntax and provider definitions (`tofu validate`), and scans for security misconfigurations.         | OpenTofu, Trivy                                  |
-| **OpenTofu Plan**              | `tofu-plan.yaml`                  | `pull_request` (`tofu/buckets/**`, `values.yaml` S3 sections)                  | Runs `tofu plan` for declarative S3 bucket changes and publishes plan outputs as interactive review comments directly on the PR.                                                                                   | OpenTofu, OpenBao, jq                            |
-| **OpenTofu Buckets**           | `tofu-buckets.yaml`               | `push` (`main`), `workflow_dispatch`                                           | Provisions and synchronizes Garage S3 buckets, CORS rules, and bucket policies against target storage tiers across DSM, Talos, and Backblaze B2.                                                                   | OpenTofu, OpenBao                                |
+| **OpenTofu Buckets Plan** | `tofu-buckets-plan.yaml` | `pull_request` (`tofu/buckets/**`, `values.yaml` S3 sections) | Runs `tofu plan` for declarative S3 bucket changes and publishes plan outputs as interactive review comments directly on the PR. | OpenTofu, OpenBao, jq |
+| **OpenTofu Harbor Plan** | `tofu-harbor-plan.yaml` | `pull_request` (`tofu/harbor/**`) | Runs `tofu plan` for Harbor projects and retention policies and publishes the plan as a PR comment. | OpenTofu, OpenBao, jq |
+| **OpenTofu Buckets Apply** | `tofu-buckets-apply.yaml` | `push` (`main`), `workflow_dispatch` | Provisions and synchronizes Garage S3 buckets, CORS rules, and bucket policies against target storage tiers across DSM, Talos, and Backblaze B2. | OpenTofu, OpenBao |
+| **OpenTofu Harbor Apply** | `tofu-harbor-apply.yaml` | `push` (`main`, `tofu/harbor/**`), `workflow_dispatch` | Applies Harbor project and retention policy configuration using the dedicated Harbor robot credentials from OpenBao (`cl01tl/harbor/tofu`). | OpenTofu, OpenBao |
 | **Test Docker**                | `test-docker.yaml`                | `pull_request` (`hosts/**`)                                                    | Validates host-level Docker Compose stacks across standalone hosts (e.g. Raspberry Pi nodes). Lints Compose specifications and scans container images.                                                             | Docker Compose, dclint, Trivy                    |
 | **Rebalance Backup Schedules** | `rebalance-backup-schedules.yaml` | `schedule` (`0 4 1 * *`), `workflow_dispatch`                                  | Monthly automation that recalculates, balances, and staggers all Postgres, VolSync, and S3 backup cron jobs into collision-free off-peak windows, automatically submitting a PR if changes occur.                  | Python 3, ntfy                                   |
 | **Test Renovate**              | `test-renovate.yaml`              | `pull_request` (`renovate.json`, `test-renovate.yaml`)                         | Validates syntax, custom managers, regex managers, and package rules in `renovate.json` using `renovate-config-validator`. Only runs when Renovate configuration changes.                                          | Renovate, Node.js                                |
@@ -125,7 +132,7 @@ Every pull request that modifies a Helm chart under `clusters/cl01tl/helm/` trig
 
 To keep workflows secure and avoid storing static API tokens or cloud credentials in repository secrets:
 
-- **OpenBao Kubernetes Auth**: Workflows needing sensitive credentials (such as OpenTofu S3 provisioning) call `.gitea/scripts/tofu-fetch-secrets.sh`.
+- **OpenBao Kubernetes Auth**: Workflows needing sensitive credentials (such as OpenTofu S3 provisioning) call `.gitea/scripts/tofu-fetch-secrets.sh <buckets|harbor>`.
 - **Projected ServiceAccount Tokens**: The runner pod receives a short-lived projected token with audience `openbao` mounted from Kubernetes (`/var/run/secrets/kubernetes.io/serviceaccount/token`).
 - **Dynamic Secret Injection**: The script authenticates against OpenBao via `/v1/auth/kubernetes/login` using the `gitea-runner` role, retrieves short-lived credentials from the OpenBao KV engine, and outputs them as masked environment variables directly into the action context.
 

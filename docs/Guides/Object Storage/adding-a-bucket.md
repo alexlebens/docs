@@ -152,7 +152,7 @@ To migrate an application bucket from Synology A to Cluster B:
 
 #### Checking OpenTofu PR Plan Output
 
-When you open a PR modifying `values.yaml`, the `tofu-buckets` Gitea Actions workflow runs `tofu plan`. Check the workflow run logs in Gitea to confirm:
+When you open a PR modifying `values.yaml`, the `tofu-buckets-plan` Gitea Actions workflow runs `tofu plan`. Check the workflow run logs in Gitea to confirm:
 
 - `garage_bucket.<target>["<app>"]` will be created.
 - `garage_key.<target>["<app>"]` will be created.

@@ -102,12 +102,12 @@ terraform {
 
 #### 3. Continuous Delivery Workflows
 
-- **Pull Requests (`tofu-plan.yaml`)**: Runs `tofu plan -lock=false` and automatically posts an advisory markdown diff comment to the PR with collapsible details and status badges.
-- **Merge to Main (`tofu-buckets.yaml`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
+- **Pull Requests (`tofu-buckets-plan.yaml`)**: Runs `tofu plan -lock=false` and automatically posts an advisory markdown diff comment to the PR with collapsible details and status badges.
+- **Merge to Main (`tofu-buckets-apply.yaml`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
 
 #### 4. Dynamic OpenBao Bootstrap & Zero CI Secrets
 
-OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, credentials and endpoints are loaded dynamically from OpenBao at runtime via `.gitea/scripts/tofu-fetch-secrets.sh`:
+OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, credentials and endpoints are loaded dynamically from OpenBao at runtime via `.gitea/scripts/tofu-fetch-secrets.sh buckets`:
 
 1. **ServiceAccount Token Authentication**:
    The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `gitea-runner` role. No `kubectl` commands, kubeconfig setups, or root tokens are required.

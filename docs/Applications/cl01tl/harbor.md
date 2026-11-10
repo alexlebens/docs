@@ -37,6 +37,14 @@ Storage is backed by [Garage](./garage-b.md), which is NVMe backed.
 - **Authentication & RBAC:** Single sign-on integrated with Pocket ID (OIDC) restricted to platform administrators.
 - **Observability:** Metrics scraped across portal, core, jobservice, and registry via Prometheus ServiceMonitor (`harbor-exporter`), complemented by synthetic Blackbox probes and a dedicated Grafana dashboard.
 
+### Project Management (OpenTofu)
+
+Harbor projects (visibility, storage quota, vulnerability scanning, SBOM generation, and proxy-cache registry binding) are declared in `tofu/harbor/locals.tf` in the infrastructure repository and managed with the `goharbor/harbor` provider. State is stored in the Gitea Terraform registry under `harbor`.
+
+- Registry endpoints/credentials are not managed by OpenTofu; registries are referenced by name. Retention policies are managed only for projects with a `retention` block (currently `ci-images`, `images`, `models`: keep the N most recently pushed artifacts); the proxy-cache projects' retention rules remain configured in Harbor.
+- Authentication uses a dedicated Harbor system robot account whose credentials (`username`, `password`) live in OpenBao at `/cl01tl/harbor/tofu`. The `tofu-harbor-plan` (PR) and `tofu-harbor-apply` (merge to `main`) workflows load them via `tofu-fetch-secrets.sh harbor` as `TF_VAR_harbor_username` / `TF_VAR_harbor_password`.
+- Existing projects are adopted through `import` blocks in `tofu/harbor/import.tf` (driven by `project_id` and `retention.retention_id` in `locals.tf`). For projects created later in the UI, add the entry to `locals.tf` with its `project_id`; the next apply imports it.
+
 ## Deployed Resources
 
 | Component              | Details                                                     |
