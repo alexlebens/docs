@@ -17,7 +17,7 @@ icon: material/server-network
 
 `llama-server` on `pd05wd` provides dedicated, GPU-accelerated LLM inference and embeddings using [llama.cpp](https://github.com/ggml-org/llama.cpp) with CUDA compilation. It offloads all transformer layers for both models to the host NVIDIA GPU (`--n-gpu-layers 99`) and enables Flash Attention for fast token generation and embedding computation.
 
-It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl01tl` Kubernetes cluster via the in-cluster Tailscale operator proxy (`llama-server-pd05wd.tailscale-operator`), serving text completions on port 8080 and embeddings on port 8081.
+It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl01tl` Kubernetes cluster over direct LAN / inter-VLAN routing (`pd05wd.alexlebens.dev`), serving text completions on port 8080 and embeddings on port 8081.
 
 ## Service Configuration
 
@@ -62,7 +62,7 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
         - `--metrics`: enabled
         - `--api-key`: configured via `LLAMA_API_KEY` environment variable
         - `--cors-origins`: restricted to `localhost`
-    - **Network**: Attaches to `llama-server` container network namespace (`network_mode: service:llama-server`)
+    - **Network**: Host network mode (`network_mode: host` via WSL 2 Mirrored Mode)
     - **GPU Passthrough**: NVIDIA GPU with all capabilities reserved
 - **Tailscale Sidecar**: `tailscale-llama-server`
     - **Hostname**: `llama-server-pd05wd`

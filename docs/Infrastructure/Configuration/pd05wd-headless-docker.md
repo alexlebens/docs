@@ -22,7 +22,7 @@ While Docker Desktop is standard on Windows, it requires an active GUI session, 
 - **No Docker Desktop GUI:** Zero desktop memory footprint or background tray processes.
 - **Headless Boot:** Docker and WSL 2 start on system boot via Windows Task Scheduler without requiring a Windows user to log in.
 - **Full NVIDIA GPU Passthrough:** Native CUDA support via the standard Windows NVIDIA driver and NVIDIA Container Toolkit.
-- **Direct LAN & Komodo Management:** Managed remotely via [Komodo Periphery](../../Applications/pd05wd/komodo-periphery.md) over direct UniFi inter-VLAN routing (`10.230.0.115:8120`).
+- **Direct LAN & Komodo Management:** Managed remotely via [Komodo Periphery](../../Applications/pd05wd/komodo-periphery.md) over direct UniFi inter-VLAN routing (`10.230.0.130:8120`).
 
 ---
 
@@ -52,13 +52,33 @@ While Docker Desktop is standard on Windows, it requires an active GUI session, 
    sudo tee /etc/wsl.conf <<'EOF'
    [boot]
    systemd=true
-   command=ip link set dev eth0 mtu 1500
 
    [network]
    generateResolvConf=true
    EOF
    ```
-4. Restart WSL from PowerShell to initialize systemd:
+4. Configure **Mirrored Mode networking** on the Windows host (`C:\Users\<username>\.wslconfig`) and allow the required inbound ports through the Hyper-V Firewall so containers running with `network_mode: host` bind directly to `10.230.0.130`:
+   ```ini
+   [wsl2]
+   networkingMode=mirrored
+   hostAddressLoopback=true
+   ```
+   In an Administrator PowerShell prompt, allow inbound ports through the Hyper-V and Windows firewalls and ensure the Windows Tailscale client does not hijack local subnet routes (`--accept-routes=false`):
+   ```powershell
+   tailscale set --accept-routes=false
+
+   New-NetFirewallHyperVRule -Name "WSL-Homelab" `
+     -DisplayName "Allow WSL AI & Komodo Ports" `
+     -Direction Inbound `
+     -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' `
+     -Protocol TCP `
+     -LocalPorts 7860,8080,8081,8120 `
+     -Profile Any `
+     -Action Allow
+
+   netsh --% advfirewall firewall add rule name="WSL_Ports" dir=in action=allow protocol=TCP localport=7860,8080,8081,8120 profile=any
+   ```
+5. Restart WSL from PowerShell to initialize systemd and mirrored networking:
    ```powershell
    wsl --shutdown
    wsl -d Ubuntu
@@ -168,7 +188,7 @@ With Docker running headlessly, initialize the Komodo agent so all stacks can be
    ```
 
 In Komodo Core (`https://komodo.alexlebens.dev`), register `pd05wd` using its direct inter-VLAN IP:
-- **Server Address:** `http://10.230.0.115:8120` (or `http://pd05wd.alexlebens.dev:8120`)
+- **Server Address:** `http://10.230.0.130:8120` (or `http://pd05wd.alexlebens.dev:8120`)
 - **Fallback Address:** `http://komodo-periphery-pd05wd:8120`
 
 All local AI stacks (`llama-server`, `forge`) can now be deployed, restarted, and monitored remotely via Komodo with zero Docker Desktop GUI requirement.
