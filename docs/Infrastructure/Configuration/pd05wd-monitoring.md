@@ -160,17 +160,16 @@ Get-Service alloy
 
 ### Prometheus ScrapeConfig
 
-In `infrastructure/clusters/cl01tl/helm/kube-prometheus-stack/templates/scrape-config.yaml`, add a `ScrapeConfig` targeting `pd05wd` on port `9182`.
+In `infrastructure/clusters/cl01tl/helm/kube-prometheus-stack/templates/scrape-config.yaml`, a `ScrapeConfig` targets `pd05wd` on port `9182`:
 
-#### Over LAN / Internal DNS:
 ```yaml
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: ScrapeConfig
 metadata:
-  name: external-windows-desktop
+  name: external-windows-desktop-http
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: external-windows-desktop
+    app.kubernetes.io/name: external-windows-desktop-http
     {{- include "custom.labels" . | nindent 4 }}
 spec:
   staticConfigs:
@@ -183,26 +182,15 @@ spec:
   scheme: HTTP
 ```
 
-#### Over Tailscale:
-```yaml
-apiVersion: monitoring.coreos.com/v1alpha1
-kind: ScrapeConfig
-metadata:
-  name: external-windows-desktop-ts
-  namespace: {{ .Release.Namespace }}
-  labels:
-    app.kubernetes.io/name: external-windows-desktop-ts
-    {{- include "custom.labels" . | nindent 4 }}
-spec:
-  staticConfigs:
-    - labels:
-        job: windows-exporter
-        host: pd05wd
-      targets:
-        - pd05wd{{ include "custom.tailscaleDomain" . }}:9182
-  metricsPath: /metrics
-  scheme: HTTP
-```
+### Grafana Dashboard
+
+A dedicated Windows host dashboard (`windows.json`) is packaged with `kube-prometheus-stack` under the `hardware` category, providing:
+- Overall host status, uptime, CPU%, RAM%, and primary GPU temperature gauges.
+- GPU telemetry & thermals: GPU core temperatures, throttle warning limits, main fan RPM, dedicated/total VRAM usage, and power draw (% TDP).
+- CPU utilization breakdown (idle, user mode, privileged/kernel mode, DPC/interrupts).
+- Physical memory allocation (used vs available).
+- Logical disk partition space (free vs used across volumes like `C:`, `F:`) and disk throughput (read/write Bps).
+- Network traffic rates (Rx/Tx Bps).
 
 ---
 
@@ -210,10 +198,13 @@ spec:
 
 | Metric | Description | Source |
 |---|---|---|
-| `windows_openhardwaremonitor_temperature_celsius{hardware=~".*CPU.*"}` | CPU Package and Per-Core Temperatures | LibreHardwareMonitor |
-| `windows_openhardwaremonitor_temperature_celsius{hardware=~".*GPU.*"}` | GPU Core, Hotspot, and Memory Temperatures | LibreHardwareMonitor |
-| `windows_openhardwaremonitor_fan_rpm` | Case, CPU cooler, and GPU fan speeds | LibreHardwareMonitor |
-| `windows_cpu_time_total` | CPU core utilization breakdown (idle, user, system) | `windows_exporter` |
-| `windows_os_physical_memory_free_bytes` | Available system physical RAM | `windows_exporter` |
-| `windows_logical_disk_free_bytes` | Disk partition free storage | `windows_exporter` |
+| `windows_gpu_temperature_celsius` | GPU main core temperature sensor reading | `windows_exporter` (gpu collector) |
+| `windows_gpu_temperature_warning_celsius` | GPU thermal throttle threshold temperature | `windows_exporter` (gpu collector) |
+| `windows_gpu_fan_speed_rpm` | GPU main cooling fan RPM | `windows_exporter` (gpu collector) |
+| `windows_gpu_adapter_memory_dedicated_bytes` | Dedicated GPU VRAM allocation | `windows_exporter` (gpu collector) |
+| `windows_gpu_power_usage_ratio` | Current GPU power draw ratio of TDP | `windows_exporter` (gpu collector) |
+| `windows_cpu_time_seconds_total` | CPU core utilization breakdown (idle, user, privileged, dpc) | `windows_exporter` (cpu collector) |
+| `windows_memory_available_bytes` | Available system physical RAM | `windows_exporter` (memory collector) |
+| `windows_logical_disk_free_bytes` | Logical disk partition free storage | `windows_exporter` (logical_disk collector) |
+| `windows_net_bytes_received_total` / `sent_total` | Network interface ingress and egress throughput | `windows_exporter` (net collector) |
 | `{host="pd05wd", job="windows-eventlog"}` | Critical, Error, and Warning Windows event logs | Grafana Alloy &rarr; Loki |
