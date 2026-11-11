@@ -175,8 +175,9 @@ With Docker running headlessly, initialize the Komodo agent so all stacks can be
 
 1. Clone the repository inside Ubuntu:
    ```bash
-   git clone https://gitea.alexlebens.dev/alexlebens/infrastructure.git ~/infrastructure
-   cd ~/infrastructure/hosts/pd05wd/komodo-periphery
+   mkdir -p /home/alexlebens/projects
+   git clone https://gitea.alexlebens.dev/alexlebens/infrastructure.git /home/alexlebens/projects/infrastructure
+   cd /home/alexlebens/projects/infrastructure/hosts/pd05wd/komodo-periphery
    ```
 2. Populate the passkey in `.komodo-env`:
    ```bash
