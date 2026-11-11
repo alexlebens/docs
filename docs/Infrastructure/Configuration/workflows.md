@@ -17,7 +17,7 @@ icon: material/source-branch
 
 All infrastructure validation, deployment rendering, security scans, and operational schedules are automated via **Gitea Actions** hosted on the in-cluster [`gitea`](../../Applications/cl01tl/gitea.md) instance.
 
-Workflows execute on a self-hosted `act_runner` pool deployed as a Kubernetes StatefulSet with dedicated Docker-in-Docker (DinD) engines. Secrets and tokens are securely fetched dynamically from OpenBao at runtime using in-cluster projected ServiceAccount tokens.
+Workflows execute on a self-hosted `act_runner` pool deployed as a Kubernetes StatefulSet with dedicated Docker-in-Docker (DinD) engines. Toolchains are installed dynamically via `mise install` into the persistent `/cache/mise` runner cache volume, and secrets/tokens are fetched dynamically from OpenBao at runtime using in-cluster projected ServiceAccount tokens.
 
 ---
 
@@ -37,8 +37,7 @@ flowchart TD
         TestDocker["test-docker.yaml\n(Compose Config, dclint, Trivy)"]
         TestTofu["test-tofu.yaml\n(tofu fmt, validate, Trivy)"]
         TestRenovate["test-renovate.yaml\n(renovate-config-validator)"]
-        TestBash["test-workflow-scripts.yaml\n(ShellCheck, BATS)"]
-        TestPython["test-python-scripts.yaml\n(Ruff Check & Format)"]
+        TestMise["test-mise.yaml\n(ShellCheck, BATS, Ruff, pytest)"]
         TofuBucketsPlan["tofu-buckets-plan.yaml\n(OpenTofu Bucket Plan + PR Comment)"]
         TofuHarborPlan["tofu-harbor-plan.yaml\n(OpenTofu Harbor Plan + PR Comment)"]
         Prettier["prettier.yaml\n(Code formatting)"]
@@ -56,8 +55,7 @@ flowchart TD
     PR --> TestDocker
     PR --> TestTofu
     PR --> TestRenovate
-    PR --> TestBash
-    PR --> TestPython
+    PR --> TestMise
     PR --> TofuBucketsPlan
     PR --> TofuHarborPlan
     PR --> Prettier
@@ -85,14 +83,14 @@ The following table summarizes all active workflows configured under `.gitea/wor
 | **Test Chart**                 | `test-chart.yaml`                 | `pull_request` (`clusters/cl01tl/helm/**`)                                     | Comprehensive PR validation pipeline for Helm charts. Detects changed charts, executes linting, validates schemas, verifies/warms Harbor cache, runs security scans, and performs server-side dry-run application. | Helm, Kubectl, Kubeconform, Crane, Trivy, ArgoCD |
 | **Render Manifests**           | `render-manifests.yaml`           | `pull_request` (closed/merged), `schedule` (`0 15 * * *`), `workflow_dispatch` | GitOps rendering pipeline. Renders all Helm charts into standalone raw YAML manifests and commits them directly to the `manifests` branch in `infrastructure-manifests` for ArgoCD sync.                           | Helm, yq, Git                                    |
 | **Test OpenTofu**              | `test-tofu.yaml`                  | `pull_request` (`tofu/**`, `test-tofu.yaml`, `.pre-commit-config.yaml`)        | Continuous static analysis and validation for OpenTofu IaC. Verifies HCL code formatting (`tofu fmt`), checks syntax and provider definitions (`tofu validate`), and scans for security misconfigurations.         | OpenTofu, Trivy                                  |
-| **OpenTofu Buckets Plan** | `tofu-buckets-plan.yaml` | `pull_request` (`tofu/buckets/**`, `values.yaml` S3 sections) | Runs `tofu plan` for declarative S3 bucket changes and publishes plan outputs as interactive review comments directly on the PR. | OpenTofu, OpenBao, jq |
-| **OpenTofu Harbor Plan** | `tofu-harbor-plan.yaml` | `pull_request` (`tofu/harbor/**`) | Runs `tofu plan` for Harbor projects and retention policies and publishes the plan as a PR comment. | OpenTofu, OpenBao, jq |
-| **OpenTofu Buckets Apply** | `tofu-buckets-apply.yaml` | `push` (`main`), `workflow_dispatch` | Provisions and synchronizes Garage S3 buckets, CORS rules, and bucket policies against target storage tiers across DSM, Talos, and Backblaze B2. | OpenTofu, OpenBao |
-| **OpenTofu Harbor Apply** | `tofu-harbor-apply.yaml` | `push` (`main`, `tofu/harbor/**`), `workflow_dispatch` | Applies Harbor project and retention policy configuration using the dedicated Harbor robot credentials from OpenBao (`cl01tl/harbor/tofu`). | OpenTofu, OpenBao |
+| **OpenTofu Buckets Plan**      | `tofu-buckets-plan.yaml`          | `pull_request` (`tofu/buckets/**`, `values.yaml` S3 sections)                  | Runs `tofu plan` for declarative S3 bucket changes and publishes plan outputs as interactive review comments directly on the PR.                                                                                   | OpenTofu, OpenBao, jq                            |
+| **OpenTofu Harbor Plan**       | `tofu-harbor-plan.yaml`           | `pull_request` (`tofu/harbor/**`)                                              | Runs `tofu plan` for Harbor projects and retention policies and publishes the plan as a PR comment.                                                                                                                | OpenTofu, OpenBao, jq                            |
+| **OpenTofu Buckets Apply**     | `tofu-buckets-apply.yaml`         | `push` (`main`), `workflow_dispatch`                                           | Provisions and synchronizes Garage S3 buckets, CORS rules, and bucket policies against target storage tiers across DSM, Talos, and Backblaze B2.                                                                   | OpenTofu, OpenBao                                |
+| **OpenTofu Harbor Apply**      | `tofu-harbor-apply.yaml`          | `push` (`main`, `tofu/harbor/**`), `workflow_dispatch`                         | Applies Harbor project and retention policy configuration using the dedicated Harbor robot credentials from OpenBao (`cl01tl/harbor/tofu`).                                                                        | OpenTofu, OpenBao                                |
 | **Test Docker**                | `test-docker.yaml`                | `pull_request` (`hosts/**`)                                                    | Validates host-level Docker Compose stacks across standalone hosts (e.g. Raspberry Pi nodes). Lints Compose specifications and scans container images.                                                             | Docker Compose, dclint, Trivy                    |
 | **Rebalance Backup Schedules** | `rebalance-backup-schedules.yaml` | `schedule` (`0 4 1 * *`), `workflow_dispatch`                                  | Monthly automation that recalculates, balances, and staggers all Postgres, VolSync, and S3 backup cron jobs into collision-free off-peak windows, automatically submitting a PR if changes occur.                  | Python 3, ntfy                                   |
 | **Test Renovate**              | `test-renovate.yaml`              | `pull_request` (`renovate.json`, `test-renovate.yaml`)                         | Validates syntax, custom managers, regex managers, and package rules in `renovate.json` using `renovate-config-validator`. Only runs when Renovate configuration changes.                                          | Renovate, Node.js                                |
-| **Test Workflow Script**       | `test-workflow-script.yaml`       | `pull_request` (`.gitea/scripts/**`, `test-workflow-script.yaml`)              | Continuous validation for Bash (ShellCheck, BATS) and Python (Ruff, pytest) workflow automation helper scripts.                                                                                                    | ShellCheck, BATS, Ruff, pytest                   |
+| **Test Mise**                  | `test-mise.yaml`                  | `pull_request` (`.mise/**`, `mise.toml`, `pyproject.toml`, `test-mise.yaml`)   | Continuous validation for Bash (ShellCheck, BATS) and Python (Ruff, pytest) `.mise` tasks and libraries.                                                                                                           | ShellCheck, BATS, Ruff, pytest                   |
 | **Test Workflow**              | `test-workflow.yaml`              | `pull_request` (`.gitea/workflows/**`, `test-workflow.yaml`)                   | Continuous linting and validation of Gitea Actions YAML workflow definitions using actionlint.                                                                                                                     | actionlint                                       |
 | **Prettier**                   | `prettier.yaml`                   | `pull_request`                                                                 | Enforces code and configuration formatting across YAML, JSON, and Markdown files.                                                                                                                                  | Prettier                                         |
 | **Renovate**                   | `renovate.yaml`                   | `schedule`, `push` (`main`), `workflow_dispatch`                               | Self-hosted Renovate runner checking upstream container images, Helm charts, and dependencies.                                                                                                                     | Renovate                                         |
@@ -103,27 +101,25 @@ The following table summarizes all active workflows configured under `.gitea/wor
 
 Every pull request that modifies a Helm chart under `clusters/cl01tl/helm/` triggers a strict multi-stage validation matrix:
 
-1. **Change Detection (`detect-helm-changes.sh`)**:
+1. **Change Detection (`mise run gitea:detect-helm`)**:
     - Determines the exact subset of charts modified in the PR relative to the base branch.
     - Outputs a dynamic JSON execution matrix so tests run only for affected charts.
-2. **Chart Linting**:
+2. **Chart Linting (`mise run check-chart --step lint`)**:
     - Executes `helm lint` against the chart and its dependencies.
-3. **Template Rendering (`helm-render.sh`)**:
+3. **Template Rendering (`mise run check-chart --step render`)**:
     - Generates raw Kubernetes manifests from the chart values, resolving cluster API versions and custom CRD definitions.
-4. **Harbor Cache Validation & Warming (`harbor-warm-cache.sh`)**:
+4. **Harbor Cache Validation & Warming (`mise run gitea:harbor-warm`)**:
     - Parses all container image references in the rendered templates.
     - Ensures images use pinned digests (`tag@sha256:...`) pointing to `harbor.alexlebens.dev`.
     - Uses `crane` to pre-warm the internal Harbor pull-through cache and comments on the PR with image warming status.
-5. **Security Scanning (`trivy-scan.sh`)**:
+5. **Security Scanning (`mise run check-chart --step trivy`)**:
     - Evaluates rendered manifests against Aqua Security misconfiguration rules (Trivy).
     - Enforces cluster security baselines, checking for privilege escalation, seccomp profiles, and capability drops.
     - Consults both global `.trivyignore` and chart-level `.trivyignore` rules for approved exemptions.
-6. **Schema Validation (`kubeconform-validate.sh`)**:
+6. **Schema Validation (`mise run check-chart --step kubeconform`)**:
     - Validates all manifests against the target Kubernetes version schema (`KUBECONFORM_VERSION: 0.8.0`) and custom CRD schemas.
     - Caches cluster CRD schemas dynamically based on a SHA256 fingerprint of the cluster's `/openapi/v3` discovery schema index, automatically busting cache when CRD specs or cluster API versions change.
-7. **Server-Side Dry-Run (`kubectl-validate-server-side.sh`)**:
-    - Submits manifests to the live Kubernetes API server with `--dry-run=server` to verify that field values, RBAC rules, admission webhooks, and resource specifications succeed without server errors.
-8. **ArgoCD Diff Inspection (`argocd-diff.sh`)**:
+7. **ArgoCD Diff Inspection (`mise run gitea:argocd-diff`)**:
     - Compares the rendered template against the live ArgoCD application state and posts a formatted diff directly to the PR comment thread.
 
 ---
@@ -132,7 +128,7 @@ Every pull request that modifies a Helm chart under `clusters/cl01tl/helm/` trig
 
 To keep workflows secure and avoid storing static API tokens or cloud credentials in repository secrets:
 
-- **OpenBao Kubernetes Auth**: Workflows needing sensitive credentials (such as OpenTofu S3 provisioning) call `.gitea/scripts/tofu-fetch-secrets.sh <buckets|harbor>`.
+- **OpenBao Kubernetes Auth**: Workflows needing sensitive credentials (such as OpenTofu S3 provisioning) call `mise run tofu:fetch-secrets <buckets|harbor>` (`.mise/tasks/tofu/fetch-secrets`).
 - **Projected ServiceAccount Tokens**: The runner pod receives a short-lived projected token with audience `openbao` mounted from Kubernetes (`/var/run/secrets/kubernetes.io/serviceaccount/token`).
 - **Dynamic Secret Injection**: The script authenticates against OpenBao via `/v1/auth/kubernetes/login` using the `gitea-runner` role, retrieves short-lived credentials from the OpenBao KV engine, and outputs them as masked environment variables directly into the action context.
 
