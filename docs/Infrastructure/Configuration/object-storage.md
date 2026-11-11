@@ -124,7 +124,7 @@ OpenTofu does not rely on static credentials or static repository secrets in Git
 #### 5. Fail-Fast Pipeline & Plugin Caching
 
 - **Fail-Fast Ordering**: Secrets are retrieved immediately after the checkout step, ensuring that invalid auth or network issues fail within seconds before any tool installations or setups run.
-- **Plugin Directory Caching**: The pipeline automatically pre-creates the plugin cache directory (`mkdir -p "${TF_PLUGIN_CACHE_DIR:-/tmp/terraform-plugin-cache}"`) before running `tofu init`, preventing cache directory stat failures while reusing cached providers across CI runs.
+- **Plugin Directory Caching**: The runner image sets `TF_PLUGIN_CACHE_DIR="/root/.cache/opentofu"` backed by the persistent `/cache/tofu` runner cache volume, and workflows ensure the directory exists (`mkdir -p "${TF_PLUGIN_CACHE_DIR}"`) before running `tofu init` so cached providers are reused across CI runs without re-downloading.
 
 ---
 
