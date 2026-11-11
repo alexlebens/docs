@@ -2,6 +2,83 @@
 
 <!-- version list -->
 
+## v1.70.0 (2026-11-11)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`ec14989`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ec14989a28e4c4d93d79dee8f55eac956c3a686c))
+
+- **deps**: Update dependency croniter to v7
+  ([`be238e7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/be238e776dd7b5a9580c69ee365df09c7e50627c))
+
+### Continuous Integration
+
+- Workflow dispath
+  ([`129a454`](http://gitea.alexlebens.dev/alexlebens/docs/commit/129a454a6e367647c93ad0b62950fbd2657e2e3d))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`b88a788`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b88a78808c8127eed08acebb605f43c86f373d16))
+
+- Auto-sync documentation infrastructure
+  ([`beca93e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/beca93ee37b3cc75f06e32ae56ed079236c1c54f))
+
+- Auto-sync documentation infrastructure
+  ([`e0f2beb`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e0f2beb832b11938f72d0949761e1278f0c12730))
+
+### Features
+
+- Add ai assistant plugin
+  ([`da45149`](http://gitea.alexlebens.dev/alexlebens/docs/commit/da451490b51b48b8c6f1330903e7b351d1300651))
+
+- Add cron to prune images
+  ([`15429f5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/15429f53015d857062cd757a6f81637034870a6c))
+
+- Add harbor tofu
+  ([`6180be3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6180be35a17d424cf856f93c819e4fc928124430))
+
+- Add pocket tts
+  ([`a32de28`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a32de284939bbf1cfe36b870a523e440f5838a91))
+
+- Adjustment to noise filtering
+  ([`2202e26`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2202e268b1eca329eb54f6da61e034aa450d4f24))
+
+- Change pd05wd settings
+  ([`94aa81a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/94aa81a5ae3983c53d1dc12ea2eaab0af342bb60))
+
+- Run prettier with mise
+  ([`c274540`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c27454090d210e112330d38c230c88e4be7fe75b))
+
+- Update docs
+  ([`3fb97bd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3fb97bd44de34fe32e0e97127777db22dcb4f077))
+
+- Update docs
+  ([`2e2cefc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2e2cefc3b0fd4b461000afcd9ba31a81fccb9721))
+
+- Update docs
+  ([`22fbe83`](http://gitea.alexlebens.dev/alexlebens/docs/commit/22fbe83a54173e6ed0805fc699ef1bcd3b1383e3))
+
+- Update harobr tofu
+  ([`af6022f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/af6022fa485684049d03f66a38208ed3b6c4f370))
+
+- Update helm chart docs
+  ([`02385ff`](http://gitea.alexlebens.dev/alexlebens/docs/commit/02385fffddcb0a3db281a266e93424021538da3e))
+
+- Update monitoring on pd05wd
+  ([`aa9d0d9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/aa9d0d99ff477fec28fe5bb08bd51e8619aed951))
+
+- Update pd05wd docs
+  ([`4610bfb`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4610bfb10bccad5a4e6391e0d51d97714abb3b9a))
+
+- Update pocket-tts
+  ([`69c9a58`](http://gitea.alexlebens.dev/alexlebens/docs/commit/69c9a58b5f2f3c1c9768c70067c8e8c73d89f93c))
+
+- Update workflows
+  ([`f062f03`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f062f03f8d38e6f45a8aced071880dd2f03d4e3f))
+
+
 ## v1.69.0 (2026-11-09)
 
 ### Bug Fixes
