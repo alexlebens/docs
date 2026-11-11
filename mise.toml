@@ -7,8 +7,8 @@ DOCS_URL = "{{ env.DOCS_URL | default(value='https://docs.alexlebens.dev') }}"
 GITEA_URL = "{{ env.GITEA_URL | default(value='https://gitea.alexlebens.dev') }}"
 
 [tools]
-actionlint = "1.7.12"
 bats = "1.14.0"
+jactionlint = "2.5.0"
 lychee = "0.24.2"
 prettier = "3.9.10"
 python = "3.15.2"
