@@ -23,17 +23,17 @@ repos:
         entry: mise exec -- ruff format --force-exclude
         language: system
         files: ^\.mise/(lib/.*\.py|tasks/(sync/.*|check/docs))$
-      - id: actionlint
-        name: actionlint
-        entry: mise exec -- actionlint
+      - id: jactionlint
+        name: jactionlint
+        entry: mise exec -- jactionlint --profile correctness
         language: system
         files: ^\.gitea/workflows/.*\.ya?ml$
         args:
-          - -config-file
+          - --config-file
           - .github/actionlint.yaml
-          - -ignore
+          - --ignore
           - 'specifying action "builtin:checkout" in invalid format'
-          - -ignore
+          - --ignore
           - 'undefined variable "gitea"'
       - id: prettier
         name: prettier

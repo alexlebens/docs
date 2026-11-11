@@ -20,7 +20,7 @@ This repository contains my personal documentation site, built using [Zensical](
 
 To work with this project locally, you will need the following installed:
 
-- **[mise](https://mise.jdx.dev/)**: Manages tool versions (`python`, `uv`, `lychee`, `ruff`, `shellcheck`, `actionlint`, `bats`, `trivy`) and runs project tasks.
+- **[mise](https://mise.jdx.dev/)**: Manages tool versions (`python`, `uv`, `lychee`, `ruff`, `shellcheck`, `jactionlint`, `bats`, `trivy`) and runs project tasks.
 - **[uv](https://github.com/astral-sh/uv)**: Used for fast Python dependency management and virtual environments.
 
 ## Local Development & Tasks
@@ -48,7 +48,7 @@ To work with this project locally, you will need the following installed:
     - `mise run check:docs` — Validate app doc parity, `Chart.yaml` home links, and relative links
     - `mise run check:links` — Check built static site for broken links using `lychee`
     - `mise run check:python` — Lint and format-check Python scripts with `ruff`
-    - `mise run check:workflows` — Validate Gitea Actions workflows with `actionlint`
+    - `mise run check:workflows` — Validate Gitea Actions workflows with `jactionlint`
     - `mise run check:trivy` — Scan repository filesystem with `trivy`
     - `mise run check:all` — Run the full validation suite
     - `mise run test` — Run BATS test suite for `.mise` tasks and libraries
