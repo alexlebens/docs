@@ -29,7 +29,7 @@ n8n Sandbox provides a hardened, isolated runtime service allowing n8n's AI Assi
 
 | Component              | Details                                |
 | ---------------------- | -------------------------------------- |
-| **Compute (Requests)** | `15m` CPU / `90Mi` Memory              |
+| **Compute (Requests)** | `20m` CPU / `80Mi` Memory              |
 | **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block) |
 | **Observability**      | ServiceMonitor                         |
 
