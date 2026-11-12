@@ -17,7 +17,7 @@ icon: material/source-branch
 
 All infrastructure validation, deployment rendering, security scans, and operational schedules are automated via **Gitea Actions** hosted on the in-cluster [`gitea`](../../Applications/cl01tl/gitea.md) instance.
 
-Workflows execute on a self-hosted `act_runner` pool deployed as a Kubernetes StatefulSet with dedicated Docker-in-Docker (DinD) engines. Toolchains are installed dynamically via `mise install` into the persistent `/cache/mise` runner cache volume (with tool/provider caches persisted under `/cache/uv`, `/cache/bun`, and `/cache/tofu`), and secrets/tokens are fetched dynamically from OpenBao at runtime using in-cluster projected ServiceAccount tokens.
+Workflows execute on a self-hosted `act_runner` pool deployed as a Kubernetes StatefulSet with dedicated Docker-in-Docker (DinD) engines. Toolchains are installed dynamically via `mise install` into the persistent `/cache/mise` runner cache volume (with tool/provider and action caches persisted under `/cache/uv`, `/cache/bun`, `/cache/tofu`, and `/root/.cache/act`), and secrets/tokens are fetched dynamically from OpenBao at runtime using in-cluster projected ServiceAccount tokens.
 
 ---
 
