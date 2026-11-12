@@ -19,13 +19,13 @@ jobs:
         working-directory: docs
     steps:
       - name: Checkout Docs
-        uses: builtin:checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: docs
           token: ${{ secrets.BOT_TOKEN }}
 
       - name: Checkout Infrastructure
-        uses: builtin:checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: alexlebens/infrastructure
           path: infrastructure

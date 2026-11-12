@@ -32,8 +32,6 @@ repos:
           - --config-file
           - .github/actionlint.yaml
           - --ignore
-          - 'specifying action "builtin:checkout" in invalid format'
-          - --ignore
           - 'undefined variable "gitea"'
       - id: prettier
         name: prettier
