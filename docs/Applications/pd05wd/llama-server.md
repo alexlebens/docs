@@ -28,9 +28,9 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
     - **Parameters**:
         - `--hf-repo`: `unsloth/gemma-4-12B-it-GGUF`
         - `--hf-file`: `gemma-4-12b-it-UD-Q4_K_XL.gguf`
-        - `--alias`: `gemma4:12b`, `gemma4`
+        - `--alias`: `gemma4:12b,gemma4`
         - `--port`: `8080`
-        - `--ctx-size`: `32768` (32K tokens, sized to fit concurrent embedding model on 12GB VRAM with q4_0 KV cache)
+        - `--ctx-size`: `262144` (256K tokens, full native context window enabled via hybrid SWA + q4_0 KV cache)
         - `--cache-type-k` / `--cache-type-v`: `q4_0`
         - `--threads`: `6` (tuned for AMD Ryzen 7 7800X3D 3D V-Cache cores)
         - `--parallel`: `1`
@@ -48,7 +48,8 @@ It integrates with the [AI Gateway](../cl01tl/ai-gateway.md) running in the `cl0
     - **Parameters**:
         - `--hf-repo`: `ggml-org/embeddinggemma-2-GGUF`
         - `--hf-file`: `embeddinggemma-2-Q8_0.gguf`
-        - `--alias`: `embeddinggemma-2:latest`, `embeddinggemma-2`
+        - `--no-mmproj`: enabled (disables unused multimodal projector to save ~530 MiB VRAM)
+        - `--alias`: `embeddinggemma-2:latest,embeddinggemma-2`
         - `--port`: `8081`
         - `--embeddings`: enabled
         - `--pooling`: `mean`
