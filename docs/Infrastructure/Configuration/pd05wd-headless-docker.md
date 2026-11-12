@@ -72,11 +72,11 @@ While Docker Desktop is standard on Windows, it requires an active GUI session, 
      -Direction Inbound `
      -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' `
      -Protocol TCP `
-     -LocalPorts 7860,8080,8081,8120 `
+     -LocalPorts 7860,8080,8081,8120,22222 `
      -Profile Any `
      -Action Allow
 
-   netsh --% advfirewall firewall add rule name="WSL_Ports" dir=in action=allow protocol=TCP localport=7860,8080,8081,8120 profile=any
+   netsh --% advfirewall firewall add rule name="WSL_Ports" dir=in action=allow protocol=TCP localport=7860,8080,8081,8120,22222 profile=any
    ```
 5. Restart WSL from PowerShell to initialize systemd and mirrored networking:
    ```powershell
