@@ -35,7 +35,9 @@ n8n Sandbox provides a hardened, isolated runtime service allowing n8n's AI Assi
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+| Job Type          | Schedule    |
+| ----------------- | ----------- |
+| N8n-sandbox Tasks | `0 0 * * 0` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
