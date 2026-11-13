@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v3.5.1`
+- **Version:** `v3.5.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/seerr)
 - **App Sources:**
     - [github.com/seerr-team/seerr](https://github.com/seerr-team/seerr)
