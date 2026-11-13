@@ -2,6 +2,28 @@
 
 <!-- version list -->
 
+## v1.72.0 (2026-11-13)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`5b54610`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5b54610f03e3c0f3637a093636d2f3b3074885ec))
+
+- Auto-sync documentation infrastructure
+  ([`d013776`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d01377662177ffdb40de2dadeeb78d9f7d5fad86))
+
+- Auto-sync documentation infrastructure
+  ([`9afe37e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9afe37e0ebb512d4df32236c17245b496f3a0c07))
+
+### Features
+
+- Allow mise to serve locally
+  ([`35dd64c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/35dd64c386700f975e0dc80f056b0801bede887e))
+
+- Serve with caddy
+  ([`6b4a789`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6b4a78949d4450d4314f1114dd7fc4beba09c525))
+
+
 ## v1.71.0 (2026-11-13)
 
 ### Chores
