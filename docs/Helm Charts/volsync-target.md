@@ -117,8 +117,8 @@ Enabled by default (`d.enabled: true`):
 | `d.restic.copyMethod`              | string  | `"Snapshot"`                        | Snapshot method (`Snapshot`, `Direct`, `Clone`).              |
 | `d.restic.storageClassName`        | string  | `"ceph-block"`                      | StorageClass used for temporary mover pods.                   |
 | `d.restic.volumeSnapshotClassName` | string  | `"ceph-blockpool-snapshot"`         | CSI snapshot class.                                           |
-| `d.restic.retain.weekly`           | integer | `12`                                | Keep 12 weekly snapshots.                                     |
-| `d.restic.pruneIntervalDays`       | integer | `35`                                | Reclaim storage by purging unreferenced blocks every 35 days. |
+| `d.restic.retain.weekly`           | integer | `6`                                 | Keep 6 weekly snapshots.                                      |
+| `d.restic.pruneIntervalDays`       | integer | `34`                                | Reclaim storage by purging unreferenced blocks every 34 days. |
 | `d.externalSecret.credentialPath`  | string  | `"/cs01bb/s3/keys/volsync-backups"` | OpenBao path for credentials.                                 |
 
 #### 2. `a` (Tier A: Synology NAS Garage S3)
