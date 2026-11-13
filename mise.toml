@@ -8,6 +8,7 @@ GITEA_URL = "{{ env.GITEA_URL | default(value='https://gitea.alexlebens.dev') }}
 
 [tools]
 bats = "1.14.0"
+caddy = "2.11.9"
 jactionlint = "2.6.0"
 lychee = "0.24.2"
 prettier = "3.10.1"
@@ -21,6 +22,12 @@ uv = "0.13.8"
 [tasks.serve]
 description = "Start local Zensical development server on http://localhost:8000"
 run = "uv run zensical serve"
+
+[tasks."serve:caddy"]
+description = "Build static site and serve locally with Caddy on http://localhost:8000"
+depends = ["build"]
+env = { SITE_ROOT = "{{ config_root }}/site" }
+run = "caddy run --config Caddyfile --adapter caddyfile"
 
 [tasks.build]
 description = "Build static documentation site with Zensical"
