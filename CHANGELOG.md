@@ -2,6 +2,89 @@
 
 <!-- version list -->
 
+## v1.71.0 (2026-11-13)
+
+### Chores
+
+- **deps**: Update azure/k8s-set-context action to v5.0.2
+  ([`a7721b7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a7721b79ec45f213da78161e61b318d5fda4b2d5))
+
+- **deps**: Update dependency jactionlint to v2.6.0
+  ([`96adf15`](http://gitea.alexlebens.dev/alexlebens/docs/commit/96adf151b7aa9571637c3d2c177b858a6975740f))
+
+- **deps**: Update dependency prettier to v3.10.1
+  ([`e248fef`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e248fef3ca526156779036418706beded39989a8))
+
+- **deps**: Update dependency ruff to v0.17.5
+  ([`09cb6a9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/09cb6a9a6877bf47a834e7628519e2edf6cd1ee8))
+
+- **deps**: Update dependency uv to v0.13.8
+  ([`2bcecf7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2bcecf73baff0fd7662485d14f3651c2ea1d7254))
+
+- **deps**: Update dependency zensical to v0.1.1
+  ([`c5dd4c4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c5dd4c4473ae9a66a1c8f769cea72d3d64d370c8))
+
+- **deps**: Update docker.io/zensical/zensical docker tag to v0.1.1
+  ([`56e6145`](http://gitea.alexlebens.dev/alexlebens/docs/commit/56e614518968f1513567d631f9ebdbaa01fa97c0))
+
+### Continuous Integration
+
+- Replace action lint with jactionlint
+  ([`e75a630`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e75a6302adee88f3730d3feb008319ce0cc79ec5))
+
+- Replace builtin with actions
+  ([`1d14b37`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1d14b376589ee2c03fee0c12f5e3a7d5be2262e6))
+
+- Replace with jactionlint
+  ([`c2abc4f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c2abc4fba7426c9b5d4f57955521ed935566421f))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`2da00c6`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2da00c607f7b5a991a153b2f8b61e67e17ec371b))
+
+- Auto-sync documentation infrastructure
+  ([`f1ff30a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f1ff30a1b33c17a428c3e5f08ed9ac9fa9f0a8ee))
+
+- Auto-sync documentation infrastructure
+  ([`9f82baf`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9f82baf25611b9137a9344352f404e6ef24f25a9))
+
+- Auto-sync documentation infrastructure
+  ([`8bab00d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8bab00d9f0a3601836206592f064f1cce721b7af))
+
+### Features
+
+- Add pd05wd to perihpery management
+  ([`22c1912`](http://gitea.alexlebens.dev/alexlebens/docs/commit/22c191270f50632ca55403a72d40a3d5a62002b4))
+
+- Add workflow dispatch
+  ([`7d17607`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7d1760790b782912649d6fcdf727a5da44b83066))
+
+- Cache for tofu
+  ([`4371419`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4371419249c11b25c3c2997926ea819deb8b83d4))
+
+- Disable host legacy routing
+  ([`1170222`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1170222ffbd18d8ab59d5f23fb5b1f9bea60488f))
+
+- Disable tproxy
+  ([`e1abefc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e1abefc24827789b1299217c2f3c98cfde98b9cc))
+
+- Update docs
+  ([`8ee8448`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8ee844866029989716e60c4f03fd6938998584b1))
+
+- Update docs
+  ([`cbb0dd9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cbb0dd90d91a8a0946ba0b41bd81df6bcdf5ee0a))
+
+- Update prot
+  ([`bdf048a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/bdf048afd990c3261f0d16dc66b84a968904bdc7))
+
+- Update resources
+  ([`8331924`](http://gitea.alexlebens.dev/alexlebens/docs/commit/83319247b3082c111f33e54115732c64615e7a7e))
+
+- Update workflows
+  ([`ba712b8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ba712b820365e3c5ffce13767c0b71ca3ec50314))
+
+
 ## v1.70.0 (2026-11-11)
 
 ### Chores
