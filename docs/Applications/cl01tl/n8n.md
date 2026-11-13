@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `3.2.0`
+- **Version:** `3.2.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n)
 - **App Sources:**
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)
