@@ -36,23 +36,9 @@ In the cluster, LibreChat routes all model requests through [AI Gateway](./ai-ga
 
 ### Model Context Protocol (MCP) Servers
 
-- **Actual Budget:** Stdio execution via `actual-budget-mcp` (`http://actual.actual:80`) using budget ID and session token from OpenBao at `/cl01tl/actual/config`.
-- **ArgoCD:** Connected via Streamable HTTP (`http://argocd-mcp.argocd:3000/mcp`) using an MCP token stored in OpenBao at `/cl01tl/argocd/credentials/mcp` (property: `mcp-token`).
-- **Calendar:** Connected via Streamable HTTP (`https://calendarmcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
-- **Dawarich:** Connected via Streamable HTTP (`http://dawarich.dawarich:80/api/v1/mcp`) using an API key stored in OpenBao at `/cl01tl/dawarich/key` (property: `key`).
-- **Drive:** Connected via Streamable HTTP (`https://drivemcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
-- **Frigate:** Stdio execution via `frigate-mcp` ([jakekeeys/frigate-mcp](https://github.com/jakekeeys/frigate-mcp)) connected to Frigate NVR (`http://frigate.frigate:80`).
-- **Gitea:** Connected via Streamable HTTP (`http://gitea-mcp.gitea:8080/mcp`) using a personal access token stored in OpenBao at `/cl01tl/gitea/users/alexlebens` (property: `librechat-cl01tl`).
-- **Gmail:** Connected via Streamable HTTP (`https://gmailmcp.googleapis.com/mcp/v1`) with Google Workspace OAuth.
-- **Home Assistant:** Connected via Streamable HTTP (`http://home-assistant.home-assistant:80/api/mcp`) using a bearer token stored in OpenBao at `/cl01tl/home-assistant/key` (property: `librechat-cl01tl`).
-- **Kaneo:** Connected via Streamable HTTP with OAuth (`https://kaneo.alexlebens.dev/api/mcp`).
-- **Karakeep:** Stdio execution via `@karakeep/mcp` connected to Karakeep (`http://karakeep.karakeep.svc.cluster.local:3000`) using an API key from OpenBao at `/cl01tl/karakeep/librechat` (property: `api-key`).
-- **Komodo:** Stdio execution via `@samik081/mcp-komodo` connected to Komodo Core (`http://komodo-main.komodo:80`) using an API key and secret from OpenBao at `/cl01tl/komodo/librechat`.
-- **n8n Documents:** Connected via SSE (`http://n8n-main.n8n.svc.cluster.local:5678/mcp/documents/sse`) for querying PostgreSQL pgvector document embeddings (Paperless-ngx & documentation).
-- **Outline:** Connected via Streamable HTTP (`https://outline.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/outline/api-key` (property: `librechat`).
-- **Reactive Resume:** Connected via Streamable HTTP (`https://resume.alexlebens.dev/mcp`) using an API key stored in OpenBao at `/cl01tl/reactive-resume/api-key` (property: `librechat-mcp`).
-- **SparkyFitness:** Connected via Streamable HTTP (`http://sparkyfitness-server.sparkyfitness.svc.cluster.local:3010/mcp`) using an API key stored in OpenBao at `/cl01tl/sparkyfitness/api` (property: `librechat`).
-- **Trek:** Connected via Streamable HTTP with OAuth (`https://trek.alexlebens.dev/mcp`).
+LibreChat connects to **41** configured MCP servers across in-cluster services (`streamable-http` / `sse`), isolated `stdio` wrappers (`npx` / `uvx`), and external OAuth APIs (Google Workspace, Kaneo, Trek), with credentials synced from OpenBao via `librechat-secrets` and `librechat-talosconfig`.
+
+- See [LibreChat MCP Servers](../../Infrastructure/Configuration/mcp-servers.md) for the complete list of deployed servers, OpenBao secret mappings, and `stdio` cache/timeout configuration.
 
 ## Deployed Resources
 
