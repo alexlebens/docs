@@ -21,12 +21,12 @@ icon: material/connection
 ```mermaid
 flowchart LR
     LC["LibreChat (librechat-main)"] -->|"streamable-http / sse (allowedAddresses)"| HTTP["In-Cluster & Ingress MCPs<br/>(AFFiNE, ArgoCD, Dawarich, Gitea, Grafana,<br/>Home Assistant, Kaneo, n8n-documents, Outline,<br/>Postiz, Reactive Resume, Rybbit, SparkyFitness,<br/>Trek, Google Workspace)"]
-    LC -->|"stdio (isolated /tmp/* + 120s initTimeout)"| STDIO["Local npx / uvx MCPs<br/>(Actual Budget, *arr Stack, Excalidraw, Frigate,<br/>Garage S3, Harbor, Immich, Jellyfin, Karakeep,<br/>Kiwix, Komodo, Mealie, Memos, n8n, Navidrome,<br/>ntfy, Paperless-ngx, Seerr, Talos, Thanos)"]
+    LC -->|"stdio (isolated /tmp/* + 300s initTimeout)"| STDIO["Local npx / uvx MCPs<br/>(Actual Budget, *arr Stack, Excalidraw, Frigate,<br/>Garage S3, Harbor, Immich, Jellyfin, Karakeep,<br/>Kiwix, Komodo, Mealie, Memos, n8n, Navidrome,<br/>ntfy, Paperless-ngx, Seerr, Talos, Thanos)"]
     OB["OpenBao (ClusterSecretStore)"] -->|"ExternalSecret: librechat-secrets & librechat-talosconfig"| LC
 ```
 
 > [!NOTE]
-> All `stdio` MCP servers in `librechat.yaml` use isolated cache directories (`/tmp/npx-<server>` for `npm_config_cache`, `/tmp/uv-<server>` and `/tmp/uv-tools-<server>` for `UV_CACHE_DIR` / `UV_TOOL_DIR`) and `initTimeout: 120000` (2 minutes). Sharing `/home/node/.npm/_npx` across concurrent startups causes race-condition `MODULE_NOT_FOUND` corruption, and the default 30-second `initTimeout` kills cold `npx` / `uvx` downloads mid-extraction.
+> All `stdio` MCP servers in `librechat.yaml` use isolated cache directories (`/tmp/npx-<server>` for `npm_config_cache`, `/tmp/uv-<server>` and `/tmp/uv-tools-<server>` for `UV_CACHE_DIR` / `UV_TOOL_DIR`) and `initTimeout: 300000` (5 minutes). Sharing `/home/node/.npm/_npx` across concurrent startups causes race-condition `MODULE_NOT_FOUND` corruption, and a short `initTimeout` kills cold `npx` / `uvx` downloads mid-extraction when many servers start in parallel.
 
 ---
 
