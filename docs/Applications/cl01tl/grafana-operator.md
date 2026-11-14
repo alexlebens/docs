@@ -74,7 +74,9 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **App Sources:**
     - [github.com/grafana/grafana-operator](https://github.com/grafana/grafana-operator)
     - [github.com/grafana/grafana/pkgs/container/grafana%2Fgrafana](https://github.com/grafana/grafana/pkgs/container/grafana%2Fgrafana)
+    - [github.com/grafana/mcp-grafana](https://github.com/grafana/mcp-grafana)
     - [github.com/grafana/grafana-operator/tree/master/deploy/helm/grafana-operator](https://github.com/grafana/grafana-operator/tree/master/deploy/helm/grafana-operator)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
