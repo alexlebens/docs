@@ -2,6 +2,28 @@
 
 <!-- version list -->
 
+## v1.73.0 (2026-11-14)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`371f937`](http://gitea.alexlebens.dev/alexlebens/docs/commit/371f937c3382fc502758acfcd42d3c335af95eb7))
+
+- Auto-sync documentation infrastructure
+  ([`e4f34fd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e4f34fd449c6aff641086e077fa654ef5665b527))
+
+### Features
+
+- Add docs on mise
+  ([`dab8c87`](http://gitea.alexlebens.dev/alexlebens/docs/commit/dab8c874a9f5caec14dfd16a5a28d65ba3569d8d))
+
+- Prune interval below target time
+  ([`aacba14`](http://gitea.alexlebens.dev/alexlebens/docs/commit/aacba14391e6ae2fa47c70cb3615730c14cb1188))
+
+- Update docs for mcp servers
+  ([`0434fbb`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0434fbbe7540d8fa81c2dceda032fda6fb34c2c7))
+
+
 ## v1.72.0 (2026-11-13)
 
 ### Documentation
