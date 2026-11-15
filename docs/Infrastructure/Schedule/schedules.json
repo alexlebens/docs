@@ -1,1721 +1,5 @@
 [
   {
-    "timestamp": "2026-11-14T00:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:00:00Z",
-    "app": "gitea",
-    "function": "Postgres Backups",
-    "cron": "0 0 0 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:00:00Z",
-    "app": "gitea",
-    "function": "VolSync Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:00:00Z",
-    "app": "komodo",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:00:00Z",
-    "app": "librechat",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T00:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T01:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T01:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T01:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T01:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T01:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T01:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T02:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T02:00:00Z",
-    "app": "talos",
-    "function": "Talos Tasks",
-    "cron": "0 2 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T02:05:00Z",
-    "app": "psmdb-operator",
-    "function": "S3 Backups (Backblaze B2)",
-    "cron": "5 2 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T02:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T02:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T02:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T02:30:00Z",
-    "app": "librechat",
-    "function": "S3 Backups (Raspberry Pi)",
-    "cron": "30 2 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T02:35:00Z",
-    "app": "psmdb-operator",
-    "function": "S3 Backups (Raspberry Pi)",
-    "cron": "35 2 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T02:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T02:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:00:00Z",
-    "app": "affine",
-    "function": "S3 Bucket Backups",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:00:00Z",
-    "app": "stack",
-    "function": "Stack Tasks",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:00:00Z",
-    "app": "talos",
-    "function": "S3 Bucket Backups",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:05:00Z",
-    "app": "donetick",
-    "function": "S3 Bucket Backups",
-    "cron": "5 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:10:00Z",
-    "app": "homebox",
-    "function": "S3 Bucket Backups",
-    "cron": "10 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:15:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "15 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:20:00Z",
-    "app": "karakeep",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "20 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:25:00Z",
-    "app": "librechat",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "25 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:30:00Z",
-    "app": "memos",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "30 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:35:00Z",
-    "app": "ntfy",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "35 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:40:00Z",
-    "app": "outline",
-    "function": "S3 Bucket Backups",
-    "cron": "40 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:45:00Z",
-    "app": "pocket-id-operator",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "45 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:50:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
-    "cron": "50 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T03:55:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "55 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T04:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T04:00:00Z",
-    "app": "openbao",
-    "function": "Openbao Tasks",
-    "cron": "0 4 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T04:00:00Z",
-    "app": "talos",
-    "function": "S3 Bucket Backups",
-    "cron": "0 4 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T04:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T04:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T04:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T04:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T04:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:00:00Z",
-    "app": "affine",
-    "function": "Postgres Backups",
-    "cron": "0 0 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:05:00Z",
-    "app": "dawarich",
-    "function": "Postgres Backups",
-    "cron": "0 5 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:10:00Z",
-    "app": "donetick",
-    "function": "Postgres Backups",
-    "cron": "0 10 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:15:00Z",
-    "app": "freshrss",
-    "function": "Postgres Backups",
-    "cron": "0 15 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:20:00Z",
-    "app": "grafana-operator",
-    "function": "Postgres Backups",
-    "cron": "0 20 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:25:00Z",
-    "app": "harbor",
-    "function": "Postgres Backups",
-    "cron": "0 25 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:30:00Z",
-    "app": "homebox",
-    "function": "Postgres Backups",
-    "cron": "0 30 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:35:00Z",
-    "app": "immich",
-    "function": "Postgres Backups",
-    "cron": "0 35 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:40:00Z",
-    "app": "kaneo",
-    "function": "Postgres Backups",
-    "cron": "0 40 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:45:00Z",
-    "app": "lidarr",
-    "function": "Postgres Backups",
-    "cron": "0 45 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:50:00Z",
-    "app": "matrix-synapse",
-    "function": "Postgres Backups",
-    "cron": "0 50 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T05:55:00Z",
-    "app": "mealie",
-    "function": "Postgres Backups",
-    "cron": "0 55 5 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:00:00Z",
-    "app": "n8n",
-    "function": "Postgres Backups",
-    "cron": "0 0 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:05:00Z",
-    "app": "n8n",
-    "function": "Postgres Backups",
-    "cron": "0 5 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:10:00Z",
-    "app": "navidrome",
-    "function": "Postgres Backups",
-    "cron": "0 10 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:15:00Z",
-    "app": "ntfy",
-    "function": "Postgres Backups",
-    "cron": "0 15 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:20:00Z",
-    "app": "open-archiver",
-    "function": "Postgres Backups",
-    "cron": "0 20 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:25:00Z",
-    "app": "paperless-ngx",
-    "function": "Postgres Backups",
-    "cron": "0 25 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:30:00Z",
-    "app": "pocket-id-operator",
-    "function": "Postgres Backups",
-    "cron": "0 30 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:35:00Z",
-    "app": "postiz",
-    "function": "Postgres Backups",
-    "cron": "0 35 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:40:00Z",
-    "app": "radarr",
-    "function": "Postgres Backups",
-    "cron": "0 40 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:45:00Z",
-    "app": "radarr-4k",
-    "function": "Postgres Backups",
-    "cron": "0 45 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:50:00Z",
-    "app": "radarr-anime",
-    "function": "Postgres Backups",
-    "cron": "0 50 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T06:55:00Z",
-    "app": "radarr-standup",
-    "function": "Postgres Backups",
-    "cron": "0 55 6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:00:00Z",
-    "app": "reactive-resume",
-    "function": "Postgres Backups",
-    "cron": "0 0 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:05:00Z",
-    "app": "rybbit",
-    "function": "Postgres Backups",
-    "cron": "0 5 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:10:00Z",
-    "app": "sonarr",
-    "function": "Postgres Backups",
-    "cron": "0 10 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:15:00Z",
-    "app": "sonarr-4k",
-    "function": "Postgres Backups",
-    "cron": "0 15 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:20:00Z",
-    "app": "sonarr-anime",
-    "function": "Postgres Backups",
-    "cron": "0 20 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:25:00Z",
-    "app": "sparkyfitness",
-    "function": "Postgres Backups",
-    "cron": "0 25 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:30:00Z",
-    "app": "actual",
-    "function": "VolSync Backups",
-    "cron": "30 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:30:00Z",
-    "app": "thingport",
-    "function": "Postgres Backups",
-    "cron": "0 30 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:35:00Z",
-    "app": "audiobookshelf",
-    "function": "VolSync Backups",
-    "cron": "35 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:35:00Z",
-    "app": "streamystats",
-    "function": "Postgres Backups",
-    "cron": "0 35 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:35:00Z",
-    "app": "vaultwarden",
-    "function": "Postgres Backups",
-    "cron": "0 35 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:40:00Z",
-    "app": "audiobookshelf",
-    "function": "VolSync Backups",
-    "cron": "40 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:40:00Z",
-    "app": "yamtrack",
-    "function": "Postgres Backups",
-    "cron": "0 40 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:45:00Z",
-    "app": "audiobookshelf",
-    "function": "VolSync Backups",
-    "cron": "45 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:45:00Z",
-    "app": "pipedash",
-    "function": "Postgres Backups",
-    "cron": "0 45 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:50:00Z",
-    "app": "backrest",
-    "function": "VolSync Backups",
-    "cron": "50 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T07:55:00Z",
-    "app": "backrest",
-    "function": "VolSync Backups",
-    "cron": "55 7 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:00:00Z",
-    "app": "bazarr",
-    "function": "VolSync Backups",
-    "cron": "0 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:05:00Z",
-    "app": "dawarich",
-    "function": "VolSync Backups",
-    "cron": "5 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:10:00Z",
-    "app": "dawarich",
-    "function": "VolSync Backups",
-    "cron": "10 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:15:00Z",
-    "app": "dawarich",
-    "function": "VolSync Backups",
-    "cron": "15 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:20:00Z",
-    "app": "foldergram",
-    "function": "VolSync Backups",
-    "cron": "20 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:25:00Z",
-    "app": "freshrss",
-    "function": "VolSync Backups",
-    "cron": "25 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:30:00Z",
-    "app": "frigate",
-    "function": "VolSync Backups",
-    "cron": "30 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:35:00Z",
-    "app": "grimmory",
-    "function": "VolSync Backups",
-    "cron": "35 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:40:00Z",
-    "app": "grocy",
-    "function": "VolSync Backups",
-    "cron": "40 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:45:00Z",
-    "app": "home-assistant",
-    "function": "VolSync Backups",
-    "cron": "45 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:50:00Z",
-    "app": "houndarr",
-    "function": "VolSync Backups",
-    "cron": "50 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T08:55:00Z",
-    "app": "immich",
-    "function": "VolSync Backups",
-    "cron": "55 8 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:00:00Z",
-    "app": "jellyfin",
-    "function": "VolSync Backups",
-    "cron": "0 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:05:00Z",
-    "app": "karakeep",
-    "function": "VolSync Backups",
-    "cron": "5 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:10:00Z",
-    "app": "komodo",
-    "function": "VolSync Backups",
-    "cron": "10 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:20:00Z",
-    "app": "lidarr",
-    "function": "VolSync Backups",
-    "cron": "20 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:25:00Z",
-    "app": "matrix-synapse",
-    "function": "VolSync Backups",
-    "cron": "25 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:30:00Z",
-    "app": "bazarr",
-    "function": "VolSync Backups",
-    "cron": "30 9 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T09:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:30:00Z",
-    "app": "matrix-synapse",
-    "function": "VolSync Backups",
-    "cron": "30 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:35:00Z",
-    "app": "grimmory",
-    "function": "VolSync Backups",
-    "cron": "35 9 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T09:35:00Z",
-    "app": "matrix-synapse",
-    "function": "VolSync Backups",
-    "cron": "35 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:40:00Z",
-    "app": "komodo",
-    "function": "VolSync Backups",
-    "cron": "40 9 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T09:40:00Z",
-    "app": "matrix-synapse",
-    "function": "VolSync Backups",
-    "cron": "40 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:45:00Z",
-    "app": "mealie",
-    "function": "VolSync Backups",
-    "cron": "45 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:50:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "50 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:50:00Z",
-    "app": "paperless-ngx",
-    "function": "VolSync Backups",
-    "cron": "50 9 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T09:55:00Z",
-    "app": "music-grabber",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T09:55:00Z",
-    "app": "qbittorrent",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T10:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:00:00Z",
-    "app": "n8n",
-    "function": "VolSync Backups",
-    "cron": "0 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:00:00Z",
-    "app": "seerr",
-    "function": "VolSync Backups",
-    "cron": "0 10 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T10:05:00Z",
-    "app": "navidrome",
-    "function": "VolSync Backups",
-    "cron": "5 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:05:00Z",
-    "app": "tdarr",
-    "function": "VolSync Backups",
-    "cron": "5 10 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T10:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:10:00Z",
-    "app": "paperless-ngx",
-    "function": "VolSync Backups",
-    "cron": "10 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:15:00Z",
-    "app": "memos",
-    "function": "Postgres Backups",
-    "cron": "0 15 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:15:00Z",
-    "app": "paperless-ngx",
-    "function": "VolSync Backups",
-    "cron": "15 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:20:00Z",
-    "app": "paperless-ngx",
-    "function": "VolSync Backups",
-    "cron": "20 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:25:00Z",
-    "app": "paperless-ngx",
-    "function": "VolSync Backups",
-    "cron": "25 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:30:00Z",
-    "app": "bazarr",
-    "function": "VolSync Backups",
-    "cron": "30 10 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T10:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:30:00Z",
-    "app": "pipedash",
-    "function": "VolSync Backups",
-    "cron": "30 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:35:00Z",
-    "app": "grimmory",
-    "function": "VolSync Backups",
-    "cron": "35 10 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T10:35:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "35 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:40:00Z",
-    "app": "komodo",
-    "function": "VolSync Backups",
-    "cron": "40 10 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T10:40:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "40 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:45:00Z",
-    "app": "mealie",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T10:45:00Z",
-    "app": "prowlarr",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:50:00Z",
-    "app": "paperless-ngx",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T10:50:00Z",
-    "app": "qbittorrent",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:55:00Z",
-    "app": "qbittorrent",
-    "function": "VolSync Backups",
-    "cron": "55 10 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T10:55:00Z",
-    "app": "qbittorrent",
-    "function": "VolSync Backups",
-    "cron": "55 10 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T11:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:00:00Z",
-    "app": "radarr",
-    "function": "VolSync Backups",
-    "cron": "0 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:00:00Z",
-    "app": "seerr",
-    "function": "VolSync Backups",
-    "cron": "0 11 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T11:05:00Z",
-    "app": "radarr-4k",
-    "function": "VolSync Backups",
-    "cron": "5 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:05:00Z",
-    "app": "tdarr",
-    "function": "VolSync Backups",
-    "cron": "5 11 * * 6"
-  },
-  {
-    "timestamp": "2026-11-14T11:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:10:00Z",
-    "app": "radarr-anime",
-    "function": "VolSync Backups",
-    "cron": "10 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:15:00Z",
-    "app": "radarr-standup",
-    "function": "VolSync Backups",
-    "cron": "15 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:20:00Z",
-    "app": "rybbit",
-    "function": "VolSync Backups",
-    "cron": "20 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:25:00Z",
-    "app": "searxng",
-    "function": "VolSync Backups",
-    "cron": "25 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:30:00Z",
-    "app": "seerr",
-    "function": "VolSync Backups",
-    "cron": "30 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:35:00Z",
-    "app": "shelfmark",
-    "function": "VolSync Backups",
-    "cron": "35 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:40:00Z",
-    "app": "sonarr",
-    "function": "VolSync Backups",
-    "cron": "40 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:45:00Z",
-    "app": "sonarr-4k",
-    "function": "VolSync Backups",
-    "cron": "45 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:50:00Z",
-    "app": "sonarr-anime",
-    "function": "VolSync Backups",
-    "cron": "50 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T11:55:00Z",
-    "app": "sparkyfitness",
-    "function": "VolSync Backups",
-    "cron": "55 11 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:00:00Z",
-    "app": "subwave",
-    "function": "VolSync Backups",
-    "cron": "0 12 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:05:00Z",
-    "app": "tdarr",
-    "function": "VolSync Backups",
-    "cron": "5 12 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:10:00Z",
-    "app": "tdarr",
-    "function": "VolSync Backups",
-    "cron": "10 12 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:15:00Z",
-    "app": "thingport",
-    "function": "VolSync Backups",
-    "cron": "15 12 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:20:00Z",
-    "app": "trek",
-    "function": "VolSync Backups",
-    "cron": "20 12 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:25:00Z",
-    "app": "trek",
-    "function": "VolSync Backups",
-    "cron": "25 12 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:30:00Z",
-    "app": "vaultwarden",
-    "function": "VolSync Backups",
-    "cron": "30 12 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T12:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T13:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T13:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T13:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T13:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T13:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T13:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T14:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T14:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T14:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T14:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T14:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T14:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T15:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T15:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T15:10:00Z",
-    "app": "outline",
-    "function": "Postgres Backups",
-    "cron": "0 10 15 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T15:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T15:25:00Z",
-    "app": "blocky",
-    "function": "Postgres Backups",
-    "cron": "0 25 15 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T15:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T15:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T15:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T16:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T16:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T16:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T16:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T16:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T16:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T17:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T17:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T17:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T17:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T17:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T17:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T18:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T18:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2026-11-14T18:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T18:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T18:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T18:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T18:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T19:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T19:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T19:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T19:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T19:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T19:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T20:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T20:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T20:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T20:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T20:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T20:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T21:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T21:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T21:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T21:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T21:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T21:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T22:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T22:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T22:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T22:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T22:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T22:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T23:00:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T23:10:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T23:20:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T23:30:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T23:40:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-14T23:50:00Z",
-    "app": "cloudnative-pg",
-    "function": "Postgres Backups",
-    "cron": "*/10 * * * *"
-  },
-  {
     "timestamp": "2026-11-15T00:00:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -6415,6 +4699,12 @@
   },
   {
     "timestamp": "2026-11-17T11:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T11:20:00Z",
     "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "20 11 * * *"
@@ -6424,6 +4714,12 @@
     "app": "searxng",
     "function": "VolSync Backups",
     "cron": "25 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T11:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-17T11:30:00Z",
@@ -6439,6 +4735,12 @@
   },
   {
     "timestamp": "2026-11-17T11:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T11:40:00Z",
     "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "40 11 * * *"
@@ -6451,6 +4753,12 @@
   },
   {
     "timestamp": "2026-11-17T11:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T11:50:00Z",
     "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "50 11 * * *"
@@ -6460,6 +4768,12 @@
     "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "55 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-17T12:00:00Z",
@@ -6481,6 +4795,12 @@
   },
   {
     "timestamp": "2026-11-17T12:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:10:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "10 12 * * *"
@@ -6490,6 +4810,12 @@
     "app": "thingport",
     "function": "VolSync Backups",
     "cron": "15 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-17T12:20:00Z",
@@ -6505,9 +4831,111 @@
   },
   {
     "timestamp": "2026-11-17T12:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:30:00Z",
     "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T13:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T13:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T13:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T13:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T13:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T13:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T14:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T14:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T14:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T14:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T14:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T14:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T15:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T15:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-17T15:10:00Z",
@@ -6516,16 +4944,334 @@
     "cron": "0 10 15 * * *"
   },
   {
+    "timestamp": "2026-11-17T15:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-17T15:25:00Z",
     "app": "blocky",
     "function": "Postgres Backups",
     "cron": "0 25 15 * * *"
   },
   {
+    "timestamp": "2026-11-17T15:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T15:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T15:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T16:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T16:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T16:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T16:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T16:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T16:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T17:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T17:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T17:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T17:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T17:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T17:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T18:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-17T18:00:00Z",
     "app": "gitea",
     "function": "Gitea Tasks",
     "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T18:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T18:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T18:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T18:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T18:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T19:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T19:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T19:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T19:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T19:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T19:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T20:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T20:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T20:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T20:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T20:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T20:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T21:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T21:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T21:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T21:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T21:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T21:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T22:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T22:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T22:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T22:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T22:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T22:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T23:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T23:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T23:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T23:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T23:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T23:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T00:00:00Z",
@@ -6564,6 +5310,78 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-11-18T00:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T01:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T01:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T01:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T01:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T01:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T01:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T02:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-18T02:00:00Z",
     "app": "homebox",
     "function": "S3 Bucket Backups",
@@ -6582,6 +5400,24 @@
     "cron": "5 2 * * 3"
   },
   {
+    "timestamp": "2026-11-18T02:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T02:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T02:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-18T02:30:00Z",
     "app": "homebox",
     "function": "S3 Bucket Backups",
@@ -6594,10 +5430,28 @@
     "cron": "35 2 * * 3"
   },
   {
+    "timestamp": "2026-11-18T02:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T02:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-18T03:00:00Z",
     "app": "affine",
     "function": "S3 Bucket Backups",
     "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T03:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T03:00:00Z",
@@ -6619,6 +5473,12 @@
   },
   {
     "timestamp": "2026-11-18T03:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T03:10:00Z",
     "app": "homebox",
     "function": "S3 Bucket Backups",
     "cron": "10 3 * * *"
@@ -6628,6 +5488,12 @@
     "app": "kaneo",
     "function": "S3 Backups (Synology NAS)",
     "cron": "15 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T03:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T03:20:00Z",
@@ -6643,6 +5509,12 @@
   },
   {
     "timestamp": "2026-11-18T03:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T03:30:00Z",
     "app": "memos",
     "function": "S3 Backups (Synology NAS)",
     "cron": "30 3 * * *"
@@ -6652,6 +5524,12 @@
     "app": "ntfy",
     "function": "S3 Backups (Synology NAS)",
     "cron": "35 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T03:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T03:40:00Z",
@@ -6667,6 +5545,12 @@
   },
   {
     "timestamp": "2026-11-18T03:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T03:50:00Z",
     "app": "reactive-resume",
     "function": "S3 Bucket Backups",
     "cron": "50 3 * * *"
@@ -6676,6 +5560,12 @@
     "app": "web-assets",
     "function": "S3 Backups (Synology NAS)",
     "cron": "55 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T04:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T04:00:00Z",
@@ -6690,16 +5580,58 @@
     "cron": "0 4 * * *"
   },
   {
+    "timestamp": "2026-11-18T04:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T04:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T04:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T04:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T04:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-18T05:00:00Z",
     "app": "affine",
     "function": "Postgres Backups",
     "cron": "0 0 5 * * *"
   },
   {
+    "timestamp": "2026-11-18T05:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-18T05:05:00Z",
     "app": "dawarich",
     "function": "Postgres Backups",
     "cron": "0 5 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T05:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T05:10:00Z",
@@ -6715,6 +5647,12 @@
   },
   {
     "timestamp": "2026-11-18T05:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T05:20:00Z",
     "app": "grafana-operator",
     "function": "Postgres Backups",
     "cron": "0 20 5 * * *"
@@ -6724,6 +5662,12 @@
     "app": "harbor",
     "function": "Postgres Backups",
     "cron": "0 25 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T05:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T05:30:00Z",
@@ -6739,6 +5683,12 @@
   },
   {
     "timestamp": "2026-11-18T05:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T05:40:00Z",
     "app": "kaneo",
     "function": "Postgres Backups",
     "cron": "0 40 5 * * *"
@@ -6751,6 +5701,12 @@
   },
   {
     "timestamp": "2026-11-18T05:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T05:50:00Z",
     "app": "matrix-synapse",
     "function": "Postgres Backups",
     "cron": "0 50 5 * * *"
@@ -6760,6 +5716,12 @@
     "app": "mealie",
     "function": "Postgres Backups",
     "cron": "0 55 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T06:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T06:00:00Z",
@@ -6781,6 +5743,12 @@
   },
   {
     "timestamp": "2026-11-18T06:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T06:10:00Z",
     "app": "navidrome",
     "function": "Postgres Backups",
     "cron": "0 10 6 * * *"
@@ -6790,6 +5758,12 @@
     "app": "ntfy",
     "function": "Postgres Backups",
     "cron": "0 15 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T06:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T06:20:00Z",
@@ -6805,6 +5779,12 @@
   },
   {
     "timestamp": "2026-11-18T06:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T06:30:00Z",
     "app": "pocket-id-operator",
     "function": "Postgres Backups",
     "cron": "0 30 6 * * *"
@@ -6814,6 +5794,12 @@
     "app": "postiz",
     "function": "Postgres Backups",
     "cron": "0 35 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T06:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T06:40:00Z",
@@ -6829,6 +5815,12 @@
   },
   {
     "timestamp": "2026-11-18T06:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T06:50:00Z",
     "app": "radarr-anime",
     "function": "Postgres Backups",
     "cron": "0 50 6 * * *"
@@ -6838,6 +5830,12 @@
     "app": "radarr-standup",
     "function": "Postgres Backups",
     "cron": "0 55 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T07:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T07:00:00Z",
@@ -6853,6 +5851,12 @@
   },
   {
     "timestamp": "2026-11-18T07:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T07:10:00Z",
     "app": "sonarr",
     "function": "Postgres Backups",
     "cron": "0 10 7 * * *"
@@ -6862,6 +5866,12 @@
     "app": "sonarr-4k",
     "function": "Postgres Backups",
     "cron": "0 15 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T07:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T07:20:00Z",
@@ -6880,6 +5890,12 @@
     "app": "actual",
     "function": "VolSync Backups",
     "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T07:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T07:30:00Z",
@@ -6913,6 +5929,12 @@
   },
   {
     "timestamp": "2026-11-18T07:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T07:40:00Z",
     "app": "yamtrack",
     "function": "Postgres Backups",
     "cron": "0 40 7 * * *"
@@ -6936,6 +5958,12 @@
     "cron": "50 7 * * *"
   },
   {
+    "timestamp": "2026-11-18T07:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-18T07:55:00Z",
     "app": "backrest",
     "function": "VolSync Backups",
@@ -6948,10 +5976,22 @@
     "cron": "0 8 * * *"
   },
   {
+    "timestamp": "2026-11-18T08:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
     "timestamp": "2026-11-18T08:05:00Z",
     "app": "dawarich",
     "function": "VolSync Backups",
     "cron": "5 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T08:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T08:10:00Z",
@@ -6967,6 +6007,12 @@
   },
   {
     "timestamp": "2026-11-18T08:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T08:20:00Z",
     "app": "foldergram",
     "function": "VolSync Backups",
     "cron": "20 8 * * *"
@@ -6976,6 +6022,12 @@
     "app": "freshrss",
     "function": "VolSync Backups",
     "cron": "25 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T08:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T08:30:00Z",
@@ -6991,6 +6043,12 @@
   },
   {
     "timestamp": "2026-11-18T08:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T08:40:00Z",
     "app": "grocy",
     "function": "VolSync Backups",
     "cron": "40 8 * * *"
@@ -7000,6 +6058,12 @@
     "app": "home-assistant",
     "function": "VolSync Backups",
     "cron": "45 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T08:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T08:50:00Z",
@@ -7015,6 +6079,12 @@
   },
   {
     "timestamp": "2026-11-18T09:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:00:00Z",
     "app": "jellyfin",
     "function": "VolSync Backups",
     "cron": "0 9 * * *"
@@ -7027,9 +6097,21 @@
   },
   {
     "timestamp": "2026-11-18T09:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:10:00Z",
     "app": "komodo",
     "function": "VolSync Backups",
     "cron": "10 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T09:20:00Z",
@@ -7051,6 +6133,12 @@
   },
   {
     "timestamp": "2026-11-18T09:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:30:00Z",
     "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "30 9 * * *"
@@ -7066,6 +6154,12 @@
     "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "35 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T09:40:00Z",
@@ -7093,6 +6187,12 @@
   },
   {
     "timestamp": "2026-11-18T09:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:50:00Z",
     "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
@@ -7114,6 +6214,12 @@
     "app": "postiz",
     "function": "VolSync Backups",
     "cron": "55 9 * * 3"
+  },
+  {
+    "timestamp": "2026-11-18T10:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T10:00:00Z",
@@ -7141,6 +6247,12 @@
   },
   {
     "timestamp": "2026-11-18T10:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:10:00Z",
     "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "10 10 * * *"
@@ -7165,6 +6277,12 @@
   },
   {
     "timestamp": "2026-11-18T10:20:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:20:00Z",
     "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "20 10 * * *"
@@ -7183,6 +6301,12 @@
   },
   {
     "timestamp": "2026-11-18T10:30:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:30:00Z",
     "app": "pipedash",
     "function": "VolSync Backups",
     "cron": "30 10 * * *"
@@ -7198,6 +6322,12 @@
     "app": "postiz",
     "function": "VolSync Backups",
     "cron": "35 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:40:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T10:40:00Z",
@@ -7225,6 +6355,12 @@
   },
   {
     "timestamp": "2026-11-18T10:50:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:50:00Z",
     "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "50 10 * * 3"
@@ -7249,6 +6385,12 @@
   },
   {
     "timestamp": "2026-11-18T11:00:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-18T11:00:00Z",
     "app": "radarr",
     "function": "VolSync Backups",
     "cron": "0 11 * * *"
@@ -7270,6 +6412,12 @@
     "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "5 11 * * 3"
+  },
+  {
+    "timestamp": "2026-11-18T11:10:00Z",
+    "app": "cloudnative-pg",
+    "function": "Postgres Backups",
+    "cron": "*/10 * * * *"
   },
   {
     "timestamp": "2026-11-18T11:10:00Z",
@@ -9139,6 +8287,858 @@
   },
   {
     "timestamp": "2026-11-20T18:00:00Z",
+    "app": "gitea",
+    "function": "Gitea Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "gitea",
+    "function": "Gitea Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "gitea",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "gitea",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "gitea",
+    "function": "VolSync Backups",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "komodo",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "librechat",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T02:00:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T02:05:00Z",
+    "app": "psmdb-operator",
+    "function": "S3 Backups (Backblaze B2)",
+    "cron": "5 2 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T02:30:00Z",
+    "app": "librechat",
+    "function": "S3 Backups (Raspberry Pi)",
+    "cron": "30 2 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T02:35:00Z",
+    "app": "psmdb-operator",
+    "function": "S3 Backups (Raspberry Pi)",
+    "cron": "35 2 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T03:00:00Z",
+    "app": "affine",
+    "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:00:00Z",
+    "app": "stack",
+    "function": "Stack Tasks",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:00:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:05:00Z",
+    "app": "donetick",
+    "function": "S3 Bucket Backups",
+    "cron": "5 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:10:00Z",
+    "app": "homebox",
+    "function": "S3 Bucket Backups",
+    "cron": "10 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:15:00Z",
+    "app": "kaneo",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "15 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:20:00Z",
+    "app": "karakeep",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "20 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:25:00Z",
+    "app": "librechat",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "25 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:30:00Z",
+    "app": "memos",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "30 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:35:00Z",
+    "app": "ntfy",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "35 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:40:00Z",
+    "app": "outline",
+    "function": "S3 Bucket Backups",
+    "cron": "40 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:45:00Z",
+    "app": "pocket-id-operator",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "45 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:50:00Z",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
+    "cron": "50 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:55:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Synology NAS)",
+    "cron": "55 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T04:00:00Z",
+    "app": "openbao",
+    "function": "Openbao Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T04:00:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:00:00Z",
+    "app": "affine",
+    "function": "Postgres Backups",
+    "cron": "0 0 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:05:00Z",
+    "app": "dawarich",
+    "function": "Postgres Backups",
+    "cron": "0 5 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:10:00Z",
+    "app": "donetick",
+    "function": "Postgres Backups",
+    "cron": "0 10 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:15:00Z",
+    "app": "freshrss",
+    "function": "Postgres Backups",
+    "cron": "0 15 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:20:00Z",
+    "app": "grafana-operator",
+    "function": "Postgres Backups",
+    "cron": "0 20 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:25:00Z",
+    "app": "harbor",
+    "function": "Postgres Backups",
+    "cron": "0 25 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:30:00Z",
+    "app": "homebox",
+    "function": "Postgres Backups",
+    "cron": "0 30 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:35:00Z",
+    "app": "immich",
+    "function": "Postgres Backups",
+    "cron": "0 35 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:40:00Z",
+    "app": "kaneo",
+    "function": "Postgres Backups",
+    "cron": "0 40 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:45:00Z",
+    "app": "lidarr",
+    "function": "Postgres Backups",
+    "cron": "0 45 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:50:00Z",
+    "app": "matrix-synapse",
+    "function": "Postgres Backups",
+    "cron": "0 50 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T05:55:00Z",
+    "app": "mealie",
+    "function": "Postgres Backups",
+    "cron": "0 55 5 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:00:00Z",
+    "app": "gitea",
+    "function": "Gitea Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:00:00Z",
+    "app": "n8n",
+    "function": "Postgres Backups",
+    "cron": "0 0 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:05:00Z",
+    "app": "n8n",
+    "function": "Postgres Backups",
+    "cron": "0 5 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:10:00Z",
+    "app": "navidrome",
+    "function": "Postgres Backups",
+    "cron": "0 10 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:15:00Z",
+    "app": "ntfy",
+    "function": "Postgres Backups",
+    "cron": "0 15 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:20:00Z",
+    "app": "open-archiver",
+    "function": "Postgres Backups",
+    "cron": "0 20 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:25:00Z",
+    "app": "paperless-ngx",
+    "function": "Postgres Backups",
+    "cron": "0 25 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:30:00Z",
+    "app": "pocket-id-operator",
+    "function": "Postgres Backups",
+    "cron": "0 30 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:35:00Z",
+    "app": "postiz",
+    "function": "Postgres Backups",
+    "cron": "0 35 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:40:00Z",
+    "app": "radarr",
+    "function": "Postgres Backups",
+    "cron": "0 40 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:45:00Z",
+    "app": "radarr-4k",
+    "function": "Postgres Backups",
+    "cron": "0 45 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:50:00Z",
+    "app": "radarr-anime",
+    "function": "Postgres Backups",
+    "cron": "0 50 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T06:55:00Z",
+    "app": "radarr-standup",
+    "function": "Postgres Backups",
+    "cron": "0 55 6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:00:00Z",
+    "app": "reactive-resume",
+    "function": "Postgres Backups",
+    "cron": "0 0 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:05:00Z",
+    "app": "rybbit",
+    "function": "Postgres Backups",
+    "cron": "0 5 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:10:00Z",
+    "app": "sonarr",
+    "function": "Postgres Backups",
+    "cron": "0 10 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:15:00Z",
+    "app": "sonarr-4k",
+    "function": "Postgres Backups",
+    "cron": "0 15 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:20:00Z",
+    "app": "sonarr-anime",
+    "function": "Postgres Backups",
+    "cron": "0 20 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:25:00Z",
+    "app": "sparkyfitness",
+    "function": "Postgres Backups",
+    "cron": "0 25 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:30:00Z",
+    "app": "actual",
+    "function": "VolSync Backups",
+    "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:30:00Z",
+    "app": "thingport",
+    "function": "Postgres Backups",
+    "cron": "0 30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:35:00Z",
+    "app": "audiobookshelf",
+    "function": "VolSync Backups",
+    "cron": "35 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:35:00Z",
+    "app": "streamystats",
+    "function": "Postgres Backups",
+    "cron": "0 35 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:35:00Z",
+    "app": "vaultwarden",
+    "function": "Postgres Backups",
+    "cron": "0 35 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:40:00Z",
+    "app": "audiobookshelf",
+    "function": "VolSync Backups",
+    "cron": "40 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:40:00Z",
+    "app": "yamtrack",
+    "function": "Postgres Backups",
+    "cron": "0 40 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:45:00Z",
+    "app": "audiobookshelf",
+    "function": "VolSync Backups",
+    "cron": "45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:45:00Z",
+    "app": "pipedash",
+    "function": "Postgres Backups",
+    "cron": "0 45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:50:00Z",
+    "app": "backrest",
+    "function": "VolSync Backups",
+    "cron": "50 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:55:00Z",
+    "app": "backrest",
+    "function": "VolSync Backups",
+    "cron": "55 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:00:00Z",
+    "app": "bazarr",
+    "function": "VolSync Backups",
+    "cron": "0 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:05:00Z",
+    "app": "dawarich",
+    "function": "VolSync Backups",
+    "cron": "5 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:10:00Z",
+    "app": "dawarich",
+    "function": "VolSync Backups",
+    "cron": "10 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:15:00Z",
+    "app": "dawarich",
+    "function": "VolSync Backups",
+    "cron": "15 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:20:00Z",
+    "app": "foldergram",
+    "function": "VolSync Backups",
+    "cron": "20 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:25:00Z",
+    "app": "freshrss",
+    "function": "VolSync Backups",
+    "cron": "25 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:30:00Z",
+    "app": "frigate",
+    "function": "VolSync Backups",
+    "cron": "30 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:40:00Z",
+    "app": "grocy",
+    "function": "VolSync Backups",
+    "cron": "40 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:45:00Z",
+    "app": "home-assistant",
+    "function": "VolSync Backups",
+    "cron": "45 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:50:00Z",
+    "app": "houndarr",
+    "function": "VolSync Backups",
+    "cron": "50 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:55:00Z",
+    "app": "immich",
+    "function": "VolSync Backups",
+    "cron": "55 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:00:00Z",
+    "app": "jellyfin",
+    "function": "VolSync Backups",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:05:00Z",
+    "app": "karakeep",
+    "function": "VolSync Backups",
+    "cron": "5 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:10:00Z",
+    "app": "komodo",
+    "function": "VolSync Backups",
+    "cron": "10 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:20:00Z",
+    "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "20 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:25:00Z",
+    "app": "matrix-synapse",
+    "function": "VolSync Backups",
+    "cron": "25 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:30:00Z",
+    "app": "bazarr",
+    "function": "VolSync Backups",
+    "cron": "30 9 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T09:30:00Z",
+    "app": "matrix-synapse",
+    "function": "VolSync Backups",
+    "cron": "30 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 9 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T09:35:00Z",
+    "app": "matrix-synapse",
+    "function": "VolSync Backups",
+    "cron": "35 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:40:00Z",
+    "app": "komodo",
+    "function": "VolSync Backups",
+    "cron": "40 9 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T09:40:00Z",
+    "app": "matrix-synapse",
+    "function": "VolSync Backups",
+    "cron": "40 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:45:00Z",
+    "app": "mealie",
+    "function": "VolSync Backups",
+    "cron": "45 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:50:00Z",
+    "app": "medialyze",
+    "function": "VolSync Backups",
+    "cron": "50 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:50:00Z",
+    "app": "paperless-ngx",
+    "function": "VolSync Backups",
+    "cron": "50 9 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T09:55:00Z",
+    "app": "music-grabber",
+    "function": "VolSync Backups",
+    "cron": "55 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:55:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "55 9 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:00:00Z",
+    "app": "n8n",
+    "function": "VolSync Backups",
+    "cron": "0 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:00:00Z",
+    "app": "seerr",
+    "function": "VolSync Backups",
+    "cron": "0 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:05:00Z",
+    "app": "navidrome",
+    "function": "VolSync Backups",
+    "cron": "5 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:05:00Z",
+    "app": "tdarr",
+    "function": "VolSync Backups",
+    "cron": "5 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:10:00Z",
+    "app": "paperless-ngx",
+    "function": "VolSync Backups",
+    "cron": "10 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:15:00Z",
+    "app": "memos",
+    "function": "Postgres Backups",
+    "cron": "0 15 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:15:00Z",
+    "app": "paperless-ngx",
+    "function": "VolSync Backups",
+    "cron": "15 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:20:00Z",
+    "app": "paperless-ngx",
+    "function": "VolSync Backups",
+    "cron": "20 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:25:00Z",
+    "app": "paperless-ngx",
+    "function": "VolSync Backups",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:30:00Z",
+    "app": "bazarr",
+    "function": "VolSync Backups",
+    "cron": "30 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:30:00Z",
+    "app": "pipedash",
+    "function": "VolSync Backups",
+    "cron": "30 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:35:00Z",
+    "app": "grimmory",
+    "function": "VolSync Backups",
+    "cron": "35 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:35:00Z",
+    "app": "postiz",
+    "function": "VolSync Backups",
+    "cron": "35 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:40:00Z",
+    "app": "komodo",
+    "function": "VolSync Backups",
+    "cron": "40 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:40:00Z",
+    "app": "postiz",
+    "function": "VolSync Backups",
+    "cron": "40 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:45:00Z",
+    "app": "mealie",
+    "function": "VolSync Backups",
+    "cron": "45 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:45:00Z",
+    "app": "prowlarr",
+    "function": "VolSync Backups",
+    "cron": "45 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:50:00Z",
+    "app": "paperless-ngx",
+    "function": "VolSync Backups",
+    "cron": "50 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:50:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:55:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:55:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "55 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T11:00:00Z",
+    "app": "radarr",
+    "function": "VolSync Backups",
+    "cron": "0 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:00:00Z",
+    "app": "seerr",
+    "function": "VolSync Backups",
+    "cron": "0 11 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T11:05:00Z",
+    "app": "radarr-4k",
+    "function": "VolSync Backups",
+    "cron": "5 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:05:00Z",
+    "app": "tdarr",
+    "function": "VolSync Backups",
+    "cron": "5 11 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T11:10:00Z",
+    "app": "radarr-anime",
+    "function": "VolSync Backups",
+    "cron": "10 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:15:00Z",
+    "app": "radarr-standup",
+    "function": "VolSync Backups",
+    "cron": "15 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:20:00Z",
+    "app": "rybbit",
+    "function": "VolSync Backups",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:25:00Z",
+    "app": "searxng",
+    "function": "VolSync Backups",
+    "cron": "25 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:30:00Z",
+    "app": "seerr",
+    "function": "VolSync Backups",
+    "cron": "30 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:35:00Z",
+    "app": "shelfmark",
+    "function": "VolSync Backups",
+    "cron": "35 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:40:00Z",
+    "app": "sonarr",
+    "function": "VolSync Backups",
+    "cron": "40 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:45:00Z",
+    "app": "sonarr-4k",
+    "function": "VolSync Backups",
+    "cron": "45 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:50:00Z",
+    "app": "sonarr-anime",
+    "function": "VolSync Backups",
+    "cron": "50 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:55:00Z",
+    "app": "sparkyfitness",
+    "function": "VolSync Backups",
+    "cron": "55 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:00:00Z",
+    "app": "gitea",
+    "function": "Gitea Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:00:00Z",
+    "app": "subwave",
+    "function": "VolSync Backups",
+    "cron": "0 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:05:00Z",
+    "app": "tdarr",
+    "function": "VolSync Backups",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:10:00Z",
+    "app": "tdarr",
+    "function": "VolSync Backups",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:15:00Z",
+    "app": "thingport",
+    "function": "VolSync Backups",
+    "cron": "15 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:20:00Z",
+    "app": "trek",
+    "function": "VolSync Backups",
+    "cron": "20 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:25:00Z",
+    "app": "trek",
+    "function": "VolSync Backups",
+    "cron": "25 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:30:00Z",
+    "app": "vaultwarden",
+    "function": "VolSync Backups",
+    "cron": "30 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T15:10:00Z",
+    "app": "outline",
+    "function": "Postgres Backups",
+    "cron": "0 10 15 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T15:25:00Z",
+    "app": "blocky",
+    "function": "Postgres Backups",
+    "cron": "0 25 15 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T18:00:00Z",
     "app": "gitea",
     "function": "Gitea Tasks",
     "cron": "0 */6 * * *"

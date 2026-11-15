@@ -65,7 +65,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `5.2.3_v2.0.13-ls466`
+- **Version:** `5.2.4_v2.0.15-ls481`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/qbittorrent)
 - **App Sources:**
     - [github.com/qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent)
