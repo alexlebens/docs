@@ -2,6 +2,22 @@
 
 <!-- version list -->
 
+## v1.74.0 (2026-11-15)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`2201b09`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2201b09a12645301a40c0ef6cabc78a4a5128189))
+
+- Auto-sync documentation infrastructure
+  ([`266e0d8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/266e0d8e3d82cba9cafadc647ee46e51ce2ad72a))
+
+### Features
+
+- Update docs for mcp servers
+  ([`eeb364b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/eeb364b450357c7481a7c9295f8f6d77f3213d5d))
+
+
 ## v1.73.0 (2026-11-14)
 
 ### Documentation
