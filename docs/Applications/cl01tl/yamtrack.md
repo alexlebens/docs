@@ -33,14 +33,14 @@ It synchronizes seamlessly with [Jellyfin](./jellyfin.md) to record viewing sess
 
 ## Deployed Resources
 
-| Component              | Details                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `56m` CPU / `647Mi` Memory                                 |
-| **Storage Requested**  | 13Gi Total &mdash; `1Gi` (ceph-block), `12Gi` (local-path) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`yamtrack.alexlebens.dev`)  |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                   |
-| **Authentication**     | Pocket ID (OIDC SSO)                                       |
-| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `56m` CPU / `647Mi` Memory                                |
+| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (local-path)                    |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`yamtrack.alexlebens.dev`) |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                  |
+| **Authentication**     | Pocket ID (OIDC SSO)                                      |
+| **Observability**      | Blackbox Probe, ServiceMonitor                            |
 
 ## Schedules & Backups
 

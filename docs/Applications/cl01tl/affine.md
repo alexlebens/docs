@@ -38,7 +38,7 @@ I've migrated to this from Capactiies to store long term notes and planning docs
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
 | **Compute (Requests)** | `61m` CPU / `569Mi` Memory                                 |
-| **Storage Requested**  | 14Gi Total &mdash; `2Gi` (ceph-block), `12Gi` (local-path) |
+| **Storage Requested**  | 14Gi Total &mdash; `1Gi` (ceph-block), `13Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`affine.alexlebens.dev`)    |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                   |
 | **Authentication**     | Pocket ID (OIDC SSO)                                       |

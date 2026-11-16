@@ -44,8 +44,8 @@ icon: material/account-voice
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `110m` CPU / `1.1Gi` Memory                                 |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                        |
+| **Compute (Requests)** | `60m` CPU / `850Mi` Memory                                  |
+| **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                      |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`pocket-tts.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                              |
 

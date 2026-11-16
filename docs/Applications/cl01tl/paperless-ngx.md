@@ -38,7 +38,7 @@ Paperless-ngx is an open-source document management system deployed on the `cl01
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
 | **Compute (Requests)** | `86m` CPU / `1.2Gi` Memory                                     |
-| **Storage Requested**  | 29Gi Total &mdash; `17Gi` (ceph-block), `12Gi` (local-path)    |
+| **Storage Requested**  | 29Gi Total &mdash; `16Gi` (ceph-block), `13Gi` (local-path)    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`paperless-ngx.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
 | **Authentication**     | Pocket ID (OIDC SSO)                                           |

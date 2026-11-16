@@ -62,7 +62,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
 | **Compute (Requests)** | `184m` CPU / `1.6Gi` Memory                             |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                    |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (local-path)                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`argocd.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                            |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |

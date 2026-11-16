@@ -77,7 +77,7 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 | Component              | Details                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Compute (Requests)** | `783m` CPU / `3.7Gi` Memory                                                                            |
-| **Storage Requested**  | 70Gi Total &mdash; `8Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default), `12Gi` (local-path) |
+| **Storage Requested**  | 70Gi Total &mdash; `5Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default), `15Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)              |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                               |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                                   |
