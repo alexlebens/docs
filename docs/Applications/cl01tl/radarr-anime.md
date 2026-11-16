@@ -33,9 +33,9 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 - **Download Client & Indexer Integration:** Interacts directly with [qBittorrent](./qbittorrent.md) for download management, with anime-specific indexers orchestrated via [Prowlarr](./prowlarr.md).
 - **Automated Extraction:** Coordinates with [Unpackerr](./unpackerr.md) to extract multi-part archives upon torrent completion before finalizing imports.
 - **Postgres Backend:** Powered by dedicated CloudNativePG PostgreSQL databases (`radarr-anime-main` and `radarr-anime-log`) for rock-solid transaction stability.
-- **Authentication & SSO:** Protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar enforcing authenticated single sign-on.
+- **Authentication & SSO:** Integrated native OIDC single sign-on backed by Pocket ID.
 - **Tiered Backups:** Application state and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
-- **Observability:** Metrics collected via `exportarr` and OAuth2-Proxy Prometheus endpoints scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes.
+- **Observability:** Metrics collected via `exportarr` scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes.
 
 ## Deployed Resources
 
@@ -61,16 +61,14 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `6.4.4.10685-ls327`
+- **Version:** `7.0.3.10918-ls328`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr-anime)
 - **App Sources:**
     - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)
     - [github.com/linuxserver/docker-radarr](https://github.com/linuxserver/docker-radarr)
     - [github.com/onedr0p/exportarr](https://github.com/onedr0p/exportarr)
-    - [github.com/oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy)
     - [github.com/linuxserver/docker-radarr/pkgs/container/radarr](https://github.com/linuxserver/docker-radarr/pkgs/container/radarr)
     - [github.com/onedr0p/exportarr/pkgs/container/exportarr](https://github.com/onedr0p/exportarr/pkgs/container/exportarr)
-    - [quay.io/repository/oauth2-proxy/oauth2-proxy](https://quay.io/repository/oauth2-proxy/oauth2-proxy)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
