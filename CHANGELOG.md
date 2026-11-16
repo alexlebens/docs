@@ -2,6 +2,37 @@
 
 <!-- version list -->
 
+## v1.75.0 (2026-11-16)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`e2a76a5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e2a76a5d3c94bd35caf1502587293510b81244c6))
+
+- Auto-sync documentation infrastructure
+  ([`355efcf`](http://gitea.alexlebens.dev/alexlebens/docs/commit/355efcf4b3bb54eaf5b2a1e2e05323d673a7c1a7))
+
+### Features
+
+- Add picpeak
+  ([`2bd9f91`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2bd9f91d0a65c18f0135163b8ac7cb6ae20fffe2))
+
+- Archive pigallery
+  ([`059ba1e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/059ba1e65e08ebfbb48d8fe0e471faa9df97eb6d))
+
+- Rebase
+  ([`22431a8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/22431a8bf5192ad03db93e9814a1081d47dd9578))
+
+- Update docs
+  ([`66d6968`](http://gitea.alexlebens.dev/alexlebens/docs/commit/66d6968494a2046078ea3ed6ceeb951c00702023))
+
+- Update docs
+  ([`3e93507`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3e93507170621e9b930d14b2b141f420a14db169))
+
+- Update lock
+  ([`637aa84`](http://gitea.alexlebens.dev/alexlebens/docs/commit/637aa848c56b82fa3a2e725448e5e92d6e9ed152))
+
+
 ## v1.74.0 (2026-11-15)
 
 ### Documentation
