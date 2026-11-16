@@ -32,7 +32,7 @@ Reloader continuously monitors changes in `ConfigMap` and `Secret` resources acr
 
 | Component              | Details                        |
 | ---------------------- | ------------------------------ |
-| **Compute (Requests)** | `5m` CPU / `50Mi` Memory       |
+| **Compute (Requests)** | `5m` CPU / `70Mi` Memory       |
 | **Observability**      | Blackbox Probe, ServiceMonitor |
 
 ## Schedules & Backups

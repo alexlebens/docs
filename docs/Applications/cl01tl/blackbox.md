@@ -62,7 +62,7 @@ Probes are declared as Prometheus Operator `Probe` CRDs organized by functional 
 
 | Component              | Details                                           |
 | ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `8m` CPU / `60Mi` Memory                          |
+| **Compute (Requests)** | `10m` CPU / `60Mi` Memory                         |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

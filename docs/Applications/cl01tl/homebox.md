@@ -37,7 +37,7 @@ Homebox is an open-source home inventory and asset management system designed fo
 
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
-| **Compute (Requests)** | `30m` CPU / `286Mi` Memory                               |
+| **Compute (Requests)** | `30m` CPU / `158Mi` Memory                               |
 | **Storage Requested**  | 12Gi Total &mdash; `12Gi` (local-path)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`homebox.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                               |

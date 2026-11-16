@@ -38,7 +38,7 @@ ExternalDNS automatically synchronizes exposed Kubernetes Services, Gateway API 
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `4m` CPU / `280Mi` Memory         |
+| **Compute (Requests)** | `20m` CPU / `340Mi` Memory        |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

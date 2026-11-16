@@ -29,7 +29,7 @@ Elastic Cloud on Kubernetes (ECK) automates the deployment, lifecycle management
 
 | Component              | Details                  |
 | ---------------------- | ------------------------ |
-| **Compute (Requests)** | `5m` CPU / `50Mi` Memory |
+| **Compute (Requests)** | `5m` CPU / `40Mi` Memory |
 
 ## Schedules & Backups
 

@@ -37,7 +37,7 @@ Within the homelab observability stack, Loki collects and indexes logs streamed 
 
 | Component              | Details                                               |
 | ---------------------- | ----------------------------------------------------- |
-| **Compute (Requests)** | `295m` CPU / `4.1Gi` Memory                           |
+| **Compute (Requests)** | `305m` CPU / `4.2Gi` Memory                           |
 | **Storage Requested**  | 10Gi Total &mdash; `10Gi` (ceph-block)                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`loki.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard     |

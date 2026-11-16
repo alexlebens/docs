@@ -32,7 +32,7 @@ These metrics provide the primary telemetry source for core cluster autoscaling 
 
 | Component              | Details                   |
 | ---------------------- | ------------------------- |
-| **Compute (Requests)** | `10m` CPU / `60Mi` Memory |
+| **Compute (Requests)** | `10m` CPU / `70Mi` Memory |
 | **Observability**      | ServiceMonitor            |
 
 ## Schedules & Backups

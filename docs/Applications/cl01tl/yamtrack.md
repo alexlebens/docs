@@ -35,7 +35,7 @@ It synchronizes seamlessly with [Jellyfin](./jellyfin.md) to record viewing sess
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `66m` CPU / `695Mi` Memory                                 |
+| **Compute (Requests)** | `56m` CPU / `647Mi` Memory                                 |
 | **Storage Requested**  | 13Gi Total &mdash; `1Gi` (ceph-block), `12Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`yamtrack.alexlebens.dev`)  |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                   |
@@ -46,7 +46,7 @@ It synchronizes seamlessly with [Jellyfin](./jellyfin.md) to record viewing sess
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 40 7 * * *` |
+| Postgres Backups | `0 45 7 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

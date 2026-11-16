@@ -44,7 +44,7 @@ The deployment operates three distinct controllers working in concert:
 
 | Component              | Details                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `532m` CPU / `2.8Gi` Memory                                                                            |
+| **Compute (Requests)** | `876m` CPU / `2.8Gi` Memory                                                                            |
 | **Storage Requested**  | 4Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (ceph-filesystem), `2Gi` (nfs-client)                      |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`qbittorrent.alexlebens.dev, qui.alexlebens.dev`), Gluetun VPN (Airvpn) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                                     |
@@ -65,7 +65,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `5.2.4_v2.0.15-ls481`
+- **Version:** `5.3.0_v2.1.2-ls487`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/qbittorrent)
 - **App Sources:**
     - [github.com/qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent)

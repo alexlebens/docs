@@ -28,17 +28,17 @@ The **Percona Server for MongoDB Operator** (PSMDB Operator) provides Kubernetes
 
 ## Deployed Resources
 
-| Component              | Details                     |
-| ---------------------- | --------------------------- |
-| **Compute (Requests)** | `100m` CPU / `150Mi` Memory |
-| **Observability**      | Grafana Dashboard           |
+| Component              | Details                    |
+| ---------------------- | -------------------------- |
+| **Compute (Requests)** | `65m` CPU / `150Mi` Memory |
+| **Observability**      | Grafana Dashboard          |
 
 ## Schedules & Backups
 
 | Job Type                  | Schedule     |
 | ------------------------- | ------------ |
-| S3 Backups (Backblaze B2) | `5 2 * * 6`  |
-| S3 Backups (Raspberry Pi) | `35 2 * * 6` |
+| S3 Backups (Backblaze B2) | `10 2 * * 0` |
+| S3 Backups (Raspberry Pi) | `40 2 * * 0` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -34,7 +34,7 @@ Element Web provides the primary browser-based client interface for decentralize
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `40Mi` Memory                                                                |
+| **Compute (Requests)** | `10m` CPU / `50Mi` Memory                                                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`chat.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                           |
 

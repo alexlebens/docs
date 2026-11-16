@@ -29,9 +29,9 @@ Primarily used by distributed systems with native application-level clustering a
 
 ## Deployed Resources
 
-| Component              | Details                   |
-| ---------------------- | ------------------------- |
-| **Compute (Requests)** | `20m` CPU / `30Mi` Memory |
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `5m` CPU / `30Mi` Memory |
 
 ## Schedules & Backups
 

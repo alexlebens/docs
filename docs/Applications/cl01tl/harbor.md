@@ -49,7 +49,7 @@ Harbor projects (visibility, storage quota, vulnerability scanning, SBOM generat
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `746m` CPU / `1.6Gi` Memory                                 |
+| **Compute (Requests)** | `236m` CPU / `1.1Gi` Memory                                 |
 | **Storage Requested**  | 23Gi Total &mdash; `11Gi` (ceph-block), `12Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`harbor.alexlebens.dev`)     |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                    |

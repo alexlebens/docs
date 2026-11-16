@@ -36,7 +36,7 @@ Mealie is a self-hosted recipe manager and meal planner designed to simplify gro
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `30m` CPU / `506Mi` Memory                                  |
+| **Compute (Requests)** | `20m` CPU / `398Mi` Memory                                  |
 | **Storage Requested**  | 22Gi Total &mdash; `10Gi` (ceph-block), `12Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`mealie.alexlebens.dev`)     |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                  |
@@ -48,8 +48,8 @@ Mealie is a self-hosted recipe manager and meal planner designed to simplify gro
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
 | Postgres Backups | `0 55 5 * * *` |
-| VolSync Backups  | `45 10 * * 6`  |
-| VolSync Backups  | `45 9 * * *`   |
+| VolSync Backups  | `40 9 * * *`   |
+| VolSync Backups  | `45 10 * * 5`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

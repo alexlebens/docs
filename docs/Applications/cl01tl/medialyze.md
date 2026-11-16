@@ -36,7 +36,7 @@ MediaLyze scans and analyzes large media libraries (movies, series, music), extr
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `170Mi` Memory                                 |
+| **Compute (Requests)** | `21m` CPU / `680Mi` Memory                                 |
 | **Storage Requested**  | 2Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (nfs-client)   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`medialyze.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |
@@ -46,9 +46,9 @@ MediaLyze scans and analyzes large media libraries (movies, series, music), extr
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `50 10 * * 0` |
-| VolSync Backups | `50 9 * * *`  |
-| VolSync Backups | `50 9 * * 0`  |
+| VolSync Backups | `45 10 * * 6` |
+| VolSync Backups | `45 9 * * *`  |
+| VolSync Backups | `45 9 * * 6`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

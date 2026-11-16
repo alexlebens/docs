@@ -28,9 +28,9 @@ In the cl01tl homelab cluster, the driver is paired with the OpenBao provider to
 
 ## Deployed Resources
 
-| Component              | Details                   |
-| ---------------------- | ------------------------- |
-| **Compute (Requests)** | `12m` CPU / `50Mi` Memory |
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `7m` CPU / `65Mi` Memory |
 
 ## Schedules & Backups
 

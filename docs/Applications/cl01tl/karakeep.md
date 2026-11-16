@@ -37,7 +37,7 @@ Karakeep (formerly Hoarder) is a self-hostable bookmark-everything app designed 
 
 | Component              | Details                                                                                      |
 | ---------------------- | -------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `28m` CPU / `750Mi` Memory                                                                   |
+| **Compute (Requests)** | `28m` CPU / `770Mi` Memory                                                                   |
 | **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                                                       |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`karakeep.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                         |
@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `0.34.1`
+- **Version:** `0.35.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/karakeep)
 - **App Sources:**
     - [github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep)

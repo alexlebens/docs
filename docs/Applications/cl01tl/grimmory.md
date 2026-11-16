@@ -35,7 +35,7 @@ Grimmory (formerly Booklore) is a self-hosted book collection and library manage
 
 | Component              | Details                                                                       |
 | ---------------------- | ----------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `450Mi` Memory                                                    |
+| **Compute (Requests)** | `15m` CPU / `710Mi` Memory                                                    |
 | **Storage Requested**  | 12Gi Total &mdash; `5Gi` (ceph-block), `5Gi` (local-path), `2Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`grimmory.alexlebens.dev`)                     |
 | **Database / Cache**   | MariaDB                                                                       |

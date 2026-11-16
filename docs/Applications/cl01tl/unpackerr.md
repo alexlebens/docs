@@ -37,7 +37,7 @@ Starting in version 1.0.0, Unpackerr features a native Web UI and HTTP API for i
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `11m` CPU / `40Mi` Memory                                  |
+| **Compute (Requests)** | `6m` CPU / `45Mi` Memory                                   |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (nfs-client)                       |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`unpackerr.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                         |

@@ -18,7 +18,7 @@ icon: simple/mariadb
 
 The **MariaDB Operator** provides Kubernetes-native automation for managing highly available MariaDB and Galera database clusters, secondary replicas, users, grants, and database instances declaratively using Kubernetes CRDs.
 
-Within the homelab, MariaDB Operator manages database backends for services requiring MySQL/MariaDB compatibility such as [Grimmory](./grimmory.md) and [PiGallery 2](./pigallery2.md).
+Within the homelab, MariaDB Operator manages database backends for services requiring MySQL/MariaDB compatibility such as [Grimmory](./grimmory.md).
 
 ### Key Features
 
@@ -31,7 +31,7 @@ Within the homelab, MariaDB Operator manages database backends for services requ
 
 | Component              | Details                    |
 | ---------------------- | -------------------------- |
-| **Compute (Requests)** | `20m` CPU / `220Mi` Memory |
+| **Compute (Requests)** | `20m` CPU / `230Mi` Memory |
 | **Observability**      | ServiceMonitor             |
 
 ## Schedules & Backups

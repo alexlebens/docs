@@ -46,7 +46,7 @@ Dawarich serves as the homelab's self-hosted location history and geospatial tra
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `91m` CPU / `1.3Gi` Memory                                  |
+| **Compute (Requests)** | `91m` CPU / `1.4Gi` Memory                                  |
 | **Storage Requested**  | 24Gi Total &mdash; `12Gi` (ceph-block), `12Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`dawarich.alexlebens.dev`)   |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                    |

@@ -37,8 +37,8 @@ In the cluster, LanguageTool is deployed as a backend microservice to provide pr
 
 | Component              | Details                                                       |
 | ---------------------- | ------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `850Mi` Memory                                    |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                          |
+| **Compute (Requests)** | `20m` CPU / `2.1Gi` Memory                                    |
+| **Storage Requested**  | 20Gi Total &mdash; `20Gi` (ceph-block)                        |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`languagetool.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                                |
 

@@ -31,7 +31,7 @@ Used in conjunction with `nodeAffinity`, `nodeSelector`, and other scheduling co
 
 | Component              | Details                   |
 | ---------------------- | ------------------------- |
-| **Compute (Requests)** | `11m` CPU / `70Mi` Memory |
+| **Compute (Requests)** | `21m` CPU / `80Mi` Memory |
 | **Observability**      | ServiceMonitor            |
 
 ## Schedules & Backups

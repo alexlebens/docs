@@ -37,7 +37,7 @@ Once files are downloaded and processed, Shelfmark automatically categorizes and
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `180Mi` Memory                                 |
+| **Compute (Requests)** | `5m` CPU / `180Mi` Memory                                  |
 | **Storage Requested**  | 4Gi Total &mdash; `1Gi` (ceph-block), `3Gi` (nfs-client)   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`shelfmark.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                       |

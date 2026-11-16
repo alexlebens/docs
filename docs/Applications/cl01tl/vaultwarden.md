@@ -35,7 +35,7 @@ Vaultwarden is an alternative, lightweight Bitwarden-compatible password and sec
 
 | Component              | Details                                                                                       |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `40m` CPU / `386Mi` Memory                                                                    |
+| **Compute (Requests)** | `39m` CPU / `188Mi` Memory                                                                    |
 | **Storage Requested**  | 17Gi Total &mdash; `5Gi` (ceph-block), `12Gi` (local-path)                                    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`passwords.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                    |
@@ -46,7 +46,7 @@ Vaultwarden is an alternative, lightweight Bitwarden-compatible password and sec
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 35 7 * * *` |
+| Postgres Backups | `0 40 7 * * *` |
 | VolSync Backups  | `10 10 * * 4`  |
 | VolSync Backups  | `10 11 * * 4`  |
 | VolSync Backups  | `30 12 * * *`  |

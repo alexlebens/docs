@@ -37,7 +37,7 @@ Within the homelab media stack, Lidarr integrates with [qBittorrent](./qbittorre
 
 | Component              | Details                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `102m` CPU / `1.3Gi` Memory                                                     |
+| **Compute (Requests)** | `52m` CPU / `1.0Gi` Memory                                                      |
 | **Storage Requested**  | 23Gi Total &mdash; `10Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`lidarr.alexlebens.dev`)                         |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
@@ -49,9 +49,9 @@ Within the homelab media stack, Lidarr integrates with [qBittorrent](./qbittorre
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
 | Postgres Backups | `0 45 5 * * *` |
-| VolSync Backups  | `20 9 * * *`   |
-| VolSync Backups  | `45 10 * * 1`  |
-| VolSync Backups  | `45 9 * * 1`   |
+| VolSync Backups  | `15 9 * * *`   |
+| VolSync Backups  | `45 10 * * 0`  |
+| VolSync Backups  | `45 9 * * 0`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

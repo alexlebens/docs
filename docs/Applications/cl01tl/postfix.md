@@ -34,7 +34,7 @@ Centralized SMTP relay service used by applications across the cluster to dispat
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `52Mi` Memory         |
+| **Compute (Requests)** | `10m` CPU / `55Mi` Memory         |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

@@ -43,7 +43,7 @@ Workloads across the cluster access secrets through two primary integration path
 
 | Component              | Details                                              |
 | ---------------------- | ---------------------------------------------------- |
-| **Compute (Requests)** | `113m` CPU / `160Mi` Memory                          |
+| **Compute (Requests)** | `113m` CPU / `190Mi` Memory                          |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`bao.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                 |

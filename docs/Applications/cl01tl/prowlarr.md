@@ -35,7 +35,7 @@ Prowlarr serves as the centralized indexer management proxy for the homelab's me
 
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `12m` CPU / `220Mi` Memory                                |
+| **Compute (Requests)** | `27m` CPU / `230Mi` Memory                                |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                      |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`prowlarr.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                        |

@@ -40,7 +40,7 @@ Personal portfolio, photography gallery, and technical blog built with [Astro](h
 
 | Component              | Details                                                                                                      |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `15m` CPU / `230Mi` Memory                                                                                   |
+| **Compute (Requests)** | `15m` CPU / `630Mi` Memory                                                                                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`blog.alexlebens.dev, www.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                                               |
 
@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `3.56.0`
+- **Version:** `3.56.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blog)
 - **App Sources:**
     - [gitea.alexlebens.dev/alexlebens/blog](https://gitea.alexlebens.dev/alexlebens/blog)

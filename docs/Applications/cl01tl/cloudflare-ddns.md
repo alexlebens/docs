@@ -29,7 +29,7 @@ Keeps the `ddns.alexlebens.dev` A record continuously in sync with the cluster's
 
 | Component              | Details                  |
 | ---------------------- | ------------------------ |
-| **Compute (Requests)** | `1m` CPU / `10Mi` Memory |
+| **Compute (Requests)** | `1m` CPU / `20Mi` Memory |
 
 ## Schedules & Backups
 

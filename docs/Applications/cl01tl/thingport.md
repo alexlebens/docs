@@ -36,7 +36,7 @@ Thingport is a self-hosted personal 3D model library designed to organize, searc
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `40m` CPU / `416Mi` Memory                                  |
+| **Compute (Requests)** | `35m` CPU / `283Mi` Memory                                  |
 | **Storage Requested**  | 32Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`thingport.alexlebens.dev`)  |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                  |
@@ -47,7 +47,7 @@ Thingport is a self-hosted personal 3D model library designed to organize, searc
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 30 7 * * *` |
+| Postgres Backups | `0 35 7 * * *` |
 | VolSync Backups  | `10 10 * * 1`  |
 | VolSync Backups  | `10 11 * * 1`  |
 | VolSync Backups  | `15 12 * * *`  |
@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.6.0`
+- **Version:** `1.7.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thingport)
 - **App Sources:**
     - [github.com/TautvydasDerzinskas/Thingport](https://github.com/TautvydasDerzinskas/Thingport)

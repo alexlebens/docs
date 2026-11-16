@@ -35,7 +35,7 @@ The foundation for all PostgreSQL workloads in the cluster. Many core services d
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `15m` CPU / `160Mi` Memory        |
+| **Compute (Requests)** | `15m` CPU / `200Mi` Memory        |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

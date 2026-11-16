@@ -34,7 +34,7 @@ External Secrets Operator (ESO) automates the retrieval, decryption, and lifecyc
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `15m` CPU / `150Mi` Memory        |
+| **Compute (Requests)** | `20m` CPU / `230Mi` Memory        |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

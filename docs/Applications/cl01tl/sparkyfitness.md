@@ -37,7 +37,7 @@ I don't actively rely on it as my primary daily tracker over Google Health, but 
 
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `45m` CPU / `526Mi` Memory                                     |
+| **Compute (Requests)** | `45m` CPU / `393Mi` Memory                                     |
 | **Storage Requested**  | 27Gi Total &mdash; `15Gi` (ceph-block), `12Gi` (local-path)    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`sparkyfitness.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                     |
@@ -48,7 +48,7 @@ I don't actively rely on it as my primary daily tracker over Google Health, but 
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 25 7 * * *` |
+| Postgres Backups | `0 30 7 * * *` |
 | VolSync Backups  | `5 10 * * 4`   |
 | VolSync Backups  | `5 11 * * 4`   |
 | VolSync Backups  | `55 11 * * *`  |

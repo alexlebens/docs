@@ -76,7 +76,7 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 
 | Component              | Details                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `683m` CPU / `3.8Gi` Memory                                                                            |
+| **Compute (Requests)** | `783m` CPU / `3.7Gi` Memory                                                                            |
 | **Storage Requested**  | 70Gi Total &mdash; `8Gi` (ceph-block), `40Gi` (ceph-filesystem), `10Gi` (default), `12Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`gitea.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`)              |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                               |
@@ -97,7 +97,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `28.3.0`
+- **Version:** `28.4.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitea)
 - **App Sources:**
     - [github.com/go-gitea/gitea](https://github.com/go-gitea/gitea)

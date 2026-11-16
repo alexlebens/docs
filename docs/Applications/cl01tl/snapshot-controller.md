@@ -29,10 +29,10 @@ Within the homelab storage architecture, [Rook Ceph](./rook-ceph.md) provides CS
 
 ## Deployed Resources
 
-| Component              | Details                   |
-| ---------------------- | ------------------------- |
-| **Compute (Requests)** | `10m` CPU / `40Mi` Memory |
-| **Observability**      | ServiceMonitor            |
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `5m` CPU / `40Mi` Memory |
+| **Observability**      | ServiceMonitor           |
 
 ## Schedules & Backups
 

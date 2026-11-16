@@ -29,9 +29,9 @@ Used to give pods access to host GPUs. Primarily for hardware-accelerated video 
 
 ## Deployed Resources
 
-| Component              | Details                   |
-| ---------------------- | ------------------------- |
-| **Compute (Requests)** | `10m` CPU / `50Mi` Memory |
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `5m` CPU / `30Mi` Memory |
 
 ## Schedules & Backups
 

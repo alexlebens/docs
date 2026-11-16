@@ -37,7 +37,7 @@ Paperless-ngx is an open-source document management system deployed on the `cl01
 
 | Component              | Details                                                        |
 | ---------------------- | -------------------------------------------------------------- |
-| **Compute (Requests)** | `86m` CPU / `1.3Gi` Memory                                     |
+| **Compute (Requests)** | `86m` CPU / `1.2Gi` Memory                                     |
 | **Storage Requested**  | 29Gi Total &mdash; `17Gi` (ceph-block), `12Gi` (local-path)    |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`paperless-ngx.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
@@ -52,15 +52,15 @@ Paperless-ngx is an open-source document management system deployed on the `cl01
 | VolSync Backups  | `10 10 * * *`  |
 | VolSync Backups  | `15 10 * * *`  |
 | VolSync Backups  | `20 10 * * *`  |
-| VolSync Backups  | `25 10 * * *`  |
+| VolSync Backups  | `5 10 * * *`   |
+| VolSync Backups  | `50 10 * * 3`  |
 | VolSync Backups  | `50 10 * * 4`  |
 | VolSync Backups  | `50 10 * * 5`  |
 | VolSync Backups  | `50 10 * * 6`  |
+| VolSync Backups  | `50 9 * * 3`   |
 | VolSync Backups  | `50 9 * * 4`   |
 | VolSync Backups  | `50 9 * * 5`   |
 | VolSync Backups  | `50 9 * * 6`   |
-| VolSync Backups  | `55 10 * * 0`  |
-| VolSync Backups  | `55 9 * * 0`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

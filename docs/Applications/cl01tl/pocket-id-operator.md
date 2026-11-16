@@ -36,7 +36,7 @@ Pocket ID Operator is a Kubernetes operator deployed on the `cl01tl` cluster tha
 
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `40m` CPU / `350Mi` Memory                                                               |
+| **Compute (Requests)** | `75m` CPU / `404Mi` Memory                                                               |
 | **Storage Requested**  | 12Gi Total &mdash; `12Gi` (local-path)                                                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`auth.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                               |
@@ -47,16 +47,16 @@ Pocket ID Operator is a Kubernetes operator deployed on the `cl01tl` cluster tha
 
 | Job Type                  | Schedule       |
 | ------------------------- | -------------- |
-| Postgres Backups          | `0 30 6 * * *` |
-| S3 Backups (Backblaze B2) | `5 2 * * 5`    |
-| S3 Backups (Raspberry Pi) | `35 2 * * 5`   |
-| S3 Backups (Synology NAS) | `45 3 * * *`   |
+| Postgres Backups          | `0 35 6 * * *` |
+| S3 Backups (Backblaze B2) | `5 2 * * 6`    |
+| S3 Backups (Raspberry Pi) | `35 2 * * 6`   |
+| S3 Backups (Synology NAS) | `50 3 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `v2.19.2`
+- **Version:** `v2.19.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pocket-id-operator)
 - **App Sources:**
     - [github.com/pocket-id/pocket-id](https://github.com/pocket-id/pocket-id)

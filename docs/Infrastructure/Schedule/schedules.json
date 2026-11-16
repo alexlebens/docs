@@ -66,6 +66,78 @@
     "cron": "0 0 * * 0"
   },
   {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T00:00:00Z",
+    "app": "unknown",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
     "timestamp": "2026-11-15T00:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -162,6 +234,18 @@
     "cron": "0 2 * * *"
   },
   {
+    "timestamp": "2026-11-15T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
     "timestamp": "2026-11-15T02:05:00Z",
     "app": "memos",
     "function": "S3 Backups (Backblaze B2)",
@@ -175,7 +259,7 @@
   },
   {
     "timestamp": "2026-11-15T02:10:00Z",
-    "app": "reactive-resume",
+    "app": "psmdb-operator",
     "function": "S3 Backups (Backblaze B2)",
     "cron": "10 2 * * 0"
   },
@@ -211,8 +295,8 @@
   },
   {
     "timestamp": "2026-11-15T02:40:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
+    "app": "psmdb-operator",
+    "function": "S3 Backups (Raspberry Pi)",
     "cron": "40 2 * * 0"
   },
   {
@@ -243,6 +327,18 @@
     "timestamp": "2026-11-15T03:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 3 * * *"
   },
   {
@@ -319,7 +415,7 @@
   },
   {
     "timestamp": "2026-11-15T03:45:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Synology NAS)",
     "cron": "45 3 * * *"
   },
@@ -331,14 +427,14 @@
   },
   {
     "timestamp": "2026-11-15T03:50:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
+    "app": "pocket-id-operator",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "50 3 * * *"
   },
   {
     "timestamp": "2026-11-15T03:55:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Synology NAS)",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
     "cron": "55 3 * * *"
   },
   {
@@ -363,6 +459,30 @@
     "timestamp": "2026-11-15T04:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T04:00:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "0 4 * * *"
   },
   {
@@ -522,6 +642,12 @@
     "cron": "0 0 6 * * *"
   },
   {
+    "timestamp": "2026-11-15T06:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-15T06:05:00Z",
     "app": "n8n",
     "function": "Postgres Backups",
@@ -571,13 +697,13 @@
   },
   {
     "timestamp": "2026-11-15T06:30:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "Postgres Backups",
     "cron": "0 30 6 * * *"
   },
   {
     "timestamp": "2026-11-15T06:35:00Z",
-    "app": "postiz",
+    "app": "pocket-id-operator",
     "function": "Postgres Backups",
     "cron": "0 35 6 * * *"
   },
@@ -589,13 +715,13 @@
   },
   {
     "timestamp": "2026-11-15T06:40:00Z",
-    "app": "radarr",
+    "app": "postiz",
     "function": "Postgres Backups",
     "cron": "0 40 6 * * *"
   },
   {
     "timestamp": "2026-11-15T06:45:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "Postgres Backups",
     "cron": "0 45 6 * * *"
   },
@@ -607,13 +733,13 @@
   },
   {
     "timestamp": "2026-11-15T06:50:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "Postgres Backups",
     "cron": "0 50 6 * * *"
   },
   {
     "timestamp": "2026-11-15T06:55:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "Postgres Backups",
     "cron": "0 55 6 * * *"
   },
@@ -625,13 +751,13 @@
   },
   {
     "timestamp": "2026-11-15T07:00:00Z",
-    "app": "reactive-resume",
+    "app": "radarr-standup",
     "function": "Postgres Backups",
     "cron": "0 0 7 * * *"
   },
   {
     "timestamp": "2026-11-15T07:05:00Z",
-    "app": "rybbit",
+    "app": "reactive-resume",
     "function": "Postgres Backups",
     "cron": "0 5 7 * * *"
   },
@@ -643,13 +769,13 @@
   },
   {
     "timestamp": "2026-11-15T07:10:00Z",
-    "app": "sonarr",
+    "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 10 7 * * *"
   },
   {
     "timestamp": "2026-11-15T07:15:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "Postgres Backups",
     "cron": "0 15 7 * * *"
   },
@@ -661,13 +787,13 @@
   },
   {
     "timestamp": "2026-11-15T07:20:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "Postgres Backups",
     "cron": "0 20 7 * * *"
   },
   {
     "timestamp": "2026-11-15T07:25:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "Postgres Backups",
     "cron": "0 25 7 * * *"
   },
@@ -685,7 +811,7 @@
   },
   {
     "timestamp": "2026-11-15T07:30:00Z",
-    "app": "thingport",
+    "app": "sparkyfitness",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
   },
@@ -703,7 +829,7 @@
   },
   {
     "timestamp": "2026-11-15T07:35:00Z",
-    "app": "vaultwarden",
+    "app": "thingport",
     "function": "Postgres Backups",
     "cron": "0 35 7 * * *"
   },
@@ -721,7 +847,7 @@
   },
   {
     "timestamp": "2026-11-15T07:40:00Z",
-    "app": "yamtrack",
+    "app": "vaultwarden",
     "function": "Postgres Backups",
     "cron": "0 40 7 * * *"
   },
@@ -734,6 +860,12 @@
   {
     "timestamp": "2026-11-15T07:45:00Z",
     "app": "pipedash",
+    "function": "Postgres Backups",
+    "cron": "0 45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T07:45:00Z",
+    "app": "yamtrack",
     "function": "Postgres Backups",
     "cron": "0 45 7 * * *"
   },
@@ -804,6 +936,18 @@
     "cron": "20 8 * * *"
   },
   {
+    "timestamp": "2026-11-15T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
     "timestamp": "2026-11-15T08:25:00Z",
     "app": "freshrss",
     "function": "VolSync Backups",
@@ -864,6 +1008,18 @@
     "cron": "55 8 * * *"
   },
   {
+    "timestamp": "2026-11-15T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
     "timestamp": "2026-11-15T09:00:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -873,6 +1029,18 @@
     "timestamp": "2026-11-15T09:00:00Z",
     "app": "jellyfin",
     "function": "VolSync Backups",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 9 * * *"
   },
   {
@@ -894,6 +1062,12 @@
     "cron": "10 9 * * *"
   },
   {
+    "timestamp": "2026-11-15T09:15:00Z",
+    "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "15 9 * * *"
+  },
+  {
     "timestamp": "2026-11-15T09:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -901,7 +1075,7 @@
   },
   {
     "timestamp": "2026-11-15T09:20:00Z",
-    "app": "lidarr",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "20 9 * * *"
   },
@@ -955,13 +1129,19 @@
   },
   {
     "timestamp": "2026-11-15T09:40:00Z",
-    "app": "matrix-synapse",
+    "app": "mealie",
     "function": "VolSync Backups",
     "cron": "40 9 * * *"
   },
   {
     "timestamp": "2026-11-15T09:45:00Z",
-    "app": "mealie",
+    "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "45 9 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T09:45:00Z",
+    "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
   },
@@ -973,26 +1153,38 @@
   },
   {
     "timestamp": "2026-11-15T09:50:00Z",
-    "app": "medialyze",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
   },
   {
     "timestamp": "2026-11-15T09:50:00Z",
-    "app": "medialyze",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * 0"
   },
   {
     "timestamp": "2026-11-15T09:55:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "55 9 * * *"
   },
   {
     "timestamp": "2026-11-15T09:55:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
+    "cron": "55 9 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T09:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 9 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T09:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "55 9 * * 0"
   },
   {
@@ -1003,7 +1195,7 @@
   },
   {
     "timestamp": "2026-11-15T10:00:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "0 10 * * *"
   },
@@ -1015,7 +1207,7 @@
   },
   {
     "timestamp": "2026-11-15T10:05:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "5 10 * * *"
   },
@@ -1044,6 +1236,18 @@
     "cron": "10 10 * * 0"
   },
   {
+    "timestamp": "2026-11-15T10:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 10 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T10:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 10 * * 0"
+  },
+  {
     "timestamp": "2026-11-15T10:15:00Z",
     "app": "memos",
     "function": "Postgres Backups",
@@ -1069,8 +1273,20 @@
   },
   {
     "timestamp": "2026-11-15T10:25:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "25 10 * * *"
   },
   {
@@ -1123,6 +1339,12 @@
   },
   {
     "timestamp": "2026-11-15T10:45:00Z",
+    "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "45 10 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T10:45:00Z",
     "app": "prowlarr",
     "function": "VolSync Backups",
     "cron": "45 10 * * *"
@@ -1135,7 +1357,7 @@
   },
   {
     "timestamp": "2026-11-15T10:50:00Z",
-    "app": "medialyze",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 10 * * 0"
   },
@@ -1146,8 +1368,20 @@
     "cron": "50 10 * * *"
   },
   {
+    "timestamp": "2026-11-15T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
     "timestamp": "2026-11-15T10:55:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
     "cron": "55 10 * * 0"
   },
@@ -1156,6 +1390,30 @@
     "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * 0"
   },
   {
     "timestamp": "2026-11-15T11:00:00Z",
@@ -1206,6 +1464,18 @@
     "cron": "10 11 * * 0"
   },
   {
+    "timestamp": "2026-11-15T11:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 11 * * 0"
+  },
+  {
+    "timestamp": "2026-11-15T11:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 11 * * 0"
+  },
+  {
     "timestamp": "2026-11-15T11:15:00Z",
     "app": "radarr-standup",
     "function": "VolSync Backups",
@@ -1221,6 +1491,18 @@
     "timestamp": "2026-11-15T11:20:00Z",
     "app": "rybbit",
     "function": "VolSync Backups",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "20 11 * * *"
   },
   {
@@ -1302,9 +1584,27 @@
     "cron": "0 12 * * *"
   },
   {
+    "timestamp": "2026-11-15T12:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-15T12:05:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "5 12 * * *"
   },
   {
@@ -1317,6 +1617,18 @@
     "timestamp": "2026-11-15T12:10:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-15T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 12 * * *"
   },
   {
@@ -1572,6 +1884,12 @@
     "cron": "0 */6 * * *"
   },
   {
+    "timestamp": "2026-11-15T18:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-15T18:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -1824,6 +2142,66 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T00:00:00Z",
+    "app": "unknown",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
     "timestamp": "2026-11-16T00:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -1908,6 +2286,18 @@
     "cron": "0 2 * * *"
   },
   {
+    "timestamp": "2026-11-16T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
     "timestamp": "2026-11-16T02:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -1915,7 +2305,7 @@
   },
   {
     "timestamp": "2026-11-16T02:10:00Z",
-    "app": "web-assets",
+    "app": "reactive-resume",
     "function": "S3 Backups (Backblaze B2)",
     "cron": "10 2 * * 1"
   },
@@ -1951,8 +2341,8 @@
   },
   {
     "timestamp": "2026-11-16T02:40:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Raspberry Pi)",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
     "cron": "40 2 * * 1"
   },
   {
@@ -1983,6 +2373,18 @@
     "timestamp": "2026-11-16T03:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 3 * * *"
   },
   {
@@ -2059,7 +2461,7 @@
   },
   {
     "timestamp": "2026-11-16T03:45:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Synology NAS)",
     "cron": "45 3 * * *"
   },
@@ -2071,14 +2473,14 @@
   },
   {
     "timestamp": "2026-11-16T03:50:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
+    "app": "pocket-id-operator",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "50 3 * * *"
   },
   {
     "timestamp": "2026-11-16T03:55:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Synology NAS)",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
     "cron": "55 3 * * *"
   },
   {
@@ -2097,6 +2499,24 @@
     "timestamp": "2026-11-16T04:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T04:00:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "0 4 * * *"
   },
   {
@@ -2256,6 +2676,12 @@
     "cron": "0 0 6 * * *"
   },
   {
+    "timestamp": "2026-11-16T06:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-16T06:05:00Z",
     "app": "n8n",
     "function": "Postgres Backups",
@@ -2305,13 +2731,13 @@
   },
   {
     "timestamp": "2026-11-16T06:30:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "Postgres Backups",
     "cron": "0 30 6 * * *"
   },
   {
     "timestamp": "2026-11-16T06:35:00Z",
-    "app": "postiz",
+    "app": "pocket-id-operator",
     "function": "Postgres Backups",
     "cron": "0 35 6 * * *"
   },
@@ -2323,13 +2749,13 @@
   },
   {
     "timestamp": "2026-11-16T06:40:00Z",
-    "app": "radarr",
+    "app": "postiz",
     "function": "Postgres Backups",
     "cron": "0 40 6 * * *"
   },
   {
     "timestamp": "2026-11-16T06:45:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "Postgres Backups",
     "cron": "0 45 6 * * *"
   },
@@ -2341,13 +2767,13 @@
   },
   {
     "timestamp": "2026-11-16T06:50:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "Postgres Backups",
     "cron": "0 50 6 * * *"
   },
   {
     "timestamp": "2026-11-16T06:55:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "Postgres Backups",
     "cron": "0 55 6 * * *"
   },
@@ -2359,13 +2785,13 @@
   },
   {
     "timestamp": "2026-11-16T07:00:00Z",
-    "app": "reactive-resume",
+    "app": "radarr-standup",
     "function": "Postgres Backups",
     "cron": "0 0 7 * * *"
   },
   {
     "timestamp": "2026-11-16T07:05:00Z",
-    "app": "rybbit",
+    "app": "reactive-resume",
     "function": "Postgres Backups",
     "cron": "0 5 7 * * *"
   },
@@ -2377,13 +2803,13 @@
   },
   {
     "timestamp": "2026-11-16T07:10:00Z",
-    "app": "sonarr",
+    "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 10 7 * * *"
   },
   {
     "timestamp": "2026-11-16T07:15:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "Postgres Backups",
     "cron": "0 15 7 * * *"
   },
@@ -2395,13 +2821,13 @@
   },
   {
     "timestamp": "2026-11-16T07:20:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "Postgres Backups",
     "cron": "0 20 7 * * *"
   },
   {
     "timestamp": "2026-11-16T07:25:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "Postgres Backups",
     "cron": "0 25 7 * * *"
   },
@@ -2419,7 +2845,7 @@
   },
   {
     "timestamp": "2026-11-16T07:30:00Z",
-    "app": "thingport",
+    "app": "sparkyfitness",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
   },
@@ -2437,7 +2863,7 @@
   },
   {
     "timestamp": "2026-11-16T07:35:00Z",
-    "app": "vaultwarden",
+    "app": "thingport",
     "function": "Postgres Backups",
     "cron": "0 35 7 * * *"
   },
@@ -2455,7 +2881,7 @@
   },
   {
     "timestamp": "2026-11-16T07:40:00Z",
-    "app": "yamtrack",
+    "app": "vaultwarden",
     "function": "Postgres Backups",
     "cron": "0 40 7 * * *"
   },
@@ -2468,6 +2894,12 @@
   {
     "timestamp": "2026-11-16T07:45:00Z",
     "app": "pipedash",
+    "function": "Postgres Backups",
+    "cron": "0 45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T07:45:00Z",
+    "app": "yamtrack",
     "function": "Postgres Backups",
     "cron": "0 45 7 * * *"
   },
@@ -2538,6 +2970,18 @@
     "cron": "20 8 * * *"
   },
   {
+    "timestamp": "2026-11-16T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
     "timestamp": "2026-11-16T08:25:00Z",
     "app": "freshrss",
     "function": "VolSync Backups",
@@ -2598,6 +3042,18 @@
     "cron": "55 8 * * *"
   },
   {
+    "timestamp": "2026-11-16T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
     "timestamp": "2026-11-16T09:00:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -2607,6 +3063,18 @@
     "timestamp": "2026-11-16T09:00:00Z",
     "app": "jellyfin",
     "function": "VolSync Backups",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 9 * * *"
   },
   {
@@ -2628,6 +3096,12 @@
     "cron": "10 9 * * *"
   },
   {
+    "timestamp": "2026-11-16T09:15:00Z",
+    "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "15 9 * * *"
+  },
+  {
     "timestamp": "2026-11-16T09:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -2635,7 +3109,7 @@
   },
   {
     "timestamp": "2026-11-16T09:20:00Z",
-    "app": "lidarr",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "20 9 * * *"
   },
@@ -2689,19 +3163,19 @@
   },
   {
     "timestamp": "2026-11-16T09:40:00Z",
-    "app": "matrix-synapse",
+    "app": "mealie",
     "function": "VolSync Backups",
     "cron": "40 9 * * *"
   },
   {
     "timestamp": "2026-11-16T09:45:00Z",
-    "app": "lidarr",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "45 9 * * 1"
   },
   {
     "timestamp": "2026-11-16T09:45:00Z",
-    "app": "mealie",
+    "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
   },
@@ -2713,19 +3187,19 @@
   },
   {
     "timestamp": "2026-11-16T09:50:00Z",
-    "app": "medialyze",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
   },
   {
     "timestamp": "2026-11-16T09:50:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "50 9 * * 1"
   },
   {
     "timestamp": "2026-11-16T09:55:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "55 9 * * *"
   },
@@ -2743,7 +3217,7 @@
   },
   {
     "timestamp": "2026-11-16T10:00:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "0 10 * * *"
   },
@@ -2755,7 +3229,7 @@
   },
   {
     "timestamp": "2026-11-16T10:05:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "5 10 * * *"
   },
@@ -2809,8 +3283,20 @@
   },
   {
     "timestamp": "2026-11-16T10:25:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "25 10 * * *"
   },
   {
@@ -2863,7 +3349,7 @@
   },
   {
     "timestamp": "2026-11-16T10:45:00Z",
-    "app": "lidarr",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "45 10 * * 1"
   },
@@ -2881,7 +3367,7 @@
   },
   {
     "timestamp": "2026-11-16T10:50:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "50 10 * * 1"
   },
@@ -2889,6 +3375,18 @@
     "timestamp": "2026-11-16T10:50:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "50 10 * * *"
   },
   {
@@ -2901,6 +3399,18 @@
     "timestamp": "2026-11-16T10:55:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "55 10 * * *"
   },
   {
@@ -2967,6 +3477,18 @@
     "timestamp": "2026-11-16T11:20:00Z",
     "app": "rybbit",
     "function": "VolSync Backups",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "20 11 * * *"
   },
   {
@@ -3048,9 +3570,27 @@
     "cron": "0 12 * * *"
   },
   {
+    "timestamp": "2026-11-16T12:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-16T12:05:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "5 12 * * *"
   },
   {
@@ -3063,6 +3603,18 @@
     "timestamp": "2026-11-16T12:10:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-16T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 12 * * *"
   },
   {
@@ -3318,6 +3870,12 @@
     "cron": "0 */6 * * *"
   },
   {
+    "timestamp": "2026-11-16T18:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-16T18:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -3570,6 +4128,66 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T00:00:00Z",
+    "app": "unknown",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
     "timestamp": "2026-11-17T00:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -3654,6 +4272,18 @@
     "cron": "0 2 * * *"
   },
   {
+    "timestamp": "2026-11-17T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
     "timestamp": "2026-11-17T02:05:00Z",
     "app": "open-archiver",
     "function": "S3 Backups (Backblaze B2)",
@@ -3664,6 +4294,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-11-17T02:10:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Backblaze B2)",
+    "cron": "10 2 * * 2"
   },
   {
     "timestamp": "2026-11-17T02:20:00Z",
@@ -3696,6 +4332,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2026-11-17T02:40:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Raspberry Pi)",
+    "cron": "40 2 * * 2"
+  },
+  {
     "timestamp": "2026-11-17T02:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -3723,6 +4365,18 @@
     "timestamp": "2026-11-17T03:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 3 * * *"
   },
   {
@@ -3799,7 +4453,7 @@
   },
   {
     "timestamp": "2026-11-17T03:45:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Synology NAS)",
     "cron": "45 3 * * *"
   },
@@ -3811,14 +4465,14 @@
   },
   {
     "timestamp": "2026-11-17T03:50:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
+    "app": "pocket-id-operator",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "50 3 * * *"
   },
   {
     "timestamp": "2026-11-17T03:55:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Synology NAS)",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
     "cron": "55 3 * * *"
   },
   {
@@ -3837,6 +4491,24 @@
     "timestamp": "2026-11-17T04:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T04:00:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "0 4 * * *"
   },
   {
@@ -3996,6 +4668,12 @@
     "cron": "0 0 6 * * *"
   },
   {
+    "timestamp": "2026-11-17T06:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-17T06:05:00Z",
     "app": "n8n",
     "function": "Postgres Backups",
@@ -4045,13 +4723,13 @@
   },
   {
     "timestamp": "2026-11-17T06:30:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "Postgres Backups",
     "cron": "0 30 6 * * *"
   },
   {
     "timestamp": "2026-11-17T06:35:00Z",
-    "app": "postiz",
+    "app": "pocket-id-operator",
     "function": "Postgres Backups",
     "cron": "0 35 6 * * *"
   },
@@ -4063,13 +4741,13 @@
   },
   {
     "timestamp": "2026-11-17T06:40:00Z",
-    "app": "radarr",
+    "app": "postiz",
     "function": "Postgres Backups",
     "cron": "0 40 6 * * *"
   },
   {
     "timestamp": "2026-11-17T06:45:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "Postgres Backups",
     "cron": "0 45 6 * * *"
   },
@@ -4081,13 +4759,13 @@
   },
   {
     "timestamp": "2026-11-17T06:50:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "Postgres Backups",
     "cron": "0 50 6 * * *"
   },
   {
     "timestamp": "2026-11-17T06:55:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "Postgres Backups",
     "cron": "0 55 6 * * *"
   },
@@ -4099,13 +4777,13 @@
   },
   {
     "timestamp": "2026-11-17T07:00:00Z",
-    "app": "reactive-resume",
+    "app": "radarr-standup",
     "function": "Postgres Backups",
     "cron": "0 0 7 * * *"
   },
   {
     "timestamp": "2026-11-17T07:05:00Z",
-    "app": "rybbit",
+    "app": "reactive-resume",
     "function": "Postgres Backups",
     "cron": "0 5 7 * * *"
   },
@@ -4117,13 +4795,13 @@
   },
   {
     "timestamp": "2026-11-17T07:10:00Z",
-    "app": "sonarr",
+    "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 10 7 * * *"
   },
   {
     "timestamp": "2026-11-17T07:15:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "Postgres Backups",
     "cron": "0 15 7 * * *"
   },
@@ -4135,13 +4813,13 @@
   },
   {
     "timestamp": "2026-11-17T07:20:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "Postgres Backups",
     "cron": "0 20 7 * * *"
   },
   {
     "timestamp": "2026-11-17T07:25:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "Postgres Backups",
     "cron": "0 25 7 * * *"
   },
@@ -4159,7 +4837,7 @@
   },
   {
     "timestamp": "2026-11-17T07:30:00Z",
-    "app": "thingport",
+    "app": "sparkyfitness",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
   },
@@ -4177,7 +4855,7 @@
   },
   {
     "timestamp": "2026-11-17T07:35:00Z",
-    "app": "vaultwarden",
+    "app": "thingport",
     "function": "Postgres Backups",
     "cron": "0 35 7 * * *"
   },
@@ -4195,7 +4873,7 @@
   },
   {
     "timestamp": "2026-11-17T07:40:00Z",
-    "app": "yamtrack",
+    "app": "vaultwarden",
     "function": "Postgres Backups",
     "cron": "0 40 7 * * *"
   },
@@ -4208,6 +4886,12 @@
   {
     "timestamp": "2026-11-17T07:45:00Z",
     "app": "pipedash",
+    "function": "Postgres Backups",
+    "cron": "0 45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T07:45:00Z",
+    "app": "yamtrack",
     "function": "Postgres Backups",
     "cron": "0 45 7 * * *"
   },
@@ -4278,6 +4962,18 @@
     "cron": "20 8 * * *"
   },
   {
+    "timestamp": "2026-11-17T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
     "timestamp": "2026-11-17T08:25:00Z",
     "app": "freshrss",
     "function": "VolSync Backups",
@@ -4338,6 +5034,18 @@
     "cron": "55 8 * * *"
   },
   {
+    "timestamp": "2026-11-17T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
     "timestamp": "2026-11-17T09:00:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -4347,6 +5055,18 @@
     "timestamp": "2026-11-17T09:00:00Z",
     "app": "jellyfin",
     "function": "VolSync Backups",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 9 * * *"
   },
   {
@@ -4368,6 +5088,12 @@
     "cron": "10 9 * * *"
   },
   {
+    "timestamp": "2026-11-17T09:15:00Z",
+    "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "15 9 * * *"
+  },
+  {
     "timestamp": "2026-11-17T09:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -4375,7 +5101,7 @@
   },
   {
     "timestamp": "2026-11-17T09:20:00Z",
-    "app": "lidarr",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "20 9 * * *"
   },
@@ -4429,7 +5155,7 @@
   },
   {
     "timestamp": "2026-11-17T09:40:00Z",
-    "app": "matrix-synapse",
+    "app": "mealie",
     "function": "VolSync Backups",
     "cron": "40 9 * * *"
   },
@@ -4441,7 +5167,7 @@
   },
   {
     "timestamp": "2026-11-17T09:45:00Z",
-    "app": "mealie",
+    "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
   },
@@ -4453,19 +5179,19 @@
   },
   {
     "timestamp": "2026-11-17T09:50:00Z",
-    "app": "medialyze",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
   },
   {
     "timestamp": "2026-11-17T09:50:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "50 9 * * 2"
   },
   {
     "timestamp": "2026-11-17T09:55:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "55 9 * * *"
   },
@@ -4483,7 +5209,7 @@
   },
   {
     "timestamp": "2026-11-17T10:00:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "0 10 * * *"
   },
@@ -4495,7 +5221,7 @@
   },
   {
     "timestamp": "2026-11-17T10:05:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "5 10 * * *"
   },
@@ -4549,8 +5275,20 @@
   },
   {
     "timestamp": "2026-11-17T10:25:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "25 10 * * *"
   },
   {
@@ -4621,7 +5359,7 @@
   },
   {
     "timestamp": "2026-11-17T10:50:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "50 10 * * 2"
   },
@@ -4629,6 +5367,18 @@
     "timestamp": "2026-11-17T10:50:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "50 10 * * *"
   },
   {
@@ -4641,6 +5391,18 @@
     "timestamp": "2026-11-17T10:55:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "55 10 * * *"
   },
   {
@@ -4707,6 +5469,18 @@
     "timestamp": "2026-11-17T11:20:00Z",
     "app": "rybbit",
     "function": "VolSync Backups",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "20 11 * * *"
   },
   {
@@ -4788,9 +5562,27 @@
     "cron": "0 12 * * *"
   },
   {
+    "timestamp": "2026-11-17T12:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-17T12:05:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "5 12 * * *"
   },
   {
@@ -4803,6 +5595,18 @@
     "timestamp": "2026-11-17T12:10:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-17T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 12 * * *"
   },
   {
@@ -5058,6 +5862,12 @@
     "cron": "0 */6 * * *"
   },
   {
+    "timestamp": "2026-11-17T18:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-17T18:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -5310,6 +6120,66 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T00:00:00Z",
+    "app": "unknown",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
     "timestamp": "2026-11-18T00:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -5394,6 +6264,18 @@
     "cron": "0 2 * * *"
   },
   {
+    "timestamp": "2026-11-18T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
     "timestamp": "2026-11-18T02:05:00Z",
     "app": "openbao",
     "function": "S3 Backups (Backblaze B2)",
@@ -5463,6 +6345,18 @@
     "timestamp": "2026-11-18T03:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 3 * * *"
   },
   {
@@ -5539,7 +6433,7 @@
   },
   {
     "timestamp": "2026-11-18T03:45:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Synology NAS)",
     "cron": "45 3 * * *"
   },
@@ -5551,14 +6445,14 @@
   },
   {
     "timestamp": "2026-11-18T03:50:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
+    "app": "pocket-id-operator",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "50 3 * * *"
   },
   {
     "timestamp": "2026-11-18T03:55:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Synology NAS)",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
     "cron": "55 3 * * *"
   },
   {
@@ -5577,6 +6471,24 @@
     "timestamp": "2026-11-18T04:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T04:00:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "0 4 * * *"
   },
   {
@@ -5736,6 +6648,12 @@
     "cron": "0 0 6 * * *"
   },
   {
+    "timestamp": "2026-11-18T06:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-18T06:05:00Z",
     "app": "n8n",
     "function": "Postgres Backups",
@@ -5785,13 +6703,13 @@
   },
   {
     "timestamp": "2026-11-18T06:30:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "Postgres Backups",
     "cron": "0 30 6 * * *"
   },
   {
     "timestamp": "2026-11-18T06:35:00Z",
-    "app": "postiz",
+    "app": "pocket-id-operator",
     "function": "Postgres Backups",
     "cron": "0 35 6 * * *"
   },
@@ -5803,13 +6721,13 @@
   },
   {
     "timestamp": "2026-11-18T06:40:00Z",
-    "app": "radarr",
+    "app": "postiz",
     "function": "Postgres Backups",
     "cron": "0 40 6 * * *"
   },
   {
     "timestamp": "2026-11-18T06:45:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "Postgres Backups",
     "cron": "0 45 6 * * *"
   },
@@ -5821,13 +6739,13 @@
   },
   {
     "timestamp": "2026-11-18T06:50:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "Postgres Backups",
     "cron": "0 50 6 * * *"
   },
   {
     "timestamp": "2026-11-18T06:55:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "Postgres Backups",
     "cron": "0 55 6 * * *"
   },
@@ -5839,13 +6757,13 @@
   },
   {
     "timestamp": "2026-11-18T07:00:00Z",
-    "app": "reactive-resume",
+    "app": "radarr-standup",
     "function": "Postgres Backups",
     "cron": "0 0 7 * * *"
   },
   {
     "timestamp": "2026-11-18T07:05:00Z",
-    "app": "rybbit",
+    "app": "reactive-resume",
     "function": "Postgres Backups",
     "cron": "0 5 7 * * *"
   },
@@ -5857,13 +6775,13 @@
   },
   {
     "timestamp": "2026-11-18T07:10:00Z",
-    "app": "sonarr",
+    "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 10 7 * * *"
   },
   {
     "timestamp": "2026-11-18T07:15:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "Postgres Backups",
     "cron": "0 15 7 * * *"
   },
@@ -5875,13 +6793,13 @@
   },
   {
     "timestamp": "2026-11-18T07:20:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "Postgres Backups",
     "cron": "0 20 7 * * *"
   },
   {
     "timestamp": "2026-11-18T07:25:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "Postgres Backups",
     "cron": "0 25 7 * * *"
   },
@@ -5899,7 +6817,7 @@
   },
   {
     "timestamp": "2026-11-18T07:30:00Z",
-    "app": "thingport",
+    "app": "sparkyfitness",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
   },
@@ -5917,7 +6835,7 @@
   },
   {
     "timestamp": "2026-11-18T07:35:00Z",
-    "app": "vaultwarden",
+    "app": "thingport",
     "function": "Postgres Backups",
     "cron": "0 35 7 * * *"
   },
@@ -5935,7 +6853,7 @@
   },
   {
     "timestamp": "2026-11-18T07:40:00Z",
-    "app": "yamtrack",
+    "app": "vaultwarden",
     "function": "Postgres Backups",
     "cron": "0 40 7 * * *"
   },
@@ -5948,6 +6866,12 @@
   {
     "timestamp": "2026-11-18T07:45:00Z",
     "app": "pipedash",
+    "function": "Postgres Backups",
+    "cron": "0 45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T07:45:00Z",
+    "app": "yamtrack",
     "function": "Postgres Backups",
     "cron": "0 45 7 * * *"
   },
@@ -6018,6 +6942,18 @@
     "cron": "20 8 * * *"
   },
   {
+    "timestamp": "2026-11-18T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
     "timestamp": "2026-11-18T08:25:00Z",
     "app": "freshrss",
     "function": "VolSync Backups",
@@ -6078,6 +7014,18 @@
     "cron": "55 8 * * *"
   },
   {
+    "timestamp": "2026-11-18T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
     "timestamp": "2026-11-18T09:00:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -6087,6 +7035,18 @@
     "timestamp": "2026-11-18T09:00:00Z",
     "app": "jellyfin",
     "function": "VolSync Backups",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 9 * * *"
   },
   {
@@ -6108,6 +7068,12 @@
     "cron": "10 9 * * *"
   },
   {
+    "timestamp": "2026-11-18T09:15:00Z",
+    "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "15 9 * * *"
+  },
+  {
     "timestamp": "2026-11-18T09:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -6115,7 +7081,7 @@
   },
   {
     "timestamp": "2026-11-18T09:20:00Z",
-    "app": "lidarr",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "20 9 * * *"
   },
@@ -6156,6 +7122,18 @@
     "cron": "35 9 * * *"
   },
   {
+    "timestamp": "2026-11-18T09:35:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "35 9 * * 3"
+  },
+  {
+    "timestamp": "2026-11-18T09:35:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "35 9 * * 3"
+  },
+  {
     "timestamp": "2026-11-18T09:40:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -6169,9 +7147,21 @@
   },
   {
     "timestamp": "2026-11-18T09:40:00Z",
-    "app": "matrix-synapse",
+    "app": "mealie",
     "function": "VolSync Backups",
     "cron": "40 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T09:40:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "40 9 * * 3"
+  },
+  {
+    "timestamp": "2026-11-18T09:40:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "40 9 * * 3"
   },
   {
     "timestamp": "2026-11-18T09:45:00Z",
@@ -6181,7 +7171,7 @@
   },
   {
     "timestamp": "2026-11-18T09:45:00Z",
-    "app": "mealie",
+    "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
   },
@@ -6193,19 +7183,19 @@
   },
   {
     "timestamp": "2026-11-18T09:50:00Z",
-    "app": "medialyze",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
   },
   {
     "timestamp": "2026-11-18T09:50:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "50 9 * * 3"
   },
   {
     "timestamp": "2026-11-18T09:55:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "55 9 * * *"
   },
@@ -6223,7 +7213,7 @@
   },
   {
     "timestamp": "2026-11-18T10:00:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "0 10 * * *"
   },
@@ -6235,7 +7225,7 @@
   },
   {
     "timestamp": "2026-11-18T10:05:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "5 10 * * *"
   },
@@ -6289,8 +7279,20 @@
   },
   {
     "timestamp": "2026-11-18T10:25:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "25 10 * * *"
   },
   {
@@ -6324,6 +7326,18 @@
     "cron": "35 10 * * *"
   },
   {
+    "timestamp": "2026-11-18T10:35:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "35 10 * * 3"
+  },
+  {
+    "timestamp": "2026-11-18T10:35:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "35 10 * * 3"
+  },
+  {
     "timestamp": "2026-11-18T10:40:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -6340,6 +7354,18 @@
     "app": "postiz",
     "function": "VolSync Backups",
     "cron": "40 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:40:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "40 10 * * 3"
+  },
+  {
+    "timestamp": "2026-11-18T10:40:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "40 10 * * 3"
   },
   {
     "timestamp": "2026-11-18T10:45:00Z",
@@ -6361,7 +7387,7 @@
   },
   {
     "timestamp": "2026-11-18T10:50:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "50 10 * * 3"
   },
@@ -6369,6 +7395,18 @@
     "timestamp": "2026-11-18T10:50:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "50 10 * * *"
   },
   {
@@ -6381,6 +7419,18 @@
     "timestamp": "2026-11-18T10:55:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "55 10 * * *"
   },
   {
@@ -6444,6 +7494,18 @@
     "cron": "20 11 * * *"
   },
   {
+    "timestamp": "2026-11-18T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 11 * * *"
+  },
+  {
     "timestamp": "2026-11-18T11:25:00Z",
     "app": "searxng",
     "function": "VolSync Backups",
@@ -6498,15 +7560,45 @@
     "cron": "0 12 * * *"
   },
   {
+    "timestamp": "2026-11-18T12:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-18T12:05:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
   {
+    "timestamp": "2026-11-18T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
     "timestamp": "2026-11-18T12:10:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-18T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 12 * * *"
   },
   {
@@ -6552,6 +7644,12 @@
     "cron": "0 */6 * * *"
   },
   {
+    "timestamp": "2026-11-18T18:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-19T00:00:00Z",
     "app": "gitea",
     "function": "Gitea Tasks",
@@ -6588,6 +7686,66 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T00:00:00Z",
+    "app": "unknown",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
     "timestamp": "2026-11-19T02:00:00Z",
     "app": "kaneo",
     "function": "S3 Backups (Backblaze B2)",
@@ -6597,6 +7755,18 @@
     "timestamp": "2026-11-19T02:00:00Z",
     "app": "talos",
     "function": "Talos Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 2 * * *"
   },
   {
@@ -6633,6 +7803,18 @@
     "timestamp": "2026-11-19T03:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 3 * * *"
   },
   {
@@ -6685,20 +7867,20 @@
   },
   {
     "timestamp": "2026-11-19T03:45:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Synology NAS)",
     "cron": "45 3 * * *"
   },
   {
     "timestamp": "2026-11-19T03:50:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
+    "app": "pocket-id-operator",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "50 3 * * *"
   },
   {
     "timestamp": "2026-11-19T03:55:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Synology NAS)",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
     "cron": "55 3 * * *"
   },
   {
@@ -6711,6 +7893,24 @@
     "timestamp": "2026-11-19T04:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T04:00:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "0 4 * * *"
   },
   {
@@ -6798,6 +7998,12 @@
     "cron": "0 0 6 * * *"
   },
   {
+    "timestamp": "2026-11-19T06:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-19T06:05:00Z",
     "app": "n8n",
     "function": "Postgres Backups",
@@ -6829,73 +8035,73 @@
   },
   {
     "timestamp": "2026-11-19T06:30:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "Postgres Backups",
     "cron": "0 30 6 * * *"
   },
   {
     "timestamp": "2026-11-19T06:35:00Z",
-    "app": "postiz",
+    "app": "pocket-id-operator",
     "function": "Postgres Backups",
     "cron": "0 35 6 * * *"
   },
   {
     "timestamp": "2026-11-19T06:40:00Z",
-    "app": "radarr",
+    "app": "postiz",
     "function": "Postgres Backups",
     "cron": "0 40 6 * * *"
   },
   {
     "timestamp": "2026-11-19T06:45:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "Postgres Backups",
     "cron": "0 45 6 * * *"
   },
   {
     "timestamp": "2026-11-19T06:50:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "Postgres Backups",
     "cron": "0 50 6 * * *"
   },
   {
     "timestamp": "2026-11-19T06:55:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "Postgres Backups",
     "cron": "0 55 6 * * *"
   },
   {
     "timestamp": "2026-11-19T07:00:00Z",
-    "app": "reactive-resume",
+    "app": "radarr-standup",
     "function": "Postgres Backups",
     "cron": "0 0 7 * * *"
   },
   {
     "timestamp": "2026-11-19T07:05:00Z",
-    "app": "rybbit",
+    "app": "reactive-resume",
     "function": "Postgres Backups",
     "cron": "0 5 7 * * *"
   },
   {
     "timestamp": "2026-11-19T07:10:00Z",
-    "app": "sonarr",
+    "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 10 7 * * *"
   },
   {
     "timestamp": "2026-11-19T07:15:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "Postgres Backups",
     "cron": "0 15 7 * * *"
   },
   {
     "timestamp": "2026-11-19T07:20:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "Postgres Backups",
     "cron": "0 20 7 * * *"
   },
   {
     "timestamp": "2026-11-19T07:25:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "Postgres Backups",
     "cron": "0 25 7 * * *"
   },
@@ -6907,7 +8113,7 @@
   },
   {
     "timestamp": "2026-11-19T07:30:00Z",
-    "app": "thingport",
+    "app": "sparkyfitness",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
   },
@@ -6925,7 +8131,7 @@
   },
   {
     "timestamp": "2026-11-19T07:35:00Z",
-    "app": "vaultwarden",
+    "app": "thingport",
     "function": "Postgres Backups",
     "cron": "0 35 7 * * *"
   },
@@ -6937,7 +8143,7 @@
   },
   {
     "timestamp": "2026-11-19T07:40:00Z",
-    "app": "yamtrack",
+    "app": "vaultwarden",
     "function": "Postgres Backups",
     "cron": "0 40 7 * * *"
   },
@@ -6950,6 +8156,12 @@
   {
     "timestamp": "2026-11-19T07:45:00Z",
     "app": "pipedash",
+    "function": "Postgres Backups",
+    "cron": "0 45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T07:45:00Z",
+    "app": "yamtrack",
     "function": "Postgres Backups",
     "cron": "0 45 7 * * *"
   },
@@ -6996,6 +8208,18 @@
     "cron": "20 8 * * *"
   },
   {
+    "timestamp": "2026-11-19T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
     "timestamp": "2026-11-19T08:25:00Z",
     "app": "freshrss",
     "function": "VolSync Backups",
@@ -7038,9 +8262,33 @@
     "cron": "55 8 * * *"
   },
   {
+    "timestamp": "2026-11-19T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
     "timestamp": "2026-11-19T09:00:00Z",
     "app": "jellyfin",
     "function": "VolSync Backups",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 9 * * *"
   },
   {
@@ -7056,8 +8304,14 @@
     "cron": "10 9 * * *"
   },
   {
-    "timestamp": "2026-11-19T09:20:00Z",
+    "timestamp": "2026-11-19T09:15:00Z",
     "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "15 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T09:20:00Z",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "20 9 * * *"
   },
@@ -7099,9 +8353,21 @@
   },
   {
     "timestamp": "2026-11-19T09:40:00Z",
-    "app": "matrix-synapse",
+    "app": "mealie",
     "function": "VolSync Backups",
     "cron": "40 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T09:40:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "40 9 * * 4"
+  },
+  {
+    "timestamp": "2026-11-19T09:40:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "40 9 * * 4"
   },
   {
     "timestamp": "2026-11-19T09:45:00Z",
@@ -7111,13 +8377,13 @@
   },
   {
     "timestamp": "2026-11-19T09:45:00Z",
-    "app": "mealie",
+    "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
   },
   {
     "timestamp": "2026-11-19T09:50:00Z",
-    "app": "medialyze",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
   },
@@ -7129,7 +8395,7 @@
   },
   {
     "timestamp": "2026-11-19T09:55:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "55 9 * * *"
   },
@@ -7141,7 +8407,7 @@
   },
   {
     "timestamp": "2026-11-19T10:00:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "0 10 * * *"
   },
@@ -7152,8 +8418,20 @@
     "cron": "0 10 * * 4"
   },
   {
+    "timestamp": "2026-11-19T10:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 10 * * 4"
+  },
+  {
+    "timestamp": "2026-11-19T10:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 10 * * 4"
+  },
+  {
     "timestamp": "2026-11-19T10:05:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "5 10 * * *"
   },
@@ -7195,8 +8473,20 @@
   },
   {
     "timestamp": "2026-11-19T10:25:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "25 10 * * *"
   },
   {
@@ -7236,6 +8526,18 @@
     "cron": "40 10 * * *"
   },
   {
+    "timestamp": "2026-11-19T10:40:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "40 10 * * 4"
+  },
+  {
+    "timestamp": "2026-11-19T10:40:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "40 10 * * 4"
+  },
+  {
     "timestamp": "2026-11-19T10:45:00Z",
     "app": "matrix-synapse",
     "function": "VolSync Backups",
@@ -7260,6 +8562,18 @@
     "cron": "50 10 * * *"
   },
   {
+    "timestamp": "2026-11-19T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
     "timestamp": "2026-11-19T10:55:00Z",
     "app": "prowlarr",
     "function": "VolSync Backups",
@@ -7272,6 +8586,18 @@
     "cron": "55 10 * * *"
   },
   {
+    "timestamp": "2026-11-19T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
     "timestamp": "2026-11-19T11:00:00Z",
     "app": "radarr",
     "function": "VolSync Backups",
@@ -7281,6 +8607,18 @@
     "timestamp": "2026-11-19T11:00:00Z",
     "app": "rybbit",
     "function": "VolSync Backups",
+    "cron": "0 11 * * 4"
+  },
+  {
+    "timestamp": "2026-11-19T11:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 11 * * 4"
+  },
+  {
+    "timestamp": "2026-11-19T11:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 11 * * 4"
   },
   {
@@ -7317,6 +8655,18 @@
     "timestamp": "2026-11-19T11:20:00Z",
     "app": "rybbit",
     "function": "VolSync Backups",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "20 11 * * *"
   },
   {
@@ -7374,15 +8724,45 @@
     "cron": "0 12 * * *"
   },
   {
+    "timestamp": "2026-11-19T12:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-19T12:05:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
   {
+    "timestamp": "2026-11-19T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
     "timestamp": "2026-11-19T12:10:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-19T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 12 * * *"
   },
   {
@@ -7428,6 +8808,12 @@
     "cron": "0 */6 * * *"
   },
   {
+    "timestamp": "2026-11-19T18:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-20T00:00:00Z",
     "app": "gitea",
     "function": "Gitea Tasks",
@@ -7464,6 +8850,66 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "app": "unknown",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
     "timestamp": "2026-11-20T02:00:00Z",
     "app": "karakeep",
     "function": "S3 Backups (Backblaze B2)",
@@ -7476,8 +8922,20 @@
     "cron": "0 2 * * *"
   },
   {
+    "timestamp": "2026-11-20T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
     "timestamp": "2026-11-20T02:05:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Backblaze B2)",
     "cron": "5 2 * * 5"
   },
@@ -7489,7 +8947,7 @@
   },
   {
     "timestamp": "2026-11-20T02:35:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Raspberry Pi)",
     "cron": "35 2 * * 5"
   },
@@ -7509,6 +8967,18 @@
     "timestamp": "2026-11-20T03:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 3 * * *"
   },
   {
@@ -7561,20 +9031,20 @@
   },
   {
     "timestamp": "2026-11-20T03:45:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Synology NAS)",
     "cron": "45 3 * * *"
   },
   {
     "timestamp": "2026-11-20T03:50:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
+    "app": "pocket-id-operator",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "50 3 * * *"
   },
   {
     "timestamp": "2026-11-20T03:55:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Synology NAS)",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
     "cron": "55 3 * * *"
   },
   {
@@ -7587,6 +9057,24 @@
     "timestamp": "2026-11-20T04:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T04:00:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "0 4 * * *"
   },
   {
@@ -7674,6 +9162,12 @@
     "cron": "0 0 6 * * *"
   },
   {
+    "timestamp": "2026-11-20T06:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-20T06:05:00Z",
     "app": "n8n",
     "function": "Postgres Backups",
@@ -7705,73 +9199,73 @@
   },
   {
     "timestamp": "2026-11-20T06:30:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "Postgres Backups",
     "cron": "0 30 6 * * *"
   },
   {
     "timestamp": "2026-11-20T06:35:00Z",
-    "app": "postiz",
+    "app": "pocket-id-operator",
     "function": "Postgres Backups",
     "cron": "0 35 6 * * *"
   },
   {
     "timestamp": "2026-11-20T06:40:00Z",
-    "app": "radarr",
+    "app": "postiz",
     "function": "Postgres Backups",
     "cron": "0 40 6 * * *"
   },
   {
     "timestamp": "2026-11-20T06:45:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "Postgres Backups",
     "cron": "0 45 6 * * *"
   },
   {
     "timestamp": "2026-11-20T06:50:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "Postgres Backups",
     "cron": "0 50 6 * * *"
   },
   {
     "timestamp": "2026-11-20T06:55:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "Postgres Backups",
     "cron": "0 55 6 * * *"
   },
   {
     "timestamp": "2026-11-20T07:00:00Z",
-    "app": "reactive-resume",
+    "app": "radarr-standup",
     "function": "Postgres Backups",
     "cron": "0 0 7 * * *"
   },
   {
     "timestamp": "2026-11-20T07:05:00Z",
-    "app": "rybbit",
+    "app": "reactive-resume",
     "function": "Postgres Backups",
     "cron": "0 5 7 * * *"
   },
   {
     "timestamp": "2026-11-20T07:10:00Z",
-    "app": "sonarr",
+    "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 10 7 * * *"
   },
   {
     "timestamp": "2026-11-20T07:15:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "Postgres Backups",
     "cron": "0 15 7 * * *"
   },
   {
     "timestamp": "2026-11-20T07:20:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "Postgres Backups",
     "cron": "0 20 7 * * *"
   },
   {
     "timestamp": "2026-11-20T07:25:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "Postgres Backups",
     "cron": "0 25 7 * * *"
   },
@@ -7783,7 +9277,7 @@
   },
   {
     "timestamp": "2026-11-20T07:30:00Z",
-    "app": "thingport",
+    "app": "sparkyfitness",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
   },
@@ -7801,7 +9295,7 @@
   },
   {
     "timestamp": "2026-11-20T07:35:00Z",
-    "app": "vaultwarden",
+    "app": "thingport",
     "function": "Postgres Backups",
     "cron": "0 35 7 * * *"
   },
@@ -7813,7 +9307,7 @@
   },
   {
     "timestamp": "2026-11-20T07:40:00Z",
-    "app": "yamtrack",
+    "app": "vaultwarden",
     "function": "Postgres Backups",
     "cron": "0 40 7 * * *"
   },
@@ -7826,6 +9320,12 @@
   {
     "timestamp": "2026-11-20T07:45:00Z",
     "app": "pipedash",
+    "function": "Postgres Backups",
+    "cron": "0 45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T07:45:00Z",
+    "app": "yamtrack",
     "function": "Postgres Backups",
     "cron": "0 45 7 * * *"
   },
@@ -7872,6 +9372,18 @@
     "cron": "20 8 * * *"
   },
   {
+    "timestamp": "2026-11-20T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
     "timestamp": "2026-11-20T08:25:00Z",
     "app": "freshrss",
     "function": "VolSync Backups",
@@ -7914,9 +9426,33 @@
     "cron": "55 8 * * *"
   },
   {
+    "timestamp": "2026-11-20T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
     "timestamp": "2026-11-20T09:00:00Z",
     "app": "jellyfin",
     "function": "VolSync Backups",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 9 * * *"
   },
   {
@@ -7932,8 +9468,14 @@
     "cron": "10 9 * * *"
   },
   {
-    "timestamp": "2026-11-20T09:20:00Z",
+    "timestamp": "2026-11-20T09:15:00Z",
     "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "15 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T09:20:00Z",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "20 9 * * *"
   },
@@ -7975,25 +9517,19 @@
   },
   {
     "timestamp": "2026-11-20T09:40:00Z",
-    "app": "matrix-synapse",
+    "app": "mealie",
     "function": "VolSync Backups",
     "cron": "40 9 * * *"
   },
   {
     "timestamp": "2026-11-20T09:45:00Z",
-    "app": "matrix-synapse",
-    "function": "VolSync Backups",
-    "cron": "45 9 * * 5"
-  },
-  {
-    "timestamp": "2026-11-20T09:45:00Z",
-    "app": "mealie",
+    "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
   },
   {
     "timestamp": "2026-11-20T09:50:00Z",
-    "app": "medialyze",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
   },
@@ -8005,7 +9541,7 @@
   },
   {
     "timestamp": "2026-11-20T09:55:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "55 9 * * *"
   },
@@ -8016,8 +9552,20 @@
     "cron": "55 9 * * 5"
   },
   {
+    "timestamp": "2026-11-20T09:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 9 * * 5"
+  },
+  {
+    "timestamp": "2026-11-20T09:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 9 * * 5"
+  },
+  {
     "timestamp": "2026-11-20T10:00:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "0 10 * * *"
   },
@@ -8029,7 +9577,7 @@
   },
   {
     "timestamp": "2026-11-20T10:05:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "5 10 * * *"
   },
@@ -8065,8 +9613,20 @@
   },
   {
     "timestamp": "2026-11-20T10:25:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "25 10 * * *"
   },
   {
@@ -8107,7 +9667,7 @@
   },
   {
     "timestamp": "2026-11-20T10:45:00Z",
-    "app": "matrix-synapse",
+    "app": "mealie",
     "function": "VolSync Backups",
     "cron": "45 10 * * 5"
   },
@@ -8130,6 +9690,18 @@
     "cron": "50 10 * * *"
   },
   {
+    "timestamp": "2026-11-20T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
     "timestamp": "2026-11-20T10:55:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
@@ -8139,6 +9711,30 @@
     "timestamp": "2026-11-20T10:55:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
+    "cron": "55 10 * * 5"
+  },
+  {
+    "timestamp": "2026-11-20T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * 5"
+  },
+  {
+    "timestamp": "2026-11-20T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "55 10 * * 5"
   },
   {
@@ -8181,6 +9777,18 @@
     "timestamp": "2026-11-20T11:20:00Z",
     "app": "rybbit",
     "function": "VolSync Backups",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "20 11 * * *"
   },
   {
@@ -8238,15 +9846,45 @@
     "cron": "0 12 * * *"
   },
   {
+    "timestamp": "2026-11-20T12:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-20T12:05:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
   {
+    "timestamp": "2026-11-20T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
     "timestamp": "2026-11-20T12:10:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-20T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 12 * * *"
   },
   {
@@ -8292,6 +9930,12 @@
     "cron": "0 */6 * * *"
   },
   {
+    "timestamp": "2026-11-20T18:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-21T00:00:00Z",
     "app": "gitea",
     "function": "Gitea Tasks",
@@ -8328,14 +9972,86 @@
     "cron": "0 0 * * *"
   },
   {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "Postgres Backups",
+    "cron": "0 0 0 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T00:00:00Z",
+    "app": "unknown",
+    "function": "S3 Bucket Backups",
+    "cron": "0 0 * * *"
+  },
+  {
     "timestamp": "2026-11-21T02:00:00Z",
     "app": "talos",
     "function": "Talos Tasks",
     "cron": "0 2 * * *"
   },
   {
+    "timestamp": "2026-11-21T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T02:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 2 * * *"
+  },
+  {
     "timestamp": "2026-11-21T02:05:00Z",
-    "app": "psmdb-operator",
+    "app": "pocket-id-operator",
     "function": "S3 Backups (Backblaze B2)",
     "cron": "5 2 * * 6"
   },
@@ -8347,7 +10063,7 @@
   },
   {
     "timestamp": "2026-11-21T02:35:00Z",
-    "app": "psmdb-operator",
+    "app": "pocket-id-operator",
     "function": "S3 Backups (Raspberry Pi)",
     "cron": "35 2 * * 6"
   },
@@ -8367,6 +10083,18 @@
     "timestamp": "2026-11-21T03:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 3 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T03:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 3 * * *"
   },
   {
@@ -8419,20 +10147,20 @@
   },
   {
     "timestamp": "2026-11-21T03:45:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "S3 Backups (Synology NAS)",
     "cron": "45 3 * * *"
   },
   {
     "timestamp": "2026-11-21T03:50:00Z",
-    "app": "reactive-resume",
-    "function": "S3 Bucket Backups",
+    "app": "pocket-id-operator",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "50 3 * * *"
   },
   {
     "timestamp": "2026-11-21T03:55:00Z",
-    "app": "web-assets",
-    "function": "S3 Backups (Synology NAS)",
+    "app": "reactive-resume",
+    "function": "S3 Bucket Backups",
     "cron": "55 3 * * *"
   },
   {
@@ -8445,6 +10173,24 @@
     "timestamp": "2026-11-21T04:00:00Z",
     "app": "talos",
     "function": "S3 Bucket Backups",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T04:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T04:00:00Z",
+    "app": "web-assets",
+    "function": "S3 Backups (Synology NAS)",
     "cron": "0 4 * * *"
   },
   {
@@ -8532,6 +10278,12 @@
     "cron": "0 0 6 * * *"
   },
   {
+    "timestamp": "2026-11-21T06:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-21T06:05:00Z",
     "app": "n8n",
     "function": "Postgres Backups",
@@ -8563,73 +10315,73 @@
   },
   {
     "timestamp": "2026-11-21T06:30:00Z",
-    "app": "pocket-id-operator",
+    "app": "picpeak",
     "function": "Postgres Backups",
     "cron": "0 30 6 * * *"
   },
   {
     "timestamp": "2026-11-21T06:35:00Z",
-    "app": "postiz",
+    "app": "pocket-id-operator",
     "function": "Postgres Backups",
     "cron": "0 35 6 * * *"
   },
   {
     "timestamp": "2026-11-21T06:40:00Z",
-    "app": "radarr",
+    "app": "postiz",
     "function": "Postgres Backups",
     "cron": "0 40 6 * * *"
   },
   {
     "timestamp": "2026-11-21T06:45:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "Postgres Backups",
     "cron": "0 45 6 * * *"
   },
   {
     "timestamp": "2026-11-21T06:50:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "Postgres Backups",
     "cron": "0 50 6 * * *"
   },
   {
     "timestamp": "2026-11-21T06:55:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "Postgres Backups",
     "cron": "0 55 6 * * *"
   },
   {
     "timestamp": "2026-11-21T07:00:00Z",
-    "app": "reactive-resume",
+    "app": "radarr-standup",
     "function": "Postgres Backups",
     "cron": "0 0 7 * * *"
   },
   {
     "timestamp": "2026-11-21T07:05:00Z",
-    "app": "rybbit",
+    "app": "reactive-resume",
     "function": "Postgres Backups",
     "cron": "0 5 7 * * *"
   },
   {
     "timestamp": "2026-11-21T07:10:00Z",
-    "app": "sonarr",
+    "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 10 7 * * *"
   },
   {
     "timestamp": "2026-11-21T07:15:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "Postgres Backups",
     "cron": "0 15 7 * * *"
   },
   {
     "timestamp": "2026-11-21T07:20:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "Postgres Backups",
     "cron": "0 20 7 * * *"
   },
   {
     "timestamp": "2026-11-21T07:25:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "Postgres Backups",
     "cron": "0 25 7 * * *"
   },
@@ -8641,7 +10393,7 @@
   },
   {
     "timestamp": "2026-11-21T07:30:00Z",
-    "app": "thingport",
+    "app": "sparkyfitness",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
   },
@@ -8659,7 +10411,7 @@
   },
   {
     "timestamp": "2026-11-21T07:35:00Z",
-    "app": "vaultwarden",
+    "app": "thingport",
     "function": "Postgres Backups",
     "cron": "0 35 7 * * *"
   },
@@ -8671,7 +10423,7 @@
   },
   {
     "timestamp": "2026-11-21T07:40:00Z",
-    "app": "yamtrack",
+    "app": "vaultwarden",
     "function": "Postgres Backups",
     "cron": "0 40 7 * * *"
   },
@@ -8684,6 +10436,12 @@
   {
     "timestamp": "2026-11-21T07:45:00Z",
     "app": "pipedash",
+    "function": "Postgres Backups",
+    "cron": "0 45 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:45:00Z",
+    "app": "yamtrack",
     "function": "Postgres Backups",
     "cron": "0 45 7 * * *"
   },
@@ -8730,6 +10488,18 @@
     "cron": "20 8 * * *"
   },
   {
+    "timestamp": "2026-11-21T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 8 * * *"
+  },
+  {
     "timestamp": "2026-11-21T08:25:00Z",
     "app": "freshrss",
     "function": "VolSync Backups",
@@ -8772,9 +10542,33 @@
     "cron": "55 8 * * *"
   },
   {
+    "timestamp": "2026-11-21T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T08:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 8 * * *"
+  },
+  {
     "timestamp": "2026-11-21T09:00:00Z",
     "app": "jellyfin",
     "function": "VolSync Backups",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 9 * * *"
   },
   {
@@ -8790,8 +10584,14 @@
     "cron": "10 9 * * *"
   },
   {
-    "timestamp": "2026-11-21T09:20:00Z",
+    "timestamp": "2026-11-21T09:15:00Z",
     "app": "lidarr",
+    "function": "VolSync Backups",
+    "cron": "15 9 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T09:20:00Z",
+    "app": "matrix-synapse",
     "function": "VolSync Backups",
     "cron": "20 9 * * *"
   },
@@ -8833,19 +10633,25 @@
   },
   {
     "timestamp": "2026-11-21T09:40:00Z",
-    "app": "matrix-synapse",
+    "app": "mealie",
     "function": "VolSync Backups",
     "cron": "40 9 * * *"
   },
   {
     "timestamp": "2026-11-21T09:45:00Z",
-    "app": "mealie",
+    "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "45 9 * * *"
   },
   {
-    "timestamp": "2026-11-21T09:50:00Z",
+    "timestamp": "2026-11-21T09:45:00Z",
     "app": "medialyze",
+    "function": "VolSync Backups",
+    "cron": "45 9 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T09:50:00Z",
+    "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
   },
@@ -8857,7 +10663,7 @@
   },
   {
     "timestamp": "2026-11-21T09:55:00Z",
-    "app": "music-grabber",
+    "app": "n8n",
     "function": "VolSync Backups",
     "cron": "55 9 * * *"
   },
@@ -8868,8 +10674,20 @@
     "cron": "55 9 * * 6"
   },
   {
+    "timestamp": "2026-11-21T09:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 9 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T09:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 9 * * 6"
+  },
+  {
     "timestamp": "2026-11-21T10:00:00Z",
-    "app": "n8n",
+    "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "0 10 * * *"
   },
@@ -8881,7 +10699,7 @@
   },
   {
     "timestamp": "2026-11-21T10:05:00Z",
-    "app": "navidrome",
+    "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "5 10 * * *"
   },
@@ -8889,6 +10707,18 @@
     "timestamp": "2026-11-21T10:05:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "5 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "5 10 * * 6"
   },
   {
@@ -8917,8 +10747,20 @@
   },
   {
     "timestamp": "2026-11-21T10:25:00Z",
-    "app": "paperless-ngx",
+    "app": "picpeak",
     "function": "VolSync Backups",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "25 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:25:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "25 10 * * *"
   },
   {
@@ -8959,7 +10801,7 @@
   },
   {
     "timestamp": "2026-11-21T10:45:00Z",
-    "app": "mealie",
+    "app": "medialyze",
     "function": "VolSync Backups",
     "cron": "45 10 * * 6"
   },
@@ -8982,6 +10824,18 @@
     "cron": "50 10 * * *"
   },
   {
+    "timestamp": "2026-11-21T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:50:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "50 10 * * *"
+  },
+  {
     "timestamp": "2026-11-21T10:55:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
@@ -8991,6 +10845,30 @@
     "timestamp": "2026-11-21T10:55:00Z",
     "app": "qbittorrent",
     "function": "VolSync Backups",
+    "cron": "55 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "55 10 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T10:55:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "55 10 * * 6"
   },
   {
@@ -9018,6 +10896,18 @@
     "cron": "5 11 * * 6"
   },
   {
+    "timestamp": "2026-11-21T11:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 11 * * 6"
+  },
+  {
+    "timestamp": "2026-11-21T11:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 11 * * 6"
+  },
+  {
     "timestamp": "2026-11-21T11:10:00Z",
     "app": "radarr-anime",
     "function": "VolSync Backups",
@@ -9033,6 +10923,18 @@
     "timestamp": "2026-11-21T11:20:00Z",
     "app": "rybbit",
     "function": "VolSync Backups",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "20 11 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T11:20:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "20 11 * * *"
   },
   {
@@ -9090,15 +10992,45 @@
     "cron": "0 12 * * *"
   },
   {
+    "timestamp": "2026-11-21T12:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
     "timestamp": "2026-11-21T12:05:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
   {
+    "timestamp": "2026-11-21T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:05:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "5 12 * * *"
+  },
+  {
     "timestamp": "2026-11-21T12:10:00Z",
     "app": "tdarr",
     "function": "VolSync Backups",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
+    "cron": "10 12 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T12:10:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "10 12 * * *"
   },
   {
@@ -9141,6 +11073,12 @@
     "timestamp": "2026-11-21T18:00:00Z",
     "app": "gitea",
     "function": "Gitea Tasks",
+    "cron": "0 */6 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T18:00:00Z",
+    "app": "unknown",
+    "function": "Other Tasks",
     "cron": "0 */6 * * *"
   }
 ]

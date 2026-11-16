@@ -34,7 +34,7 @@ Bazarr manages and automates subtitle downloads for media indexed across the hom
 
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
-| **Compute (Requests)** | `12m` CPU / `320Mi` Memory                               |
+| **Compute (Requests)** | `22m` CPU / `300Mi` Memory                               |
 | **Storage Requested**  | 6Gi Total &mdash; `5Gi` (ceph-block), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`bazarr.alexlebens.dev`)  |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                       |

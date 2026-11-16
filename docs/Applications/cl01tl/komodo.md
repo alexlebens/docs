@@ -39,7 +39,7 @@ Strongly considering removing this. It requires MongoDB, but currently passed th
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `520m` CPU / `1.2Gi` Memory                                 |
+| **Compute (Requests)** | `570m` CPU / `1.3Gi` Memory                                 |
 | **Storage Requested**  | 21Gi Total &mdash; `11Gi` (ceph-block), `10Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`komodo.alexlebens.dev`)     |
 | **Database / Cache**   | Percona MongoDB                                             |

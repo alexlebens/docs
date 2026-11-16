@@ -43,7 +43,7 @@ The system is deployed with a decoupled microservice architecture:
 
 | Component              | Details                                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `85m` CPU / `856Mi` Memory                                                                 |
+| **Compute (Requests)** | `105m` CPU / `738Mi` Memory                                                                |
 | **Storage Requested**  | 22Gi Total &mdash; `10Gi` (ceph-block), `12Gi` (local-path)                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`rybbit.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                                 |
@@ -51,12 +51,12 @@ The system is deployed with a decoupled microservice architecture:
 
 ## Schedules & Backups
 
-| Job Type         | Schedule      |
-| ---------------- | ------------- |
-| Postgres Backups | `0 5 7 * * *` |
-| VolSync Backups  | `0 10 * * 4`  |
-| VolSync Backups  | `0 11 * * 4`  |
-| VolSync Backups  | `20 11 * * *` |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 10 7 * * *` |
+| VolSync Backups  | `0 10 * * 4`   |
+| VolSync Backups  | `0 11 * * 4`   |
+| VolSync Backups  | `20 11 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

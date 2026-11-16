@@ -39,7 +39,7 @@ Within the media stack, this standard HD/1080p Sonarr instance communicates with
 
 | Component              | Details                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `152m` CPU / `762Mi` Memory                                                     |
+| **Compute (Requests)** | `82m` CPU / `780Mi` Memory                                                      |
 | **Storage Requested**  | 33Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`sonarr.alexlebens.dev`)                         |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
@@ -50,7 +50,7 @@ Within the media stack, this standard HD/1080p Sonarr instance communicates with
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 10 7 * * *` |
+| Postgres Backups | `0 15 7 * * *` |
 | VolSync Backups  | `40 11 * * *`  |
 | VolSync Backups  | `5 10 * * 1`   |
 | VolSync Backups  | `5 11 * * 1`   |

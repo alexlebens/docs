@@ -50,7 +50,7 @@ Applications in Kubernetes target Tier A by setting `target: a` or `target: a_ps
 
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `20Mi` Memory                                |
+| **Compute (Requests)** | `5m` CPU / `20Mi` Memory                                 |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`a-ui.s3.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                     |
 | **Observability**      | Blackbox Probe                                           |

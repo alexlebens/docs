@@ -52,7 +52,7 @@ The deployment is split between the operator controller and the managed Grafana 
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `121m` CPU / `935Mi` Memory                                |
+| **Compute (Requests)** | `126m` CPU / `759Mi` Memory                                |
 | **Storage Requested**  | 14Gi Total &mdash; `2Gi` (ceph-block), `12Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`grafana.alexlebens.dev`)   |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                   |

@@ -37,7 +37,7 @@ Grocy is an open-source web-based ERP (Enterprise Resource Planning) software de
 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `25m` CPU / `128Mi` Memory                             |
+| **Compute (Requests)** | `10m` CPU / `50Mi` Memory                              |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`grocy.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe                                         |

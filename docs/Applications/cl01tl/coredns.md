@@ -33,7 +33,7 @@ The in-cluster DNS server for the `cl01tl` Talos Kubernetes cluster, handling `c
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `64Mi` Memory         |
+| **Compute (Requests)** | `50m` CPU / `40Mi` Memory         |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

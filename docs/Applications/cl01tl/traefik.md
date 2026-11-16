@@ -33,7 +33,7 @@ Traefik acts as the primary ingress controller and Gateway API implementation fo
 
 | Component              | Details                                           |
 | ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `150Mi` Memory                        |
+| **Compute (Requests)** | `50m` CPU / `170Mi` Memory                        |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

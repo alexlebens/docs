@@ -36,7 +36,7 @@ Plex is a personal media streaming server deployed on the `cl01tl` cluster that 
 
 | Component              | Details                                                      |
 | ---------------------- | ------------------------------------------------------------ |
-| **Compute (Requests)** | `100m` CPU / `700Mi` Memory                                  |
+| **Compute (Requests)** | `100m` CPU / `790Mi` Memory                                  |
 | **GPU / Acceleration** | intel/i915: 1                                                |
 | **Storage Requested**  | 201Gi Total &mdash; `200Gi` (ceph-block), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`plex.alexlebens.dev`)        |

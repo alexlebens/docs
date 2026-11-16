@@ -34,7 +34,7 @@ Tdarr is a distributed transcoding automation system and media health checker de
 
 | Component              | Details                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `111m` CPU / `670Mi` Memory                                                             |
+| **Compute (Requests)** | `126m` CPU / `940Mi` Memory                                                             |
 | **GPU / Acceleration** | intel/i915: 1                                                                           |
 | **Storage Requested**  | 201Gi Total &mdash; `100Gi` (ceph-block), `100Gi` (ceph-filesystem), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`tdarr.alexlebens.dev`)                                  |

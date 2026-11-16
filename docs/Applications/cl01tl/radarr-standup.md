@@ -41,7 +41,7 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 
 | Component              | Details                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `37m` CPU / `506Mi` Memory                                                      |
+| **Compute (Requests)** | `42m` CPU / `410Mi` Memory                                                      |
 | **Storage Requested**  | 33Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`radarr-standup.alexlebens.dev`)                 |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
@@ -50,12 +50,12 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 55 6 * * *` |
-| VolSync Backups  | `0 10 * * 3`   |
-| VolSync Backups  | `0 11 * * 3`   |
-| VolSync Backups  | `15 11 * * *`  |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 0 7 * * *` |
+| VolSync Backups  | `0 10 * * 3`  |
+| VolSync Backups  | `0 11 * * 3`  |
+| VolSync Backups  | `15 11 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

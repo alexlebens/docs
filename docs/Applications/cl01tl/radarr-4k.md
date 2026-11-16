@@ -41,7 +41,7 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 
 | Component              | Details                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `37m` CPU / `506Mi` Memory                                                      |
+| **Compute (Requests)** | `37m` CPU / `460Mi` Memory                                                      |
 | **Storage Requested**  | 33Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`radarr-4k.alexlebens.dev`)                      |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
@@ -52,7 +52,7 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 45 6 * * *` |
+| Postgres Backups | `0 50 6 * * *` |
 | VolSync Backups  | `0 10 * * 1`   |
 | VolSync Backups  | `0 11 * * 1`   |
 | VolSync Backups  | `5 11 * * *`   |

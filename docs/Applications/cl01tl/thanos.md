@@ -30,7 +30,7 @@ Thanos provides highly available, long-term metric storage offloading for Promet
 
 | Component              | Details                                  |
 | ---------------------- | ---------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `160Mi` Memory               |
+| **Compute (Requests)** | `20m` CPU / `130Mi` Memory               |
 | **Storage Requested**  | 250Gi Total &mdash; `250Gi` (ceph-block) |
 | **Observability**      | ServiceMonitor                           |
 

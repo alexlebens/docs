@@ -53,7 +53,7 @@ To prevent accidental application outages or cluster storage disruption during r
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `5m` CPU / `60Mi` Memory          |
+| **Compute (Requests)** | `5m` CPU / `70Mi` Memory          |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

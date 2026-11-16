@@ -40,7 +40,7 @@ Within the media processing stack, this standard HD/1080p Radarr instance coordi
 
 | Component              | Details                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `152m` CPU / `862Mi` Memory                                                     |
+| **Compute (Requests)** | `152m` CPU / `775Mi` Memory                                                     |
 | **Storage Requested**  | 33Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`radarr.alexlebens.dev`)                         |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
@@ -51,7 +51,7 @@ Within the media processing stack, this standard HD/1080p Radarr instance coordi
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 40 6 * * *` |
+| Postgres Backups | `0 45 6 * * *` |
 | VolSync Backups  | `0 10 * * 0`   |
 | VolSync Backups  | `0 11 * * *`   |
 | VolSync Backups  | `0 11 * * 0`   |

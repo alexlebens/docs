@@ -38,7 +38,7 @@ Serves standard DNS (port 53 UDP/TCP), DNS-over-TLS (port 853), and DNS-over-HTT
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `71m` CPU / `515Mi` Memory                                 |
+| **Compute (Requests)** | `66m` CPU / `525Mi` Memory                                 |
 | **Storage Requested**  | 13Gi Total &mdash; `1Gi` (ceph-block), `12Gi` (local-path) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                   |
 | **Observability**      | ServiceMonitor, Grafana Dashboard                          |

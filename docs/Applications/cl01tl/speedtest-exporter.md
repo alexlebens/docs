@@ -37,7 +37,7 @@ Speedtest Exporter is a lightweight Prometheus exporter that executes automated 
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `30Mi` Memory         |
+| **Compute (Requests)** | `5m` CPU / `30Mi` Memory          |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups

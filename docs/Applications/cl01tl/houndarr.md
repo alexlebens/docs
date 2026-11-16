@@ -37,7 +37,7 @@ Manages automatic upgrades and searches for content in the Servarr apps. Designe
 
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `6m` CPU / `190Mi` Memory                                 |
+| **Compute (Requests)** | `41m` CPU / `210Mi` Memory                                |
 | **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                      |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`houndarr.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                        |

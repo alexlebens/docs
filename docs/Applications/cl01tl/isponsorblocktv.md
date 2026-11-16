@@ -33,7 +33,7 @@ Connected to living room TV.
 
 | Component              | Details                  |
 | ---------------------- | ------------------------ |
-| **Compute (Requests)** | `1m` CPU / `50Mi` Memory |
+| **Compute (Requests)** | `1m` CPU / `60Mi` Memory |
 
 ## Schedules & Backups
 

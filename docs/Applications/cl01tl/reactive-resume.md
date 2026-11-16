@@ -38,7 +38,7 @@ The platform stores application documents and metadata within a dedicated [Cloud
 
 | Component              | Details                                                    |
 | ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `51m` CPU / `515Mi` Memory                                 |
+| **Compute (Requests)** | `41m` CPU / `427Mi` Memory                                 |
 | **Storage Requested**  | 13Gi Total &mdash; `1Gi` (ceph-block), `12Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`)    |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                   |
@@ -49,10 +49,10 @@ The platform stores application documents and metadata within a dedicated [Cloud
 
 | Job Type                  | Schedule      |
 | ------------------------- | ------------- |
-| Postgres Backups          | `0 0 7 * * *` |
-| S3 Backups (Backblaze B2) | `10 2 * * 0`  |
-| S3 Bucket Backups         | `40 2 * * 0`  |
-| S3 Bucket Backups         | `50 3 * * *`  |
+| Postgres Backups          | `0 5 7 * * *` |
+| S3 Backups (Backblaze B2) | `10 2 * * 1`  |
+| S3 Bucket Backups         | `40 2 * * 1`  |
+| S3 Bucket Backups         | `55 3 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

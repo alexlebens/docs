@@ -32,7 +32,7 @@ n8n is an extensible, fair-code workflow automation tool deployed to orchestrate
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `156m` CPU / `1.9Gi` Memory                                 |
+| **Compute (Requests)** | `136m` CPU / `1.5Gi` Memory                                 |
 | **Storage Requested**  | 35Gi Total &mdash; `11Gi` (ceph-block), `24Gi` (local-path) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`n8n.alexlebens.dev`)        |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                    |
@@ -45,9 +45,9 @@ n8n is an extensible, fair-code workflow automation tool deployed to orchestrate
 | ---------------- | ------------- |
 | Postgres Backups | `0 0 6 * * *` |
 | Postgres Backups | `0 5 6 * * *` |
-| VolSync Backups  | `0 10 * * *`  |
-| VolSync Backups  | `50 10 * * 2` |
-| VolSync Backups  | `50 9 * * 2`  |
+| VolSync Backups  | `50 10 * * 1` |
+| VolSync Backups  | `50 9 * * 1`  |
+| VolSync Backups  | `55 9 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

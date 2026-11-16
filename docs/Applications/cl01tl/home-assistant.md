@@ -38,7 +38,7 @@ Currently deployed as an active standby workload with configuration seeded and r
 
 | Component              | Details                                                         |
 | ---------------------- | --------------------------------------------------------------- |
-| **Compute (Requests)** | `5m` CPU / `350Mi` Memory                                       |
+| **Compute (Requests)** | `10m` CPU / `650Mi` Memory                                      |
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                            |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`home-assistant.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                            |

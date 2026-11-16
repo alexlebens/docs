@@ -33,7 +33,7 @@ VolSync is a Kubernetes operator that asynchronously replicates and backs up per
 
 | Component              | Details                           |
 | ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `100m` CPU / `64Mi` Memory        |
+| **Compute (Requests)** | `10m` CPU / `90Mi` Memory         |
 | **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
