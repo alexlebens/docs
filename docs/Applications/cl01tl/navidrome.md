@@ -48,10 +48,10 @@ Navidrome is an open-source, lightweight web-based music server and audio stream
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 10 6 * * *` |
-| VolSync Backups  | `0 10 * * *`   |
-| VolSync Backups  | `50 10 * * 2`  |
-| VolSync Backups  | `50 9 * * 2`   |
+| Postgres Backups | `0 15 6 * * *` |
+| VolSync Backups  | `5 10 * * *`   |
+| VolSync Backups  | `50 10 * * 3`  |
+| VolSync Backups  | `50 9 * * 3`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

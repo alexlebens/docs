@@ -49,9 +49,9 @@ Memos is a minimalist, open-source memo hub designed for quick capture, personal
 | Job Type                  | Schedule        |
 | ------------------------- | --------------- |
 | Postgres Backups          | `0 15 10 * * *` |
-| S3 Backups (Backblaze B2) | `5 2 * * 0`     |
-| S3 Backups (Raspberry Pi) | `35 2 * * 0`    |
-| S3 Backups (Synology NAS) | `30 3 * * *`    |
+| S3 Backups (Backblaze B2) | `5 2 * * 1`     |
+| S3 Backups (Raspberry Pi) | `35 2 * * 1`    |
+| S3 Backups (Synology NAS) | `35 3 * * *`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

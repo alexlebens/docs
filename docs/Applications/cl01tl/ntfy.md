@@ -47,9 +47,9 @@ Widely integrated across homelab infrastructure either natively (e.g., Harbor we
 
 | Job Type                  | Schedule       |
 | ------------------------- | -------------- |
-| Postgres Backups          | `0 15 6 * * *` |
-| S3 Backups (Raspberry Pi) | `35 2 * * 1`   |
-| S3 Backups (Synology NAS) | `35 3 * * *`   |
+| Postgres Backups          | `0 20 6 * * *` |
+| S3 Backups (Raspberry Pi) | `35 2 * * 2`   |
+| S3 Backups (Synology NAS) | `40 3 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

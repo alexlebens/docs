@@ -48,19 +48,19 @@ Paperless-ngx is an open-source document management system deployed on the `cl01
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 25 6 * * *` |
+| Postgres Backups | `0 30 6 * * *` |
 | VolSync Backups  | `10 10 * * *`  |
 | VolSync Backups  | `15 10 * * *`  |
 | VolSync Backups  | `20 10 * * *`  |
-| VolSync Backups  | `5 10 * * *`   |
-| VolSync Backups  | `50 10 * * 3`  |
+| VolSync Backups  | `25 10 * * *`  |
 | VolSync Backups  | `50 10 * * 4`  |
 | VolSync Backups  | `50 10 * * 5`  |
 | VolSync Backups  | `50 10 * * 6`  |
-| VolSync Backups  | `50 9 * * 3`   |
 | VolSync Backups  | `50 9 * * 4`   |
 | VolSync Backups  | `50 9 * * 5`   |
 | VolSync Backups  | `50 9 * * 6`   |
+| VolSync Backups  | `55 10 * * 0`  |
+| VolSync Backups  | `55 9 * * 0`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
