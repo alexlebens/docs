@@ -33,7 +33,7 @@ The deployment runs four parallel exporter controllers:
 
 - **Multi-Target S3 Capacity Telemetry:** Tracks storage consumption, bucket quotas, and object growth rates across both local NVMe/HDD storage clusters and cloud tiers.
 - **Dedicated Exporter Controllers:** Runs independent exporter daemons per storage tier to prevent API rate-limiting or latency contention.
-- **Observability:** Prometheus metrics collected via `ServiceMonitor` definitions with custom scrape intervals (30 minutes for local tiers, 6 hours for Backblaze B2) and visualized in Grafana.
+- **Observability:** Prometheus metrics collected via `ServiceMonitor` definitions with custom scrape intervals (30 minutes for `b-cl01tl` and `c-ps10rp`, 6 hours for `a-ps02sn` and Backblaze B2) and visualized in Grafana.
 
 ## Deployed Resources
 

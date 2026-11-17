@@ -41,11 +41,11 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 
 | Component              | Details                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `32m` CPU / `410Mi` Memory                                                      |
+| **Compute (Requests)** | `31m` CPU / `390Mi` Memory                                                      |
 | **Storage Requested**  | 33Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`radarr-anime.alexlebens.dev`)                   |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                              |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                            |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                  |
 
 ## Schedules & Backups

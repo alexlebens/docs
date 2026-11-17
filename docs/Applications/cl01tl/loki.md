@@ -44,7 +44,9 @@ Within the homelab observability stack, Loki collects and indexes logs streamed 
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+| Job Type          | Schedule    |
+| ----------------- | ----------- |
+| S3 Bucket Backups | `0 3 * * 0` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

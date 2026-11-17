@@ -39,7 +39,7 @@ icon: material/camera-iris
 
 | Component              | Details                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `117m` CPU / `563Mi` Memory                                                     |
+| **Compute (Requests)** | `115m` CPU / `531Mi` Memory                                                     |
 | **Storage Requested**  | 26Gi Total &mdash; `10Gi` (ceph-block), `13Gi` (local-path), `3Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`pictures.alexlebens.dev`)                       |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                        |
