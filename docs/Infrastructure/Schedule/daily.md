@@ -107,6 +107,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 08:20 | [foldergram](../../Applications/cl01tl/foldergram.md) | VolSync Backups | `20 8 * * *` |
     | 08:20 | System | Other Tasks | `20 8 * * *` |
     | 08:25 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `25 8 * * *` |
+    | 08:25 | [job-ops](../../Applications/cl01tl/job-ops.md) | VolSync Backups | `25 8 * * *` |
     | 08:25 | System | Other Tasks | `25 8 * * *` |
     | 08:30 | [frigate](../../Applications/cl01tl/frigate.md) | VolSync Backups | `30 8 * * *` |
     | 08:35 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `35 8 * * *` |
@@ -223,6 +224,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 08:15 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `15 8 * * *` |
     | 08:20 | [foldergram](../../Applications/cl01tl/foldergram.md) | VolSync Backups | `20 8 * * *` |
     | 08:25 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `25 8 * * *` |
+    | 08:25 | [job-ops](../../Applications/cl01tl/job-ops.md) | VolSync Backups | `25 8 * * *` |
     | 08:30 | [frigate](../../Applications/cl01tl/frigate.md) | VolSync Backups | `30 8 * * *` |
     | 08:35 | [grimmory](../../Applications/cl01tl/grimmory.md) | VolSync Backups | `35 8 * * *` |
     | 08:40 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `40 8 * * *` |

@@ -247,6 +247,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 02:35 | [openbao](../../Applications/cl01tl/openbao.md) | S3 Backups (Raspberry Pi) | `35 2 * * 4` |
     | 09:30 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `30 9 * * 4` |
     | 09:35 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `35 9 * * 4` |
+    | 09:35 | [job-ops](../../Applications/cl01tl/job-ops.md) | VolSync Backups | `35 9 * * 4` |
     | 09:35 | System | Other Tasks | `35 9 * * 4` |
     | 09:40 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `40 9 * * 4` |
     | 09:40 | System | Other Tasks | `40 9 * * 4` |
@@ -264,6 +265,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:10 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `10 10 * * 4` |
     | 10:30 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `30 10 * * 4` |
     | 10:35 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `35 10 * * 4` |
+    | 10:35 | [job-ops](../../Applications/cl01tl/job-ops.md) | VolSync Backups | `35 10 * * 4` |
     | 10:35 | System | Other Tasks | `35 10 * * 4` |
     | 10:40 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `40 10 * * 4` |
     | 10:40 | System | Other Tasks | `40 10 * * 4` |

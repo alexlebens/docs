@@ -1430,6 +1430,27 @@ SUMMARY:[freshrss] VolSync Backups
 UID:9fcd72f8-72cd-5f52-a36a-0c6f09aeb045@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261117T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:3d9fb976-81cc-5ea9-a7b8-12040498d583@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261117T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:bc672dfd-7529-5d22-908c-24c9ea591e0b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261117T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:bc672dfd-7529-5d22-908c-24c9ea591e0b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
 DURATION:PT5M
 DTSTART:20261117T082500Z
@@ -4711,6 +4732,27 @@ DURATION:PT5M
 DTSTART:20261118T082500Z
 SUMMARY:[freshrss] VolSync Backups
 UID:d05b715c-1316-5cf8-8419-f24f97159529@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261118T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:77799426-6786-5646-9501-934d0b1c1e7b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261118T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:f8075c22-d459-55be-9764-78294f0f1250@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261118T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:f8075c22-d459-55be-9764-78294f0f1250@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
@@ -8010,6 +8052,27 @@ SUMMARY:[freshrss] VolSync Backups
 UID:33f8032b-e41c-5fe4-97e8-fdc3fcb52b10@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261119T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:cf96ccdc-3c6e-5492-a22e-e0db76e9a8d6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261119T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:032013b4-2ff4-552f-9fe1-b7f045944f48@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261119T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:032013b4-2ff4-552f-9fe1-b7f045944f48@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
 DURATION:PT5M
 DTSTART:20261119T082500Z
@@ -8262,6 +8325,13 @@ SUMMARY:[freshrss] VolSync Backups
 UID:73f135e6-96ce-51b7-af18-3eefe952b801@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 35 9 * * 4
+DURATION:PT5M
+DTSTART:20261119T093500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:9994e712-0759-5ce1-a126-0be9f8e93d68@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 35 9 * * *
 DURATION:PT5M
 DTSTART:20261119T093500Z
@@ -8281,6 +8351,20 @@ DURATION:PT5M
 DTSTART:20261119T093500Z
 SUMMARY:[unknown] Other Tasks
 UID:89a4bc94-0b3c-50d1-8753-cb4075cd9551@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 9 * * 4
+DURATION:PT5M
+DTSTART:20261119T093500Z
+SUMMARY:[unknown] Other Tasks
+UID:b09c2d45-ab41-52b9-98c4-819e1ce0e937@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 9 * * 4
+DURATION:PT5M
+DTSTART:20261119T093500Z
+SUMMARY:[unknown] Other Tasks
+UID:b09c2d45-ab41-52b9-98c4-819e1ce0e937@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 9 * * 4
@@ -8717,6 +8801,13 @@ SUMMARY:[freshrss] VolSync Backups
 UID:4e80b1ab-660b-52f2-a7a8-dc74ac240a2f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 35 10 * * 4
+DURATION:PT5M
+DTSTART:20261119T103500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:a5c74f24-6e92-514a-bb95-b3a8769e4c02@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 35 10 * * *
 DURATION:PT5M
 DTSTART:20261119T103500Z
@@ -8736,6 +8827,20 @@ DURATION:PT5M
 DTSTART:20261119T103500Z
 SUMMARY:[unknown] Other Tasks
 UID:032d4e73-6d4a-5cb7-b622-a3380768fcb5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 10 * * 4
+DURATION:PT5M
+DTSTART:20261119T103500Z
+SUMMARY:[unknown] Other Tasks
+UID:9f51107d-5d17-5422-a1ef-c54243714d76@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 10 * * 4
+DURATION:PT5M
+DTSTART:20261119T103500Z
+SUMMARY:[unknown] Other Tasks
+UID:9f51107d-5d17-5422-a1ef-c54243714d76@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 10 * * 4
@@ -11349,6 +11454,27 @@ SUMMARY:[freshrss] VolSync Backups
 UID:71e97bed-a006-5c0e-8805-45c3f3ae0fa3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261120T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:36df7051-f10e-5ca3-be68-2ece36bcb94c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261120T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:a89fcdcb-316d-5075-bf98-3411a9ba938e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261120T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:a89fcdcb-316d-5075-bf98-3411a9ba938e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
 DURATION:PT5M
 DTSTART:20261120T082500Z
@@ -13624,6 +13750,27 @@ SUMMARY:[freshrss] VolSync Backups
 UID:550b07b9-34ee-51c8-a361-2f4280277023@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261121T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:3628f031-0bf8-5f5a-8a45-e12a7081e468@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261121T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:5651efa7-05a6-51b3-962c-fde1517ec914@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261121T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:5651efa7-05a6-51b3-962c-fde1517ec914@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
 DURATION:PT5M
 DTSTART:20261121T082500Z
@@ -15876,6 +16023,27 @@ DURATION:PT5M
 DTSTART:20261122T082500Z
 SUMMARY:[freshrss] VolSync Backups
 UID:a4a7f955-0aa8-53cb-a01e-2ae6770352f8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261122T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:885fa1e2-7096-55ea-9f7f-99c03507f1bd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261122T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:10df49b0-9ebd-5579-9e29-e24e9815fd00@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261122T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:10df49b0-9ebd-5579-9e29-e24e9815fd00@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
@@ -18174,6 +18342,27 @@ SUMMARY:[freshrss] VolSync Backups
 UID:546c4c2f-5fa7-5122-8705-6a04e0e08974@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261123T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:b80c7c5a-e613-57db-893f-4e94b75b6111@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261123T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:1162ea6f-2c12-5429-ad98-eb7e0132b654@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261123T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:1162ea6f-2c12-5429-ad98-eb7e0132b654@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
 DURATION:PT5M
 DTSTART:20261123T082500Z
@@ -20456,6 +20645,27 @@ SUMMARY:[freshrss] VolSync Backups
 UID:02f19708-4a6f-5abe-b4d3-f1efea0144b8@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261124T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:71cbb3b3-8522-55a0-817d-99f1acd20a59@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261124T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:0a49f619-24ee-5767-a218-6d15b7d99395@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261124T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:0a49f619-24ee-5767-a218-6d15b7d99395@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
 DURATION:PT5M
 DTSTART:20261124T082500Z
@@ -22729,6 +22939,27 @@ DURATION:PT5M
 DTSTART:20261125T082500Z
 SUMMARY:[freshrss] VolSync Backups
 UID:fd1b6773-e0e9-5ec1-b59b-847d0500dbeb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261125T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:481d45c1-253a-5b6c-8b39-e0dd0136dfda@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261125T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:0f502db5-43c9-52a4-8ba3-9fb37bf283a7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261125T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:0f502db5-43c9-52a4-8ba3-9fb37bf283a7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
@@ -25020,6 +25251,27 @@ SUMMARY:[freshrss] VolSync Backups
 UID:2e60ad51-cdac-510a-a85f-d1832fb3f991@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261126T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:65e12778-2b64-53b5-9ebe-cf83617acde1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261126T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:64318552-1e9a-5dea-951d-c0f435f72251@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261126T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:64318552-1e9a-5dea-951d-c0f435f72251@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
 DURATION:PT5M
 DTSTART:20261126T082500Z
@@ -25223,6 +25475,13 @@ SUMMARY:[freshrss] VolSync Backups
 UID:19c498ea-d730-59b1-80c2-ff8abb4f5fb1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 35 9 * * 4
+DURATION:PT5M
+DTSTART:20261126T093500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:882d72a7-6fb1-5b1c-8604-c6ef99a99611@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 35 9 * * *
 DURATION:PT5M
 DTSTART:20261126T093500Z
@@ -25242,6 +25501,20 @@ DURATION:PT5M
 DTSTART:20261126T093500Z
 SUMMARY:[unknown] Other Tasks
 UID:1d419e49-c06a-5fe2-a011-91aea924f39e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 9 * * 4
+DURATION:PT5M
+DTSTART:20261126T093500Z
+SUMMARY:[unknown] Other Tasks
+UID:5cbdb18a-8c67-5db8-a9b0-12c69266dcb5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 9 * * 4
+DURATION:PT5M
+DTSTART:20261126T093500Z
+SUMMARY:[unknown] Other Tasks
+UID:5cbdb18a-8c67-5db8-a9b0-12c69266dcb5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 9 * * 4
@@ -25636,6 +25909,13 @@ SUMMARY:[freshrss] VolSync Backups
 UID:3617752b-9a9d-5423-a978-4a1775724a20@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 35 10 * * 4
+DURATION:PT5M
+DTSTART:20261126T103500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:7a286fa5-6f5c-520d-b236-aded294db317@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 35 10 * * *
 DURATION:PT5M
 DTSTART:20261126T103500Z
@@ -25655,6 +25935,20 @@ DURATION:PT5M
 DTSTART:20261126T103500Z
 SUMMARY:[unknown] Other Tasks
 UID:41b2cb08-bedb-5fd4-9981-01d03f47935b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 10 * * 4
+DURATION:PT5M
+DTSTART:20261126T103500Z
+SUMMARY:[unknown] Other Tasks
+UID:a845d392-bed4-59c9-9fa6-87c6127c15e5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 10 * * 4
+DURATION:PT5M
+DTSTART:20261126T103500Z
+SUMMARY:[unknown] Other Tasks
+UID:a845d392-bed4-59c9-9fa6-87c6127c15e5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 35 10 * * 4
@@ -27349,6 +27643,27 @@ DURATION:PT5M
 DTSTART:20261127T082500Z
 SUMMARY:[freshrss] VolSync Backups
 UID:083cc626-46cc-5c6f-920b-519177b0c8f2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261127T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:aa7c5523-270e-5c8a-a062-f042b53b6125@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261127T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:00faeb6c-bd5d-503a-a51e-3587d72385e1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261127T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:00faeb6c-bd5d-503a-a51e-3587d72385e1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
@@ -29505,6 +29820,27 @@ DURATION:PT5M
 DTSTART:20261128T082500Z
 SUMMARY:[freshrss] VolSync Backups
 UID:2b73e3f9-1b26-566f-9473-a0df7e670073@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261128T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:385426c2-3063-55b5-a8c6-ad070d791999@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261128T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:b0b3beb0-0715-5f25-a73d-9734e5cfba88@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261128T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:b0b3beb0-0715-5f25-a73d-9734e5cfba88@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
@@ -31759,6 +32095,27 @@ DURATION:PT5M
 DTSTART:20261129T082500Z
 SUMMARY:[freshrss] VolSync Backups
 UID:608d332a-e5d5-5881-a48d-55d7f6314e8e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261129T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:f1c0b932-ecbd-5753-aa45-276f0e2fbc0c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261129T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:eaba9f5a-015a-58cf-ab2c-6e380459142e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261129T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:eaba9f5a-015a-58cf-ab2c-6e380459142e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
@@ -34055,6 +34412,27 @@ DURATION:PT5M
 DTSTART:20261130T082500Z
 SUMMARY:[freshrss] VolSync Backups
 UID:b060d850-e09b-57ba-a730-c91527813502@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261130T082500Z
+SUMMARY:[job-ops] VolSync Backups
+UID:b38ef32c-f05e-521c-a623-cdc2652278f9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261130T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:f3745eee-6875-5329-96a4-b5eff7dba11e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261130T082500Z
+SUMMARY:[unknown] Other Tasks
+UID:f3745eee-6875-5329-96a4-b5eff7dba11e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 25 8 * * *
