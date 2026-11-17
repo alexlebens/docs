@@ -19,8 +19,8 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | System | Other Tasks | `0 0 * * *` |
     | 00:00 | System | Other Tasks | `0 */6 * * *` |
+    | 00:00 | System | Other Tasks | `0 0 * * *` |
     | 00:00 | System | Postgres Backups | `0 0 0 * * *` |
     | 00:00 | System | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
@@ -129,6 +129,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:30 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `30 10 * * *` |
     | 10:35 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `35 10 * * *` |
     | 10:40 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `40 10 * * *` |
+    | 10:45 | [pricebuddy](../../Applications/cl01tl/pricebuddy.md) | VolSync Backups | `45 10 * * *` |
     | 10:45 | [prowlarr](../../Applications/cl01tl/prowlarr.md) | VolSync Backups | `45 10 * * *` |
     | 10:45 | System | Other Tasks | `45 10 * * *` |
     | 10:50 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `50 10 * * *` |
@@ -216,6 +217,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:30 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `30 10 * * *` |
     | 10:35 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `35 10 * * *` |
     | 10:40 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `40 10 * * *` |
+    | 10:45 | [pricebuddy](../../Applications/cl01tl/pricebuddy.md) | VolSync Backups | `45 10 * * *` |
     | 10:45 | [prowlarr](../../Applications/cl01tl/prowlarr.md) | VolSync Backups | `45 10 * * *` |
     | 10:50 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `50 10 * * *` |
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * *` |
@@ -293,8 +295,8 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | System | Other Tasks | `0 0 * * *` |
     | 00:00 | System | Other Tasks | `0 */6 * * *` |
+    | 00:00 | System | Other Tasks | `0 0 * * *` |
     | 00:00 | System | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 02:00 | System | Other Tasks | `0 2 * * *` |

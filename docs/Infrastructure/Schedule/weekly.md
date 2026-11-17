@@ -96,6 +96,10 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 11:05 | [shelfmark](../../Applications/cl01tl/shelfmark.md) | VolSync Backups | `5 11 * * 0` |
     | 11:10 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `10 11 * * 0` |
     | 11:10 | System | Other Tasks | `10 11 * * 0` |
+    | 11:45 | [pricebuddy](../../Applications/cl01tl/pricebuddy.md) | VolSync Backups | `45 11 * * 0` |
+    | 11:45 | System | Other Tasks | `45 11 * * 0` |
+    | 12:45 | [pricebuddy](../../Applications/cl01tl/pricebuddy.md) | VolSync Backups | `45 12 * * 0` |
+    | 12:45 | System | Other Tasks | `45 12 * * 0` |
 
 === "Monday"
 
