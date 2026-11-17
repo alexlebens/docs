@@ -20,7 +20,7 @@ icon: material/camera-iris
 
 ## Notes
 
-[Lychee](https://github.com/LycheeOrg/Lychee) is an open-source, self-hosted photo management and album gallery platform deployed on `cl01tl` using FrankenPHP/Octane (`ghcr.io/lycheeorg/lychee`), backed by CloudNativePG PostgreSQL (`postgres-18-cluster`), Valkey, [Garage Tier B](./garage-b.md) (`b.s3`), [Pocket ID](./pocket-id-operator.md) OIDC authentication, and read-only Synology NFS shares.
+[Lychee](https://github.com/LycheeOrg/Lychee) is an open-source, self-hosted photo management and album gallery platform deployed on `cl01tl` using FrankenPHP/Octane (`ghcr.io/lycheeorg/lychee`), backed by CloudNativePG PostgreSQL (`postgres-18-cluster`), Valkey, [Pocket ID](./pocket-id-operator.md) OIDC authentication, a `ceph-block` PVC, and read-only Synology NFS shares.
 
 ### Key Features
 
@@ -31,8 +31,8 @@ icon: material/camera-iris
 
 ### Storage & Automation Architecture
 
-- **Garage S3 (`b.s3`) Storage:** Enables `S3_ENABLED=true` targeting **Garage S3 Tier B (`b.s3`)** (`lychee-assets`, `https://b.s3.alexlebens.dev`, path-style, `AWS_IMAGE_VISIBILITY=private`) with presigned browser URLs and CORS enabled for `https://pictures.alexlebens.dev`, replicated to Tier A (`ps02sn`), Tier C (`ps10rp`), and Tier D (Backblaze B2).
-- **Read-Only Synology NFS Symlink Sync:** Mounts `/volume1/Storage/Pictures/Artists`, `/volume1/Storage/Pictures/Museums`, and `/volume1/Share/Pictures` read-only at `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures` so `php artisan lychee:sync ... --import_via_symlink=1` mirrors the directory tree into nested Lychee albums without copying originals off NFS.
+- **PVC Storage & VolSync Replication:** Generated thumbnails, size variants, and web-clipped uploads are stored on the `10Gi` `ceph-block` PVC (`/app/public/uploads`), backed up to Tiers A, C, and D via VolSync.
+- **Read-Only Synology NFS Symlink Sync:** Mounts `/volume1/Storage/Pictures/Artists`, `/volume1/Storage/Pictures/Museums`, and `/volume1/Share/Pictures` read-only at `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures` so `php artisan lychee:sync ... --import_via_symlink=1` mirrors the directory tree into nested Lychee albums and serves originals directly from NFS without copying them.
 - **Web Capture Automation (`send-to-webhook` + `n8n`):** Browser right-click image captures are routed through [n8n](./n8n.md) to Lychee's `POST /api/v2/Photo::fromUrl` API endpoint.
 
 ## Deployed Resources
@@ -48,15 +48,12 @@ icon: material/camera-iris
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule       |
-| ------------------------- | -------------- |
-| Postgres Backups          | `0 50 5 * * *` |
-| S3 Backups (Backblaze B2) | `5 2 * * 0`    |
-| S3 Backups (Raspberry Pi) | `35 2 * * 0`   |
-| S3 Backups (Synology NAS) | `30 3 * * *`   |
-| VolSync Backups           | `20 9 * * *`   |
-| VolSync Backups           | `45 10 * * 1`  |
-| VolSync Backups           | `45 9 * * 1`   |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 50 5 * * *` |
+| VolSync Backups  | `20 9 * * *`   |
+| VolSync Backups  | `45 10 * * 1`  |
+| VolSync Backups  | `45 9 * * 1`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -75,6 +72,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

@@ -10,7 +10,7 @@ icon: material/webhook
 
 [Application Docs](../../Applications/cl01tl/lychee.md){ .md-button }&nbsp;&nbsp;&nbsp;[n8n Docs](../../Applications/cl01tl/n8n.md){ .md-button }
 
-This guide configures an end-to-end web image capture pipeline connecting the [`ejfn/send-to-webhook`](https://github.com/ejfn/send-to-webhook) browser extension, an [n8n](../../Applications/cl01tl/n8n.md) automation workflow, and [Lychee](../../Applications/cl01tl/lychee.md). Right-clicking any image or image link in your browser dispatches the URL to `n8n`, which forwards it directly to Lychee's `Photo::fromUrl` API endpoint for ingestion into Garage S3 Tier B (`b.s3`).
+This guide configures an end-to-end web image capture pipeline connecting the [`ejfn/send-to-webhook`](https://github.com/ejfn/send-to-webhook) browser extension, an [n8n](../../Applications/cl01tl/n8n.md) automation workflow, and [Lychee](../../Applications/cl01tl/lychee.md). Right-clicking any image or image link in your browser dispatches the URL to `n8n`, which forwards it directly to Lychee's `Photo::fromUrl` API endpoint for storage on the `ceph-block` PVC.
 
 ---
 
@@ -32,7 +32,7 @@ kubectl -n lychee exec deploy/lychee -c main -- \
     --import_via_symlink=1 --skip_duplicates=1
 ```
 
-Lychee leaves the source files untouched on Synology NFS while generating thumbnails and size variants into the `lychee-assets` Garage S3 (`b.s3`) bucket via the background queue worker.
+Lychee leaves the source files untouched on Synology NFS via symlinks while generating thumbnails and size variants on the `10Gi` `ceph-block` PVC (`/app/public/uploads`) via the background queue worker.
 
 ### 1.3 Create a Target Album &amp; Mint an API Token
 
@@ -47,7 +47,7 @@ Import the workflow below into `https://n8n.alexlebens.dev` (whose `oauth2-proxy
 
 1. **Webhook (`POST /webhook/lychee-upload`)**: Accepts incoming payloads from `ejfn/send-to-webhook`.
 2. **Parse &amp; Validate Payload (`n8n-nodes-base.code`)**: Parses stringified JSON bodies (sent as `text/plain` under browser `no-cors` rules), validates the optional shared `secret`, extracts `imageUrl` from `payload.url || payload.srcUrl || payload.linkUrl || payload.content`, and resolves `albumId` (defaulting to `null`).
-3. **Import URL to Lychee (`n8n-nodes-base.httpRequest`)**: Calls `POST http://lychee.lychee:80/api/v2/Photo::fromUrl` with `Authorization: Bearer <YOUR_LYCHEE_TOKEN>` and JSON body `{"album_id": $json.albumId, "urls": [$json.imageUrl]}`. Lychee fetches the image server-side, generates variants asynchronously via Valkey + the `worker` container, and stores them on `b.s3`.
+3. **Import URL to Lychee (`n8n-nodes-base.httpRequest`)**: Calls `POST http://lychee.lychee:80/api/v2/Photo::fromUrl` with `Authorization: Bearer <YOUR_LYCHEE_TOKEN>` and JSON body `{"album_id": $json.albumId, "urls": [$json.imageUrl]}`. Lychee fetches the image server-side and generates variants asynchronously via Valkey + the `worker` container.
 
 ??? abstract "Importable n8n Workflow JSON (lychee-send-to-webhook.json)"
 
