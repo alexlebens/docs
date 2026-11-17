@@ -28,7 +28,7 @@ The Kube Prometheus Stack provides comprehensive cluster monitoring, alerting, a
 
 ### Architecture & Core Components
 
-- **Prometheus Core (`prometheus-operated`)**: Stateful monitoring engine scraping cluster endpoints, evaluating alerting and recording rules, and maintaining local TSDB storage on Ceph RBD (`50Gi`).
+- **Prometheus Core (`prometheus-operated`)**: Stateful monitoring engine scraping cluster endpoints, evaluating alerting and recording rules, and maintaining local TSDB storage on Ceph RBD (`150Gi`).
 - **Thanos Sidecar**: Runs alongside Prometheus to upload immutable 2-hour TSDB blocks to Garage S3 (`ps02sn`) and exposes a gRPC Store API for global query federation via Thanos Query.
 - **Alertmanager (`alertmanager-operated`)**: Handles alert deduplication, grouping, silencing, and notification dispatching.
 - **ntfy-alertmanager Forwarder**: Custom webhook bridge (`xenrox/ntfy-alertmanager`) that receives alerts from Alertmanager and posts formatted notifications to self-hosted [ntfy](./ntfy.md), using Valkey for alert deduplication and state caching.
