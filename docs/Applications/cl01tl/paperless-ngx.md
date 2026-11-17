@@ -66,7 +66,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `3.4.2`
+- **Version:** `3.5.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/paperless-ngx)
 - **App Sources:**
     - [github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)

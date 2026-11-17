@@ -13,7 +13,7 @@ icon: material/tag-multiple
 </figure>
 
 <div align="center">
-  <a href="https://pricebuddy.alexlebens.dev" class="md-button md-button--app">PriceBuddy</a>
+  <a href="https://pricebuddy.alexlebens.dev" class="md-button md-button--app">Pricebuddy</a>
 </div>
 
 </br>

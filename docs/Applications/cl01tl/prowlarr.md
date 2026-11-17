@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `2.7.0.5723-ls168`
+- **Version:** `3.0.2.5780-ls169`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/prowlarr)
 - **App Sources:**
     - [github.com/Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr)
