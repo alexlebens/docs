@@ -32,14 +32,14 @@ icon: material/camera-iris
 ### Storage & Automation Architecture
 
 - **PVC Storage & VolSync Replication:** Generated thumbnails, size variants, and web-clipped uploads are stored on the `10Gi` `ceph-block` PVC (`/app/public/uploads`), backed up to Tiers A, C, and D via VolSync.
-- **Read-Only Synology NFS Symlink Sync:** Mounts `/volume1/Storage/Pictures/Artists`, `/volume1/Storage/Pictures/Museums`, and `/volume1/Share/Pictures` read-only at `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures` so `php artisan lychee:sync ... --import_via_symlink=1` mirrors the directory tree into nested Lychee albums and serves originals directly from NFS without copying them.
+- **Read-Only Synology NFS Symlink Sync:** Mounts `/volume1/Storage/Pictures/Artists`, `/volume1/Storage/Pictures/Museums`, and `/volume1/Share/Pictures` read-only at `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures` so `php artisan lychee:sync ... --import_via_symlink=1` mirrors the directory tree into nested Lychee albums and serves originals directly from NFS without copying them. A weekly `sync` sidecar runs every Sunday at `04:00` (`America/Chicago`) to import new files across `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures`.
 - **Web Capture Automation (`send-to-webhook` + `n8n`):** Browser right-click image captures are routed through [n8n](./n8n.md) to Lychee's `POST /api/v2/Photo::fromUrl` API endpoint.
 
 ## Deployed Resources
 
 | Component              | Details                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `115m` CPU / `531Mi` Memory                                                     |
+| **Compute (Requests)** | `117m` CPU / `563Mi` Memory                                                     |
 | **Storage Requested**  | 26Gi Total &mdash; `10Gi` (ceph-block), `13Gi` (local-path), `3Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`pictures.alexlebens.dev`)                       |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                        |
