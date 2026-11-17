@@ -32,7 +32,7 @@ icon: material/camera-iris
 ### Storage & Automation Architecture
 
 - **PVC Storage & VolSync Replication:** Generated thumbnails, size variants, and web-clipped uploads are stored on the `10Gi` `ceph-block` PVC (`/app/public/uploads`), backed up to Tiers A, C, and D via VolSync.
-- **Read-Only Synology NFS Symlink Sync:** Mounts `/volume1/Storage/Pictures/Artists`, `/volume1/Storage/Pictures/Museums`, and `/volume1/Share/Pictures` read-only at `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures` so `php artisan lychee:sync ... --import_via_symlink=1` mirrors the directory tree into nested Lychee albums and serves originals directly from NFS without copying them. A `sync` sidecar runs on a configurable schedule (`SYNC_DAY=daily`, `SYNC_TIME=04:00` `America/Chicago`) to import new files across `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures`.
+- **Read-Only Synology NFS Symlink Sync:** Mounts `/volume1/Storage/Pictures/Artists`, `/volume1/Storage/Pictures/Museums`, and `/volume1/Share/Pictures` read-only at `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures` so `php artisan lychee:sync ... --import_via_symlink=1` imports each subfolder (excluding `@eaDir`) as a top-level Lychee album and serves originals directly from NFS without copying them. A `sync` sidecar runs on a configurable schedule (`SYNC_DAY=daily`, `SYNC_TIME=04:00` `America/Chicago`) to import new folders and files across `/mnt/Artists/*`, `/mnt/Museums/*`, and `/mnt/Pictures/*`.
 - **Web Capture Automation (`send-to-webhook` + `n8n`):** Browser right-click image captures are routed through [n8n](./n8n.md) to Lychee's `POST /api/v2/Photo::fromUrl` API endpoint.
 
 ## Deployed Resources
