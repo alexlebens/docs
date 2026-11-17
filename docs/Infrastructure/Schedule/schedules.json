@@ -13051,12 +13051,6 @@
   },
   {
     "timestamp": "2026-11-22T03:00:00Z",
-    "app": "loki",
-    "function": "S3 Bucket Backups",
-    "cron": "0 3 * * 0"
-  },
-  {
-    "timestamp": "2026-11-22T03:00:00Z",
     "app": "stack",
     "function": "Stack Tasks",
     "cron": "0 3 * * *"
@@ -13102,12 +13096,6 @@
     "app": "unknown",
     "function": "Other Tasks",
     "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2026-11-22T03:00:00Z",
-    "app": "unknown",
-    "function": "Other Tasks",
-    "cron": "0 3 * * 0"
   },
   {
     "timestamp": "2026-11-22T03:05:00Z",

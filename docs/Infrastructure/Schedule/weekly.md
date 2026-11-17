@@ -43,8 +43,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 02:40 | [psmdb-operator](../../Applications/cl01tl/psmdb-operator.md) | S3 Backups (Raspberry Pi) | `40 2 * * 0` |
     | 02:50 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 03:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
-    | 03:00 | [loki](../../Applications/cl01tl/loki.md) | S3 Bucket Backups | `0 3 * * 0` |
-    | 03:00 | System | Other Tasks | `0 3 * * 0` |
     | 03:10 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 03:20 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 03:30 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |

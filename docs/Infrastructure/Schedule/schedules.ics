@@ -15227,13 +15227,6 @@ SUMMARY:[affine] S3 Bucket Backups
 UID:3bb8fabf-30fa-5fa8-bc62-5d0118874327@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: loki\\nTask: S3 Bucket Backups\\nCron: 0 3 * * 0
-DURATION:PT5M
-DTSTART:20261122T030000Z
-SUMMARY:[loki] S3 Bucket Backups
-UID:24942cf2-4fc0-5b7c-ac99-0d06576326bb@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261122T030000Z
@@ -15246,13 +15239,6 @@ DURATION:PT5M
 DTSTART:20261122T030000Z
 SUMMARY:[talos] S3 Bucket Backups
 UID:926ab913-86f6-58c8-89ea-11e5d005b995@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 0 3 * * 0
-DURATION:PT5M
-DTSTART:20261122T030000Z
-SUMMARY:[unknown] Other Tasks
-UID:0025c8be-16be-5dc3-ba5c-82e26e53dbb7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 0 3 * * *
@@ -31124,13 +31110,6 @@ SUMMARY:[affine] S3 Bucket Backups
 UID:ac7c9e72-d8d0-5bd7-96ca-5b6c79755c97@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: loki\\nTask: S3 Bucket Backups\\nCron: 0 3 * * 0
-DURATION:PT5M
-DTSTART:20261129T030000Z
-SUMMARY:[loki] S3 Bucket Backups
-UID:76fe062d-3dff-5dc7-aec3-6717cb3b921b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261129T030000Z
@@ -31143,13 +31122,6 @@ DURATION:PT5M
 DTSTART:20261129T030000Z
 SUMMARY:[talos] S3 Bucket Backups
 UID:5cdb57b7-c28e-548d-a882-1eb272552905@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 0 3 * * 0
-DURATION:PT5M
-DTSTART:20261129T030000Z
-SUMMARY:[unknown] Other Tasks
-UID:2f04baf8-262f-56a0-8517-e11680e553a6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: unknown\\nTask: Other Tasks\\nCron: 0 3 * * *
