@@ -35,8 +35,9 @@ The deployment is split between the operator controller and the managed Grafana 
 
 ### Dashboard Provisioning & Standardized Folders
 
-- **Folder Hierarchy**: The chart defines standard root folders matching cluster domains (`Hardware`, `Kubernetes`, `Networking`, `Storage`, `Platform`, `Applications`, `IoT`) with role-based permissions (Admin, Editor, Viewer).
-- **CRD Provisioning**: Dashboards across the homelab are declared as `GrafanaDashboard` custom resources bundled in their respective chart `dashboards/` directories.
+- **Folder Hierarchy**: The chart defines standard root folders matching cluster domains (`Overview`, `Hardware`, `Kubernetes`, `Networking`, `Storage`, `Platform`, `Applications`, `IoT`) with role-based permissions (Admin, Editor, Viewer).
+- **Unified Home Dashboard**: Sets `spec.preferences.homeDashboardUid: cluster-home` so the `Overview` home dashboard (`Homelab & Cluster Overview`) loads by default with cluster KPIs, host node stats (Talos + external nodes), and a per-namespace resource explorer.
+- **CRD Provisioning**: Dashboards across the homelab are declared as `GrafanaDashboard` custom resources bundled in their respective chart `dashboards/` directories using a standardized template (`grafanaDashboard.folder` and optional `grafanaDashboard.folders.<name>` overrides).
 - **Datasources**: Ingests metrics and logs from [Prometheus](./kube-prometheus-stack.md), [Thanos](./thanos.md), and [Loki](./loki.md).
 
 ### Authentication & Access Control
