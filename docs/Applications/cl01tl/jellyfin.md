@@ -33,7 +33,7 @@ Planned migration to PostgreSQL when native support is upstreamed.
 - **Enhanced Search:** Integrated with Meilisearch backend running on dedicated Ceph block storage to provide lightning-fast full-text media search and typo tolerance.
 - **Ecosystem Integrations:** Connects with [TubeArchivist](./tubearchivist.md) for YouTube media imports, [Yamtrack](./yamtrack.md) for automated watch history tracking, and [Streamystats](./streamystats.md) for detailed streaming analytics.
 - **Authentication:** Native authentication with built-in user accounts and granular profile permissions.
-- **Observability:** Monitored via Prometheus ServiceMonitor scraping the `jellyfin-exporter` sidecar (`:9594`), internal and external Blackbox availability probes, and a dedicated Grafana dashboard.
+- **Observability:** Monitored via Prometheus PodMonitor scraping the `jellyfin-exporter` sidecar (`:9594`), ServiceMonitor for Meilisearch, internal and external Blackbox availability probes, and a dedicated Grafana dashboard.
 - **Data Protection:** Multi-tier backups managed by VolSync replicating configuration snapshots to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
 
 ## Deployed Resources
