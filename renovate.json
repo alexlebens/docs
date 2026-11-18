@@ -42,6 +42,11 @@
       "groupName": "python"
     },
     {
+      "description": "Group Zensical updates into a single PR",
+      "matchPackageNames": ["zensical", "zensical/zensical"],
+      "groupName": "zensical"
+    },
+    {
       "description": "Automerge dependency minor except python",
       "matchUpdateTypes": ["minor"],
       "matchPackageNames": ["!python"],
