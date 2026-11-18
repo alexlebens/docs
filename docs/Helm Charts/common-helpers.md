@@ -1,6 +1,6 @@
 ---
 title: common-helpers
-description: Reusable Helm library chart providing standardized labels, domain helpers, and secret conventions.
+description: Reusable Helm helper chart providing standardized labels, domain helpers, secret conventions, Blackbox Probes, and GrafanaDashboard provisioning.
 icon: material/code-braces
 ---
 
@@ -8,7 +8,7 @@ icon: material/code-braces
 
 <figure markdown="span">
   ![Kubernetes Logo](/images/logos/kubernetes.webp){ width="180" loading=lazy .no-image-shadow }
-  <figcaption>Reusable Helm library chart providing standardized labels, domain helpers, and secret naming.</figcaption>
+  <figcaption>Reusable Helm helper chart providing standardized labels, domain helpers, secret naming, Probe resources, and GrafanaDashboard provisioning.</figcaption>
 </figure>
 
 <div align="center">
@@ -20,14 +20,15 @@ icon: material/code-braces
 
 ## Overview
 
-`common-helpers` is a Helm **library chart** (`type: library`). Unlike application charts, library charts do not render Kubernetes manifests directly. Instead, they define reusable named templates (Go templates) and shared defaults that other charts can import as a dependency.
+`common-helpers` is an importable Helm helper chart providing both reusable Go named templates (`_helpers.tpl`, `_grafana-dashboard.tpl`) and optional resource templates (`Probe` and `GrafanaDashboard` manifests) that other charts inherit as a subchart dependency.
 
 The goal of `common-helpers` is to eliminate boilerplate and maintain consistency across all homelab charts for:
 
 1. **Kubernetes Standard Labels:** Enforces uniform instance and part-of labels for ArgoCD and Prometheus selectors.
 2. **Domain & Hostname Resolution:** Dynamically constructs FQDNs using centralized domain overrides (both public `.alexlebens.dev` and private Tailscale `.boreal-beaufort.ts.net`).
 3. **Secret Naming Conventions:** Standardizes secret names for OpenID Connect (OIDC) and OAuth2-Proxy credentials across microservices.
-4. **Asset & Monitoring Endpoints:** Centrally configures CDN URLs for application dashboard icons and in-cluster Blackbox Exporter endpoints.
+4. **Asset & Monitoring Endpoints:** Centrally configures CDN URLs for application dashboard icons and in-cluster Blackbox Exporter `Probe` manifests.
+5. **Grafana Dashboard Provisioning (`1.3.0+`):** Centrally renders `GrafanaDashboard` CRs from local `dashboards/*.json` files or inline/remote sources (`url`, `grafanaCom`, `oci`, `configMapRef`, `json`, `jsonnet`) with folder validation and filename-keyed overrides.
 
 ---
 
@@ -134,6 +135,63 @@ Returns the internal Kubernetes DNS name of the Blackbox Exporter service:
 { { include "custom.blackboxUrl" . } }
 ```
 
+### 5. Grafana Dashboard Provisioning (`1.3.0+`)
+
+#### `custom.grafanaDashboards`
+
+Renders one `grafana.integreatly.org/v1beta1` `GrafanaDashboard` resource per `dashboards/*.json` file in a parent chart. In the parent chart, reduce `templates/grafana-dashboard.yaml` to a single line:
+
+```yaml
+{{- include "custom.grafanaDashboards" . }}
+```
+
+Configuration under `common-helpers.grafanaDashboard` controls shared defaults and optional per-dashboard overrides keyed by filename (without `.json`):
+
+| Key                         | Type    | Default                                  | Description                                                                                                                                                                                                                                                                                                                                |
+| :-------------------------- | :------ | :--------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`                   | boolean | `true`                                   | Default enabled state for dashboards (`hasKey` semantics; set `false` per entry to suppress a file).                                                                                                                                                                                                                                       |
+| `namespace`                 | string  | `"grafana-operator"`                     | Target namespace for rendered `GrafanaDashboard` CRs.                                                                                                                                                                                                                                                                                      |
+| `folder`                    | string  | `"applications"`                         | Default folder enum (`overview`, `hardware`, `kubernetes`, `networking`, `storage`, `platform`, `applications`, `iot`), mapped to `folderUID: grafana-folder-<folder>`.                                                                                                                                                                    |
+| `folderUID`                 | string  | `""`                                     | Explicit `spec.folderUID` override (takes precedence over `folder`).                                                                                                                                                                                                                                                                       |
+| `folderRef`                 | string  | `""`                                     | Explicit `spec.folderRef` override (highest folder precedence).                                                                                                                                                                                                                                                                            |
+| `resyncPeriod`              | string  | `"6h"`                                   | Grafana Operator reconciliation interval.                                                                                                                                                                                                                                                                                                  |
+| `instanceSelector`          | object  | `{ matchLabels: { app: grafana-main } }` | Target Grafana instance label selector.                                                                                                                                                                                                                                                                                                    |
+| `allowCrossNamespaceImport` | boolean | unset                                    | Optional `spec.allowCrossNamespaceImport`.                                                                                                                                                                                                                                                                                                 |
+| `suspend`                   | boolean | unset                                    | Optional `spec.suspend`.                                                                                                                                                                                                                                                                                                                   |
+| `labels` / `annotations`    | object  | `{}`                                     | Extra metadata merged (`item` over top-level defaults).                                                                                                                                                                                                                                                                                    |
+| `<dashboard-name>`          | object  | `{}`                                     | Per-dashboard overrides matching a `dashboards/<name>.json` filename or defining an inline/remote source (`uid`, `contentCacheDuration`, `datasources`, `plugins`, `variables`, `envs`, `envFrom`, `patch`, `publicSharing`, `url`, `urlAuthorization`, `grafanaCom`, `configMapRef`, `oci`, `json`, `gzipJson`, `jsonnet`, `jsonnetLib`). |
+
+**Local `dashboards/*.json` files (single-chart folder vs per-file overrides):**
+
+```yaml
+common-helpers:
+    grafanaDashboard:
+        folder: platform
+        cluster-home:
+            folder: overview
+        airgradient:
+            enabled: true
+            folder: iot
+            resyncPeriod: 1h
+            datasources:
+                - inputName: DS_PROMETHEUS
+                  datasourceName: kube-prometheus-stack
+```
+
+**Remote or inline dashboards (no parent template needed):**
+
+When an entry under `common-helpers.grafanaDashboard.<name>` provides a remote or inline source (`url`, `grafanaCom`, `oci`, `configMapRef`, `json`, `gzipJson`, or `jsonnet`), `common-helpers`'s built-in `grafana-dashboard.yaml` renders it directly without requiring `{{- include "custom.grafanaDashboards" . }}` in the parent chart (and automatically skips duplicate file rendering if both exist).
+
+```yaml
+common-helpers:
+    grafanaDashboard:
+        node-exporter:
+            folder: hardware
+            grafanaCom:
+                id: 1860
+                revision: 37
+```
+
 ---
 
 ## How to Use in Another Chart
@@ -148,7 +206,7 @@ name: my-app
 version: 1.0.0
 dependencies:
     - name: common-helpers
-      version: 1.2.1
+      version: 1.3.0
       repository: https://alexlebens.github.io/helm-charts/
       # Or OCI registry:
       # repository: oci://harbor.alexlebens.dev/helm-charts
@@ -185,7 +243,7 @@ spec:
 
 ## Testing
 
-The chart ships `helm-unittest` suites in `charts/common-helpers/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders `ci/probes-values.yaml`. Run everything with `mise run check-chart common-helpers` from `helm-charts/`.
+The chart ships `helm-unittest` suites in `charts/common-helpers/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders `ci/probes-values.yaml` and `ci/grafana-dashboard-values.yaml`. Run everything with `mise run check-chart common-helpers` from `helm-charts/`.
 
 ---
 
