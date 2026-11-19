@@ -29,7 +29,7 @@ Prowlarr serves as the centralized indexer management proxy for the homelab's me
 - **Authentication & Access Control**: Secured with an `oauth2-proxy` sidecar integrated with [Pocket ID](./pocket-id-operator/) (OIDC SSO), restricting dashboard access to members of the `admin` group.
 - **Storage & State**: Application configuration, indexer profiles, and SQLite state reside on a 5Gi `ceph-block` persistent volume mounted at `/config`.
 - **Automated Backup Tiering**: SQLite database and configuration files are protected using [VolSync](./volsync.md) with automated snapshots across Tier A (daily local), Tier C (weekly NAS), and Tier D (weekly Backblaze B2).
-- **Observability & Health Checks**: Exposes Prometheus metrics via an [exportarr](https://github.com/onedr0p/exportarr) sidecar on port 9792 and OAuth proxy metrics on port 44180 via a `ServiceMonitor`, paired with multi-target synthetic Blackbox probes.
+- **Observability & Health Checks**: Exposes Prometheus metrics via an [exportarr](https://github.com/onedr0p/exportarr) sidecar on port 9792 and OAuth proxy metrics on port 44180 via a `ServiceMonitor`, paired with multi-target synthetic Blackbox probes and the `Prowlarr` Grafana dashboard (`applications` folder).
 
 ## Deployed Resources
 

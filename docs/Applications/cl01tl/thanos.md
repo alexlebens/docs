@@ -25,6 +25,7 @@ Thanos provides highly available, long-term metric storage offloading for Promet
 - **Thanos Querier:** Exposes a unified PromQL endpoint, fanning out queries to Prometheus (for recent data) and Store Gateway (for historical data).
 - **Thanos Query Frontend:** Caching and query-splitting proxy sitting in front of the Querier; accelerates Grafana dashboard range queries with 24h parallel splitting and snappy-compressed in-memory caching.
 - **Thanos Compactor:** Compacts historical blocks, generates 5m and 1h downsampled resolutions, and enforces bucket retention policies (15d raw, 90d 5m, indefinite 1h).
+- **Observability:** Exposes internal Query Frontend, Querier, Store Gateway, Compactor, and S3 bucket operation metrics scraped by Prometheus and visualized in the `Thanos` Grafana dashboard (`platform` folder).
 
 ## Deployed Resources
 

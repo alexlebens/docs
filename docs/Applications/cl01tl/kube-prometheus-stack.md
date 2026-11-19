@@ -34,6 +34,7 @@ The Kube Prometheus Stack provides comprehensive cluster monitoring, alerting, a
 - **ntfy-alertmanager Forwarder**: Custom webhook bridge (`xenrox/ntfy-alertmanager`) that receives alerts from Alertmanager and posts formatted notifications to self-hosted [ntfy](./ntfy.md), using Valkey for alert deduplication and state caching.
 - **Valkey Cache**: Clustered Redis-compatible cache supporting `ntfy-alertmanager` state tracking.
 - **Kube State Metrics & Node Exporter**: Generates cluster-level resource metrics (deployments, pods, nodes) and bare-metal host telemetry across all Talos Linux cluster nodes.
+- **Provisioned Grafana Dashboards**: Ships core cluster and platform dashboards via `common-helpers`, covering Nodes, Pods, Etcd, Kubernetes Control Plane & Kubelet, Prometheus & Alertmanager, Valkey, Cloudflared Tunnels, Meilisearch, PiKVM, Eaton UPS, AirGradient, and Windows Hosts.
 
 ### External Scrapes & Observability
 

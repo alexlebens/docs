@@ -31,7 +31,7 @@ Within the homelab media stack, Lidarr integrates with [qBittorrent](./qbittorre
 - **Postgres Backend:** Utilizes CloudNativePG PostgreSQL (`lidarr-main` and `lidarr-log` databases) for fast, reliable metadata querying and concurrency.
 - **Authentication & SSO:** Protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar.
 - **Tiered Backups:** Application state and configuration backed up via VolSync across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
-- **Observability:** Metrics collected via `exportarr` and OAuth2-Proxy Prometheus endpoints scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes.
+- **Observability:** Metrics collected via `exportarr` and OAuth2-Proxy Prometheus endpoints scraped by Prometheus `ServiceMonitor`, paired with synthetic Blackbox uptime probes and the `Lidarr` Grafana dashboard (`applications` folder).
 
 ## Deployed Resources
 

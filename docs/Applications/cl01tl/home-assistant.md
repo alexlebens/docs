@@ -32,7 +32,7 @@ Currently deployed as an active standby workload with configuration seeded and r
 - **Persistent State on Ceph:** Application configuration, custom components, and SQLite event history persisted on a 5Gi Ceph block PVC (`home-assistant-config`).
 - **Data Protection:** Multi-tier scheduled backups orchestrated by VolSync replicating configuration snapshots to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D (Backblaze B2).
 - **Authentication & SSO:** Single sign-on integrated with Pocket ID via OpenID Connect (OIDC) with automated client registration seeding.
-- **Observability:** Native Prometheus `/api/prometheus` endpoint scraped via ServiceMonitor with bearer token authentication, coupled with synthetic Blackbox availability probes.
+- **Observability:** Native Prometheus `/api/prometheus` endpoint scraped via ServiceMonitor with bearer token authentication, coupled with synthetic Blackbox availability probes and the `Home Assistant` Grafana dashboard (`IoT` folder).
 
 ## Deployed Resources
 

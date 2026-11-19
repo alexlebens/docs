@@ -31,6 +31,7 @@ Matrix Synapse provides a federated, decentralized real-time communication serve
 - **High-Performance Caching:** Valkey instances dedicated to Synapse and Hookshot event caching and workers.
 - **Clustered Database:** CloudNativePG PostgreSQL 18 HA cluster backend with continuous archiving and scheduled backups.
 - **Authentication:** Protected behind Pocket ID (OIDC SSO) via native OIDC.
+- **Observability:** Exposes Prometheus metrics for Synapse and Hookshot via dedicated ServiceMonitors, paired with synthetic Blackbox availability probes and the `Matrix Synapse & Hookshot` Grafana dashboard (`applications` folder).
 
 ## Deployed Resources
 
