@@ -21,6 +21,12 @@ Often referenced as the "remote" backup target for S3. Also runs a "remote" Gite
 
 Deployed into the home network as well for separation.
 
+### Host Configuration & Hardening
+
+The 2-drive Btrfs RAID1 array (`/mnt/data`, backing all Docker volumes and `/mnt/data/docker/btrfs`) consists of `/dev/sda` (Samsung PM863a `MZ7LM1T9HMJP-00003`) and `/dev/sdb` (Crucial MX500 `CT2000MX500SSD1`) behind the PiBox ASMedia ASM1061 PCIe-to-SATA controller.
+
+See [PiBox Storage & Kernel Hardening (`ps10rp`)](../../Infrastructure/Configuration/pibox-storage-hardening.md) for the required kernel command-line quirks (`libata.force=1.00:noncqtrim pcie_aspm=off`), systemd mount options, BCM2835 hardware watchdog, persistent `journald` settings, and Garage SQLite recovery runbook.
+
 ## Vendor Information
 
 [PiBox Docs](https://docs.kubesail.com/pibox/){ .md-button .md-button--primary }

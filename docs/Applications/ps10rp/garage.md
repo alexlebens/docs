@@ -24,6 +24,7 @@ Exposed via Traefik at `garage-ui.lebens-home.net`, across the tailnet as `garag
 - **Tailscale TCP Forwarding (`serve.json`)**: Configured with raw `TCPForward` for ports `3900` (S3 API), `3901` (RPC), `3902` (S3 Web), and `3903` (Admin API) to `127.0.0.1`. Bypasses Tailscale TLS termination so incoming connections over the WireGuard tunnel communicate with Garage via plain HTTP/TCP without double-TLS handshake mismatches.
 - **Cluster Ingress (`cl01tl`)**: The Kubernetes cluster terminates public TLS at `traefik-gateway` for `https://c.s3.alexlebens.dev` and forwards cleartext HTTP to `garage-ps10rp-backend:3900`.
 - **Direct Tailnet Connectivity**: Nodes on the tailnet reach S3 directly using `http://garage-ps10rp:3900` or the node IP.
+- **Storage Hardening & SQLite Recovery**: See [PiBox Storage & Kernel Hardening (`ps10rp`)](../../Infrastructure/Configuration/pibox-storage-hardening.md) for the SATA/Btrfs kernel tuning (`noncqtrim`, `pcie_aspm=off`) and the SQLite Merkle tree repair procedure.
 
 ## Service Configuration
 
