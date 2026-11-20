@@ -34,18 +34,19 @@ icon: material/tag-check-outline
 
 ### Alerting & Escalation Policy
 
-`PrometheusRule` groups (`version-checker.recording` and `version-checker.alerts`) aggregate outdated workloads by `(namespace, container, image, current_version, update_type)` so pod restarts or subsequent upstream bumps do not reset alert timers. `VersionCheckerLookupErrors` excludes Talos `registry.k8s.io/kube-{apiserver,controller-manager,scheduler}` static pods (which hit an upstream GCR path bug and are already tracked via `--kube-channel=stable`). Alertmanager routes notifications to `ntfy` and uses `inhibit_rules` (`equal: [namespace, alertname]`) so higher age tiers automatically suppress lower severities for the same alert name:
+`PrometheusRule` groups (`version-checker.recording` and `version-checker.alerts`) aggregate outdated workloads by `(namespace, container, image, current_version, update_type)` and evaluate escalation thresholds using the running image's upstream build age (`time() - version_checker_image_timestamp` via `version_checker:outdated_image:age_seconds`). Outdated-image alerts trigger based on build-age bands with a `1h` anti-flap debounce (`for: 1h`), while images lacking an OCI creation timestamp fall back to `VersionCheckerImageOutdatedUnknownAge` (`for: 7d`, `info`). `VersionCheckerLookupErrors` excludes Talos `registry.k8s.io/kube-{apiserver,controller-manager,scheduler}` static pods (which hit an upstream GCR path bug and are already tracked via `--kube-channel=stable`). Alertmanager routes notifications to `ntfy` and uses `inhibit_rules` (`equal: [namespace, alertname]`) so higher severity tiers automatically suppress lower ones for the same alert name:
 
-| Condition / Drift Type                | `info` (3d / 7d) | `warning` (7d / 14d / 30d) | `critical` (30d / Down) |
-| ------------------------------------- | ---------------- | -------------------------- | ----------------------- |
-| **Major Update (`X.y.z`)**            | —                | `7d` (`for: 7d`)           | `30d` (`for: 30d`)      |
-| **Minor Update (`x.Y.z`)**            | `7d` (`for: 7d`) | `14d` (`for: 14d`)         | `30d` (`for: 30d`)      |
-| **Patch Update (`x.y.Z`)**            | `3d` (`for: 3d`) | `14d` (`for: 14d`)         | `30d` (`for: 30d`)      |
-| **Digest / Non-SemVer Drift**         | `3d` (`for: 3d`) | `14d` (`for: 14d`)         | `30d` (`for: 30d`)      |
-| **Unavailable Upstream Image**        | —                | `24h` (`for: 24h`)         | —                       |
-| **Kubernetes Behind `stable`**        | `7d` (`for: 7d`) | `30d` (`for: 30d`)         | —                       |
-| **Lookup Failures (`> 10` / `6h`)**   | —                | `6h` (`for: 6h`)           | —                       |
-| **Controller Target Down (`absent`)** | —                | —                          | `10m` (`for: 10m`)      |
+| Condition / Drift Type                | `info`                | `warning`                  | `critical`          |
+| ------------------------------------- | --------------------- | -------------------------- | ------------------- |
+| **Major Update (`X.y.z`)**            | —                     | `7d–30d` build (`for: 1h`) | `>=30d` (`for: 1h`) |
+| **Minor Update (`x.Y.z`)**            | `7d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
+| **Patch Update (`x.y.Z`)**            | `3d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
+| **Digest / Non-SemVer Drift**         | `3d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
+| **Outdated (No Build Timestamp)**     | `for: 7d` (`unknown`) | —                          | —                   |
+| **Unavailable Upstream Image**        | —                     | `for: 24h`                 | —                   |
+| **Kubernetes Behind `stable`**        | `for: 7d`             | `for: 30d`                 | —                   |
+| **Lookup Failures (`> 10` / `6h`)**   | —                     | `for: 6h`                  | —                   |
+| **Controller Target Down (`absent`)** | —                     | —                          | `for: 10m`          |
 
 ## Deployed Resources
 
