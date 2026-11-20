@@ -30,7 +30,7 @@ Deploying a stateful database in Kubernetes requires addressing backups, continu
 - **Disaster Recovery & PITR:** Built-in support for Point-In-Time-Recovery (PITR) to restore clusters from S3 object storage backups or live database instances.
 - **PgBouncer Connection Pooling:** Deploys CNPG `Pooler` resources for transaction pooling, separating traffic across dedicated read-write and read-only endpoints.
 - **Declarative Database & Extension Provisioning:** Manages schemas, roles, and PostgreSQL extensions (e.g. `vector`, `pg_search`, `postgis`) directly within values.
-- **Comprehensive Monitoring:** Bundles Prometheus Operator `PodMonitor` resources and a production-tested `PrometheusRule` alerting suite.
+- **Comprehensive Monitoring & Version Tracking:** Bundles Prometheus Operator `PodMonitor` resources and a production-tested `PrometheusRule` alerting suite, and automatically populates `spec.inheritedMetadata.annotations` (`match-regex.version-checker.io/postgres`, added in `v8.10.0`) based on the image tag variant (`*-standard-trixie`, PostGIS, or VectorChord) while allowing overrides via `cluster.inheritedMetadata`.
 
 ---
 
@@ -66,17 +66,19 @@ Deploying a stateful database in Kubernetes requires addressing backups, continu
 
 ### Cluster Core
 
-| Parameter                      | Type    | Default                               | Description                                          |
-| :----------------------------- | :------ | :------------------------------------ | :--------------------------------------------------- |
-| `mode`                         | string  | `"standalone"`                        | Operational mode: `"standalone"` or `"recovery"`.    |
-| `cluster.instances`            | integer | `3`                                   | Total cluster instances (1 primary + replicas).      |
-| `cluster.image.repository`     | string  | `"ghcr.io/cloudnative-pg/postgresql"` | PostgreSQL container image.                          |
-| `cluster.image.tag`            | string  | `"18.6-standard-trixie"`              | PostgreSQL release tag.                              |
-| `cluster.primaryUpdateMethod`  | string  | `"switchover"`                        | Rolling update strategy: `switchover` or `restart`.  |
-| `cluster.storage.size`         | string  | `"10Gi"`                              | Data volume size for database files.                 |
-| `cluster.storage.storageClass` | string  | `"local-path"`                        | StorageClass for persistent volume claims.           |
-| `cluster.walStorage.enabled`   | boolean | `true`                                | Dedicated storage volume for Write-Ahead Logs (WAL). |
-| `cluster.walStorage.size`      | string  | `"2Gi"`                               | Dedicated WAL volume size.                           |
+| Parameter                               | Type    | Default                               | Description                                                                                                                                |
+| :-------------------------------------- | :------ | :------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| `mode`                                  | string  | `"standalone"`                        | Operational mode: `"standalone"` or `"recovery"`.                                                                                          |
+| `cluster.instances`                     | integer | `3`                                   | Total cluster instances (1 primary + replicas).                                                                                            |
+| `cluster.image.repository`              | string  | `"ghcr.io/cloudnative-pg/postgresql"` | PostgreSQL container image.                                                                                                                |
+| `cluster.image.tag`                     | string  | `"18.7-standard-trixie"`              | PostgreSQL release tag.                                                                                                                    |
+| `cluster.primaryUpdateMethod`           | string  | `"switchover"`                        | Rolling update strategy: `switchover` or `restart`.                                                                                        |
+| `cluster.storage.size`                  | string  | `"10Gi"`                              | Data volume size for database files.                                                                                                       |
+| `cluster.storage.storageClass`          | string  | `"local-path"`                        | StorageClass for persistent volume claims.                                                                                                 |
+| `cluster.walStorage.enabled`            | boolean | `true`                                | Dedicated storage volume for Write-Ahead Logs (WAL).                                                                                       |
+| `cluster.walStorage.size`               | string  | `"2Gi"`                               | Dedicated WAL volume size.                                                                                                                 |
+| `cluster.inheritedMetadata.labels`      | object  | `{}`                                  | Labels inherited by all objects created by the CNPG Cluster (including pods).                                                              |
+| `cluster.inheritedMetadata.annotations` | object  | `{}`                                  | Annotations inherited by all CNPG Cluster objects, merged over the chart's automatic `match-regex.version-checker.io/postgres` annotation. |
 
 ### PostgreSQL Engine Parameters
 
