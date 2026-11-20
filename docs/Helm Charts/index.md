@@ -66,7 +66,7 @@ In an ArgoCD `Application` or `ApplicationSet`, reference the repository using H
 spec:
     source:
         repoURL: https://alexlebens.github.io/helm-charts/
-        targetRevision: 8.4.4 # Pin to specific chart release
+        targetRevision: 9.0.0 # Pin to specific chart release
         chart: postgres-cluster
         helm:
             valuesObject:
@@ -113,7 +113,7 @@ Observability is treated as a first-class citizen:
 | [**`cloudflared`**](./cloudflared.md)           | Application | `4.5.2`        | High-availability Cloudflare Tunnel daemon with Prometheus monitoring and Blackbox probes.                 |
 | [**`common-helpers`**](./common-helpers.md)     | Library     | `0.6.0`        | Shared Helm template library providing standard labels, domain helpers, and secret naming.                 |
 | [**`pocket-id-client`**](./pocket-id-client.md) | Application | `0.2.4`        | Declarative OIDC client management for Pocket ID (OAuth2-Proxy sidecars & native OIDC apps).               |
-| [**`postgres-cluster`**](./postgres-cluster.md) | Application | `8.4.4`        | Enterprise-grade PostgreSQL cluster wrapping CloudNative-PG with S3 backups & PgBouncer pooling.           |
+| [**`postgres-cluster`**](./postgres-cluster.md) | Application | `9.0.0`        | Versionless CloudNativePG cluster with ClusterImageCatalog, in-place upgrades, S3 backups & PgBouncer.     |
 | [**`s3-bucket`**](./s3-bucket.md)               | Application | `0.8.0`        | Unified S3 bucket subchart with ExternalSecret integration, multi-tier Rclone DR backups, and Ntfy alerts. |
 | [**`valkey`**](./valkey.md)                     | Application | `1.4.2`        | High-performance Valkey in-memory cache/store with Ceph block persistence & alerting rules.                |
 | [**`volsync-target`**](./volsync-target.md)     | Application | `2.4.0`        | PersistentVolumeClaim backup and disaster recovery orchestrator powered by VolSync and Restic.             |
