@@ -2,6 +2,146 @@
 
 <!-- version list -->
 
+## v1.76.0 (2026-11-20)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`377b692`](http://gitea.alexlebens.dev/alexlebens/docs/commit/377b6927190fed28a5d6877da1cb01f53d66c155))
+
+- **deps**: Update dependency ruff to v0.17.6
+  ([`0276fbb`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0276fbbe9b14a76a3cfb1dc7bb1cf70ef52d7318))
+
+- **deps**: Update dependency uv to v0.13.9
+  ([`1217046`](http://gitea.alexlebens.dev/alexlebens/docs/commit/12170465643e5aacc6499ce604e7ffaa3665dcb3))
+
+- **deps**: Update zensical to v0.1.2
+  ([`bfc8338`](http://gitea.alexlebens.dev/alexlebens/docs/commit/bfc83380c3e9c9d79d264704daec1cba0b5d1c40))
+
+- **deps**: Update zensical to v0.1.3
+  ([`e45178e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e45178e4d0b1822555742e3886856c16f4e3d42d))
+
+### Continuous Integration
+
+- Group zensical deps
+  ([`9e6edd3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9e6edd34d78aa8157a976571035d4d2b97be6f99))
+
+- Group zensical deps
+  ([`6d03e57`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6d03e574086609eb449c897e1865f6c416b979ee))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`371a69d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/371a69dccd7ef7092824c22ff716d3a86a62c361))
+
+- Auto-sync documentation infrastructure
+  ([`83e4e38`](http://gitea.alexlebens.dev/alexlebens/docs/commit/83e4e381cff23f25f1c1df9a3e691a5b3d8079a0))
+
+- Auto-sync documentation infrastructure
+  ([`40dce40`](http://gitea.alexlebens.dev/alexlebens/docs/commit/40dce40ce12ea64a6bcf0b907de3df8868c65a5e))
+
+- Auto-sync documentation infrastructure
+  ([`cfc7bf1`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cfc7bf18db68922207d565d176a158dfcf615ed7))
+
+- Auto-sync documentation infrastructure
+  ([`27c5f6d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/27c5f6d24c7e2da02beba1b0a5814cc082392b2f))
+
+### Features
+
+- Add concurrency tune
+  ([`9536d8a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9536d8a9adec560c98c3a941ce46e9d41414e495))
+
+- Add dashboards
+  ([`e12e08c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e12e08c39ff56c6beeaa1f9e6632ed9bbaa422d4))
+
+- Add docs on ps10rp storage config
+  ([`adafb5e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/adafb5eb87f8f022f6f66c00bc9b1d80d385871e))
+
+- Add job ops
+  ([`eb893e3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/eb893e3fd98c84a21739b72fcb81a90dcbec6773))
+
+- Add pricebuddy
+  ([`769018b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/769018b1b8b47562f346343ced526ef2dcddf36b))
+
+- Add sync sidecar
+  ([`74c8e68`](http://gitea.alexlebens.dev/alexlebens/docs/commit/74c8e682e3a62d0540c9885b878fe2018ac0e1dc))
+
+- Adjust media sound
+  ([`4f1f780`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4f1f780f36d398800127ea66b6a2fea1ee92e7ae))
+
+- Adjust media sound
+  ([`9e0dac0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9e0dac0440adf71dd98b16e2662f245453132744))
+
+- Adjust retention
+  ([`92c716d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/92c716d0b4ba34f2bb9b040b8b347eaf355dcda8))
+
+- Adjust retention
+  ([`8cce809`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8cce809e8aea2eb9dd1d1aa3771547d481bb0f78))
+
+- Docs for inheritedAnnotations
+  ([`4908078`](http://gitea.alexlebens.dev/alexlebens/docs/commit/490807821a80bec65af0e83582dd6d88bd7f408e))
+
+- Document ClusterImageCatalog, rollout delay, and remediator hardening
+  ([`358acde`](http://gitea.alexlebens.dev/alexlebens/docs/commit/358acde1f3889ffe08060b1b0a576fdcff50c769))
+
+- Document postgres-cluster v9.0.0 features
+  ([`e789b91`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e789b914c3346fd764de9960d9b7925f4837a9d3))
+
+- Rebase
+  ([`648181b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/648181b2411a3ca1e784567f477555fd2d00c83a))
+
+- Remove s3
+  ([`c02f3f4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c02f3f434d2ca055ded6cf49da0cc0fc83cf9445))
+
+- Throttle and stagger actions
+  ([`0b5aa34`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0b5aa3465e45290d3adef1da67aa35f2c160ed20))
+
+- Update
+  ([`2e1d2cd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2e1d2cd1b1095bec1ca1e5d2d38ac97081091762))
+
+- Update chart
+  ([`334f298`](http://gitea.alexlebens.dev/alexlebens/docs/commit/334f2984a349d28f383e97e146be7f4f7efdb402))
+
+- Update docs
+  ([`0c3de3a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0c3de3a4fab3344ce2e27fe60922382118ffcaaf))
+
+- Update docs
+  ([`9864624`](http://gitea.alexlebens.dev/alexlebens/docs/commit/986462456e20787bd034f58b2c687635a68e7a78))
+
+- Update docs
+  ([`05898e5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/05898e5174330f10ea2fc6f9ec14ec585b7dae85))
+
+- Update dsahboard
+  ([`5d5b44b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5d5b44b052ef13aa7bd57210c31fd93983e1a7b5))
+
+- Update for oidc
+  ([`ec2b2d2`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ec2b2d2489b564dbe2c82864f11f3580c6224c10))
+
+- Update for supported extension handling
+  ([`bbf9c43`](http://gitea.alexlebens.dev/alexlebens/docs/commit/bbf9c4372055747c7c75768a67be95204d0ff39c))
+
+- Update loki to remove A bucket
+  ([`d11fbf7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d11fbf7c3f20933e47c15c76abee3ea77379b6c0))
+
+- Update ref to common-helper
+  ([`f0d2c9f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f0d2c9f4eb8e18da7bed5cb40ca77b2090fde4a5))
+
+- Update ref to dashboards
+  ([`62a98c8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/62a98c8fce31b569065d3e98dcf5375822f6d19e))
+
+- Update schedules
+  ([`95fa57b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/95fa57bfdd38aae82a2aba23af9922a9318437c3))
+
+- Update sync time
+  ([`d7c6514`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d7c65142658c183fc3109529557d20592a9f55a0))
+
+- Update version checker
+  ([`05f35ef`](http://gitea.alexlebens.dev/alexlebens/docs/commit/05f35ef0a57a1cfbac7b9ce199bb57d83c6798fe))
+
+- Use podmonitor to scrape metrics
+  ([`9726fb3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9726fb3e725a4e0844c64554e240eed274c4b02d))
+
+
 ## v1.75.0 (2026-11-16)
 
 ### Documentation
