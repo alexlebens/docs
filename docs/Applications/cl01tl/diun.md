@@ -51,13 +51,15 @@ Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` prov
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+| Job Type   | Schedule    |
+| ---------- | ----------- |
+| Diun Tasks | `0 9 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `4.33.1`
+- **Version:** `4.34.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/diun)
 - **App Sources:**
     - [github.com/crazy-max/diun](https://github.com/crazy-max/diun)

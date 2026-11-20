@@ -96,6 +96,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 08:45 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `45 8 * * *` |
     | 08:50 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `50 8 * * *` |
     | 08:55 | [immich](../../Applications/cl01tl/immich.md) | VolSync Backups | `55 8 * * *` |
+    | 09:00 | [diun](../../Applications/cl01tl/diun.md) | Diun Tasks | `0 9 * * *` |
     | 09:00 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `0 9 * * *` |
     | 09:05 | [karakeep](../../Applications/cl01tl/karakeep.md) | VolSync Backups | `5 9 * * *` |
     | 09:10 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `10 9 * * *` |
@@ -290,5 +291,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
     | 04:00 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Synology NAS) | `0 4 * * *` |
     | 06:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
+    | 09:00 | [diun](../../Applications/cl01tl/diun.md) | Diun Tasks | `0 9 * * *` |
     | 12:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 18:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
