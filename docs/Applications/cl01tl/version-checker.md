@@ -25,15 +25,16 @@ icon: material/tag-check-outline
 ### Key Features
 
 - **All-Container Cluster Discovery:** Runs with `--test-all-containers=true` and read-only cluster-wide pod visibility (`get`, `list`, `watch`) to track application, sidecar, and init containers across every namespace.
-- **Registry Polling & Caching:** Caches upstream registry metadata (`--image-cache-timeout=1h`), requeues checks every `2h`, resyncs pod state every `6h`, and monitors Kubernetes `stable` channel releases every `6h`.
-- **Authenticated Docker Hub Lookups:** Consumes Docker Hub credentials synced from [OpenBao](./openbao.md) (`/dockerhub/tokens/diun`) via `ExternalSecret` into `VERSION_CHECKER_DOCKER_USERNAME` and `VERSION_CHECKER_DOCKER_PASSWORD` to avoid anonymous pull-rate limits.
+- **Registry Polling & Caching:** Caches upstream registry metadata (`--image-cache-timeout=1h`), requeues checks every `2h`, resyncs pod state every `6h`, monitors Kubernetes `stable` channel releases every `6h`, and configures `--graceful-shutdown-timeout=30s`.
+- **Authenticated Registry Lookups:** Consumes Docker Hub credentials from [OpenBao](./openbao.md) (`/dockerhub/tokens/diun`) into `VERSION_CHECKER_DOCKER_USERNAME` / `VERSION_CHECKER_DOCKER_PASSWORD`, and a GitHub classic PAT (`read:packages`) from `/github/version-checker` into `VERSION_CHECKER_GHCR_TOKEN` so `ghcr.io` images use the native GitHub Packages client instead of the broken fallback path.
 - **Label-Preserving Scraping:** Scraped by Prometheus on port `8080` every `1m` via `ServiceMonitor` with `honorLabels: true` so container `namespace`, `pod`, and `container` labels remain intact.
-- **Hardened Execution:** Runs non-root (`UID/GID 65534`) with a read-only root filesystem, `RuntimeDefault` seccomp profile, and all Linux capabilities dropped.
+- **Hardened & Tuned Execution:** Runs non-root (`UID/GID 65534`) with a read-only root filesystem, `RuntimeDefault` seccomp profile, all Linux capabilities dropped, and `GOMEMLIMIT=900MiB` within a `1Gi` memory limit to handle large tag-list fetches without Go GC probe timeouts.
+- **Workload Opt-Outs:** High-churn or custom-registry workloads unsupported by upstream v0.12.0 (`loki-canary`, `cilium-envoy`, `blog`, `docs`, `elastic-operator`, `tubearchivist` Elasticsearch, `mautrix-discord`, and `mautrix-whatsapp`) carry `enable.version-checker.io/<container>: "false"` pod annotations.
 - **SemVer Classification & Dashboard:** Uses Prometheus recording rules (`version_checker:outdated_image:type`) to classify every out-of-date image into `major`, `minor`, `patch`, or `digest` drift and feeds the `Version Checker` Grafana dashboard alongside controller Loki logs.
 
 ### Alerting & Escalation Policy
 
-`PrometheusRule` groups (`version-checker.recording` and `version-checker.alerts`) aggregate outdated workloads by `(namespace, container, image, current_version, update_type)` so pod restarts or subsequent upstream bumps do not reset alert timers. Alertmanager routes notifications to `ntfy` and uses `inhibit_rules` (`equal: [namespace, alertname]`) so higher age tiers automatically suppress lower severities for the same alert name:
+`PrometheusRule` groups (`version-checker.recording` and `version-checker.alerts`) aggregate outdated workloads by `(namespace, container, image, current_version, update_type)` so pod restarts or subsequent upstream bumps do not reset alert timers. `VersionCheckerLookupErrors` excludes Talos `registry.k8s.io/kube-{apiserver,controller-manager,scheduler}` static pods (which hit an upstream GCR path bug and are already tracked via `--kube-channel=stable`). Alertmanager routes notifications to `ntfy` and uses `inhibit_rules` (`equal: [namespace, alertname]`) so higher age tiers automatically suppress lower severities for the same alert name:
 
 | Condition / Drift Type                | `info` (3d / 7d) | `warning` (7d / 14d / 30d) | `critical` (30d / Down) |
 | ------------------------------------- | ---------------- | -------------------------- | ----------------------- |
@@ -48,12 +49,12 @@ icon: material/tag-check-outline
 
 ## Deployed Resources
 
-| Component              | Details                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `10m` CPU / `64Mi` Memory (`256Mi` Memory Limit)                                     |
-| **RBAC**               | `ClusterRole`, `ClusterRoleBinding`, `ServiceAccount` (`pods`: `get/list/watch`)     |
-| **Secrets**            | `ExternalSecret` (`version-checker-dockerhub` from OpenBao `/dockerhub/tokens/diun`) |
-| **Observability**      | `ServiceMonitor` (`honorLabels: true`), `PrometheusRule`, Grafana Dashboard          |
+| Component              | Details                                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `50m` CPU / `256Mi` Memory (`1Gi` Memory Limit)                                                                                      |
+| **RBAC**               | `ClusterRole`, `ClusterRoleBinding`, `ServiceAccount` (`pods`: `get/list/watch`)                                                     |
+| **Secrets**            | `ExternalSecret`s (`version-checker-dockerhub` from `/dockerhub/tokens/diun`, `version-checker-ghcr` from `/github/version-checker`) |
+| **Observability**      | `ServiceMonitor` (`honorLabels: true`), `PrometheusRule`, Grafana Dashboard                                                          |
 
 ## Schedules & Backups
 
