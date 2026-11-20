@@ -25,15 +25,15 @@ Diun analyzes pods running in the Kubernetes cluster using the `kubernetes` prov
 ### Architecture & Workload Monitoring
 
 - **Runtime Image Discovery**: Inspects workloads across non-system namespaces using the Kubernetes provider, acting as an in-cluster runtime alert mechanism alongside Renovate GitOps PRs.
-- **Namespace Filtering**: Excludes low-level system and observability namespaces (`kube-system`, `rook-ceph`, `kube-prometheus-stack`, `talos`, `cilium-secrets`, `loki`, `blackbox`, `democratic-csi`) to focus monitoring on user applications.
-- **SemVer & Tag Tracking**: Configured with global repository watching (`DIUN_DEFAULTS_WATCHREPO=true`) and Semantic Version sorting (`DIUN_DEFAULTS_SORTTAGS=semver`, max 10 tags) to detect new semver release tags rather than just digest mutations on static tags.
-- **Rate Limit Management**: Paced with single-worker execution (`DIUN_WATCH_WORKERS=1`) and authenticated via Docker Hub personal access tokens mounted from OpenBao (`dockerhub/tokens/diun`) to avoid registry throttling.
+- **Namespace Filtering**: Excludes low-level system and observability namespaces (`kube-system`, `kube-public`, `kube-node-lease`, `rook-ceph`, `talos`, `cilium`, `cilium-secrets`, `kube-prometheus-stack`, `loki`) to focus monitoring on user applications.
+- **Declarative Config & SemVer Tag Filtering**: Configured via `diun.yml` mounted from a `ConfigMap` (with Stakater Reloader auto-restart), enabling global repository watching (`watchRepo: true`), Semantic Version sorting (`sortTags: semver`, `maxTags: 3`), and `excludeTags` rules that filter out PR previews, commit SHAs, raw timestamp builds, floating major/minor alias tags, pre-releases, and non-`linux/amd64` / Windows tags.
+- **Schedule & Rate Limit Management**: Runs daily at `09:00` (`0 9 * * *`) as a safety net behind Renovate with 4 concurrent watch workers (`workers: 4`), manifest digest pre-checks (`compareDigest: true`), and Docker Hub personal access token authentication from OpenBao (`dockerhub/tokens/diun`).
 
 ### Storage, Probes & Observability
 
 - **State Persistence (`/data`)**: 1Gi `ceph-block` PVC retaining historical image hashes and run states to prevent duplicate notifications across restarts.
 - **Subsystem Health Checking**: Utilizes Diun's built-in `diun healthcheck` CLI tool for liveness and readiness exec probes, verifying gRPC, scheduler, and metrics listeners without generating HTTP socket aborts.
-- **Observability & Grafana Dashboard**: The integrated dashboard surfaces a KPI overview (outdated/actionable images, tracked images, check errors, last watch run, and run duration), latest-run and time-range outdated image tables with update types (`New Tag` / `Tag Updated`), watch run status and duration trends, failed image checks, Loki discovery logs, and a collapsible instance and runtime health section scraped via the `ServiceMonitor`.
+- **Observability & Grafana Dashboard**: The integrated dashboard surfaces a KPI overview (outdated/actionable images, tracked images, check errors, last watch run, and run duration), latest-run and time-range outdated image tables with update types (`New Tag` / `Tag Updated`) filtering out `@sha256:` digest-pinned pod bumps, watch run status and duration trends, failed image checks, Loki discovery logs, and a collapsible instance and runtime health section scraped via the `ServiceMonitor`.
 - **ntfy Dispatch**: Real-time notifications for outdated images are published directly to the `diun` topic on [ntfy](./ntfy.md).
 
 ### Security & RBAC Configuration
