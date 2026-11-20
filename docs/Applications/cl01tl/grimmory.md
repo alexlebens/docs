@@ -54,7 +54,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v3.5.0`
+- **Version:** `v3.5.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grimmory)
 - **App Sources:**
     - [github.com/grimmory-tools/grimmory](https://github.com/grimmory-tools/grimmory)
