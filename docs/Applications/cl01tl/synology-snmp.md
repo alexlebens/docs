@@ -29,6 +29,12 @@ Synology SNMP runs the Prometheus `snmp_exporter` and scrapes the Synology NAS (
 
 SNMPv3 credentials are read from OpenBao at `/ps02sn/snmp/config` (properties `username`, `password`). An `ExternalSecret` renders them into the exporter `auth.yml`.
 
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `v0.31.0`

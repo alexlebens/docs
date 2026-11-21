@@ -45,12 +45,12 @@ Thingport is a self-hosted personal 3D model library designed to organize, searc
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 35 7 * * *` |
-| VolSync Backups  | `10 10 * * 1`  |
-| VolSync Backups  | `10 11 * * 1`  |
-| VolSync Backups  | `15 12 * * *`  |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 0 8 * * *` |
+| VolSync Backups  | `10 10 * * 3` |
+| VolSync Backups  | `10 11 * * 3` |
+| VolSync Backups  | `25 12 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -46,7 +46,7 @@ Kaneo is an open-source project management and issue tracking solution designed 
 
 | Job Type                  | Schedule       |
 | ------------------------- | -------------- |
-| Postgres Backups          | `0 40 5 * * *` |
+| Postgres Backups          | `0 45 5 * * *` |
 | S3 Backups (Backblaze B2) | `0 2 * * 4`    |
 | S3 Backups (Raspberry Pi) | `30 2 * * 4`   |
 | S3 Backups (Synology NAS) | `15 3 * * *`   |

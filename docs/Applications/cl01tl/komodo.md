@@ -51,9 +51,9 @@ Strongly considering removing this. It requires MongoDB, but currently passed th
 | Job Type          | Schedule      |
 | ----------------- | ------------- |
 | S3 Bucket Backups | `0 0 * * *`   |
-| VolSync Backups   | `10 9 * * *`  |
-| VolSync Backups   | `40 10 * * 6` |
-| VolSync Backups   | `40 9 * * 6`  |
+| VolSync Backups   | `15 9 * * *`  |
+| VolSync Backups   | `45 10 * * 0` |
+| VolSync Backups   | `45 9 * * 0`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

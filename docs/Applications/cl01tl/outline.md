@@ -42,12 +42,12 @@ A fast, collaborative team knowledge base and wiki built using React and Node.js
 
 ## Schedules & Backups
 
-| Job Type          | Schedule        |
-| ----------------- | --------------- |
-| Postgres Backups  | `0 10 15 * * *` |
-| S3 Bucket Backups | `35 2 * * 5`    |
-| S3 Bucket Backups | `45 3 * * *`    |
-| S3 Bucket Backups | `5 2 * * 5`     |
+| Job Type          | Schedule       |
+| ----------------- | -------------- |
+| Postgres Backups  | `0 40 6 * * *` |
+| S3 Bucket Backups | `35 2 * * 4`   |
+| S3 Bucket Backups | `40 3 * * *`   |
+| S3 Bucket Backups | `5 2 * * 4`    |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

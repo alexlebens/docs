@@ -51,7 +51,7 @@ Photos are stored internally on high-speed Ceph block storage, though a full cop
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 35 5 * * *` |
+| Postgres Backups | `0 40 5 * * *` |
 | VolSync Backups  | `40 10 * * 3`  |
 | VolSync Backups  | `40 9 * * 3`   |
 | VolSync Backups  | `55 8 * * *`   |

@@ -61,7 +61,7 @@ Community extensions are automatically downloaded, extracted, and pinned directl
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 15 5 * * *` |
+| Postgres Backups | `0 20 5 * * *` |
 | VolSync Backups  | `25 8 * * *`   |
 | VolSync Backups  | `35 10 * * 4`  |
 | VolSync Backups  | `35 9 * * 4`   |

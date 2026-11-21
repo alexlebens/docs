@@ -46,15 +46,15 @@ Postiz is an open-source social media management and scheduling application depl
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
-| Postgres Backups | `0 40 6 * * *` |
-| VolSync Backups  | `35 10 * * *`  |
-| VolSync Backups  | `40 10 * * *`  |
-| VolSync Backups  | `55 10 * * 2`  |
-| VolSync Backups  | `55 10 * * 3`  |
-| VolSync Backups  | `55 9 * * 2`   |
-| VolSync Backups  | `55 9 * * 3`   |
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
+| Postgres Backups | `0 0 7 * * *` |
+| VolSync Backups  | `40 10 * * *` |
+| VolSync Backups  | `45 10 * * *` |
+| VolSync Backups  | `55 10 * * 3` |
+| VolSync Backups  | `55 10 * * 4` |
+| VolSync Backups  | `55 9 * * 3`  |
+| VolSync Backups  | `55 9 * * 4`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

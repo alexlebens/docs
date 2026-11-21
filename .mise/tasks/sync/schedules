@@ -83,7 +83,8 @@ def find_schedules():
         if not search_dir.exists():
             continue
 
-        for dirpath, _, filenames in os.walk(search_dir):
+        for dirpath, dirnames, filenames in os.walk(search_dir):
+            dirnames[:] = [d for d in dirnames if d not in ("manifests", "charts", ".git")]
             for file in filenames:
                 if file.endswith(".yaml") or file.endswith(".yml"):
                     full_path = os.path.join(dirpath, file)

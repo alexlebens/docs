@@ -50,10 +50,10 @@ Within the media stack, this standard HD/1080p Sonarr instance communicates with
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 15 7 * * *` |
-| VolSync Backups  | `40 11 * * *`  |
-| VolSync Backups  | `5 10 * * 1`   |
-| VolSync Backups  | `5 11 * * 1`   |
+| Postgres Backups | `0 35 7 * * *` |
+| VolSync Backups  | `5 10 * * 3`   |
+| VolSync Backups  | `5 11 * * 3`   |
+| VolSync Backups  | `50 11 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
