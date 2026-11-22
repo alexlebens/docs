@@ -2,6 +2,42 @@
 
 <!-- version list -->
 
+## v1.77.0 (2026-11-22)
+
+### Chores
+
+- **deps**: Update dependency pyyaml to v6.0.4
+  ([`090a728`](http://gitea.alexlebens.dev/alexlebens/docs/commit/090a728c7a3b10293742669c136e9dde847ceab7))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`135ce06`](http://gitea.alexlebens.dev/alexlebens/docs/commit/135ce0687614ae32c9ae63014f6a9d164f2a3af1))
+
+- Auto-sync documentation infrastructure
+  ([`122e677`](http://gitea.alexlebens.dev/alexlebens/docs/commit/122e67776e68fad3aae9a140158337df05ad73bd))
+
+- Auto-sync documentation infrastructure
+  ([`575d7da`](http://gitea.alexlebens.dev/alexlebens/docs/commit/575d7da830e9c035e9aa80893256a0bc08c06f95))
+
+### Features
+
+- Add persistance
+  ([`76fecbe`](http://gitea.alexlebens.dev/alexlebens/docs/commit/76fecbe90a5c2faadc430b02f6a10d68ce24f3df))
+
+- Add posterizarr, balance schedules
+  ([`70b2992`](http://gitea.alexlebens.dev/alexlebens/docs/commit/70b2992bd00923cb74416a1d9ceb43c174993f16))
+
+- Add synology snmp
+  ([`cc5717e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cc5717e2e0b17d1d38027ac5594d99735ce7266a))
+
+- Change polling and frequency to 24 hour
+  ([`d476bb0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d476bb0d09c30e62e7ec847c511137b2c7346936))
+
+- Update vc
+  ([`f85e664`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f85e664c96c1bc63902f36073de49680e9382e6e))
+
+
 ## v1.76.0 (2026-11-20)
 
 ### Chores
