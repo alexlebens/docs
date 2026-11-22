@@ -25,7 +25,7 @@ icon: material/tag-check-outline
 ### Key Features
 
 - **All-Container Cluster Discovery:** Runs with `--test-all-containers=true` and read-only cluster-wide pod visibility (`get`, `list`, `watch`) to track application, sidecar, and init containers across every namespace.
-- **Registry Polling & Caching:** Caches upstream registry metadata (`--image-cache-timeout=1h`), requeues checks every `2h`, resyncs pod state every `6h`, monitors Kubernetes `stable` channel releases every `6h`, and configures `--graceful-shutdown-timeout=30s`.
+- **Registry Polling & Caching:** Caches upstream registry metadata (`--image-cache-timeout=24h`), requeues checks every `24h`, resyncs pod state every `24h`, monitors Kubernetes `stable` channel releases every `24h`, and configures `--graceful-shutdown-timeout=30s`.
 - **Authenticated Registry Lookups:** Consumes Docker Hub credentials from [OpenBao](./openbao.md) (`/dockerhub/tokens/diun`) into `VERSION_CHECKER_DOCKER_USERNAME` / `VERSION_CHECKER_DOCKER_PASSWORD`, and a GitHub classic PAT (`read:packages`) from `/github/version-checker` into `VERSION_CHECKER_GHCR_TOKEN` so `ghcr.io` images use the native GitHub Packages client instead of the broken fallback path.
 - **Label-Preserving Scraping:** Scraped by Prometheus on port `8080` every `1m` via `ServiceMonitor` with `honorLabels: true` so container `namespace`, `pod`, and `container` labels remain intact.
 - **Hardened & Tuned Execution:** Runs non-root (`UID/GID 65534`) with a read-only root filesystem, `RuntimeDefault` seccomp profile, all Linux capabilities dropped, and `GOMEMLIMIT=900MiB` within a `1Gi` memory limit to handle large tag-list fetches without Go GC probe timeouts.
@@ -45,7 +45,7 @@ icon: material/tag-check-outline
 | **Outdated (No Build Timestamp)**     | `for: 7d` (`unknown`) | —                          | —                   |
 | **Unavailable Upstream Image**        | —                     | `for: 24h`                 | —                   |
 | **Kubernetes Behind `stable`**        | `for: 7d`             | `for: 30d`                 | —                   |
-| **Lookup Failures (`> 10` / `6h`)**   | —                     | `for: 6h`                  | —                   |
+| **Lookup Failures (`> 50` / `6h`)**   | —                     | `for: 6h`                  | —                   |
 | **Controller Target Down (`absent`)** | —                     | —                          | `for: 10m`          |
 
 ## Deployed Resources
