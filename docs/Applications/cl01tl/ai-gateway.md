@@ -29,7 +29,7 @@ The gateway manages traffic between external frontier models (Google Gemini) and
 - **Granular Access Governance:** Uses Bifrost Virtual Keys to enforce model and provider restrictions per client:
     - **LibreChat Virtual Key (`vk-librechat`):** Governs LibreChat conversational access, enabling Google Gemini frontier models (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) and local llama-server inference models (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`).
     - **Homelab Virtual Key (`vk-homelab`):** Restricted exclusively to local llama-server inference (`gemma4:e4b`, `gemma4:12b`, `qwen3:14b`, `embeddinggemma:latest`, `embeddinggemma-2:latest`, and OpenAI embedding aliases) for automated services like Paperless-ngx, Frigate, and n8n, preventing unexpected cloud API quota consumption.
-- **GitOps Declarative Configuration:** Ingests routes, provider keys, and governance rules directly from `config.json` via ConfigMap into an ephemeral in-memory SQLite store on boot, eliminating external database dependencies.
+- **GitOps Declarative Configuration:** Ingests routes, provider keys, and governance rules from `config.json` via ConfigMap while persisting SQLite state (`config.db` and `logs.db`) on a `ceph-block` PVC backed up by VolSync.
 - **Observability:** Prometheus metrics scraping via ServiceMonitor on `/metrics`, consolidated Grafana Dashboard (`AI Processing & Inference`), and synthetic Blackbox probing monitoring `/health` on port 8080.
 
 ## Deployed Resources
@@ -42,7 +42,11 @@ The gateway manages traffic between external frontier models (Google Gemini) and
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+| Job Type        | Schedule      |
+| --------------- | ------------- |
+| VolSync Backups | `30 10 * * 0` |
+| VolSync Backups | `30 7 * * *`  |
+| VolSync Backups | `30 9 * * 0`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
@@ -54,4 +58,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/maximhq/bifrost](https://github.com/maximhq/bifrost)
     - [hub.docker.com/r/maximhq/bifrost](https://hub.docker.com/r/maximhq/bifrost)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

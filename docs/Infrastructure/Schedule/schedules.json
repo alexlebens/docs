@@ -619,6 +619,12 @@
   },
   {
     "timestamp": "2026-11-21T07:30:00Z",
+    "app": "ai-gateway",
+    "function": "VolSync Backups",
+    "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-21T07:30:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
@@ -2449,6 +2455,12 @@
   },
   {
     "timestamp": "2026-11-22T07:30:00Z",
+    "app": "ai-gateway",
+    "function": "VolSync Backups",
+    "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-22T07:30:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
@@ -2725,6 +2737,12 @@
   },
   {
     "timestamp": "2026-11-22T09:30:00Z",
+    "app": "ai-gateway",
+    "function": "VolSync Backups",
+    "cron": "30 9 * * 0"
+  },
+  {
+    "timestamp": "2026-11-22T09:30:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
@@ -2882,6 +2900,12 @@
   {
     "timestamp": "2026-11-22T10:30:00Z",
     "app": "actual",
+    "function": "VolSync Backups",
+    "cron": "30 10 * * 0"
+  },
+  {
+    "timestamp": "2026-11-22T10:30:00Z",
+    "app": "ai-gateway",
     "function": "VolSync Backups",
     "cron": "30 10 * * 0"
   },
@@ -4232,6 +4256,12 @@
   {
     "timestamp": "2026-11-23T07:30:00Z",
     "app": "actual",
+    "function": "VolSync Backups",
+    "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-23T07:30:00Z",
+    "app": "ai-gateway",
     "function": "VolSync Backups",
     "cron": "30 7 * * *"
   },
@@ -6013,6 +6043,12 @@
   },
   {
     "timestamp": "2026-11-24T07:30:00Z",
+    "app": "ai-gateway",
+    "function": "VolSync Backups",
+    "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-24T07:30:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
@@ -7063,6 +7099,12 @@
   },
   {
     "timestamp": "2026-11-25T07:30:00Z",
+    "app": "ai-gateway",
+    "function": "VolSync Backups",
+    "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-25T07:30:00Z",
     "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
@@ -7975,6 +8017,12 @@
   },
   {
     "timestamp": "2026-11-26T07:30:00Z",
+    "app": "ai-gateway",
+    "function": "VolSync Backups",
+    "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-26T07:30:00Z",
     "app": "rybbit",
     "function": "Postgres Backups",
     "cron": "0 30 7 * * *"
@@ -8882,6 +8930,12 @@
   {
     "timestamp": "2026-11-27T07:30:00Z",
     "app": "actual",
+    "function": "VolSync Backups",
+    "cron": "30 7 * * *"
+  },
+  {
+    "timestamp": "2026-11-27T07:30:00Z",
+    "app": "ai-gateway",
     "function": "VolSync Backups",
     "cron": "30 7 * * *"
   },

@@ -75,6 +75,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 08:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 08:10 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 09:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 9 * * 0` |
+    | 09:30 | [ai-gateway](../../Applications/cl01tl/ai-gateway.md) | VolSync Backups | `30 9 * * 0` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 0` |
     | 09:40 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `40 9 * * 0` |
     | 09:45 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `45 9 * * 0` |
@@ -84,6 +85,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:10 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `10 10 * * 0` |
     | 10:15 | [posterizarr](../../Applications/cl01tl/posterizarr.md) | VolSync Backups | `15 10 * * 0` |
     | 10:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 10 * * 0` |
+    | 10:30 | [ai-gateway](../../Applications/cl01tl/ai-gateway.md) | VolSync Backups | `30 10 * * 0` |
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 0` |
     | 10:40 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `40 10 * * 0` |
     | 10:45 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `45 10 * * 0` |

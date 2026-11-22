@@ -72,6 +72,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 07:20 | [radarr-standup](../../Applications/cl01tl/radarr-standup.md) | Postgres Backups | `0 20 7 * * *` |
     | 07:25 | [reactive-resume](../../Applications/cl01tl/reactive-resume.md) | Postgres Backups | `0 25 7 * * *` |
     | 07:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 7 * * *` |
+    | 07:30 | [ai-gateway](../../Applications/cl01tl/ai-gateway.md) | VolSync Backups | `30 7 * * *` |
     | 07:30 | [rybbit](../../Applications/cl01tl/rybbit.md) | Postgres Backups | `0 30 7 * * *` |
     | 07:35 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `35 7 * * *` |
     | 07:35 | [sonarr](../../Applications/cl01tl/sonarr.md) | Postgres Backups | `0 35 7 * * *` |
@@ -158,6 +159,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     |---|---|---|---|
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 07:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 7 * * *` |
+    | 07:30 | [ai-gateway](../../Applications/cl01tl/ai-gateway.md) | VolSync Backups | `30 7 * * *` |
     | 07:35 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `35 7 * * *` |
     | 07:40 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `40 7 * * *` |
     | 07:45 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `45 7 * * *` |

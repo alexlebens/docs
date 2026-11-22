@@ -723,6 +723,13 @@ SUMMARY:[actual] VolSync Backups
 UID:fe507122-c5d3-55c2-898b-3d744074c6dd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261121T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:5c3a520a-78f8-538c-bbb3-f9886ca5cf83@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261121T073000Z
@@ -2858,6 +2865,13 @@ SUMMARY:[actual] VolSync Backups
 UID:96e6ae9f-7a53-5573-ac0c-52f405d59be9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261122T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:ee047429-cb3e-57a1-9eb0-4aa299c96d0e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261122T073000Z
@@ -3180,6 +3194,13 @@ SUMMARY:[actual] VolSync Backups
 UID:981033d8-e855-586e-9438-a6e12872ea61@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 9 * * 0
+DURATION:PT5M
+DTSTART:20261122T093000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:73ff45e0-37a3-5359-a669-4a8f82315a9b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261122T093000Z
@@ -3367,6 +3388,13 @@ DURATION:PT5M
 DTSTART:20261122T103000Z
 SUMMARY:[actual] VolSync Backups
 UID:4aa329d7-aa32-5f7c-bd99-49b6760ac54f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 10 * * 0
+DURATION:PT5M
+DTSTART:20261122T103000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:92fb5425-065c-5b35-9601-2b2d0cb039b6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -4942,6 +4970,13 @@ DURATION:PT5M
 DTSTART:20261123T073000Z
 SUMMARY:[actual] VolSync Backups
 UID:be5b0a90-6d26-597d-bb83-e0aa2e4f5571@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261123T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:4b92a715-2fe3-5951-b872-c772a94acd4f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -7016,6 +7051,13 @@ SUMMARY:[actual] VolSync Backups
 UID:263356a7-8fed-5c5f-806d-0e69b4529f9c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261124T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:70075e7c-8d41-576b-b053-65edffd25cc9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261124T073000Z
@@ -8241,6 +8283,13 @@ SUMMARY:[actual] VolSync Backups
 UID:dd4a3ff2-df72-5ada-b97d-0765f168d5ca@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261125T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:949af4c3-d221-57b1-a137-a64772cb2c0d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
 DURATION:PT5M
 DTSTART:20261125T073000Z
@@ -9303,6 +9352,13 @@ DURATION:PT5M
 DTSTART:20261126T073000Z
 SUMMARY:[actual] VolSync Backups
 UID:c28ae4db-3510-5026-b92d-0171ea0e261b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261126T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:dc4c9ad4-df00-5c39-8474-141639b39e15@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
@@ -10369,6 +10425,13 @@ SUMMARY:[actual] VolSync Backups
 UID:5652368b-7bff-5c74-9b54-316f00f717b9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261127T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:3fcf3996-43ba-570a-9ada-13cfc6d722e0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
 DURATION:PT5M
 DTSTART:20261127T073000Z
@@ -11424,6 +11487,13 @@ DURATION:PT5M
 DTSTART:20261128T073000Z
 SUMMARY:[actual] VolSync Backups
 UID:655b5838-cc0c-5afe-9d66-49a0fe293d0e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261128T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:6c1e131a-3e1b-559b-9e57-f71abc9a4cb9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
@@ -12553,6 +12623,13 @@ SUMMARY:[actual] VolSync Backups
 UID:708429d1-3613-5523-be96-f9e58bfe5443@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261129T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:ad276a8d-24d3-5a29-a65d-353dc044597a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
 DURATION:PT5M
 DTSTART:20261129T073000Z
@@ -12791,6 +12868,13 @@ SUMMARY:[actual] VolSync Backups
 UID:da57c43a-b8ad-5bfc-9710-18ed17e2d8c5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 9 * * 0
+DURATION:PT5M
+DTSTART:20261129T093000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:e336b157-6756-5160-937a-108a94ee3b35@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 30 9 * * *
 DURATION:PT5M
 DTSTART:20261129T093000Z
@@ -12936,6 +13020,13 @@ DURATION:PT5M
 DTSTART:20261129T103000Z
 SUMMARY:[actual] VolSync Backups
 UID:cb0eafdd-e226-5dad-a980-d47a4c8f4b4e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 10 * * 0
+DURATION:PT5M
+DTSTART:20261129T103000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:d49e6ce1-6a09-5a2a-be93-bf503cab5543@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 30 10 * * *
@@ -13629,6 +13720,13 @@ DURATION:PT5M
 DTSTART:20261130T073000Z
 SUMMARY:[actual] VolSync Backups
 UID:dba52fa1-4f5c-50ee-b1f7-1b86974de5e7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261130T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:040e1247-7c9c-50a8-a03c-814f244e4b62@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
@@ -14702,6 +14800,13 @@ SUMMARY:[actual] VolSync Backups
 UID:a51b6967-937d-59d7-af71-1dc7fb90a251@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261201T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:5257dfba-0f6d-5b07-982a-0da240b5e4ca@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
 DURATION:PT5M
 DTSTART:20261201T073000Z
@@ -15764,6 +15869,13 @@ DURATION:PT5M
 DTSTART:20261202T073000Z
 SUMMARY:[actual] VolSync Backups
 UID:8ec170dd-63af-5bc4-b928-c17bd0170234@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261202T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:fffe4f40-f687-52f2-9e71-5a30285fdd52@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
@@ -16830,6 +16942,13 @@ SUMMARY:[actual] VolSync Backups
 UID:24bc71a5-0523-5184-8542-3b73aede9c78@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261203T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:ab583b8c-a99b-5a1b-966b-109be6bb41f5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
 DURATION:PT5M
 DTSTART:20261203T073000Z
@@ -17892,6 +18011,13 @@ DURATION:PT5M
 DTSTART:20261204T073000Z
 SUMMARY:[actual] VolSync Backups
 UID:9ead00a1-5202-595c-aff2-d9088e7d6dd7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261204T073000Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:677ddb9d-2fa6-5e1a-a0c1-2cbbec3b822b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
