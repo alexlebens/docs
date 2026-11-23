@@ -36,17 +36,19 @@ icon: material/tag-check-outline
 
 `PrometheusRule` groups (`version-checker.recording` and `version-checker.alerts`) aggregate outdated-image, unavailable-image, and lookup-failure alerts by `(image, current_version, update_type)` (or `image`) rather than per namespace, so shared images such as Valkey or CloudNativePG Postgres fire a single cluster-wide alert instead of one per namespace. Escalation thresholds evaluate the running image's upstream build age (`time() - version_checker_image_timestamp` via `version_checker:outdated_image:age_seconds`) with a `1h` anti-flap debounce (`for: 1h`), while images lacking an OCI creation timestamp fall back to `VersionCheckerImageOutdatedUnknownAge` (`for: 7d`, `info`). `VersionCheckerLookupErrors` excludes Talos `registry.k8s.io/kube-{apiserver,controller-manager,scheduler}` static pods (which hit an upstream GCR path bug and are already tracked via `--kube-channel=stable`). Alertmanager routes notifications to `ntfy` and uses `inhibit_rules` (`equal: [namespace, alertname]`) so higher severity tiers automatically suppress lower ones for the same alert name:
 
-| Condition / Drift Type                | `info`                | `warning`                  | `critical`          |
-| ------------------------------------- | --------------------- | -------------------------- | ------------------- |
-| **Major Update (`X.y.z`)**            | —                     | `7d–30d` build (`for: 1h`) | `>=30d` (`for: 1h`) |
-| **Minor Update (`x.Y.z`)**            | `7d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
-| **Patch Update (`x.y.Z`)**            | `3d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
-| **Digest / Non-SemVer Drift**         | `3d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
-| **Outdated (No Build Timestamp)**     | `for: 7d` (`unknown`) | —                          | —                   |
-| **Unavailable Upstream Image**        | —                     | `for: 24h`                 | —                   |
-| **Kubernetes Behind `stable`**        | `for: 7d`             | `for: 30d`                 | —                   |
-| **Lookup Failures (`> 50` / `6h`)**   | —                     | `for: 6h`                  | —                   |
-| **Controller Target Down (`absent`)** | —                     | —                          | `for: 10m`          |
+| Condition / Drift Type                 | `info`                | `warning`                  | `critical`          |
+| -------------------------------------- | --------------------- | -------------------------- | ------------------- |
+| **Major Update (`X.y.z`)**             | —                     | `7d–30d` build (`for: 1h`) | `>=30d` (`for: 1h`) |
+| **Minor Update (`x.Y.z`)**             | `7d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
+| **Patch Update (`x.y.Z`)**             | `3d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
+| **Digest / Non-SemVer Drift**          | `3d–14d` (`for: 1h`)  | `14d–30d` (`for: 1h`)      | `>=30d` (`for: 1h`) |
+| **Outdated (No Build Timestamp)**      | `for: 7d` (`unknown`) | —                          | —                   |
+| **Unavailable Upstream Image**         | —                     | `for: 24h`                 | —                   |
+| **Kubernetes Behind `stable`**         | `for: 7d`             | `for: 30d`                 | —                   |
+| **Lookup Failures (`> 50` / `6h`)**    | —                     | `for: 6h`                  | —                   |
+| **Untracked Running Container**        | —                     | `for: 6h`                  | —                   |
+| **Suffixed Tag Missing `match-regex`** | `for: 6h`             | —                          | —                   |
+| **Controller Target Down (`absent`)**  | —                     | —                          | `for: 10m`          |
 
 ## Deployed Resources
 
