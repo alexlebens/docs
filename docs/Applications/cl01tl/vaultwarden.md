@@ -47,9 +47,9 @@ Vaultwarden is an alternative, lightweight Bitwarden-compatible password and sec
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
 | Postgres Backups | `0 5 8 * * *` |
-| VolSync Backups  | `10 10 * * 6` |
-| VolSync Backups  | `10 11 * * 6` |
-| VolSync Backups  | `40 12 * * *` |
+| VolSync Backups  | `15 10 * * 1` |
+| VolSync Backups  | `15 11 * * 1` |
+| VolSync Backups  | `50 12 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

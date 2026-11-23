@@ -45,9 +45,9 @@ This collects music from multiple streaming and sharing services and organizes i
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `0 10 * * *`  |
-| VolSync Backups | `50 10 * * 2` |
-| VolSync Backups | `50 9 * * 2`  |
+| VolSync Backups | `5 10 * * *`  |
+| VolSync Backups | `50 10 * * 3` |
+| VolSync Backups | `50 9 * * 3`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -48,15 +48,15 @@ Thingport is a self-hosted personal 3D model library designed to organize, searc
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
 | Postgres Backups | `0 0 8 * * *` |
-| VolSync Backups  | `10 10 * * 3` |
-| VolSync Backups  | `10 11 * * 3` |
-| VolSync Backups  | `25 12 * * *` |
+| VolSync Backups  | `10 10 * * 5` |
+| VolSync Backups  | `10 11 * * 5` |
+| VolSync Backups  | `35 12 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `1.7.0`
+- **Version:** `1.8.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/thingport)
 - **App Sources:**
     - [github.com/TautvydasDerzinskas/Thingport](https://github.com/TautvydasDerzinskas/Thingport)

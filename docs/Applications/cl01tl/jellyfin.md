@@ -50,9 +50,9 @@ Planned migration to PostgreSQL when native support is upstreamed.
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `0 9 * * *`   |
-| VolSync Backups | `40 10 * * 4` |
-| VolSync Backups | `40 9 * * 4`  |
+| VolSync Backups | `40 10 * * 5` |
+| VolSync Backups | `40 9 * * 5`  |
+| VolSync Backups | `5 9 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

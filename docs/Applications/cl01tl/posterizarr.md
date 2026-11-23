@@ -49,9 +49,9 @@ Jellyfin (`http://jellyfin.jellyfin:8096`), artwork provider API keys (TMDb Read
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `15 10 * * 0` |
-| VolSync Backups | `15 11 * * 0` |
-| VolSync Backups | `45 12 * * *` |
+| VolSync Backups | `45 10 * * *` |
+| VolSync Backups | `55 10 * * 4` |
+| VolSync Backups | `55 9 * * 4`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

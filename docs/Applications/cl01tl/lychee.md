@@ -51,9 +51,9 @@ icon: material/camera-iris
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
 | Postgres Backups | `0 55 5 * * *` |
-| VolSync Backups  | `25 9 * * *`   |
-| VolSync Backups  | `45 10 * * 2`  |
-| VolSync Backups  | `45 9 * * 2`   |
+| VolSync Backups  | `30 9 * * *`   |
+| VolSync Backups  | `45 10 * * 3`  |
+| VolSync Backups  | `45 9 * * 3`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

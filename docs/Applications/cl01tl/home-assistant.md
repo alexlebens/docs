@@ -48,15 +48,15 @@ Currently deployed as an active standby workload with configuration seeded and r
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `40 10 * * 1` |
-| VolSync Backups | `40 9 * * 1`  |
-| VolSync Backups | `45 8 * * *`  |
+| VolSync Backups | `40 10 * * 2` |
+| VolSync Backups | `40 9 * * 2`  |
+| VolSync Backups | `50 8 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `2026.11.2`
+- **Version:** `2026.11.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/home-assistant)
 - **App Sources:**
     - [github.com/home-assistant/core](https://github.com/home-assistant/core)

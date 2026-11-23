@@ -47,9 +47,9 @@ Once files are downloaded and processed, Shelfmark automatically categorizes and
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `45 11 * * *` |
-| VolSync Backups | `5 10 * * 2`  |
-| VolSync Backups | `5 11 * * 2`  |
+| VolSync Backups | `5 10 * * 4`  |
+| VolSync Backups | `5 11 * * 4`  |
+| VolSync Backups | `55 11 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

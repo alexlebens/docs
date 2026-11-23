@@ -46,9 +46,9 @@ Grimmory (formerly Booklore) is a self-hosted book collection and library manage
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `35 10 * * 6` |
-| VolSync Backups | `35 8 * * *`  |
-| VolSync Backups | `35 9 * * 6`  |
+| VolSync Backups | `40 10 * * 0` |
+| VolSync Backups | `40 8 * * *`  |
+| VolSync Backups | `40 9 * * 0`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

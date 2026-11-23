@@ -57,9 +57,9 @@ A custom Python script mounted via ConfigMap handles continuous, idempotent sync
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
 | Foldergram Tasks | `0 4 * * 0`   |
-| VolSync Backups  | `20 8 * * *`  |
-| VolSync Backups  | `35 10 * * 3` |
-| VolSync Backups  | `35 9 * * 3`  |
+| VolSync Backups  | `25 8 * * *`  |
+| VolSync Backups  | `35 10 * * 4` |
+| VolSync Backups  | `35 9 * * 4`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

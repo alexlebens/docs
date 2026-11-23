@@ -46,9 +46,9 @@ Grocy is an open-source web-based ERP (Enterprise Resource Planning) software de
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `40 10 * * 0` |
-| VolSync Backups | `40 8 * * *`  |
-| VolSync Backups | `40 9 * * 0`  |
+| VolSync Backups | `40 10 * * 1` |
+| VolSync Backups | `40 9 * * 1`  |
+| VolSync Backups | `45 8 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
