@@ -29,7 +29,7 @@ Memos is a minimalist, open-source memo hub designed for quick capture, personal
 - **Tagging & Search:** Organize memos with inline `#tags` and full-text search across all notes.
 - **Database:** Dedicated CloudNative-PG Postgres 18 cluster with scheduled backups to Garage.
 - **Multi-Tier S3 Object Storage:** Note attachments and media stored on dedicated in-cluster Tier B Garage S3 (`memos-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).
-- **Authentication:** Single Sign-On via Pocket ID OIDC, configured via a deployment-managed JSON identity provider file mounted at `/etc/secrets`.
+- **Authentication:** Single Sign-On via Pocket ID OIDC, configured via declarative JSON configuration mounted at `/etc/memos/config`.
 - **AI Integration:** OpenAI-compatible LLM endpoint configured pointing to [AI Gateway](./ai-gateway.md).
 - **Connectivity:** Publicly accessible via dedicated Cloudflare Tunnel and Traefik Gateway API.
 
