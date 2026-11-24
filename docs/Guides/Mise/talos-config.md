@@ -65,6 +65,10 @@ mise run node:upgrade <node>
 
 # Reboot a node and wait for it to return healthy
 mise run node:reboot <node>
+
+# Check health of a single node (fail-fast, or --wait)
+mise run node:health <node>
+mise run node:health -- <node> --wait
 ```
 
 ---
@@ -72,8 +76,13 @@ mise run node:reboot <node>
 ## 4. Cluster Operations & Credentials
 
 ```bash
-# Check overall cluster health via talosctl
+# Check overall cluster health via talosctl + node Ready status (fail-fast, or --wait)
 mise run cluster:health
+mise run cluster:health -- --wait
+
+# Check critical workloads (Rook-Ceph, CNPG, Garage, OpenBao, pods)
+mise run cluster:workload-health
+mise run cluster:workload-health -- --wait
 
 # Rolling apply-config across all nodes (control planes first)
 mise run cluster:apply
