@@ -1,0 +1,267 @@
+---
+title: Critical Service High Availability
+description: Gap analysis and remediation plan for sustaining single worker node outages across critical cl01tl services
+icon: material/shield-check
+---
+
+<h1 align="center">Critical Service High Availability</h1>
+
+<figure markdown="span">
+  ![Kubernetes](/images/logos/kubernetes.webp){ width="250" loading=lazy .no-image-shadow }
+  <figcaption>Targeted high-availability plan to keep core platform and identity services online across worker node reboots and failures on <code>cl01tl</code>.</figcaption>
+</figure>
+
+</br>
+
+## Overview & Scope
+
+During rolling upgrades on `cl01tl`, control plane nodes (`talos-n9e-1ca`, `talos-e85-fhl`, `talos-9dl-v0b`) can reboot with zero application downtime because Kubernetes API/etcd and Rook-Ceph monitors already run 3-way active quorum across Raspberry Pi 4 nodes.
+
+Worker nodes (`talos-cp0-5ig`, `talos-v3c-hef`, `talos-ix7-xku`) are where workloads run. Because `cl01tl` runs ~500 pods across 3 worker nodes with a `max-pods: 250` per-node limit and extensive node-pinned `local-path` storage, making **every** application zero-downtime would exhaust pod IP space and disk capacity. Instead, this plan tiers workloads so **critical services survive single-worker reboots and outages**, while Tier-2 apps tolerate brief ~1–2 minute restarts.
+
+```mermaid
+flowchart TD
+    subgraph Tier1A["Tier 1A: Explicitly Protected Core Services"]
+        Gitea["Gitea (Git + Web + Actions)"]
+        Argo["Argo CD (GitOps Control Plane)"]
+        PocketID["Pocket ID (AlexAuth OIDC SSO)"]
+    end
+
+    subgraph Tier1B["Tier 1B: Recommended Critical Additions"]
+        DNS["Blocky + PowerDNS (Cluster/LAN DNS)"]
+        Harbor["Harbor (Container Registry + Proxy Cache)"]
+        Vault["Vaultwarden (Password Manager)"]
+        Ntfy["ntfy (Alerting & Notifications)"]
+    end
+
+    subgraph Tier0["Tier 0: Required Platform Foundations"]
+        Net["Traefik DaemonSet + Cilium + CoreDNS"]
+        Ceph["Rook-Ceph (3 OSDs, 3 Mons, 2 MDS)"]
+        CNPG["CloudNativePG (3-Instance Postgres + Operator)"]
+        Bao["OpenBao (3-Node Raft + Auto-Unseal)"]
+        Garage["Garage Tier B (3-Node S3, RF=3)"]
+        ESO["External Secrets Operator"]
+    end
+
+    Gitea --> Net
+    Gitea --> Ceph
+    Gitea --> CNPG
+    Gitea --> Garage
+    Gitea --> PocketID
+    Argo --> Net
+    Argo --> CNPG
+    Argo --> Gitea
+    Argo --> PocketID
+    PocketID --> Net
+    PocketID --> CNPG
+    PocketID --> Garage
+    DNS --> Net
+    DNS --> CNPG
+    Harbor --> Net
+    Harbor --> CNPG
+    Harbor --> Garage
+    Vault --> Net
+    Vault --> Ceph
+    Vault --> CNPG
+    Ntfy --> Net
+    Ntfy --> CNPG
+    CNPG --> Bao
+    ESO --> Bao
+```
+
+> [!IMPORTANT]
+> **Why `talosctl upgrade --drain=true` failed on `cl01tl` (2026-11-23):**
+>
+> 1. **Pod density cap (`Too many pods`)**: Draining 1 of 3 NUCs pushed `talos-ix7-xku` to 241/250 running pods (273 total), leaving evicted pods `Pending` and causing CPU/startup probe timeouts.
+> 2. **CNPG PDB deadlocks**: All 40 CloudNativePG clusters enable `*-primary` `PodDisruptionBudget`s (`minAvailable: 1`, `ALLOWED: 0`) without `nodeMaintenanceWindow` and with `switchoverDelay: 3600`, blocking eviction for up to 1 hour.
+> 3. **Static `local-path` Valkey primaries**: Shared `valkey` deploys 2 replicas on node-pinned `local-path` PVCs where `-0` is permanently primary without Sentinel failover. When `talos-cp0-5ig` held `gitea-valkey-0`, `gitea` UI requests returned `500` even with 2/3 Gitea app pods healthy.
+>
+> Keeping `--drain=false` avoids cluster-wide eviction storms, so this plan closes the remaining HA gaps **without** requiring a full node drain.
+
+---
+
+## Service Tier Classification
+
+| Tier        | Services                                                                                                                                                                                                                                                                                                                                                                                                                                       | Availability Target During Single-Worker Outage / Upgrade                                   |
+| :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
+| **Tier 0**  | [Traefik](../../Applications/cl01tl/traefik.md), [Cilium](../../Applications/cl01tl/cilium.md), [CoreDNS](../../Applications/cl01tl/coredns.md), [Rook-Ceph](../../Applications/cl01tl/rook-ceph.md), [OpenBao](../../Applications/cl01tl/openbao.md), [CloudNativePG](../../Applications/cl01tl/cloudnative-pg.md), [Garage Tier B](../../Applications/cl01tl/garage-b.md), [External Secrets](../../Applications/cl01tl/external-secrets.md) | **Continuous availability** — no loss of routing, storage, secrets, DNS, or DB write quorum |
+| **Tier 1A** | [Gitea](../../Applications/cl01tl/gitea.md), [Argo CD](../../Applications/cl01tl/argocd.md), [Pocket ID](../../Applications/cl01tl/pocket-id-operator.md)                                                                                                                                                                                                                                                                                      | **Continuous (or <5s planned pre-migration)** — Git/CI UI, GitOps, and OIDC logins stay up  |
+| **Tier 1B** | [Blocky](../../Applications/cl01tl/blocky.md) (with PowerDNS), [Harbor](../../Applications/cl01tl/harbor.md), [Vaultwarden](../../Applications/cl01tl/vaultwarden.md), [ntfy](../../Applications/cl01tl/ntfy.md)                                                                                                                                                                                                                               | **Recommended HA** — keeps DNS, registry pulls, passwords, and alerts working               |
+| **Tier 2**  | Media stack, Home Assistant, general self-hosted apps                                                                                                                                                                                                                                                                                                                                                                                          | **Best-effort** — accepts ~1–2 minute reboot downtime under `--drain=false`                 |
+
+---
+
+## Audit Matrix & Current Gaps
+
+### Tier 0 — Shared Platform Dependencies
+
+| Component                                                             | Current Topology                                                                                             | Survives Unplanned NUC Loss? | Gaps Identified                                                                                                                                                                                                                                                                      |
+| :-------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- | :--------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Traefik**](../../Applications/cl01tl/traefik.md)                   | 3-node `DaemonSet`, `externalTrafficPolicy: Cluster`                                                         | **Yes**                      | None — every node runs Traefik and routes around down backends.                                                                                                                                                                                                                      |
+| [**Cilium**](../../Applications/cl01tl/cilium.md)                     | `DaemonSet` + 2 `cilium-operator` replicas w/ anti-affinity                                                  | **Yes**                      | None — BGP/LB and dataplane tolerate node reboots.                                                                                                                                                                                                                                   |
+| [**CoreDNS**](../../Applications/cl01tl/coredns.md)                   | `replicas: 3`, `lameduck 5s`                                                                                 | **Partial**                  | Missing `topologySpreadConstraints` / `podAntiAffinity` and `PodDisruptionBudget` — multiple CoreDNS pods can stack on one worker.                                                                                                                                                   |
+| [**Rook-Ceph**](../../Applications/cl01tl/rook-ceph.md)               | 3 Mons (RPis), 3 OSDs (1/NUC), 2 MGRs (anti-aff), 2 MDS (`active` + `standby-replay`, `minAvailable: 1` PDB) | **Partial**                  | `cephFileSystems.ceph-filesystem.metadataServer` lacks `placement.podAntiAffinity` (`a` & `b` co-located on `talos-ix7-xku`). `cephfs`/`rbd` CSI `ctrlplugin` and `rook-ceph-operator` are `replicas: 1` (existing mounts survive; new volume attaches pause ~1–2m if host reboots). |
+| [**OpenBao**](../../Applications/cl01tl/openbao.md)                   | 3-pod Raft `StatefulSet` on `ceph-block` w/ anti-affinity + `maxUnavailable: 1` PDB                          | **Partial**                  | All 3 `openbao-unseal-unseal-{1,2,3}` Deployments (`Recreate`, no anti-affinity) stacked on `talos-cp0-5ig` — an unseal pod restart cannot unseal a peer if `talos-cp0-5ig` is down simultaneously.                                                                                  |
+| [**CloudNativePG**](../../Applications/cl01tl/cloudnative-pg.md)      | 3-instance clusters across all 3 NUCs (`local-path`)                                                         | **Partial**                  | `cloudnative-pg` operator is `replicas: 1` (failovers/reconciles pause while operator host reboots). `switchoverDelay` defaults to `3600` (1h); `nodeMaintenanceWindow` is unset.                                                                                                    |
+| [**Garage Tier B**](../../Applications/cl01tl/garage-b.md)            | 3 storage `StatefulSet`s w/ anti-affinity (`RF=3`, quorum 2/3)                                               | **Yes**                      | Storage layer is HA; `garage-ui` (`replicas: 1`) is non-critical.                                                                                                                                                                                                                    |
+| [**External Secrets**](../../Applications/cl01tl/external-secrets.md) | Controller `replicas: 3` (`minAvailable: 1` PDB); webhook & cert-controller `replicas: 1`                    | **Partial**                  | Main controller lacks pod spread; single-replica `external-secrets-webhook` blocks Secret/ExternalSecret mutations during its host's reboot.                                                                                                                                         |
+
+### Tier 1A — Critical Applications (`gitea`, `argocd`, `pocket-id`)
+
+| Service                                                          | Component & Current Spec                                                                                                                                        | Survives Worker Outage?  | Gaps Identified                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| :--------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Gitea**](../../Applications/cl01tl/gitea.md)                  | `gitea` (`replicas: 3`, `ceph-filesystem` RWX), `anubis` (`2`), `gitea-cloudflared` (`2`, anti-aff), `gitea-postgres-cluster` (`3`)                             | **No**                   | **1. `gitea-valkey` & `gitea-valkey-anubis`** run 2 pods on `local-path` without Sentinel/HAProxy — losing `-0` breaks web sessions (`500`) and Anubis challenge state.<br>**2. Placement & PDBs**: `gitea` (`3`) and `anubis` (`2`) have no anti-affinity/spread or PDB.<br>**3. CephFS MDS**: depends on `rook-ceph-mds` staying split across workers.<br>**4. Non-critical satellites**: `gitea-meilisearch` (`1`, `ceph-block`), `gitea-valkey-renovate` (`2`), `gitea-mcp` (`1`), `buildx-runner-builder0` (`1`), Tailscale proxies (`1`) can degrade without breaking Git/Web/CI. |
+| [**Argo CD**](../../Applications/cl01tl/argocd.md)               | `server`, `repo-server`, `applicationset-controller`, `dex-server` (`replicas: 2`, soft anti-aff); `application-controller` (`1`, no PVC)                       | **No**                   | **1. `argocd-valkey`** runs 2 pods on `local-path` without Sentinel/HAProxy — losing `-0` breaks UI/API caching and repo-server session state.<br>**2. `argocd-application-controller`** is `replicas: 1` (under `--drain=false`, sync pauses ~1–2m while its host reboots).<br>**3. PDBs**: `server`, `repo-server`, `applicationset-controller`, `dex-server` have no PDBs.<br>**4. Auth/Git deps**: depends on `gitea` and `pocket-id`.                                                                                                                                              |
+| [**Pocket ID**](../../Applications/cl01tl/pocket-id-operator.md) | `pocket-id-instance` (`replicas: 1`, `Recreate`, stateless `pvcs: []`, `tolerationSeconds: 30`), CNPG (`3`), `garage-b` (`RF=3`), `cloudflared` (`2`, anti-aff) | **No** _(architectural)_ | **1. Upstream singleton lock**: Pocket ID (`v2.19.3`) and the `PocketIDInstance` CRD enforce `replicas: 1` (`strategy: Recreate`) because concurrent instances conflict on DB/signing locks. Under `--drain=false`, OIDC logins fail for ~60–90s while its host reboots.<br>**2. Operator**: `pocket-id-operator` is `replicas: 1` (only affects CRD reconciliation, not live logins).                                                                                                                                                                                                  |
+
+### Tier 1B — Recommended Critical Additions
+
+| Service                                                      | Component & Current Spec                                                                                                      | Survives Worker Outage? | Gaps Identified                                                                                                                                                                  |
+| :----------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Blocky**](../../Applications/cl01tl/blocky.md) & PowerDNS | `blocky` (`3`), `powerdns` (`3`), `powerdns-postgres-cluster` (`3`), `blocky-valkey` (`2`)                                    | **No**                  | `blocky` and `powerdns` lack anti-affinity/spread (2/3 of each landed on `talos-ix7-xku`) and PDBs; `blocky-valkey` lacks Sentinel/HAProxy.                                      |
+| [**Harbor**](../../Applications/cl01tl/harbor.md)            | `core`/`registry`/`portal`/`jobservice`/`exporter` (`replicas: 2`, `minAvailable: 1` PDBs), CNPG (`3`), `harbor-valkey` (`2`) | **No**                  | Core Deployments have PDBs but lack `podAntiAffinity`/spread (can stack both replicas on one NUC); `harbor-valkey` lacks Sentinel/HAProxy. `harbor-trivy` (`1`) is non-blocking. |
+| [**Vaultwarden**](../../Applications/cl01tl/vaultwarden.md)  | `vaultwarden` (`1`, `ceph-block` RWO), CNPG (`3`), `cloudflared` (`2`, anti-aff)                                              | **No** _(singleton)_    | Single-instance design; relies on `ceph-block` RWO reattach (~15–20s if pre-evicted, ~5m+ if uncordoned `--drain=false` node goes down unexpectedly).                            |
+| [**ntfy**](../../Applications/cl01tl/ntfy.md)                | `ntfy` (`1`, `Recreate`, no PVC), CNPG (`3`), `cloudflared` (`2`, anti-aff)                                                   | **No** _(singleton)_    | Single-instance deployment; stateless (Postgres-backed), so pre-migration recovers in a few seconds, whereas `--drain=false` waits for node reboot.                              |
+
+---
+
+## Phased Remediation Plan
+
+### Phase 1 — Placement, Anti-Affinity, Operator HA & PDBs
+
+Phase 1 eliminates accidental co-location and single-replica platform bottlenecks without adding stateful storage overhead.
+
+1. **Rook-Ceph MDS Anti-Affinity & CSI HA** (`infrastructure/clusters/cl01tl/helm/rook-ceph/values.yaml`):
+
+    - Add `metadataServer.placement` to `cephFileSystems` so `rook-ceph-mds-ceph-filesystem-a` and `-b` never land on the same worker.
+    - Increase CSI provisioner replicas (`cephfs` / `rbd` `ctrlplugin`) from `1` to `2` so volume provisioning/attachments do not stall if a CSI host reboots.
+
+    ```yaml
+    cephClusterSpec:
+        csi:
+            provisionerReplicas: 2
+
+    cephFileSystems:
+        - name: ceph-filesystem
+          spec:
+              metadataServer:
+                  activeCount: 1
+                  activeStandby: true
+                  placement:
+                      podAntiAffinity:
+                          requiredDuringSchedulingIgnoredDuringExecution:
+                              - labelSelector:
+                                    matchExpressions:
+                                        - key: app
+                                          operator: In
+                                          values:
+                                              - rook-ceph-mds
+                                topologyKey: kubernetes.io/hostname
+    ```
+
+2. **Spread `openbao-unseal` Pods Across All 3 Workers** (`infrastructure/clusters/cl01tl/helm/openbao/values.yaml`):
+
+    - Pin or add `podAntiAffinity` (matching label `app.kubernetes.io/instance: openbao-unseal` across `kubernetes.io/hostname`) to `unseal-1`, `unseal-2`, and `unseal-3` so all three workers host an unseal controller.
+
+3. **CloudNativePG Operator HA & Fast Switchovers** (`infrastructure/clusters/cl01tl/helm/cloudnative-pg/values.yaml` & `helm-charts/charts/postgres-cluster/values.yaml`):
+
+    - Set `replicaCount: 2` (with `podAntiAffinity` and leader election) on the `cloudnative-pg` operator so failovers trigger immediately even if the active operator pod's worker reboots.
+    - Reduce `cluster.switchoverDelay` in the [postgres-cluster](../../Helm%20Charts/postgres-cluster.md) chart from `3600` to `15`–`30` seconds so planned switchovers do not block on idle client connections.
+
+4. **Spread & PDBs for Stateless Replicated Workloads**:
+
+    - Add `topologySpreadConstraints` (`maxSkew: 1`, `topologyKey: kubernetes.io/hostname`, `whenUnsatisfiable: DoNotSchedule` or `ScheduleAnyway`) and `PodDisruptionBudget` (`minAvailable: 1`) across:
+        - `coredns` (`replicas: 3`, `minAvailable: 2`)
+        - `gitea` (`replicas: 3`, `minAvailable: 2`) & `anubis` (`replicas: 2`, `minAvailable: 1`)
+        - `argocd` (`server`, `repo-server`, `applicationset-controller`, `dex-server` — upgrade `"soft"` anti-affinity to required or `topologySpreadConstraints`, add `minAvailable: 1` PDBs)
+        - `blocky` & `powerdns` (`replicas: 3`, `minAvailable: 2`)
+        - `harbor` (`core`, `registry`, `portal`, `jobservice`, `exporter` — add `topologySpreadConstraints` across hostnames alongside existing PDBs)
+        - `external-secrets` (`webhook` `replicaCount: 2` + spread; add spread to main controller)
+
+### Phase 2 — Opt-In Valkey HA (`Sentinel + HAProxy`) for Critical Apps Only
+
+The shared [valkey](../../Helm%20Charts/valkey.md) chart (`helm-charts/charts/valkey`) wraps upstream `valkey-io/valkey-helm` `1.0.0`, which already includes production **Valkey Sentinel** and **HAProxy** support (currently disabled by default in `helm-charts/charts/valkey/values.yaml`).
+
+> [!TIP]
+> **Keep HA opt-in per app** rather than enabling it globally in the base `valkey` chart:
+>
+> - Enabling Sentinel (3 pods) + HAProxy (2 pods) + 3rd Valkey replica adds **+6 pods per Valkey cluster** (from 2 to 8 pods).
+> - Enabling it only on the **5 critical Valkey clusters** (`gitea-valkey`, `gitea-valkey-anubis`, `argocd-valkey`, `blocky-valkey`, `harbor-valkey`) adds **+30 pods cluster-wide** (~10 pods per worker), whereas enabling it across all ~20 Valkey instances would add ~120 pods and trigger `max-pods: 250` pressure again.
+
+For each of the 5 critical Valkey instances, override the subchart values in the app's `values.yaml` (and update client connection URLs if needed so apps point at the HAProxy service on port `6379` rather than a static pod, or configure `service` routing via HAProxy):
+
+```yaml
+valkey:
+    valkey:
+        replica:
+            enabled: true
+            replicas: 3
+        sentinel:
+            enabled: true
+            replicas: 3
+            quorum: 2
+            preStopFailover: true
+        haproxy:
+            enabled: true
+            replicas: 2
+        affinity:
+            podAntiAffinity:
+                requiredDuringSchedulingIgnoredDuringExecution:
+                    - labelSelector:
+                          matchLabels:
+                              app.kubernetes.io/component: valkey
+                      topologyKey: kubernetes.io/hostname
+```
+
+_(Note: verify `valkey-helm` service naming when `haproxy.enabled: true` — by default HAProxy exposes a separate `-haproxy` Service unless mapped over the main service, so update `CONN_STR` / `externalRedis.host` in Gitea, Argo CD, Blocky, and Harbor, or add a wrapper helper in `helm-charts/charts/valkey`.)_
+
+### Phase 3 — Selective Pre-Migration Before Planned Worker Upgrades
+
+Even after Phases 1 and 2, three critical workloads remain single-replica by architecture or choice:
+
+- **`pocket-id-instance`** (stateless `Recreate`, `replicas: 1` due to upstream Pocket ID locking)
+- **`argocd-application-controller`** (`StatefulSet`, `replicas: 1`, no PVC)
+- **`vaultwarden`** (`Deployment`, `replicas: 1` on `ceph-block` RWO) and **`ntfy`** (`Deployment`, `replicas: 1`, `Recreate`, no PVC)
+
+Because `talosctl upgrade --drain=false` shuts down the worker cleanly without rescheduling these singletons beforehand, they wait for `tolerationSeconds` (`30s` on Pocket ID, `300s` default on others) or the full ~60–90s node reboot before Kubernetes moves them.
+
+Add a lightweight pre-upgrade step in `talos-config` (or run before `node:upgrade <worker>`) that leaves Tier-2 pods untouched while smoothly moving only critical singletons and CNPG primaries off the target worker:
+
+1. **Promote critical CNPG primaries off the target worker**:
+    - For `gitea-postgres-cluster`, `pocket-id-operator-postgres-cluster`, `powerdns-postgres-cluster`, `harbor-postgres-cluster`, `vaultwarden-postgres-cluster`, and `ntfy-postgres-cluster`, if `status.currentPrimary` runs on `<worker>`, promote a healthy replica on another worker (`kubectl cnpg promote`) before rebooting.
+2. **Pre-evict critical singletons onto healthy workers**:
+    - Temporarily cordon `<worker>`, delete only the critical singleton pods currently scheduled on `<worker>` (`pocket-id-instance`, `argocd-application-controller`, `ntfy`, `vaultwarden`), wait for each to become `Running`+`Ready` on one of the other two NUCs, and **uncordon `<worker>` immediately** before running `talosctl upgrade --drain=false --wait`.
+    - This drops planned outage on `pocket-id-instance` and `ntfy` from ~70–90s down to a ~3–5s restart, avoids `Too many pods`, and leaves all Tier-2 apps undisturbed until the actual reboot.
+
+### Phase 4 — Longer-Term Capacity & Upstream Improvements
+
+1. **Add a 4th NUC worker node**:
+    - With ~500 pods across the cluster and Cilium's `/24` per-node pod CIDR (`max-pods: 250`), 3 workers cannot absorb a full node drain (`500 / 2 = 250`, leaving zero headroom).
+    - Adding a 4th worker drops normal density to ~125 pods/node (~167 pods/node during `N-1` maintenance), allowing `talosctl upgrade --drain=true` to work safely alongside CNPG's `nodeMaintenanceWindow` (`inProgress: true`, `reusePVC: true` with ArgoCD `ignoreDifferences`).
+2. **Watch upstream Pocket ID multi-replica support**:
+    - Because Pocket ID already externalizes DB state to CloudNativePG and assets to Garage S3, adding `replicas: 2` + a PDB becomes a trivial values change as soon as upstream Pocket ID and `pocket-id-operator` support active-active multi-instance locking.
+
+---
+
+## Verification Checklist
+
+After implementing Phases 1–3, verify resilience before and during a planned worker reboot:
+
+1. **Confirm worker spread (no single-node stacking)**:
+
+    ```bash
+    for ns in kube-system rook-ceph openbao external-secrets gitea argocd pocket-id-operator blocky harbor; do
+      echo "=== $ns ==="
+      kubectl -n "$ns" get pods -o wide --no-headers | awk '{print $1, $7}' | sort
+    done
+    ```
+
+2. **Verify Valkey Sentinel topology & failover** on one critical instance (e.g., `gitea-valkey`):
+
+    ```bash
+    kubectl -n gitea exec gitea-valkey-sentinel-0 -- valkey-cli -p 26379 SENTINEL masters
+    ```
+
+3. **Test single-worker reboot under load**:
+    - Watch synthetic uptime probes (`blackbox` / `ServiceMonitor`) for `gitea.alexlebens.dev`, `argocd.alexlebens.dev`, `auth.alexlebens.dev`, `harbor.alexlebens.dev`, and LAN DNS (`blocky`) while upgrading or rebooting a worker using the Phase 3 pre-migration sequence.
+    - Confirm `gitea`, `argocd`, `blocky`, and `harbor` sustain **zero errors** across the reboot and `pocket-id` recovers within seconds of pre-eviction.
