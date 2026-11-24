@@ -19,7 +19,7 @@ Reference for using [mise](https://mise.jdx.dev/) in the `talos-config` reposito
 
 ## 1. Initial Setup
 
-Install the pinned toolchain (`talosctl`, `kubectl`, `jq`, `yq`, `shellcheck`):
+Install the pinned toolchain (`talosctl`, `kubectl`, `kubectl-cnpg`, `jq`, `yq`, `shellcheck`):
 
 ```bash
 cd ~/projects/talos-config
@@ -60,7 +60,10 @@ mise run node:diff <node>
 # Generate and apply config to a node (waits for health)
 mise run node:apply <node> [--mode auto|no-reboot|reboot|staged]
 
-# Upgrade Talos image on a node, rebooting and waiting for health
+# Promote CloudNativePG primaries off a node and wait for switchover
+mise run node:promote-primaries <node>
+
+# Upgrade Talos image on a node (promotes CNPG primaries off worker nodes first), rebooting and waiting for health
 mise run node:upgrade <node>
 
 # Reboot a node and wait for it to return healthy
