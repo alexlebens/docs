@@ -2,6 +2,39 @@
 
 <!-- version list -->
 
+## v1.78.0 (2026-11-24)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`b4126a5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b4126a50c0c06281073037d2ea3bd2b5ec871343))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`90db95f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/90db95fdee6e5bfbf06d2244a746c48a31694f67))
+
+- Auto-sync documentation infrastructure
+  ([`1dfe55c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1dfe55c93e26b485e96053490b1c693141876456))
+
+- Auto-sync documentation infrastructure
+  ([`e38d315`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e38d31559aedea4d35f49140e5da5edc7283d25a))
+
+### Features
+
+- Add oidc
+  ([`1766079`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1766079c991a21443cbe18e6ee4ae729ff6cb290))
+
+- Add plannig doc on HA
+  ([`0cc7ddf`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0cc7ddfb9536b34af1b198bc6b5be5f75137f1fb))
+
+- Update ref
+  ([`72cf45a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/72cf45aff9b62047c62fffa5b1909e9273c6ae54))
+
+- Update version checker
+  ([`e7576b5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e7576b5b60bc8d67f76038a027b9402d4a463a05))
+
+
 ## v1.77.0 (2026-11-22)
 
 ### Chores
