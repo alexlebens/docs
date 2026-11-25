@@ -152,7 +152,7 @@ Designed for cross-site replication to another homelab node:
 | :-------------------------------- | :------ | :-------------------------------------- | :--------------------------------- |
 | `c.enabled`                       | boolean | `false`                                 | Enable remote node backup.         |
 | `c.schedule`                      | string  | `"0 10 * * 0"`                          | Runs weekly on Sunday at 10:00 AM. |
-| `c.restic.retain.weekly`          | integer | `12`                                    | Retain 12 weekly snapshots.        |
+| `c.restic.retain.weekly`          | integer | `4`                                     | Retain 4 weekly snapshots.         |
 | `c.externalSecret.credentialPath` | string  | `"/ps10rp/garage/keys/volsync-backups"` | OpenBao path for remote S3 keys.   |
 
 ---
