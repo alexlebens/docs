@@ -77,7 +77,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v3.6.2`
+- **Version:** `v3.6.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/argocd)
 - **App Sources:**
     - [github.com/argoproj/argo-cd](https://github.com/argoproj/argo-cd)

@@ -70,7 +70,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.30.4`
+- **Version:** `1.31.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/freshrss)
 - **App Sources:**
     - [github.com/FreshRSS/FreshRSS](https://github.com/FreshRSS/FreshRSS)
