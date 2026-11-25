@@ -19,26 +19,28 @@ Since the cluster is using BGP and the RaspberryPis are on its VLAN I need to cr
 
 ### Deployment
 
-To do that I have created a systemd oneshot to manage this route.
+Because `ps08rp` and `ps09rp` use `NetworkManager`, a boot-only `systemd` oneshot service can lose the route after DHCP renewals or link flaps. To ensure the ECMP route is re-applied on every interface-up and DHCP renewal event, deploy a NetworkManager dispatcher script.
 
-On the hosts the file is:
-/etc/systemd/system/cluster-routes.service
+On both hosts, create `/etc/NetworkManager/dispatcher.d/99-cluster-routes` (executable with `chmod +x`):
 
-With the contents:
+```bash
+#!/bin/bash
+IFACE="$1"
+ACTION="$2"
 
+if [ "$IFACE" = "eth0" ] && { [ "$ACTION" = "up" ] || [ "$ACTION" = "dhcp4-change" ]; }; then
+  /sbin/ip route replace 10.234.0.0/24 \
+    nexthop via 10.232.1.21 dev eth0 weight 1 \
+    nexthop via 10.232.1.22 dev eth0 weight 1 \
+    nexthop via 10.232.1.23 dev eth0 weight 1
+fi
 ```
-[Unit]
-Description=Static Route for Kubernetes LoadBalancer Subnet
-After=network-online.target
-Wants=network-online.target
 
-[Service]
-Type=oneshot
-ExecStart=/sbin/ip route replace 10.234.0.0/24 nexthop via 10.232.1.21 dev eth0 weight 1 nexthop via 10.232.1.22 dev eth0 weight 1 nexthop via 10.232.1.23 dev eth0 weight 1
-RemainAfterExit=yes
+To apply and verify immediately without rebooting:
 
-[Install]
-WantedBy=multi-user.target
+```bash
+sudo /etc/NetworkManager/dispatcher.d/99-cluster-routes eth0 up
+ip route show 10.234.0.0/24
 ```
 
 ### Possible Mitigation
