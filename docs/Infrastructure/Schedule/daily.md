@@ -105,7 +105,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:15 | [karakeep](../../Applications/cl01tl/karakeep.md) | VolSync Backups | `15 9 * * *` |
     | 09:20 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `20 9 * * *` |
     | 09:25 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `25 9 * * *` |
-    | 09:30 | [lychee](../../Applications/cl01tl/lychee.md) | VolSync Backups | `30 9 * * *` |
     | 09:35 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `35 9 * * *` |
     | 09:40 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `40 9 * * *` |
     | 09:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 9 * * *` |
@@ -182,7 +181,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:15 | [karakeep](../../Applications/cl01tl/karakeep.md) | VolSync Backups | `15 9 * * *` |
     | 09:20 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `20 9 * * *` |
     | 09:25 | [lidarr](../../Applications/cl01tl/lidarr.md) | VolSync Backups | `25 9 * * *` |
-    | 09:30 | [lychee](../../Applications/cl01tl/lychee.md) | VolSync Backups | `30 9 * * *` |
     | 09:35 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `35 9 * * *` |
     | 09:40 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `40 9 * * *` |
     | 09:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 9 * * *` |

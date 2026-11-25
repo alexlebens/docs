@@ -1066,13 +1066,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:8e38edf1-f5dc-56eb-87aa-201e3c3a89f1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261125T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:a0991733-19e7-5fb0-9c78-8fa6cdad9d37@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 35 9 * * 3
 DURATION:PT5M
 DTSTART:20261125T093500Z
@@ -1106,13 +1099,6 @@ DURATION:PT5M
 DTSTART:20261125T094000Z
 SUMMARY:[matrix-synapse] VolSync Backups
 UID:f9c77850-6158-5ffd-86f1-6f83fd445f08@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 45 9 * * 3
-DURATION:PT5M
-DTSTART:20261125T094500Z
-SUMMARY:[lychee] VolSync Backups
-UID:ed6d2bcd-f6f0-5772-9e00-83315e398891@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 45 9 * * *
@@ -1295,13 +1281,6 @@ DURATION:PT5M
 DTSTART:20261125T104000Z
 SUMMARY:[pipedash] VolSync Backups
 UID:471a2e73-c1bf-54bb-9d42-9af7322f3d27@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 45 10 * * 3
-DURATION:PT5M
-DTSTART:20261125T104500Z
-SUMMARY:[lychee] VolSync Backups
-UID:90450ec2-82a3-5fad-a8fa-0ca063e68949@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: posterizarr\\nTask: VolSync Backups\\nCron: 45 10 * * *
@@ -3150,13 +3129,6 @@ DURATION:PT5M
 DTSTART:20261126T093000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:1608e161-dd69-5248-8418-51cb1b85ba3e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261126T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:784ab616-8255-59bb-9902-11be3b8a561e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: foldergram\\nTask: VolSync Backups\\nCron: 35 9 * * 4
@@ -5238,13 +5210,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:024346df-0dfa-5268-817c-5bc0f1068e0c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261127T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:77250a63-337d-5238-9c77-185ce17ce987@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: freshrss\\nTask: VolSync Backups\\nCron: 35 9 * * 5
 DURATION:PT5M
 DTSTART:20261127T093500Z
@@ -7317,13 +7282,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:7f0547f1-fc01-566b-930f-894815a9b249@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261128T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:1c398221-4f28-5107-b2b1-98ce74f2b900@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: frigate\\nTask: VolSync Backups\\nCron: 35 9 * * 6
 DURATION:PT5M
 DTSTART:20261128T093500Z
@@ -8528,13 +8486,6 @@ SUMMARY:[actual] VolSync Backups
 UID:da57c43a-b8ad-5bfc-9710-18ed17e2d8c5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261129T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:a64ce994-30ee-5ada-a827-b0b382d7af4a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: bazarr\\nTask: VolSync Backups\\nCron: 35 9 * * 0
 DURATION:PT5M
 DTSTART:20261129T093500Z
@@ -9627,13 +9578,6 @@ SUMMARY:[ai-gateway] VolSync Backups
 UID:aaee9e8f-a253-5c4d-9b89-4d4accfbea0f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261130T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:1ff10b7f-e89d-5505-a1f3-929d4273c421@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 35 9 * * 1
 DURATION:PT5M
 DTSTART:20261130T093500Z
@@ -10719,13 +10663,6 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:80bf5a9b-a733-58de-9314-ce0a9b300c95@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261201T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:21e494d7-0bc9-5620-afe0-30743a34c502@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 35 9 * * 2
 DURATION:PT5M
 DTSTART:20261201T093500Z
@@ -11797,13 +11734,6 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:67836c19-b203-5649-8ae5-0d0e2b825053@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261202T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:355c0c50-d75d-50ce-894f-8bc6debe4ec3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 35 9 * * 3
 DURATION:PT5M
 DTSTART:20261202T093500Z
@@ -11830,13 +11760,6 @@ DURATION:PT5M
 DTSTART:20261202T094000Z
 SUMMARY:[matrix-synapse] VolSync Backups
 UID:d451c865-3231-50ce-bf9b-b89751f3273e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 45 9 * * 3
-DURATION:PT5M
-DTSTART:20261202T094500Z
-SUMMARY:[lychee] VolSync Backups
-UID:74ef57c6-cf7a-55a1-a893-b56e3fbcc646@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 45 9 * * *
@@ -11977,13 +11900,6 @@ DURATION:PT5M
 DTSTART:20261202T104000Z
 SUMMARY:[pipedash] VolSync Backups
 UID:ff667180-4853-5fc9-9727-dd5a9f80a138@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 45 10 * * 3
-DURATION:PT5M
-DTSTART:20261202T104500Z
-SUMMARY:[lychee] VolSync Backups
-UID:a69a33d9-8318-5d19-96dc-3185613cc362@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: posterizarr\\nTask: VolSync Backups\\nCron: 45 10 * * *
@@ -12873,13 +12789,6 @@ DURATION:PT5M
 DTSTART:20261203T093000Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:24e275dc-6a47-5a49-8597-8aa956833e1e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261203T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:2a3b0923-4b67-5cc3-ba5d-ed8097c902a9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: foldergram\\nTask: VolSync Backups\\nCron: 35 9 * * 4
@@ -13953,13 +13862,6 @@ SUMMARY:[backrest] VolSync Backups
 UID:3df00ced-f2ff-5615-8662-80ed87809ecb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261204T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:b6ef49ff-6031-5008-ae19-0339718ec5f5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: freshrss\\nTask: VolSync Backups\\nCron: 35 9 * * 5
 DURATION:PT5M
 DTSTART:20261204T093500Z
@@ -15022,13 +14924,6 @@ DURATION:PT5M
 DTSTART:20261205T093000Z
 SUMMARY:[backrest] VolSync Backups
 UID:b8229e7c-0021-5d2c-b81d-e5f9f4b931e5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261205T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:05e12282-4e13-5dd7-9989-435ace20d898@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: frigate\\nTask: VolSync Backups\\nCron: 35 9 * * 6
@@ -16165,13 +16060,6 @@ SUMMARY:[actual] VolSync Backups
 UID:bf25713d-129a-581a-9df1-550f47d5df94@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261206T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:5cb4c9b7-d65a-5c00-a83a-f62157dea1a5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: bazarr\\nTask: VolSync Backups\\nCron: 35 9 * * 0
 DURATION:PT5M
 DTSTART:20261206T093500Z
@@ -17264,13 +17152,6 @@ SUMMARY:[ai-gateway] VolSync Backups
 UID:c1d934f7-228c-50f1-b421-aa3c6fc31255@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261207T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:6ef9ef8f-9b21-533d-b186-bd562b8ea0e3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 35 9 * * 1
 DURATION:PT5M
 DTSTART:20261207T093500Z
@@ -18347,13 +18228,6 @@ DURATION:PT5M
 DTSTART:20261208T093000Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:b8fced2d-1298-5fb4-895f-b58dee2e5d3b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261208T093000Z
-SUMMARY:[lychee] VolSync Backups
-UID:5194a2af-c316-55a2-84c9-1068e0306673@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 35 9 * * 2

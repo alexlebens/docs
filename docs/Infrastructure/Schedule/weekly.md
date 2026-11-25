@@ -162,7 +162,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 9 * * 3` |
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 3` |
     | 09:40 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `40 9 * * 3` |
-    | 09:45 | [lychee](../../Applications/cl01tl/lychee.md) | VolSync Backups | `45 9 * * 3` |
     | 09:50 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `50 9 * * 3` |
     | 09:55 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `55 9 * * 3` |
     | 10:00 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `0 10 * * 3` |
@@ -171,7 +170,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:30 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `30 10 * * 3` |
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 3` |
     | 10:40 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `40 10 * * 3` |
-    | 10:45 | [lychee](../../Applications/cl01tl/lychee.md) | VolSync Backups | `45 10 * * 3` |
     | 10:50 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `50 10 * * 3` |
     | 10:55 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `55 10 * * 3` |
     | 11:00 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `0 11 * * 3` |
