@@ -27,8 +27,8 @@ Rather than managing ad-hoc scripts or separate backup cronjobs per app, this ch
 
 ### Key Capabilities
 
-- **Unified Tier Targeting:** Configure the primary storage tier via concise shorthands (`target: "b"` for in-cluster NVMe Garage, `target: "a"` for Synology bulk NAS storage).
-- **Turnkey OpenBao Credential Integration:** Renders an `ExternalSecret` connecting to OpenBao (`/<id>/<service>/keys/<bucket>`), automatically mounting `<bucket-name>-secret` into application pods with standard uppercase and kebab-case environment variables.
+- **Unified Tier Targeting:** Configure the primary storage tier via single-letter tiers (`a`–`d`, e.g., `target: "b"` for in-cluster NVMe Garage, `target: "a"` for Synology bulk NAS storage).
+- **Turnkey OpenBao Credential & Service Discovery Integration:** Renders an `ExternalSecret` connecting to OpenBao (`s3/<tier>/keys/<bucket>` for credentials and `s3/<tier>/config` for endpoint, region, and path-style discovery), automatically mounting `<bucket-name>-secret` into application pods with standard uppercase and kebab-case environment variables.
 - **Automated Multi-Tier Rclone Backups:**
     - **Tier A (`backups.a`):** Daily replication to primary on-premise Synology NAS (`ps02sn`).
     - **Tier B (`backups.b`):** Daily replication to in-cluster Talos Garage (`cl01tl`).
@@ -53,7 +53,7 @@ Rather than managing ad-hoc scripts or separate backup cronjobs per app, this ch
                              ┌───────────────────────────────┐
                              │    Primary Storage Target     │
                              │   Tier B: In-Cluster NVMe     │
-                             │ (cluster-b.garage-b:3900)     │
+                             │    (b.s3.alexlebens.dev)      │
                              └───────────────┬───────────────┘
                                              │
                        ┌─────────────────────┴─────────────────────┐
@@ -76,7 +76,7 @@ To enable S3 object storage for an application, add `s3-bucket` to `Chart.yaml`:
 dependencies:
     - name: s3-bucket
       repository: oci://harbor.alexlebens.dev/helm-charts
-      version: 0.12.4
+      version: 1.0.0
 ```
 
 Configure the bucket and replication in `values.yaml`:
@@ -122,13 +122,13 @@ s3-bucket:
 
 When `s3-bucket` is enabled, an `ExternalSecret` renders `<bucket-name>-secret`:
 
-| Key                                           | Description          | Example Value                    |
-| --------------------------------------------- | -------------------- | -------------------------------- |
-| `AWS_ACCESS_KEY_ID` / `access-key-id`         | S3 Access Key ID     | `GKba387d079a794f1a4b4d2444`     |
-| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************`               |
-| `AWS_REGION` / `region`                       | S3 Region Identifier | `garage` / `us-east-005`         |
-| `endpoint` / `ENDPOINT`                       | S3 Service Endpoint  | `http://cluster-b.garage-b:3900` |
-| `bucket-name` / `BUCKET_NAME`                 | Bucket Name          | `my-app-assets`                  |
+| Key                                           | Description          | Example Value                  |
+| --------------------------------------------- | -------------------- | ------------------------------ |
+| `AWS_ACCESS_KEY_ID` / `access-key-id`         | S3 Access Key ID     | `GKba387d079a794f1a4b4d2444`   |
+| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************`             |
+| `AWS_REGION` / `region`                       | S3 Region Identifier | `garage` / `us-east-005`       |
+| `ENDPOINT` / `endpoint`                       | S3 Service Endpoint  | `https://b.s3.alexlebens.dev`  |
+| `PATH_STYLE` / `path-style`                   | Force Path-Style S3  | `true` / `false`               |
 
 ---
 

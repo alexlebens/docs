@@ -189,13 +189,13 @@ OpenTofu publishes a tier-based S3 service registry under `s3/<tier>/` (`a`, `b`
 
 Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that connects to the cluster secret store `openbao`. The rendered Kubernetes Secret provides both standard uppercase and kebab-case environment variables:
 
-| Secret Key                                    | Description                  | Example Value                    |
-| --------------------------------------------- | ---------------------------- | -------------------------------- |
-| `AWS_ACCESS_KEY_ID` / `access-key-id`         | S3 Access Key ID             | `GK2c0630ba0e4e1ddc6a333133`     |
-| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key         | `****************`               |
-| `AWS_REGION` / `region`                       | S3 Region Identifier         | `garage` / `us-east-005`         |
-| `endpoint`                                    | Cluster-internal S3 Endpoint | `http://cluster-b.garage-b:3900` |
-| `bucket-name` / `BUCKET_NAME`                 | S3 Bucket Name               | `my-app-assets`                  |
+| Secret Key                                    | Description          | Example Value                 |
+| --------------------------------------------- | -------------------- | ----------------------------- |
+| `AWS_ACCESS_KEY_ID` / `access-key-id`         | S3 Access Key ID     | `GK2c0630ba0e4e1ddc6a333133`  |
+| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************`            |
+| `AWS_REGION` / `region`                       | S3 Region Identifier | `garage` / `us-east-005`      |
+| `ENDPOINT` / `endpoint`                       | S3 Service Endpoint  | `https://b.s3.alexlebens.dev` |
+| `PATH_STYLE` / `path-style`                   | Force Path-Style S3  | `true` / `false`              |
 
 ---
 
