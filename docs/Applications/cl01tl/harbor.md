@@ -42,7 +42,7 @@ Storage is backed by [Garage](./garage-b.md), which is NVMe backed.
 Harbor projects (visibility, storage quota, vulnerability scanning, SBOM generation, and proxy-cache registry binding) are declared in `tofu/harbor/locals.tf` in the infrastructure repository and managed with the `goharbor/harbor` provider. State is stored in the Gitea Terraform registry under `harbor`.
 
 - Registry endpoints/credentials are not managed by OpenTofu; registries are referenced by name. Retention policies are managed only for projects with a `retention` block (currently `ci-images`, `images`, `models`: keep the N most recently pushed artifacts); the proxy-cache projects' retention rules remain configured in Harbor.
-- Authentication uses a dedicated Harbor system robot account whose credentials (`username`, `password`) live in OpenBao at `/cl01tl/harbor/tofu`. The `tofu-harbor-plan` (PR) and `tofu-harbor-apply` (merge to `main`) workflows load them via `tofu-fetch-secrets.sh harbor` as `TF_VAR_harbor_username` / `TF_VAR_harbor_password`.
+- Authentication uses a dedicated Harbor system robot account whose credentials (`username`, `password`) live in OpenBao at `/cl01tl/harbor/tofu`. The `tofu-harbor-plan` (PR) and `tofu-harbor-apply` (merge to `main`) workflows authenticate to OpenBao via `mise run tofu:fetch-secrets` (`TF_VAR_openbao_token`), and OpenTofu reads `/cl01tl/harbor/tofu` directly using an ephemeral `vault_kv_secret_v2` resource.
 - Projects created in the Harbor UI can be adopted by adding them to `locals.tf` and importing them with a temporary `import` block or `tofu import 'harbor_project.this["<name>"]' /projects/<id>` (retention policies: `/retentions/<id>`).
 
 ## Deployed Resources

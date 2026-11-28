@@ -107,19 +107,16 @@ terraform {
 
 #### 4. Dynamic OpenBao Bootstrap & Zero CI Secrets
 
-OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, credentials and endpoints are loaded dynamically from OpenBao at runtime via `mise run tofu:fetch-secrets buckets` (`.mise/tasks/tofu/fetch-secrets`):
+OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, CI authenticates to OpenBao via `mise run tofu:fetch-secrets` (`.mise/tasks/tofu/fetch-secrets`) and OpenTofu reads its own secrets directly through the `vault` provider:
 
 1. **ServiceAccount Token Authentication**:
-   The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `gitea-runner` role. No `kubectl` commands, kubeconfig setups, or root tokens are required.
-2. **Dynamic Endpoint Discovery**:
-    - `ps02sn/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_a_ps02sn_endpoint`
-    - `cl01tl/garage/config` (`ENDPOINT`) &rarr; `TF_VAR_garage_b_cl01tl_endpoint`
-    - `cs01bb/s3/config` (`ENDPOINT`) &rarr; `TF_VAR_backblaze_d_cs01bb_endpoint`
-3. **Dynamic Administrative Tokens**:
-    - `ps02sn/garage/token` (`admin`) &rarr; `TF_VAR_garage_a_ps02sn_admin_token`
-    - `cl01tl/garage/token` (`admin`) &rarr; `TF_VAR_garage_b_cl01tl_admin_token`
-4. **Cloud Master Credentials**:
-    - `cs01bb/s3/keys/master` &rarr; `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` for Backblaze B2 bucket management.
+   The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `gitea-runner` role, exporting `TF_VAR_openbao_token`. The OpenBao endpoint comes from the Gitea Actions variable `vars.BAO_URL` (`OPENBAO_ADDR` / `TF_VAR_openbao_address`).
+2. **In-Tofu Secret Reads (`tofu/buckets/secrets.tf`)**:
+    - `<id>/garage/token` (`admin`) &rarr; Garage admin API tokens for Tiers A–C (`ps02sn`, `cl01tl`, `ps10rp`)
+    - `cs01bb/s3/keys/admin` (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) &rarr; ephemeral Backblaze B2 credentials
+    - `volsync/restic/<id>` (`RESTIC_PASSWORD`) &rarr; per-tier VolSync restic passwords
+3. **Endpoints as Code (`tofu/buckets/locals.tf`)**:
+   All tier endpoints and Garage admin API addresses are declared in `local.s3_tiers` and published to OpenBao under `s3/<tier>/config` so consumers (apps via ESO, `rclone`, other OpenTofu stacks) only need the tier letter.
 
 #### 5. Fail-Fast Pipeline & Plugin Caching
 
@@ -151,9 +148,20 @@ With this minimal two-line declaration, the GitOps control plane and Helm charts
 
 ### Secrets Management with OpenBao
 
-Secrets in OpenBao are structured according to a strict, predictable hierarchy: `/<id>/<service>/keys/<key-name>`, `/<id>/<service>/config`, and `/<id>/<service>/token`.
+OpenTofu publishes a tier-based S3 service registry under `s3/<tier>/` (`a`, `b`, `c`, `d`) alongside the legacy `/<id>/<service>/...` paths (retained for backward compatibility during migration).
 
-#### 1. Standardized Paths & Key Structure
+#### 1. Tier-Based Registry Paths (`s3/<tier>/`)
+
+| Path                         | Purpose                                                    | Key Attributes                                                            |
+| ---------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `s3/<tier>/config`           | Common external S3 endpoint and client settings (`a`–`d`)  | `ENDPOINT`, `REGION`, `AWS_REGION`, `PATH_STYLE`                          |
+| `s3/<tier>/keys/<bucket>`    | Per-bucket credentials (`a`–`d`, no `ENDPOINT`)            | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| `s3/<tier>/keys/admin`       | Tier instance admin key (`a`–`c`)                          | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `s3/<tier>/keys/read`        | Tier instance read/metrics key (`a`–`c`)                   | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `s3/<tier>/token/admin`      | Garage admin API token (`a`–`c`)                           | `ADMIN_TOKEN`                                                             |
+| `volsync/restic/<id>`        | Per-tier VolSync restic password input (read by OpenTofu)  | `RESTIC_PASSWORD`                                                         |
+
+#### 2. Legacy Paths (`/<id>/<service>/`)
 
 | Path                          | Purpose                                           | Key Attributes                                                            |
 | ----------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -177,7 +185,7 @@ Secrets in OpenBao are structured according to a strict, predictable hierarchy: 
 > [!NOTE]
 > Every bucket secret under `/<id>/<service>/keys/<bucket>` explicitly includes `BUCKET_NAME` along with S3 credentials and region, as well as alias keys (`ACCESS_KEY_ID`, `ACCESS_SECRET_KEY`) to ensure compatibility with varied client libraries.
 
-#### 2. Kubernetes Secret Injection
+#### 3. Kubernetes Secret Injection
 
 Inside Kubernetes, the `s3-bucket` subchart renders an `ExternalSecret` that connects to the cluster secret store `openbao`. The rendered Kubernetes Secret provides both standard uppercase and kebab-case environment variables:
 

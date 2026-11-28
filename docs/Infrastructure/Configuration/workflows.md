@@ -129,9 +129,9 @@ Every pull request that modifies a Helm chart under `clusters/cl01tl/helm/` trig
 
 To keep workflows secure and avoid storing static API tokens or cloud credentials in repository secrets:
 
-- **OpenBao Kubernetes Auth**: Workflows needing sensitive credentials (such as OpenTofu S3 provisioning) call `mise run tofu:fetch-secrets <buckets|harbor>` (`.mise/tasks/tofu/fetch-secrets`).
+- **OpenBao Kubernetes Auth**: Workflows needing sensitive credentials (such as OpenTofu S3 and Harbor provisioning) call `mise run tofu:fetch-secrets` (`.mise/tasks/tofu/fetch-secrets`).
 - **Projected ServiceAccount Tokens**: The runner pod receives a short-lived projected token with audience `openbao` mounted from Kubernetes (`/var/run/secrets/kubernetes.io/serviceaccount/token`).
-- **Dynamic Secret Injection**: The script authenticates against OpenBao via `/v1/auth/kubernetes/login` using the `gitea-runner` role, retrieves short-lived credentials from the OpenBao KV engine, and outputs them as masked environment variables directly into the action context.
+- **In-Tofu Secret Reads**: The script authenticates against OpenBao via `/v1/auth/kubernetes/login` using the `gitea-runner` role and exports a masked `TF_VAR_openbao_token`. Each OpenTofu stack then reads its own secrets directly from OpenBao through the `vault` provider.
 
 ---
 

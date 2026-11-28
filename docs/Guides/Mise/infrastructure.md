@@ -80,7 +80,7 @@ mise run render <chart-name-or-path>
 ## 4. OpenTofu & Host Operations
 
 ```bash
-# Fetch OpenTofu credentials and endpoints dynamically from OpenBao
+# Authenticate to OpenBao via Kubernetes SA token and export TF_VAR_openbao_token
 mise run tofu:fetch-secrets
 
 # Run OpenTofu plan
