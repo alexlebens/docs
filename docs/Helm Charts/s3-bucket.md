@@ -76,7 +76,7 @@ To enable S3 object storage for an application, add `s3-bucket` to `Chart.yaml`:
 dependencies:
     - name: s3-bucket
       repository: oci://harbor.alexlebens.dev/helm-charts
-      version: 0.10.2
+      version: 0.12.4
 ```
 
 Configure the bucket and replication in `values.yaml`:
