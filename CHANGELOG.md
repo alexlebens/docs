@@ -2,6 +2,48 @@
 
 <!-- version list -->
 
+## v1.79.0 (2026-11-28)
+
+### Chores
+
+- **deps**: Update dependency uv to v0.13.10
+  ([`6ec3873`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6ec387312b1501962829b0f7b908a194b805a598))
+
+- **deps**: Update ghcr.io/renovatebot/renovate docker tag to v45
+  ([`da29ff5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/da29ff5ead9fd7f67dedef0ed8bc16f7e4698452))
+
+- **deps**: Update zensical to v0.1.4
+  ([`2cbfc19`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2cbfc194c63f8d683475e1c7c59463c458e59f5f))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`af308ee`](http://gitea.alexlebens.dev/alexlebens/docs/commit/af308eed31e696d38af4458a4f3cc688c453bab8))
+
+- Auto-sync documentation infrastructure
+  ([`5ea0d5b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5ea0d5bc543d1bc11837d4fb604957bca34b78b6))
+
+- Auto-sync documentation infrastructure
+  ([`d7429e7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d7429e75c893cb5de8abb9de090aa0d850c03559))
+
+- Auto-sync documentation infrastructure
+  ([`63c14d1`](http://gitea.alexlebens.dev/alexlebens/docs/commit/63c14d1c02d5b8d77b330fa75cd25d1113daac77))
+
+### Features
+
+- Promote cnpg off node
+  ([`3ff6efb`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3ff6efb427e1a6e64093ec2bba5fdc6fea8069c8))
+
+- Remove volsync
+  ([`8c5becc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8c5beccef8a771e7f4b8eefd85a6745f59ba8c73))
+
+- Update docs
+  ([`c126360`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c126360f51f6d738d6128a966bec10d3fe1defaf))
+
+- Update docs
+  ([`77b9877`](http://gitea.alexlebens.dev/alexlebens/docs/commit/77b98776e03f0c750e2e58ccf7e84df63da3ab1f))
+
+
 ## v1.78.0 (2026-11-24)
 
 ### Chores
