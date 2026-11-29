@@ -2,6 +2,37 @@
 
 <!-- version list -->
 
+## v1.80.0 (2026-11-29)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`19e647e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/19e647ee467734ac5d8245e37ff2939217543c4b))
+
+- Auto-sync documentation infrastructure
+  ([`e919fc5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e919fc5061ce7d2d3b7c089e36225c2501f83c60))
+
+- Auto-sync documentation infrastructure
+  ([`741b001`](http://gitea.alexlebens.dev/alexlebens/docs/commit/741b0014ac01cd600094b6803cf3ded4ae30ccf8))
+
+- Auto-sync documentation infrastructure
+  ([`245f418`](http://gitea.alexlebens.dev/alexlebens/docs/commit/245f418d8da16c4b2990517de6709c54d3e84b39))
+
+### Features
+
+- Bump version
+  ([`7995445`](http://gitea.alexlebens.dev/alexlebens/docs/commit/79954456aa3ddfd0a4f2fd09a48e1cf998193fb0))
+
+- Refactor to use new config structure in bao
+  ([`66434b9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/66434b99280817c1eae873fa1216ce01ee0c5a9c))
+
+- Refactor to use new config structure in bao for s3 chart
+  ([`e03aa08`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e03aa08a995dc45cdea2f2313537e30540e480b7))
+
+- Tofu interacts with bao directly for secrets instead of injection script
+  ([`dece129`](http://gitea.alexlebens.dev/alexlebens/docs/commit/dece12950b5fd36cdf7b2ca6032961a7c9ea2293))
+
+
 ## v1.79.0 (2026-11-28)
 
 ### Chores
