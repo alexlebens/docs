@@ -33,7 +33,7 @@ Management UI, Pocket ID Single Sign-On, and Prometheus scraping are integrated 
 - **Host**: `ps02sn`
 - **Compose Location**: `infrastructure/hosts/ps02sn/garage`
 - **Container**: `garage`
-    - **Image**: `dxflrs/garage:v2.4.1`
+    - **Image**: `dxflrs/garage:v2.6.0`
     - **Network Mode**: `host`
     - **Volumes**:
         - `./garage.toml:/etc/garage.toml:ro`: Cluster node configuration
@@ -99,6 +99,46 @@ Existing metadata was moved from the Btrfs volume to the SSD mount using:
 
 ```bash
 cp -a /volume1/Garage/meta/* /volume1/Garage/meta_ssd/
+```
+
+## Runtime Worker Tuning & Scrubbing
+
+Under heavy object churn (e.g., Thanos compaction, Loki retention, VolSync prunes, or lifecycle expirations), `block_resync_queue_length` can accumulate hundreds of thousands of unreferenced block deletions (`GarageHighBlockResyncQueue` alert).
+
+By default, Garage runs a single resync worker (`resync-worker-count=1`) with `resync-tranquility=2`, which throttles deletions proportionally to HDD latency on `/volume1/Garage/data`. If Garage's background `Block scrub worker` is also running (`scrub-tranquility=4`), competing spinning-disk IOPS further slows deletion throughput.
+
+> [!NOTE]
+> Because `/volume1/Garage/data` resides on a Synology SHR-1 Btrfs volume, Btrfs already checksums data on every read and repairs bit-rot from parity during DSM's scheduled Btrfs Data Scrubbing. On a single-node Garage instance (`replication_factor = 1`), Garage's internal scrub can only detect corruption—not heal it—so pausing Garage's scrub while draining a large resync backlog carries no data-integrity risk.
+
+### Tuning Resync Workers (Admin API v2)
+
+On `ps02sn`, increasing `resync-worker-count` primarily increases **HDD metadata IOPS** on `/volume1/Garage/data` and **SQLite write-lock contention** on `/volume1/Garage/meta_ssd` (CPU impact is minimal). `resync-worker-count=4` with `resync-tranquility=0` is the recommended balance for draining a large deletion backlog without triggering `Sqlite: database is locked` errors:
+
+```bash
+GARAGE_A_ADMIN_TOKEN=$(kubectl -n garage-a get secret garage-token -o jsonpath='{.data.admin-token}' | base64 -d)
+
+# Pause Garage block scrub while draining the resync queue
+curl -s -X POST -H "Authorization: Bearer ${GARAGE_A_ADMIN_TOKEN}" -H "Content-Type: application/json" \
+  -d '{"repairType":{"scrub":"pause"}}' "http://synology.alexlebens.dev:3903/v2/LaunchRepairOperation?node=self"
+
+# Increase resync concurrency and remove inter-block throttle
+curl -s -X POST -H "Authorization: Bearer ${GARAGE_A_ADMIN_TOKEN}" -H "Content-Type: application/json" \
+  -d '{"variable":"resync-worker-count","value":"4"}' "http://synology.alexlebens.dev:3903/v2/SetWorkerVariable?node=self"
+curl -s -X POST -H "Authorization: Bearer ${GARAGE_A_ADMIN_TOKEN}" -H "Content-Type: application/json" \
+  -d '{"variable":"resync-tranquility","value":"0"}' "http://synology.alexlebens.dev:3903/v2/SetWorkerVariable?node=self"
+```
+
+These runtime settings persist until changed or the `garage` container restarts. Once `block_resync_queue_length` drains back to `0`, restore the defaults (and optionally resume the scrub from its saved progress):
+
+```bash
+curl -s -X POST -H "Authorization: Bearer ${GARAGE_A_ADMIN_TOKEN}" -H "Content-Type: application/json" \
+  -d '{"variable":"resync-worker-count","value":"1"}' "http://synology.alexlebens.dev:3903/v2/SetWorkerVariable?node=self"
+curl -s -X POST -H "Authorization: Bearer ${GARAGE_A_ADMIN_TOKEN}" -H "Content-Type: application/json" \
+  -d '{"variable":"resync-tranquility","value":"2"}' "http://synology.alexlebens.dev:3903/v2/SetWorkerVariable?node=self"
+
+# Optional: resume Garage scrub
+curl -s -X POST -H "Authorization: Bearer ${GARAGE_A_ADMIN_TOKEN}" -H "Content-Type: application/json" \
+  -d '{"repairType":{"scrub":"resume"}}' "http://synology.alexlebens.dev:3903/v2/LaunchRepairOperation?node=self"
 ```
 
 ## Schedules & Backups
