@@ -54,9 +54,9 @@ The system is deployed with a decoupled microservice architecture:
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
 | Postgres Backups | `0 30 7 * * *` |
-| VolSync Backups  | `40 11 * * *`  |
-| VolSync Backups  | `5 10 * * 1`   |
-| VolSync Backups  | `5 11 * * 1`   |
+| VolSync Backups  | `35 11 * * *`  |
+| VolSync Backups  | `5 10 * * 0`   |
+| VolSync Backups  | `5 11 * * 0`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -46,9 +46,9 @@ MediaLyze scans and analyzes large media libraries (movies, series, music), extr
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `0 10 * * *`  |
-| VolSync Backups | `50 10 * * 2` |
-| VolSync Backups | `50 9 * * 2`  |
+| VolSync Backups | `50 10 * * 1` |
+| VolSync Backups | `50 9 * * 1`  |
+| VolSync Backups | `55 9 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

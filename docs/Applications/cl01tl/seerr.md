@@ -45,9 +45,9 @@ Media requests submitted through Seerr are automatically routed to [Radarr](./ra
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `5 10 * * 3`  |
-| VolSync Backups | `5 11 * * 3`  |
-| VolSync Backups | `50 11 * * *` |
+| VolSync Backups | `45 11 * * *` |
+| VolSync Backups | `5 10 * * 2`  |
+| VolSync Backups | `5 11 * * 2`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

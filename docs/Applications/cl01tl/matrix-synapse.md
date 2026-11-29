@@ -49,18 +49,18 @@ Matrix Synapse provides a federated, decentralized real-time communication serve
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
 | Postgres Backups | `0 0 6 * * *` |
+| VolSync Backups  | `30 9 * * *`  |
 | VolSync Backups  | `35 9 * * *`  |
 | VolSync Backups  | `40 9 * * *`  |
+| VolSync Backups  | `45 10 * * 3` |
 | VolSync Backups  | `45 10 * * 4` |
 | VolSync Backups  | `45 10 * * 5` |
 | VolSync Backups  | `45 10 * * 6` |
 | VolSync Backups  | `45 9 * * *`  |
+| VolSync Backups  | `45 9 * * 3`  |
 | VolSync Backups  | `45 9 * * 4`  |
 | VolSync Backups  | `45 9 * * 5`  |
 | VolSync Backups  | `45 9 * * 6`  |
-| VolSync Backups  | `50 10 * * 0` |
-| VolSync Backups  | `50 9 * * *`  |
-| VolSync Backups  | `50 9 * * 0`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

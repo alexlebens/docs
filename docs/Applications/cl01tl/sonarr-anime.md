@@ -53,9 +53,9 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
 | Postgres Backups | `0 45 7 * * *` |
-| VolSync Backups  | `10 10 * * 0`  |
-| VolSync Backups  | `10 11 * * 0`  |
-| VolSync Backups  | `10 12 * * *`  |
+| VolSync Backups  | `5 10 * * 6`   |
+| VolSync Backups  | `5 11 * * 6`   |
+| VolSync Backups  | `5 12 * * *`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
