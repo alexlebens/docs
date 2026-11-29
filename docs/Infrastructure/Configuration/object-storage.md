@@ -156,8 +156,8 @@ OpenTofu publishes a tier-based S3 service registry under `s3/<tier>/` (`a`, `b`
 | ---------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
 | `s3/<tier>/config`           | Common external S3 endpoint and client settings (`a`–`d`)  | `ENDPOINT`, `REGION`, `AWS_REGION`, `PATH_STYLE`                          |
 | `s3/<tier>/keys/<bucket>`    | Per-bucket credentials (`a`–`d`, no `ENDPOINT`)            | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `s3/<tier>/keys/admin`       | Tier instance admin key (`a`–`c`)                          | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
-| `s3/<tier>/keys/read`        | Tier instance read/metrics key (`a`–`c`)                   | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `s3/<tier>/keys/admin`       | Tier instance admin key (`a`–`d`)                          | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
+| `s3/<tier>/keys/read`        | Tier instance read/metrics key (`a`–`d`)                   | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
 | `s3/<tier>/token/admin`      | Garage admin API token (`a`–`c`)                           | `ADMIN_TOKEN`                                                             |
 | `volsync/restic/<id>`        | Per-tier VolSync restic password input (read by OpenTofu)  | `RESTIC_PASSWORD`                                                         |
 
