@@ -118,8 +118,8 @@ Enabled by default (`d.enabled: true`):
 | `d.restic.storageClassName`        | string  | `"ceph-block"`                      | StorageClass used for temporary mover pods.                   |
 | `d.restic.volumeSnapshotClassName` | string  | `"ceph-blockpool-snapshot"`         | CSI snapshot class.                                           |
 | `d.restic.retain.weekly`           | integer | `6`                                 | Keep 6 weekly snapshots.                                      |
-| `d.restic.pruneIntervalDays`       | integer | `34`                                | Reclaim storage by purging unreferenced blocks every 34 days. |
-| `d.externalSecret.credentialPath`  | string  | `"/cs01bb/s3/keys/volsync-backups"` | OpenBao path for credentials.                                 |
+| `d.restic.pruneIntervalDays`       | integer | `34`                        | Reclaim storage by purging unreferenced blocks every 34 days.                                      |
+| `d.externalSecret.enabled`         | boolean | `true`                      | Fetch credentials (`/s3/d/keys/volsync-backups`) and config (`/s3/d/config`) from OpenBao.      |
 
 #### 2. `a` (Tier A: Synology NAS Garage S3)
 
@@ -130,8 +130,8 @@ Designed for fast local restores:
 | `a.enabled`                       | boolean | `false`                                 | Enable daily local S3 backup.   |
 | `a.schedule`                      | string  | `"0 8 * * *"`                           | Runs daily at 8:00 AM.          |
 | `a.restic.retain.daily`           | integer | `7`                                     | Retain 7 daily snapshots.       |
-| `a.restic.retain.weekly`          | integer | `4`                                     | Retain 4 weekly snapshots.      |
-| `a.externalSecret.credentialPath` | string  | `"/ps02sn/garage/keys/volsync-backups"` | OpenBao path for local S3 keys. |
+| `a.restic.retain.weekly`  | integer | `4`     | Retain 4 weekly snapshots.                                                                    |
+| `a.externalSecret.enabled` | boolean | `true`  | Fetch credentials (`/s3/a/keys/volsync-backups`) and config (`/s3/a/config`) from OpenBao.    |
 
 #### 3. `b` (Tier B: In-Cluster Talos Garage S3)
 
@@ -141,8 +141,8 @@ Designed for fast in-cluster recovery:
 | :-------------------------------- | :------ | :-------------------------------------- | :-------------------------------- |
 | `b.enabled`                       | boolean | `false`                                 | Enable in-cluster S3 backup.      |
 | `b.schedule`                      | string  | `"0 7 * * *"`                           | Runs daily at 7:00 AM.            |
-| `b.restic.retain.daily`           | integer | `7`                                     | Retain 7 daily snapshots.         |
-| `b.externalSecret.credentialPath` | string  | `"/cl01tl/garage/keys/volsync-backups"` | OpenBao path for in-cluster keys. |
+| `b.restic.retain.daily`   | integer | `7`     | Retain 7 daily snapshots.                                                                     |
+| `b.externalSecret.enabled` | boolean | `true`  | Fetch credentials (`/s3/b/keys/volsync-backups`) and config (`/s3/b/config`) from OpenBao.    |
 
 #### 4. `c` (Tier C: Remote Raspberry Pi Garage S3)
 
@@ -153,7 +153,8 @@ Designed for cross-site replication to another homelab node:
 | `c.enabled`                       | boolean | `false`                                 | Enable remote node backup.         |
 | `c.schedule`                      | string  | `"0 10 * * 0"`                          | Runs weekly on Sunday at 10:00 AM. |
 | `c.restic.retain.weekly`          | integer | `4`                                     | Retain 4 weekly snapshots.         |
-| `c.externalSecret.credentialPath` | string  | `"/ps10rp/garage/keys/volsync-backups"` | OpenBao path for remote S3 keys.   |
+| `c.restic.retain.weekly`  | integer | `4`     | Retain 4 weekly snapshots.                                                                    |
+| `c.externalSecret.enabled` | boolean | `true`  | Fetch credentials (`/s3/c/keys/volsync-backups`) and config (`/s3/c/config`) from OpenBao.    |
 
 ---
 
