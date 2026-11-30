@@ -45,9 +45,9 @@ n8n is an extensible, fair-code workflow automation tool deployed to orchestrate
 | ---------------- | -------------- |
 | Postgres Backups | `0 15 6 * * *` |
 | Postgres Backups | `0 20 6 * * *` |
-| VolSync Backups  | `5 10 * * *`   |
-| VolSync Backups  | `50 10 * * 3`  |
-| VolSync Backups  | `50 9 * * 3`   |
+| VolSync Backups  | `0 10 * * *`   |
+| VolSync Backups  | `50 10 * * 2`  |
+| VolSync Backups  | `50 9 * * 2`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -45,9 +45,9 @@ PriceBuddy tracks product prices and stock availability across online stores usi
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `55 10 * * *` |
-| VolSync Backups | `55 10 * * 6` |
-| VolSync Backups | `55 9 * * 6`  |
+| VolSync Backups | `40 10 * * *` |
+| VolSync Backups | `55 10 * * 3` |
+| VolSync Backups | `55 9 * * 3`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

@@ -54,12 +54,12 @@ The deployment operates three distinct controllers working in concert:
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `0 10 * * 1`  |
-| VolSync Backups | `0 10 * * 2`  |
-| VolSync Backups | `0 11 * * 1`  |
-| VolSync Backups | `0 11 * * 2`  |
-| VolSync Backups | `10 11 * * *` |
-| VolSync Backups | `5 11 * * *`  |
+| VolSync Backups | `50 10 * * *` |
+| VolSync Backups | `55 10 * * *` |
+| VolSync Backups | `55 10 * * 5` |
+| VolSync Backups | `55 10 * * 6` |
+| VolSync Backups | `55 9 * * 5`  |
+| VolSync Backups | `55 9 * * 6`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

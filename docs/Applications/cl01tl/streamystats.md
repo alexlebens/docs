@@ -45,7 +45,7 @@ It connects to [Jellyfin](./jellyfin.md) via its REST API to collect playback ac
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 55 7 * * *` |
+| Postgres Backups | `0 50 7 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

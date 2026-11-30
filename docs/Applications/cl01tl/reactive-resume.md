@@ -49,7 +49,7 @@ The platform stores application documents and metadata within a dedicated [Cloud
 
 | Job Type                  | Schedule       |
 | ------------------------- | -------------- |
-| Postgres Backups          | `0 25 7 * * *` |
+| Postgres Backups          | `0 20 7 * * *` |
 | S3 Backups (Backblaze B2) | `10 2 * * 0`   |
 | S3 Bucket Backups         | `40 2 * * 0`   |
 | S3 Bucket Backups         | `50 3 * * *`   |

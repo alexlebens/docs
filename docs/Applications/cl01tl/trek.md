@@ -45,12 +45,12 @@ Trek is a self-hosted travel and itinerary planner used to organize trips, reser
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `10 10 * * 5` |
-| VolSync Backups | `10 10 * * 6` |
-| VolSync Backups | `10 11 * * 5` |
-| VolSync Backups | `10 11 * * 6` |
-| VolSync Backups | `35 12 * * *` |
-| VolSync Backups | `40 12 * * *` |
+| VolSync Backups | `10 10 * * 2` |
+| VolSync Backups | `10 10 * * 3` |
+| VolSync Backups | `10 11 * * 2` |
+| VolSync Backups | `10 11 * * 3` |
+| VolSync Backups | `20 12 * * *` |
+| VolSync Backups | `25 12 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
