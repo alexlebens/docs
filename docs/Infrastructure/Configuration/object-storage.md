@@ -141,14 +141,14 @@ With this minimal two-line declaration, the GitOps control plane and Helm charts
 2. **Bucket Naming**: Automatically infers the bucket name from the Helm release name (e.g., `reactive-resume-assets`).
 3. **Key Provisioning**: Generates a dedicated S3 access key pair.
 4. **Permissions Binding**: Binds `read`, `write`, and `owner` permissions on the bucket exclusively to that key.
-5. **OpenBao Secrets**: Programmatically stores credentials under `/<id>/<service>/keys/<bucket>` (e.g., `cl01tl/garage/keys/<bucket>`).
+5. **OpenBao Secrets**: Programmatically stores credentials under `s3/<tier>/keys/<bucket>` (e.g., `s3/b/keys/<bucket>`) and tier discovery settings under `s3/<tier>/config`.
 6. **Kubernetes Injection**: The `s3-bucket` subchart renders an `ExternalSecret` that materializes a Kubernetes Secret named `<bucket-name>-secret`, ready for pod mounting.
 
 ---
 
 ### Secrets Management with OpenBao
 
-OpenTofu publishes a tier-based S3 service registry under `s3/<tier>/` (`a`, `b`, `c`, `d`) alongside the legacy `/<id>/<service>/...` paths (retained for backward compatibility during migration).
+OpenTofu manages a unified tier-based S3 service registry under `s3/<tier>/` (`a`, `b`, `c`, `d`), fed by a small set of manually stored control-plane bootstrap secrets.
 
 #### 1. Tier-Based Registry Paths (`s3/<tier>/`)
 
@@ -159,31 +159,17 @@ OpenTofu publishes a tier-based S3 service registry under `s3/<tier>/` (`a`, `b`
 | `s3/<tier>/keys/admin`       | Tier instance admin key (`a`–`d`)                          | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
 | `s3/<tier>/keys/read`        | Tier instance read/metrics key (`a`–`d`)                   | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
 | `s3/<tier>/token/admin`      | Garage admin API token (`a`–`c`)                           | `ADMIN_TOKEN`                                                             |
-| `volsync/restic/<id>`        | Per-tier VolSync restic password input (read by OpenTofu)  | `RESTIC_PASSWORD`                                                         |
 
-#### 2. Legacy Paths (`/<id>/<service>/`)
+#### 2. Control-Plane Bootstrap Inputs (Read by OpenTofu)
 
-| Path                          | Purpose                                           | Key Attributes                                                            |
-| ----------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------- |
-| `ps02sn/garage/config`        | Synology NAS S3 service configuration             | `ENDPOINT`                                                                |
-| `ps02sn/garage/token`         | Synology NAS admin & telemetry tokens             | `admin`, `metric`, `rpc`                                                  |
-| `ps02sn/garage/keys/admin`    | Synology NAS Tier A instance admin key            | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
-| `ps02sn/garage/keys/read`     | Synology NAS Tier A instance read/metrics key     | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
-| `ps02sn/garage/keys/<bucket>` | Synology NAS Tier A bucket credentials            | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `cl01tl/garage/config`        | In-Cluster Talos S3 service configuration         | `ENDPOINT`                                                                |
-| `cl01tl/garage/token`         | In-Cluster Talos admin & telemetry tokens         | `admin`, `metric`, `rpc`                                                  |
-| `cl01tl/garage/keys/admin`    | In-Cluster Talos Tier B instance admin key        | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
-| `cl01tl/garage/keys/read`     | In-Cluster Talos Tier B instance read/metrics key | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
-| `cl01tl/garage/keys/<bucket>` | In-Cluster Talos Tier B bucket credentials        | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `ps10rp/garage/keys/admin`    | Raspberry Pi Tier C instance admin key            | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
-| `ps10rp/garage/keys/read`     | Raspberry Pi Tier C instance read/metrics key     | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`                |
-| `ps10rp/garage/keys/<bucket>` | Raspberry Pi Tier C bucket credentials            | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
-| `cs01bb/s3/config`            | Backblaze B2 Tier D service configuration         | `ENDPOINT`                                                                |
-| `cs01bb/s3/keys/master`       | Backblaze B2 Tier D master management key         | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`                              |
-| `cs01bb/s3/keys/<bucket>`     | Backblaze B2 Tier D replica credentials           | `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| Path                         | Purpose                                                    | Key Attributes                               |
+| ---------------------------- | ---------------------------------------------------------- | -------------------------------------------- |
+| `<id>/garage/token`          | Garage admin, metrics, and RPC tokens (`ps02sn`, `cl01tl`, `ps10rp`) | `admin`, `metric`, `rpc`                     |
+| `cs01bb/s3/keys/admin`       | Backblaze B2 Tier D master key (authenticates `b2` provider) | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
+| `volsync/restic/<id>`        | Per-tier VolSync restic password input                     | `RESTIC_PASSWORD`                            |
 
 > [!NOTE]
-> Every bucket secret under `/<id>/<service>/keys/<bucket>` explicitly includes `BUCKET_NAME` along with S3 credentials and region, as well as alias keys (`ACCESS_KEY_ID`, `ACCESS_SECRET_KEY`) to ensure compatibility with varied client libraries.
+> Every bucket secret under `s3/<tier>/keys/<bucket>` includes `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_REGION` (plus `RESTIC_PASSWORD` for VolSync buckets). Instance keys under `s3/<tier>/keys/{admin,read}` also include `ACCESS_KEY_ID` and `ACCESS_SECRET_KEY` aliases for client compatibility.
 
 #### 3. Kubernetes Secret Injection
 
