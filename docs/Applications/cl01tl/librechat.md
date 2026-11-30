@@ -42,14 +42,14 @@ LibreChat connects to **41** configured MCP servers across in-cluster services (
 
 ## Deployed Resources
 
-| Component              | Details                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `543m` CPU / `2.1Gi` Memory                                 |
-| **Storage Requested**  | 21Gi Total &mdash; `10Gi` (ceph-block), `11Gi` (local-path) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev`)         |
-| **Database / Cache**   | Percona MongoDB, Valkey Cache                               |
-| **Authentication**     | Pocket ID (OIDC SSO)                                        |
-| **Observability**      | Blackbox Probe, ServiceMonitor                              |
+| Component              | Details                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `543m` CPU / `2.1Gi` Memory                                                          |
+| **Storage Requested**  | 21Gi Total &mdash; `10Gi` (ceph-block), `11Gi` (local-path)                          |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`ai.alexlebens.dev, librechat-assets.alexlebens.dev`) |
+| **Database / Cache**   | Percona MongoDB, Valkey Cache                                                        |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                 |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                       |
 
 ## Schedules & Backups
 

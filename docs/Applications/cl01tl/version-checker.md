@@ -20,7 +20,7 @@ icon: material/tag-check-outline
 
 ## Notes
 
-`version-checker` continuously inspects running pods across all namespaces on `cl01tl` to compare deployed container image tags and digests against upstream container registries. Alongside Renovate (Git PR automation) and [Diun](./diun.md) (registry poll notifications), it acts as live runtime verification that pods on the cluster have actually rolled onto current releases.
+`version-checker` continuously inspects running pods across all namespaces on `cl01tl` to compare deployed container image tags and digests against upstream container registries. Alongside Renovate (Git PR automation), it acts as live runtime verification that pods on the cluster have actually rolled onto current releases.
 
 ### Key Features
 
@@ -52,12 +52,10 @@ icon: material/tag-check-outline
 
 ## Deployed Resources
 
-| Component              | Details                                                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `50m` CPU / `256Mi` Memory (`1Gi` Memory Limit)                                                                                      |
-| **RBAC**               | `ClusterRole`, `ClusterRoleBinding`, `ServiceAccount` (`pods`: `get/list/watch`)                                                     |
-| **Secrets**            | `ExternalSecret`s (`version-checker-dockerhub` from `/dockerhub/tokens/diun`, `version-checker-ghcr` from `/github/version-checker`) |
-| **Observability**      | `ServiceMonitor` (`honorLabels: true`), `PrometheusRule`, Grafana Dashboard                                                          |
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `50m` CPU / `256Mi` Memory        |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 

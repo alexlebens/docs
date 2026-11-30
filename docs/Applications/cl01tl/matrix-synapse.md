@@ -42,7 +42,7 @@ Matrix Synapse provides a federated, decentralized real-time communication serve
 | **Connectivity**       | HTTPRoute via traefik-gateway (`alexlebens.dev, matrix.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                   |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                                       |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                                             |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                          |
 
 ## Schedules & Backups
 

@@ -42,7 +42,7 @@ Within the homelab media stack, Lidarr integrates with [qBittorrent](./qbittorre
 | **Connectivity**       | HTTPRoute via traefik-gateway (`lidarr.alexlebens.dev`)                         |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                              |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                  |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                               |
 
 ## Schedules & Backups
 

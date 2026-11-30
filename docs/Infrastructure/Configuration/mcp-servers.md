@@ -20,7 +20,7 @@ icon: material/connection
 
 ```mermaid
 flowchart LR
-    LC["LibreChat (librechat-main)"] -->|"streamable-http / sse (allowedAddresses)"| HTTP["In-Cluster & Ingress MCPs<br/>(AFFiNE, ArgoCD, Dawarich, Gitea, Grafana,<br/>Home Assistant, Kaneo, n8n-documents, Outline,<br/>Postiz, Reactive Resume, Rybbit, SparkyFitness,<br/>Trek, Google Workspace)"]
+    LC["LibreChat (librechat-main)"] -->|"streamable-http / sse (allowedAddresses)"| HTTP["In-Cluster & Ingress MCPs<br/>(AFFiNE, ArgoCD, Dawarich, Gitea, Grafana,<br/>Home Assistant, Kaneo, n8n-documents, Outline,<br/>Reactive Resume, Rybbit, SparkyFitness,<br/>Trek, Google Workspace)"]
     LC -->|"stdio (isolated /tmp/* + 300s initTimeout)"| STDIO["Local npx / uvx MCPs<br/>(Actual Budget, *arr Stack, Excalidraw, Frigate,<br/>Garage S3, Harbor, Immich, Jellyfin, Karakeep,<br/>Kiwix, Komodo, Mealie, Memos, n8n, Navidrome,<br/>ntfy, Paperless-ngx, Seerr, Talos, Thanos)"]
     OB["OpenBao (ClusterSecretStore)"] -->|"ExternalSecret: librechat-secrets & librechat-talosconfig"| LC
 ```
@@ -32,7 +32,7 @@ flowchart LR
 
 ## Configured MCP Servers
 
-The following **41** MCP servers are configured in `clusters/cl01tl/helm/librechat/config/librechat.yaml`, with credentials synced from OpenBao via `ExternalSecret` (`librechat-secrets` and `librechat-talosconfig`):
+The following **40** MCP servers are configured in `clusters/cl01tl/helm/librechat/config/librechat.yaml`, with credentials synced from OpenBao via `ExternalSecret` (`librechat-secrets` and `librechat-talosconfig`):
 
 | Server            | Transport         | Endpoint / Package                                                             | OpenBao Secret Path & Property                                       |
 | :---------------- | :---------------- | :----------------------------------------------------------------------------- | :------------------------------------------------------------------- |
@@ -68,7 +68,6 @@ The following **41** MCP servers are configured in `clusters/cl01tl/helm/librech
 | `ntfy`            | `stdio`           | `npx -y ntfy-mcp-server` → `http://ntfy.ntfy:80`                               | `/cl01tl/ntfy/users/cl01tl` (`token`)                                |
 | `outline`         | `streamable-http` | `https://outline.alexlebens.dev/mcp`                                           | `/cl01tl/outline/api-key` (`librechat`)                              |
 | `paperless`       | `stdio`           | `npx -y @baruchiro/paperless-mcp` → `http://paperless-ngx.paperless-ngx:80`    | `/cl01tl/paperless-ngx/api` (`auth-token`)                           |
-| `postiz`          | `streamable-http` | `http://postiz.postiz:80/api/mcp`                                              | `/cl01tl/postiz/api-key` (`api-key`)                                 |
 | `radarr-standup`  | `stdio`           | `npx -y mcp-arr-server` → `http://radarr-standup.radarr-standup:80`            | `/cl01tl/radarr-standup/key` (`key`)                                 |
 | `reactive-resume` | `streamable-http` | `https://resume.alexlebens.dev/mcp`                                            | `/cl01tl/reactive-resume/api-key` (`librechat-mcp`)                  |
 | `rybbit`          | `streamable-http` | `http://rybbit-backend.rybbit:3001/api/mcp`                                    | `/cl01tl/rybbit/key` (`librechat-api`)                               |

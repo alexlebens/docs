@@ -42,7 +42,7 @@ Currently deployed as an active standby workload with configuration seeded and r
 | **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                            |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`home-assistant.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                            |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                  |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard               |
 
 ## Schedules & Backups
 

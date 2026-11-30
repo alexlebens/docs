@@ -60,7 +60,7 @@ External bare-metal hosts and standalone IoT hardware are integrated directly vi
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `567m` CPU / `6.4Gi` Memory                                                              |
-| **Storage Requested**  | 51Gi Total &mdash; `50Gi` (ceph-block), `1Gi` (local-path)                               |
+| **Storage Requested**  | 151Gi Total &mdash; `150Gi` (ceph-block), `1Gi` (local-path)                             |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`alertmanager.alexlebens.dev, prometheus.alexlebens.dev`) |
 | **Database / Cache**   | Valkey Cache                                                                             |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                       |

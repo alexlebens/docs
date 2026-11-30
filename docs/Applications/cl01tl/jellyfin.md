@@ -42,7 +42,7 @@ Planned migration to PostgreSQL when native support is upstreamed.
 | ---------------------- | ------------------------------------------------------------ |
 | **Compute (Requests)** | `111m` CPU / `2.0Gi` Memory                                  |
 | **GPU / Acceleration** | intel/i915: 1                                                |
-| **Storage Requested**  | 207Gi Total &mdash; `205Gi` (ceph-block), `2Gi` (nfs-client) |
+| **Storage Requested**  | 208Gi Total &mdash; `205Gi` (ceph-block), `3Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`jellyfin.alexlebens.dev`)    |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard            |
 

@@ -674,13 +674,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:192c3018-ad9d-5ccd-a14c-b3a3fc34a0c5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261130T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:9738b22a-c2ef-5190-a4fb-4c99c26330f9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261130T070500Z
@@ -989,13 +982,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:6e0a3fec-d0ad-57fa-9cfd-f0b93016aff3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261130T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:f4833859-f861-5bf0-a668-2028ef6bdc8c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261130T090000Z
@@ -1134,20 +1120,6 @@ DURATION:PT5M
 DTSTART:20261130T095000Z
 SUMMARY:[mealie] VolSync Backups
 UID:071cb38f-d9e2-56ad-be55-fd973b131bc7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 50 9 * * 1
-DURATION:PT5M
-DTSTART:20261130T095000Z
-SUMMARY:[medialyze] VolSync Backups
-UID:7c7953ca-7cc0-5453-8a4c-be49a2490855@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261130T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:c859a30a-6cd3-5a6d-bac1-ebabf51b9715@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 9 * * 1
@@ -1304,32 +1276,11 @@ SUMMARY:[komodo] VolSync Backups
 UID:5775228a-cbbe-55aa-b926-a15479247dbb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261130T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:bd2a3abe-f0d1-50de-98c4-90a7c1680791@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261130T105000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:13d0ecd5-cff8-5e4d-b589-693f6c21786d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 50 10 * * 1
-DURATION:PT5M
-DTSTART:20261130T105000Z
-SUMMARY:[medialyze] VolSync Backups
-UID:1fbad11c-f473-57f5-9d27-fe5b2139a9d6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261130T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:c2338569-1934-561f-9305-ece71198f621@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 10 * * 1
@@ -2753,13 +2704,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:d044b24b-d93f-5354-a00f-3c1a12520b5d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261201T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:46d58e24-9301-50c7-9ee9-7bf473eb4532@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261201T070500Z
@@ -3068,13 +3012,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:8799835b-471b-54f8-9d68-7de243bb3d36@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261201T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:e53d7765-d165-5454-8665-14900c360bce@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261201T090000Z
@@ -3220,13 +3157,6 @@ DURATION:PT5M
 DTSTART:20261201T095000Z
 SUMMARY:[music-grabber] VolSync Backups
 UID:d1b85582-92f6-5238-9e19-4c22a854d884@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261201T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:45080952-ab6e-5b64-a9ff-da79ff203243@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 55 9 * * 2
@@ -3383,13 +3313,6 @@ SUMMARY:[lidarr] VolSync Backups
 UID:c230bad9-8103-52b9-b2b7-ec308f7505e0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261201T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:8c8452e0-b00b-5f7c-98ee-f8780700e473@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261201T105000Z
@@ -3402,13 +3325,6 @@ DURATION:PT5M
 DTSTART:20261201T105000Z
 SUMMARY:[music-grabber] VolSync Backups
 UID:70d107b2-f0ba-5841-8c73-045132b69cb3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261201T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:6ffc04d9-9c13-5971-9248-62994182bc44@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 55 10 * * 2
@@ -4825,13 +4741,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:91ebc492-f330-57d9-b70f-8c33d598b346@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261202T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:2ffed74d-922f-5652-88e4-fb70ad3c899f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261202T070500Z
@@ -5140,13 +5049,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:c0c8d851-21dd-5cf5-8628-a9381af93c35@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261202T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:1125098e-0f3a-5285-bffa-1edc5f551a3d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261202T090000Z
@@ -5292,13 +5194,6 @@ DURATION:PT5M
 DTSTART:20261202T095000Z
 SUMMARY:[n8n] VolSync Backups
 UID:aad71d0a-0457-58ff-8bc0-8305d88916ec@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261202T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:7af5991a-d067-55ac-88b3-0e4112eabc84@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: posterizarr\\nTask: VolSync Backups\\nCron: 55 9 * * 3
@@ -5455,13 +5350,6 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:e275bf15-6b8f-5de1-9970-0737ebf937d0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261202T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:137b1d57-ce3a-509b-9837-d6fa0ed4d46c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261202T105000Z
@@ -5474,13 +5362,6 @@ DURATION:PT5M
 DTSTART:20261202T105000Z
 SUMMARY:[n8n] VolSync Backups
 UID:be49e802-f355-55bc-b10b-55dd567a2fe6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261202T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:b712c158-d0ae-597d-a494-82eccd4b88ef@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: posterizarr\\nTask: VolSync Backups\\nCron: 55 10 * * 3
@@ -6897,13 +6778,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:0ef8072f-e0de-5dba-af54-d4c053d30a1b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261203T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:98346d8a-9113-5db8-bc00-224f71b41710@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261203T070500Z
@@ -7212,13 +7086,6 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:34f2056a-dd8a-5a61-97a9-d470dc8ccae8@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261203T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:3e080644-3fbf-5d96-b4bc-85beba9a7344@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261203T090000Z
@@ -7364,20 +7231,6 @@ DURATION:PT5M
 DTSTART:20261203T095000Z
 SUMMARY:[navidrome] VolSync Backups
 UID:3e33c6c2-5b11-597b-bbfe-597de244ef5c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261203T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:d8b46ec6-b50a-57a6-a3be-5b36c173c975@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 9 * * 4
-DURATION:PT5M
-DTSTART:20261203T095500Z
-SUMMARY:[postiz] VolSync Backups
-UID:53e494e8-33b5-59f8-a41e-319d2b4f2839@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -7527,13 +7380,6 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:c6e5cc8d-fe84-584b-bd28-9b256c7dd32d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261203T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:4be03233-7dd0-54fb-a3ec-52c1c46f3915@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261203T105000Z
@@ -7546,20 +7392,6 @@ DURATION:PT5M
 DTSTART:20261203T105000Z
 SUMMARY:[navidrome] VolSync Backups
 UID:f318d39a-b96e-55d2-8fa8-34b0d3e51b9e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261203T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:016d9606-25b2-5396-a315-015220993c8f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 10 * * 4
-DURATION:PT5M
-DTSTART:20261203T105500Z
-SUMMARY:[postiz] VolSync Backups
-UID:15330b83-5d39-5a11-9334-3bc9d2aca2fc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 10 * * *
@@ -8136,13 +7968,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:1eec5f2e-8dd1-5843-9d2a-32a45df16fdd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261204T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:30c539b4-b6b9-59ee-a70e-61c36eefe512@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261204T070500Z
@@ -8367,13 +8192,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:29d85602-b56f-5a87-9f14-dc022d73cc37@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261204T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:32f5d033-600b-5a96-8a5f-e7febb4583a2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261204T090000Z
@@ -8484,20 +8302,6 @@ DURATION:PT5M
 DTSTART:20261204T095000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:b7ee77ec-6b69-5934-a972-bb21151df2cd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261204T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:e2312207-ccef-5a83-a071-d679fb7c670a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 9 * * 5
-DURATION:PT5M
-DTSTART:20261204T095500Z
-SUMMARY:[postiz] VolSync Backups
-UID:2addd3d2-f9db-56ca-95c1-16a5bc1a106d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 0 10 * * *
@@ -8612,32 +8416,11 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:358c6e03-d66e-5aa2-a261-ec6fa7dff995@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261204T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:b49c5ab8-a6d0-56e8-88cf-4f4ff8d85255@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 50 10 * * 5
 DURATION:PT5M
 DTSTART:20261204T105000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:2efc3cf1-a017-5625-b791-bd703ab782f2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261204T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:cbdb1e8f-6c0b-5503-adce-95e1141512ab@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 10 * * 5
-DURATION:PT5M
-DTSTART:20261204T105500Z
-SUMMARY:[postiz] VolSync Backups
-UID:5b3e295a-cf4b-52ba-88c9-4e4ce8e53923@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 10 * * *
@@ -9193,13 +8976,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:935ee91d-bf55-5377-9f53-bef9d470dc38@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261205T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:a02bec73-78bc-570b-a259-4f8b2c67ab0e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261205T070500Z
@@ -9424,13 +9200,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:528a33b9-88ca-56aa-bf5a-ec7e4fa0dae9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261205T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:038b22c4-bd59-5bda-a1cb-521c9cf50d79@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261205T090000Z
@@ -9541,13 +9310,6 @@ DURATION:PT5M
 DTSTART:20261205T095000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:94214bc5-4599-59d3-a956-8805b1e9c519@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261205T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:646a070a-5581-59f0-a176-1d05086485a0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 9 * * 6
@@ -9669,25 +9431,11 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:a5e943aa-aa2d-53ec-aac3-9cb718c91b5d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261205T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:ba3e8cc7-5850-5493-b125-8fd169b12dcf@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 50 10 * * 6
 DURATION:PT5M
 DTSTART:20261205T105000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:4a403279-43f0-5327-8ca7-b94242b8a249@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261205T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:42045bc0-b243-5f48-86de-351793a0bb69@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 10 * * *
@@ -10320,13 +10068,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:a3ac4f05-ad6f-5dda-9326-bc81d059d4ad@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261206T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:459ac35f-e422-55b7-bf70-0e29aab46227@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261206T070500Z
@@ -10551,13 +10292,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:2d7ac3c8-571b-5283-937c-d122c20a6769@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261206T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:6240d50d-c7fc-5d23-88d1-aa92540ac55a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261206T090000Z
@@ -10661,13 +10395,6 @@ DURATION:PT5M
 DTSTART:20261206T095000Z
 SUMMARY:[mealie] VolSync Backups
 UID:846115a4-42bf-55db-8f4c-e51e1a675820@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261206T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:d38565fa-a70f-5120-9cfd-07b30ad1c349@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 9 * * 0
@@ -10796,25 +10523,11 @@ SUMMARY:[karakeep] VolSync Backups
 UID:ec8798e4-3a5c-5b50-a226-d4b5aa1444de@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261206T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:46a826ba-ea95-5b4c-9fbb-ec0d3e740ab7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: mealie\\nTask: VolSync Backups\\nCron: 50 10 * * 0
 DURATION:PT5M
 DTSTART:20261206T105000Z
 SUMMARY:[mealie] VolSync Backups
 UID:047bd9c2-7900-5143-b995-a19a5b1e5d6a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261206T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:1e8f5596-6e0b-5c69-bfed-9971a515b38c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 10 * * 0
@@ -11398,13 +11111,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:b2db0117-cf60-5eaf-83e1-0d1a2d3e56d3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261207T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:5fdb35d5-ebd1-5780-a945-57a4c5918d99@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261207T070500Z
@@ -11629,13 +11335,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:c36523b6-cb11-5f61-bfec-e8cf17e5ee92@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261207T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:aeba0e91-a19e-5e2f-92e6-aeff15581595@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261207T090000Z
@@ -11739,20 +11438,6 @@ DURATION:PT5M
 DTSTART:20261207T095000Z
 SUMMARY:[mealie] VolSync Backups
 UID:edcc0637-3d22-581b-bc0b-a6a527da9087@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 50 9 * * 1
-DURATION:PT5M
-DTSTART:20261207T095000Z
-SUMMARY:[medialyze] VolSync Backups
-UID:1cbdd764-54a8-55c8-b519-94e3da13649f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261207T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:895a2974-5f96-5c95-9388-16b02fc63f17@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 9 * * 1
@@ -11872,27 +11557,6 @@ DURATION:PT5M
 DTSTART:20261207T104500Z
 SUMMARY:[komodo] VolSync Backups
 UID:3a074da1-8f46-50ae-93a7-d84ac947f9ba@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261207T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:8d1c4971-1c20-58fe-8295-94a9043cd9c2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 50 10 * * 1
-DURATION:PT5M
-DTSTART:20261207T105000Z
-SUMMARY:[medialyze] VolSync Backups
-UID:489aa456-679b-582f-b11d-cfa5e71fb7ea@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261207T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:858f623b-1f55-527d-9cd1-d90e6e7ea781@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 10 * * 1
@@ -12462,13 +12126,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:2b576626-8bfe-5b3e-b1df-4191971ae81b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261208T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:77ddd9e1-2750-5ccd-bfa5-454609aeeb4e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261208T070500Z
@@ -12693,13 +12350,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:c4e8ccf5-abba-5b36-a450-12d0045a8872@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261208T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:baab4a2e-e5fc-5930-8d58-fb46579860d4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261208T090000Z
@@ -12810,13 +12460,6 @@ DURATION:PT5M
 DTSTART:20261208T095000Z
 SUMMARY:[music-grabber] VolSync Backups
 UID:ca573f8f-d04d-5bae-9541-d336a6bd7f5c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261208T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:e4eb84ae-2046-5043-aa49-f7a14301026c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 55 9 * * 2
@@ -12938,25 +12581,11 @@ SUMMARY:[lidarr] VolSync Backups
 UID:9e3de37d-3cb2-5606-97f6-de54b4f8f4c3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261208T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:6c18a905-42f9-5a68-8ba9-96de69d7f861@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 50 10 * * 2
 DURATION:PT5M
 DTSTART:20261208T105000Z
 SUMMARY:[music-grabber] VolSync Backups
 UID:7f8beffc-20e7-5cfe-bd98-450f746d0ecc@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261208T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:0d2e3613-77dc-5320-ab22-794addbda1dc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 55 10 * * 2
@@ -13526,13 +13155,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:14a62602-f9f4-5450-b225-d3872e71b758@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261209T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:a2e6f3ef-b3b2-561e-87d0-4cd1dd073e4c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261209T070500Z
@@ -13757,13 +13379,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:29f9ba73-b14a-5b10-913e-d19241ae560f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261209T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:d8079835-9259-53b1-824c-c53ae3d4b4cc@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261209T090000Z
@@ -13874,13 +13489,6 @@ DURATION:PT5M
 DTSTART:20261209T095000Z
 SUMMARY:[n8n] VolSync Backups
 UID:6ceb2508-aa5f-596d-8327-c057bb6e1bc1@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261209T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:ab502d76-4c56-5562-b9e6-ce4f503f33da@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: posterizarr\\nTask: VolSync Backups\\nCron: 55 9 * * 3
@@ -14002,25 +13610,11 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:a79e6b42-3fb6-54ea-be10-cd1213d8fc40@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261209T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:babb6a18-4a1c-5fbc-89a0-c765bc0f4f33@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: n8n\\nTask: VolSync Backups\\nCron: 50 10 * * 3
 DURATION:PT5M
 DTSTART:20261209T105000Z
 SUMMARY:[n8n] VolSync Backups
 UID:8dbfa23e-cdcc-5193-bb7d-a3f2d6be8f9d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261209T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:3b23adb4-c0c1-532f-ba93-81c61d25a0cb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: posterizarr\\nTask: VolSync Backups\\nCron: 55 10 * * 3
@@ -14590,13 +14184,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:8a3bcf51-d299-5b30-8341-0ceda3ad62d1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261210T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:9f2241f7-3ec6-59bb-a16f-15153dfd2057@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261210T070500Z
@@ -14821,13 +14408,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:19da8e1f-343a-524d-b6f4-f0cbadbadebc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261210T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:3fcd64d8-691f-558a-bdd5-a43b94bd419e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261210T090000Z
@@ -14938,20 +14518,6 @@ DURATION:PT5M
 DTSTART:20261210T095000Z
 SUMMARY:[navidrome] VolSync Backups
 UID:71f4c223-6d06-537b-b2ab-f0d59de32432@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261210T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:2e43f5d9-f9c6-5b36-add9-5bd0e7f67162@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 9 * * 4
-DURATION:PT5M
-DTSTART:20261210T095500Z
-SUMMARY:[postiz] VolSync Backups
-UID:1c5325e4-5ab1-5a90-a4ee-1b961039194d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 0 10 * * *
@@ -15066,32 +14632,11 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:1e2899f7-b7f1-5637-9e46-4b88a1465e2d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261210T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:2e674d5b-148b-5820-a0ac-abad9ed2eb6a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: navidrome\\nTask: VolSync Backups\\nCron: 50 10 * * 4
 DURATION:PT5M
 DTSTART:20261210T105000Z
 SUMMARY:[navidrome] VolSync Backups
 UID:8cfe7b40-7f58-5de3-840c-c1ee3b52d181@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261210T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:3e848623-850f-5d9b-8cac-ade9a8a936b6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 10 * * 4
-DURATION:PT5M
-DTSTART:20261210T105500Z
-SUMMARY:[postiz] VolSync Backups
-UID:28afa1e0-c0ad-5ae6-887d-c8e3d650731b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 10 * * *
@@ -15654,13 +15199,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:f93736bb-76bd-518e-8152-cf4a0192c604@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261211T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:5af5de63-68e1-5f8b-ac30-4ce71db7f6f5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261211T070500Z
@@ -15885,13 +15423,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:ed1a9934-c49c-51ad-be62-00b68e25eaab@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261211T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:233bdcec-9a02-5d8f-b4d3-5d4ecbaf41bd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261211T090000Z
@@ -16002,20 +15533,6 @@ DURATION:PT5M
 DTSTART:20261211T095000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:d9ca0ce9-9376-5b72-b879-d1535e23ebcf@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261211T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:be49502d-3f61-5b5d-862b-9c049ea9dd9e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 9 * * 5
-DURATION:PT5M
-DTSTART:20261211T095500Z
-SUMMARY:[postiz] VolSync Backups
-UID:c37fe8db-eaf3-5954-9f99-60e4b5ac4786@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 0 10 * * *
@@ -16130,32 +15647,11 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:87865d17-b015-5ae0-b134-ad548da14db7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261211T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:3b45071c-ebab-5832-8140-01b404cc5934@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 50 10 * * 5
 DURATION:PT5M
 DTSTART:20261211T105000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:74017c03-5493-51f4-bb39-8572edc70cb2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261211T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:7ff1788f-b66f-58c0-a7a5-a3c6c9319f05@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 55 10 * * 5
-DURATION:PT5M
-DTSTART:20261211T105500Z
-SUMMARY:[postiz] VolSync Backups
-UID:7a299fdd-c4a0-5b14-bd14-493879ff67c1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 10 * * *
@@ -16711,13 +16207,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:c66409a0-d1b2-5f7b-8c2f-ec931e0d9e4b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261212T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:9e162347-484d-573b-982c-ab4f54df0152@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261212T070500Z
@@ -16942,13 +16431,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:02bd789b-04b1-59c0-9f26-eea192caab66@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261212T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:4ddcf474-9b87-57e6-bb4f-0c3cdb361e45@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261212T090000Z
@@ -17059,13 +16541,6 @@ DURATION:PT5M
 DTSTART:20261212T095000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:6b11ffb4-3b7b-5a99-ae4a-b1cec062f812@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261212T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:a57463c3-66cb-5da3-959f-43d3676017c0@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 9 * * 6
@@ -17187,25 +16662,11 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:70dbfc92-83a8-5209-8edb-9e578a4a4553@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261212T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:f000c25c-7bd8-5003-b34e-eb1830909941@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 50 10 * * 6
 DURATION:PT5M
 DTSTART:20261212T105000Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:e130945e-4181-5bf2-8551-8b3a3396370a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261212T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:3a12d5a7-e6b7-539b-89bf-e676cc6e272a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 10 * * *
@@ -17838,13 +17299,6 @@ SUMMARY:[pocket-id-operator] Postgres Backups
 UID:54f7502b-c767-5ab5-ba1b-895e4668f4e9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261213T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:a3e74c3a-b408-531d-bf35-f859fdc6e50b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
 DURATION:PT5M
 DTSTART:20261213T070500Z
@@ -18069,13 +17523,6 @@ SUMMARY:[houndarr] VolSync Backups
 UID:9969b6cd-2a57-5cf5-94d3-9b61c70fb981@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261213T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:d5694453-0058-5113-afb9-ebf97947ae20@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
 DURATION:PT5M
 DTSTART:20261213T090000Z
@@ -18179,13 +17626,6 @@ DURATION:PT5M
 DTSTART:20261213T095000Z
 SUMMARY:[mealie] VolSync Backups
 UID:4c7b97da-ffa4-53ad-a2e4-0f3c2666095e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261213T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:42a8fa80-8157-5627-8168-c000f60c80f3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 9 * * 0
@@ -18314,25 +17754,11 @@ SUMMARY:[karakeep] VolSync Backups
 UID:4c8298e1-5d2c-5aea-adc0-05ed84ca26dd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261213T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:0c0888c2-0000-5550-a613-01ecd0c6243a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: mealie\\nTask: VolSync Backups\\nCron: 50 10 * * 0
 DURATION:PT5M
 DTSTART:20261213T105000Z
 SUMMARY:[mealie] VolSync Backups
 UID:102aa1ef-946d-578a-a4dc-0c243ba9fee5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261213T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:1f2bd0fb-50e3-558d-9be8-722f024dcd9d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 10 * * 0

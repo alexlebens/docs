@@ -37,6 +37,7 @@ The gateway manages traffic between external frontier models (Google Gemini) and
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
 | **Compute (Requests)** | `20m` CPU / `100Mi` Memory                                  |
+| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (ceph-block)                        |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ai-gateway.alexlebens.dev`) |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard           |
 
@@ -52,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v2.6.0`
+- **Version:** `v2.7.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ai-gateway)
 - **App Sources:**
     - [github.com/maximhq/bifrost](https://github.com/maximhq/bifrost)

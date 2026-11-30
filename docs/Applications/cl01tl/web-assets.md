@@ -16,7 +16,7 @@ icon: simple/rclone
 
 ## Notes
 
-Web Assets serves static assets (such as logos, site favicons, backgrounds, and blog images) across homelab services (e.g., Homepage, Element Web, Gitea, Sparky Fitness, Postiz, and Docs) and personal websites.
+Web Assets serves static assets (such as logos, site favicons, backgrounds, and blog images) across homelab services (e.g., Homepage, Element Web, Gitea, Sparky Fitness, and Docs) and personal websites.
 
 ### Architecture & Storage
 

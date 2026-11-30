@@ -30,6 +30,16 @@ Job Ops streamlines job hunting by aggregating listings, scoring job fit with AI
 - **Authentication:** Protected with native OpenID Connect SSO via [Pocket ID](pocket-id-operator.md) (`https://job-ops.alexlebens.dev/sso/callback/oidc`).
 - **Storage:** SQLite database and generated PDFs are persisted on a 5Gi `ceph-block` PVC (`/app/data`) backed up by VolSync.
 
+## Deployed Resources
+
+| Component              | Details                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| **Compute (Requests)** | `50m` CPU / `500Mi` Memory                               |
+| **Storage Requested**  | 5Gi Total &mdash; `5Gi` (ceph-block)                     |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`job-ops.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                     |
+| **Observability**      | Blackbox Probe                                           |
+
 ## Schedules & Backups
 
 | Job Type        | Schedule      |

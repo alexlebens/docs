@@ -65,7 +65,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     ### Morning Backups (07:00 – 11:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 07:00 | [postiz](../../Applications/cl01tl/postiz.md) | Postgres Backups | `0 0 7 * * *` |
     | 07:05 | [radarr](../../Applications/cl01tl/radarr.md) | Postgres Backups | `0 5 7 * * *` |
     | 07:10 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | Postgres Backups | `0 10 7 * * *` |
     | 07:15 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | Postgres Backups | `0 15 7 * * *` |
@@ -98,7 +97,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 08:45 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `45 8 * * *` |
     | 08:50 | [home-assistant](../../Applications/cl01tl/home-assistant.md) | VolSync Backups | `50 8 * * *` |
     | 08:55 | [houndarr](../../Applications/cl01tl/houndarr.md) | VolSync Backups | `55 8 * * *` |
-    | 09:00 | [diun](../../Applications/cl01tl/diun.md) | Diun Tasks | `0 9 * * *` |
     | 09:00 | [immich](../../Applications/cl01tl/immich.md) | VolSync Backups | `0 9 * * *` |
     | 09:05 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `5 9 * * *` |
     | 09:10 | [job-ops](../../Applications/cl01tl/job-ops.md) | VolSync Backups | `10 9 * * *` |
@@ -110,7 +108,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:40 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `40 9 * * *` |
     | 09:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 9 * * *` |
     | 09:50 | [mealie](../../Applications/cl01tl/mealie.md) | VolSync Backups | `50 9 * * *` |
-    | 09:55 | [medialyze](../../Applications/cl01tl/medialyze.md) | VolSync Backups | `55 9 * * *` |
     | 10:00 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `0 10 * * *` |
     | 10:05 | [n8n](../../Applications/cl01tl/n8n.md) | VolSync Backups | `5 10 * * *` |
     | 10:10 | [navidrome](../../Applications/cl01tl/navidrome.md) | VolSync Backups | `10 10 * * *` |
@@ -120,8 +117,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:30 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `30 10 * * *` |
     | 10:35 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `35 10 * * *` |
     | 10:40 | [posterizarr](../../Applications/cl01tl/posterizarr.md) | VolSync Backups | `40 10 * * *` |
-    | 10:45 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `45 10 * * *` |
-    | 10:50 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `50 10 * * *` |
     | 10:55 | [pricebuddy](../../Applications/cl01tl/pricebuddy.md) | VolSync Backups | `55 10 * * *` |
     | 11:00 | [prowlarr](../../Applications/cl01tl/prowlarr.md) | VolSync Backups | `0 11 * * *` |
     | 11:05 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `5 11 * * *` |
@@ -186,7 +181,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 09:40 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `40 9 * * *` |
     | 09:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 9 * * *` |
     | 09:50 | [mealie](../../Applications/cl01tl/mealie.md) | VolSync Backups | `50 9 * * *` |
-    | 09:55 | [medialyze](../../Applications/cl01tl/medialyze.md) | VolSync Backups | `55 9 * * *` |
     | 10:00 | [music-grabber](../../Applications/cl01tl/music-grabber.md) | VolSync Backups | `0 10 * * *` |
     | 10:05 | [n8n](../../Applications/cl01tl/n8n.md) | VolSync Backups | `5 10 * * *` |
     | 10:10 | [navidrome](../../Applications/cl01tl/navidrome.md) | VolSync Backups | `10 10 * * *` |
@@ -196,8 +190,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:30 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `30 10 * * *` |
     | 10:35 | [pipedash](../../Applications/cl01tl/pipedash.md) | VolSync Backups | `35 10 * * *` |
     | 10:40 | [posterizarr](../../Applications/cl01tl/posterizarr.md) | VolSync Backups | `40 10 * * *` |
-    | 10:45 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `45 10 * * *` |
-    | 10:50 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `50 10 * * *` |
     | 10:55 | [pricebuddy](../../Applications/cl01tl/pricebuddy.md) | VolSync Backups | `55 10 * * *` |
     | 11:00 | [prowlarr](../../Applications/cl01tl/prowlarr.md) | VolSync Backups | `0 11 * * *` |
     | 11:05 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `5 11 * * *` |
@@ -251,7 +243,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 06:45 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | Postgres Backups | `0 45 6 * * *` |
     | 06:50 | [pipedash](../../Applications/cl01tl/pipedash.md) | Postgres Backups | `0 50 6 * * *` |
     | 06:55 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | Postgres Backups | `0 55 6 * * *` |
-    | 07:00 | [postiz](../../Applications/cl01tl/postiz.md) | Postgres Backups | `0 0 7 * * *` |
     | 07:05 | [radarr](../../Applications/cl01tl/radarr.md) | Postgres Backups | `0 5 7 * * *` |
     | 07:10 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | Postgres Backups | `0 10 7 * * *` |
     | 07:15 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | Postgres Backups | `0 15 7 * * *` |
@@ -293,6 +284,5 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 04:00 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
     | 06:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
-    | 09:00 | [diun](../../Applications/cl01tl/diun.md) | Diun Tasks | `0 9 * * *` |
     | 12:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 18:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |

@@ -37,7 +37,7 @@ The cluster is managed declaratively by the Rook operator, which orchestrates Ce
 
 | Component              | Details                                               |
 | ---------------------- | ----------------------------------------------------- |
-| **Compute (Requests)** | `796m` CPU / `3.4Gi` Memory                           |
+| **Compute (Requests)** | `796m` CPU / `3.9Gi` Memory                           |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`ceph.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                    |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard     |

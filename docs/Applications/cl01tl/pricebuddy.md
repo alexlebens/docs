@@ -31,6 +31,16 @@ PriceBuddy tracks product prices and stock availability across online stores usi
 - **Storage & Backups:** Application storage mounted on Ceph block storage (`pricebuddy-storage`) with scheduled VolSync backups.
 - **Observability & Health:** Monitored by synthetic Blackbox availability probes (`common-helpers`) internally (`http://pricebuddy.pricebuddy:80`) and externally (`https://pricebuddy.alexlebens.dev`), with Homepage discovery.
 
+## Deployed Resources
+
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `25m` CPU / `450Mi` Memory                                  |
+| **Storage Requested**  | 10Gi Total &mdash; `5Gi` (ceph-block), `5Gi` (local-path)   |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`pricebuddy.alexlebens.dev`) |
+| **Database / Cache**   | MariaDB                                                     |
+| **Observability**      | Blackbox Probe                                              |
+
 ## Schedules & Backups
 
 | Job Type        | Schedule      |

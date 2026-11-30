@@ -107,7 +107,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 9 * * 1` |
     | 09:40 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `40 9 * * 1` |
     | 09:45 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `45 9 * * 1` |
-    | 09:50 | [medialyze](../../Applications/cl01tl/medialyze.md) | VolSync Backups | `50 9 * * 1` |
     | 09:55 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `55 9 * * 1` |
     | 10:00 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `0 10 * * 1` |
     | 10:05 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `5 10 * * 1` |
@@ -116,7 +115,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:35 | [dawarich](../../Applications/cl01tl/dawarich.md) | VolSync Backups | `35 10 * * 1` |
     | 10:40 | [grocy](../../Applications/cl01tl/grocy.md) | VolSync Backups | `40 10 * * 1` |
     | 10:45 | [komodo](../../Applications/cl01tl/komodo.md) | VolSync Backups | `45 10 * * 1` |
-    | 10:50 | [medialyze](../../Applications/cl01tl/medialyze.md) | VolSync Backups | `50 10 * * 1` |
     | 10:55 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `55 10 * * 1` |
     | 11:00 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `0 11 * * 1` |
     | 11:05 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `5 11 * * 1` |
@@ -189,7 +187,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:40 | [immich](../../Applications/cl01tl/immich.md) | VolSync Backups | `40 9 * * 4` |
     | 09:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 9 * * 4` |
     | 09:50 | [navidrome](../../Applications/cl01tl/navidrome.md) | VolSync Backups | `50 9 * * 4` |
-    | 09:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 9 * * 4` |
     | 10:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 10 * * 4` |
     | 10:05 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `5 10 * * 4` |
     | 10:10 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `10 10 * * 4` |
@@ -198,7 +195,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:40 | [immich](../../Applications/cl01tl/immich.md) | VolSync Backups | `40 10 * * 4` |
     | 10:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 10 * * 4` |
     | 10:50 | [navidrome](../../Applications/cl01tl/navidrome.md) | VolSync Backups | `50 10 * * 4` |
-    | 10:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 10 * * 4` |
     | 11:00 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `0 11 * * 4` |
     | 11:05 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `5 11 * * 4` |
     | 11:10 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `10 11 * * 4` |
@@ -216,7 +212,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:40 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `40 9 * * 5` |
     | 09:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 9 * * 5` |
     | 09:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 9 * * 5` |
-    | 09:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 9 * * 5` |
     | 10:00 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | VolSync Backups | `0 10 * * 5` |
     | 10:05 | [sonarr-4k](../../Applications/cl01tl/sonarr-4k.md) | VolSync Backups | `5 10 * * 5` |
     | 10:10 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `10 10 * * 5` |
@@ -225,7 +220,6 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:40 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `40 10 * * 5` |
     | 10:45 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | VolSync Backups | `45 10 * * 5` |
     | 10:50 | [paperless-ngx](../../Applications/cl01tl/paperless-ngx.md) | VolSync Backups | `50 10 * * 5` |
-    | 10:55 | [postiz](../../Applications/cl01tl/postiz.md) | VolSync Backups | `55 10 * * 5` |
     | 11:00 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | VolSync Backups | `0 11 * * 5` |
     | 11:05 | [sonarr-4k](../../Applications/cl01tl/sonarr-4k.md) | VolSync Backups | `5 11 * * 5` |
     | 11:10 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `10 11 * * 5` |

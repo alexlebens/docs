@@ -576,12 +576,6 @@
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2026-11-30T07:00:00Z",
-    "app": "postiz",
-    "function": "Postgres Backups",
-    "cron": "0 0 7 * * *"
-  },
-  {
     "timestamp": "2026-11-30T07:05:00Z",
     "app": "radarr",
     "function": "Postgres Backups",
@@ -847,12 +841,6 @@
   },
   {
     "timestamp": "2026-11-30T09:00:00Z",
-    "app": "diun",
-    "function": "Diun Tasks",
-    "cron": "0 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-30T09:00:00Z",
     "app": "immich",
     "function": "VolSync Backups",
     "cron": "0 9 * * *"
@@ -970,18 +958,6 @@
     "app": "mealie",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
-  },
-  {
-    "timestamp": "2026-11-30T09:50:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "50 9 * * 1"
-  },
-  {
-    "timestamp": "2026-11-30T09:55:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * *"
   },
   {
     "timestamp": "2026-11-30T09:55:00Z",
@@ -1116,28 +1092,10 @@
     "cron": "45 10 * * 1"
   },
   {
-    "timestamp": "2026-11-30T10:45:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * *"
-  },
-  {
     "timestamp": "2026-11-30T10:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2026-11-30T10:50:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * 1"
-  },
-  {
-    "timestamp": "2026-11-30T10:50:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * *"
   },
   {
     "timestamp": "2026-11-30T10:55:00Z",
@@ -2358,12 +2316,6 @@
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2026-12-01T07:00:00Z",
-    "app": "postiz",
-    "function": "Postgres Backups",
-    "cron": "0 0 7 * * *"
-  },
-  {
     "timestamp": "2026-12-01T07:05:00Z",
     "app": "radarr",
     "function": "Postgres Backups",
@@ -2629,12 +2581,6 @@
   },
   {
     "timestamp": "2026-12-01T09:00:00Z",
-    "app": "diun",
-    "function": "Diun Tasks",
-    "cron": "0 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-01T09:00:00Z",
     "app": "immich",
     "function": "VolSync Backups",
     "cron": "0 9 * * *"
@@ -2758,12 +2704,6 @@
     "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 9 * * 2"
-  },
-  {
-    "timestamp": "2026-12-01T09:55:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * *"
   },
   {
     "timestamp": "2026-12-01T09:55:00Z",
@@ -2898,12 +2838,6 @@
     "cron": "45 10 * * 2"
   },
   {
-    "timestamp": "2026-12-01T10:45:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * *"
-  },
-  {
     "timestamp": "2026-12-01T10:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -2914,12 +2848,6 @@
     "app": "music-grabber",
     "function": "VolSync Backups",
     "cron": "50 10 * * 2"
-  },
-  {
-    "timestamp": "2026-12-01T10:50:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * *"
   },
   {
     "timestamp": "2026-12-01T10:55:00Z",
@@ -4134,12 +4062,6 @@
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2026-12-02T07:00:00Z",
-    "app": "postiz",
-    "function": "Postgres Backups",
-    "cron": "0 0 7 * * *"
-  },
-  {
     "timestamp": "2026-12-02T07:05:00Z",
     "app": "radarr",
     "function": "Postgres Backups",
@@ -4405,12 +4327,6 @@
   },
   {
     "timestamp": "2026-12-02T09:00:00Z",
-    "app": "diun",
-    "function": "Diun Tasks",
-    "cron": "0 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-02T09:00:00Z",
     "app": "immich",
     "function": "VolSync Backups",
     "cron": "0 9 * * *"
@@ -4534,12 +4450,6 @@
     "app": "n8n",
     "function": "VolSync Backups",
     "cron": "50 9 * * 3"
-  },
-  {
-    "timestamp": "2026-12-02T09:55:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * *"
   },
   {
     "timestamp": "2026-12-02T09:55:00Z",
@@ -4674,12 +4584,6 @@
     "cron": "45 10 * * 3"
   },
   {
-    "timestamp": "2026-12-02T10:45:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * *"
-  },
-  {
     "timestamp": "2026-12-02T10:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -4690,12 +4594,6 @@
     "app": "n8n",
     "function": "VolSync Backups",
     "cron": "50 10 * * 3"
-  },
-  {
-    "timestamp": "2026-12-02T10:50:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * *"
   },
   {
     "timestamp": "2026-12-02T10:55:00Z",
@@ -5910,12 +5808,6 @@
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2026-12-03T07:00:00Z",
-    "app": "postiz",
-    "function": "Postgres Backups",
-    "cron": "0 0 7 * * *"
-  },
-  {
     "timestamp": "2026-12-03T07:05:00Z",
     "app": "radarr",
     "function": "Postgres Backups",
@@ -6181,12 +6073,6 @@
   },
   {
     "timestamp": "2026-12-03T09:00:00Z",
-    "app": "diun",
-    "function": "Diun Tasks",
-    "cron": "0 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-03T09:00:00Z",
     "app": "immich",
     "function": "VolSync Backups",
     "cron": "0 9 * * *"
@@ -6310,18 +6196,6 @@
     "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "50 9 * * 4"
-  },
-  {
-    "timestamp": "2026-12-03T09:55:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-03T09:55:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * 4"
   },
   {
     "timestamp": "2026-12-03T10:00:00Z",
@@ -6450,12 +6324,6 @@
     "cron": "45 10 * * 4"
   },
   {
-    "timestamp": "2026-12-03T10:45:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * *"
-  },
-  {
     "timestamp": "2026-12-03T10:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -6466,18 +6334,6 @@
     "app": "navidrome",
     "function": "VolSync Backups",
     "cron": "50 10 * * 4"
-  },
-  {
-    "timestamp": "2026-12-03T10:50:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * *"
-  },
-  {
-    "timestamp": "2026-12-03T10:55:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "55 10 * * 4"
   },
   {
     "timestamp": "2026-12-03T10:55:00Z",
@@ -6972,12 +6828,6 @@
     "cron": "0 55 6 * * *"
   },
   {
-    "timestamp": "2026-12-04T07:00:00Z",
-    "app": "postiz",
-    "function": "Postgres Backups",
-    "cron": "0 0 7 * * *"
-  },
-  {
     "timestamp": "2026-12-04T07:05:00Z",
     "app": "radarr",
     "function": "Postgres Backups",
@@ -7171,12 +7021,6 @@
   },
   {
     "timestamp": "2026-12-04T09:00:00Z",
-    "app": "diun",
-    "function": "Diun Tasks",
-    "cron": "0 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-04T09:00:00Z",
     "app": "immich",
     "function": "VolSync Backups",
     "cron": "0 9 * * *"
@@ -7270,18 +7114,6 @@
     "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "50 9 * * 5"
-  },
-  {
-    "timestamp": "2026-12-04T09:55:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-04T09:55:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * 5"
   },
   {
     "timestamp": "2026-12-04T10:00:00Z",
@@ -7380,28 +7212,10 @@
     "cron": "45 10 * * 5"
   },
   {
-    "timestamp": "2026-12-04T10:45:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * *"
-  },
-  {
     "timestamp": "2026-12-04T10:50:00Z",
     "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "50 10 * * 5"
-  },
-  {
-    "timestamp": "2026-12-04T10:50:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * *"
-  },
-  {
-    "timestamp": "2026-12-04T10:55:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "55 10 * * 5"
   },
   {
     "timestamp": "2026-12-04T10:55:00Z",
@@ -7878,12 +7692,6 @@
     "cron": "0 55 6 * * *"
   },
   {
-    "timestamp": "2026-12-05T07:00:00Z",
-    "app": "postiz",
-    "function": "Postgres Backups",
-    "cron": "0 0 7 * * *"
-  },
-  {
     "timestamp": "2026-12-05T07:05:00Z",
     "app": "radarr",
     "function": "Postgres Backups",
@@ -8077,12 +7885,6 @@
   },
   {
     "timestamp": "2026-12-05T09:00:00Z",
-    "app": "diun",
-    "function": "Diun Tasks",
-    "cron": "0 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-05T09:00:00Z",
     "app": "immich",
     "function": "VolSync Backups",
     "cron": "0 9 * * *"
@@ -8176,12 +7978,6 @@
     "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "50 9 * * 6"
-  },
-  {
-    "timestamp": "2026-12-05T09:55:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * *"
   },
   {
     "timestamp": "2026-12-05T09:55:00Z",
@@ -8286,22 +8082,10 @@
     "cron": "45 10 * * 6"
   },
   {
-    "timestamp": "2026-12-05T10:45:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * *"
-  },
-  {
     "timestamp": "2026-12-05T10:50:00Z",
     "app": "paperless-ngx",
     "function": "VolSync Backups",
     "cron": "50 10 * * 6"
-  },
-  {
-    "timestamp": "2026-12-05T10:50:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * *"
   },
   {
     "timestamp": "2026-12-05T10:55:00Z",
@@ -8844,12 +8628,6 @@
     "cron": "0 55 6 * * *"
   },
   {
-    "timestamp": "2026-12-06T07:00:00Z",
-    "app": "postiz",
-    "function": "Postgres Backups",
-    "cron": "0 0 7 * * *"
-  },
-  {
     "timestamp": "2026-12-06T07:05:00Z",
     "app": "radarr",
     "function": "Postgres Backups",
@@ -9043,12 +8821,6 @@
   },
   {
     "timestamp": "2026-12-06T09:00:00Z",
-    "app": "diun",
-    "function": "Diun Tasks",
-    "cron": "0 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-06T09:00:00Z",
     "app": "immich",
     "function": "VolSync Backups",
     "cron": "0 9 * * *"
@@ -9136,12 +8908,6 @@
     "app": "mealie",
     "function": "VolSync Backups",
     "cron": "50 9 * * *"
-  },
-  {
-    "timestamp": "2026-12-06T09:55:00Z",
-    "app": "medialyze",
-    "function": "VolSync Backups",
-    "cron": "55 9 * * *"
   },
   {
     "timestamp": "2026-12-06T09:55:00Z",
@@ -9252,22 +9018,10 @@
     "cron": "45 10 * * 0"
   },
   {
-    "timestamp": "2026-12-06T10:45:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "45 10 * * *"
-  },
-  {
     "timestamp": "2026-12-06T10:50:00Z",
     "app": "mealie",
     "function": "VolSync Backups",
     "cron": "50 10 * * 0"
-  },
-  {
-    "timestamp": "2026-12-06T10:50:00Z",
-    "app": "postiz",
-    "function": "VolSync Backups",
-    "cron": "50 10 * * *"
   },
   {
     "timestamp": "2026-12-06T10:55:00Z",
