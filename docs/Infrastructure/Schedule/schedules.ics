@@ -4,2155 +4,6 @@ PRODID:ics.py - http://git.io/lLljaA
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:f6f01ebc-eade-5070-a9db-b762a5abe8ad@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[gitea] Gitea Tasks
-UID:a1b90543-691b-50a6-a40b-1dbd7e5b273a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[gitea] Postgres Backups
-UID:116d015f-ad10-5890-bce1-44370019ee1b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: S3 Bucket Backups\\nCron: 0 0 * * *
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[gitea] S3 Bucket Backups
-UID:c648c529-4057-5bf9-ab0a-215a39f183f5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: S3 Bucket Backups\\nCron: 0 0 * * 0
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[gitea] S3 Bucket Backups
-UID:c7e339db-0826-5242-bc04-59d93abb479d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: S3 Bucket Backups\\nCron: 0 0 * * 0
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[gitea] S3 Bucket Backups
-UID:c7e339db-0826-5242-bc04-59d93abb479d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: VolSync Backups\\nCron: 0 0 * * *
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[gitea] VolSync Backups
-UID:1dcebd65-6e8a-50c8-9d23-f0d0b124dd3d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: komodo\\nTask: S3 Bucket Backups\\nCron: 0 0 * * *
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[komodo] S3 Bucket Backups
-UID:784058d4-fa0c-5e71-9646-babc58e5f436@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: librechat\\nTask: S3 Bucket Backups\\nCron: 0 0 * * *
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[librechat] S3 Bucket Backups
-UID:d5870783-8b76-5f59-a0f1-0571cf3a0956@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: n8n-sandbox\\nTask: N8n-sandbox Tasks\\nCron: 0 0 * * 0
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[n8n-sandbox] N8n-sandbox Tasks
-UID:eb2a137a-f64d-5815-a48c-51a3a85d028e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 0 * * 0
-DURATION:PT5M
-DTSTART:20261129T000000Z
-SUMMARY:[talos] Talos Tasks
-UID:bc1c9a1b-9fd1-565f-94f9-471f5910e740@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T001000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:3e780499-55e6-5439-abdd-924a1377c277@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 10 0 * * 0
-DURATION:PT5M
-DTSTART:20261129T001000Z
-SUMMARY:[talos] Talos Tasks
-UID:3c299bf2-3784-512e-9ba3-79d0b65f1006@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T002000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:4a1f42b6-6198-5870-934b-d3d954c029fc@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 20 0 * * 0
-DURATION:PT5M
-DTSTART:20261129T002000Z
-SUMMARY:[talos] Talos Tasks
-UID:785fbc3a-85a1-512a-ac69-75de6d63affe@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T003000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:616ff848-a01c-5ead-911b-7d887967bfa6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T004000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:20f1f6c7-2951-5fd4-9b4c-b4ead7d43f33@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T005000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:54576438-b16d-538e-b643-899835228953@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T010000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:9aeda746-d5b3-5782-b552-f80811df7623@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T011000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:d5215f7e-5bb9-5388-8489-fae4f92f1423@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T012000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:14030f70-d9f9-5a53-b4ee-8c468dcd9d88@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T013000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:51446276-ca1a-5d52-814f-a8e74785a3ee@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T014000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:17d91e9b-04bf-542f-990c-425bd3ab8698@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T015000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:83cc1b06-bc91-50dc-b211-891f31372980@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 0 2 * * 0
-DURATION:PT5M
-DTSTART:20261129T020000Z
-SUMMARY:[affine] S3 Bucket Backups
-UID:254bc69e-1722-5431-ab59-53f9ff3f9d52@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T020000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:0832c6e0-1975-5d16-8afa-aa6a0d5ef49f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 2 * * *
-DURATION:PT5M
-DTSTART:20261129T020000Z
-SUMMARY:[talos] Talos Tasks
-UID:5f916cd9-16f3-53c1-a975-a2666aeebbaa@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: memos\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 0
-DURATION:PT5M
-DTSTART:20261129T020500Z
-SUMMARY:[memos] S3 Backups (Backblaze B2)
-UID:13df665a-18de-59e1-b32b-eb382686cce7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T021000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:76ce607d-2957-55f6-ac89-527164f4d08b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: reactive-resume\\nTask: S3 Backups (Backblaze B2)\\nCron: 10 2 * * 0
-DURATION:PT5M
-DTSTART:20261129T021000Z
-SUMMARY:[reactive-resume] S3 Backups (Backblaze B2)
-UID:03417426-ece8-53db-a4e3-e2b961075b30@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T022000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:5bb501ae-c8d2-5c08-abe2-5f1f97a9af04@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 30 2 * * 0
-DURATION:PT5M
-DTSTART:20261129T023000Z
-SUMMARY:[affine] S3 Bucket Backups
-UID:75466aae-2eb5-5b22-bbcc-05194b369732@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T023000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:467cf93d-c459-551c-980f-bcd0538ef84e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: memos\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 0
-DURATION:PT5M
-DTSTART:20261129T023500Z
-SUMMARY:[memos] S3 Backups (Raspberry Pi)
-UID:4bff64fa-5ebf-55b7-ac68-e999fb0f0d2d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T024000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:48ee94d7-a6e3-5af3-93db-6bbf10ca894c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: reactive-resume\\nTask: S3 Bucket Backups\\nCron: 40 2 * * 0
-DURATION:PT5M
-DTSTART:20261129T024000Z
-SUMMARY:[reactive-resume] S3 Bucket Backups
-UID:853c5675-34ff-5c61-bbc2-086026e0c6e2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T025000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:8033c04e-9632-5aaa-b8be-439324d3235c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 0 3 * * *
-DURATION:PT5M
-DTSTART:20261129T030000Z
-SUMMARY:[affine] S3 Bucket Backups
-UID:ac7c9e72-d8d0-5bd7-96ca-5b6c79755c97@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T030000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:6d3d0b15-fe87-58c1-b668-f5ece7a23cea@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
-DURATION:PT5M
-DTSTART:20261129T030000Z
-SUMMARY:[stack] Stack Tasks
-UID:dad57d77-fc1f-51ac-80c0-fa2607b9fdb4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: talos\\nTask: S3 Bucket Backups\\nCron: 0 3 * * *
-DURATION:PT5M
-DTSTART:20261129T030000Z
-SUMMARY:[talos] S3 Bucket Backups
-UID:5cdb57b7-c28e-548d-a882-1eb272552905@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: donetick\\nTask: S3 Bucket Backups\\nCron: 5 3 * * *
-DURATION:PT5M
-DTSTART:20261129T030500Z
-SUMMARY:[donetick] S3 Bucket Backups
-UID:b8a7a51e-46e6-5939-ba7a-9134fc7d3f24@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T031000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:7d7785cc-ecb1-5b90-a732-6b15f4e4b340@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
-DURATION:PT5M
-DTSTART:20261129T031000Z
-SUMMARY:[homebox] S3 Bucket Backups
-UID:a6906c74-a3a7-56df-8319-741839df7821@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
-DURATION:PT5M
-DTSTART:20261129T031500Z
-SUMMARY:[kaneo] S3 Backups (Synology NAS)
-UID:474aa993-5b17-55b9-b273-00df8211042a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T032000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:c80dc027-5da1-5977-bac3-2f511c9d420d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: karakeep\\nTask: S3 Backups (Synology NAS)\\nCron: 20 3 * * *
-DURATION:PT5M
-DTSTART:20261129T032000Z
-SUMMARY:[karakeep] S3 Backups (Synology NAS)
-UID:0076b830-0069-5637-a3f4-4514be370df3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: librechat\\nTask: S3 Backups (Synology NAS)\\nCron: 25 3 * * *
-DURATION:PT5M
-DTSTART:20261129T032500Z
-SUMMARY:[librechat] S3 Backups (Synology NAS)
-UID:42ab35c6-9175-52ff-811b-79d2d10c86ef@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T033000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:d71eb10c-acc2-5b84-a707-200f0e9491ab@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: memos\\nTask: S3 Backups (Synology NAS)\\nCron: 30 3 * * *
-DURATION:PT5M
-DTSTART:20261129T033000Z
-SUMMARY:[memos] S3 Backups (Synology NAS)
-UID:d926c5c6-4ad6-5e74-b157-2725a20ab68c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: ntfy\\nTask: S3 Backups (Synology NAS)\\nCron: 35 3 * * *
-DURATION:PT5M
-DTSTART:20261129T033500Z
-SUMMARY:[ntfy] S3 Backups (Synology NAS)
-UID:017aee71-b557-548d-9b00-43be1d005e79@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T034000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:17f96d0c-77cc-5ebf-9855-107817a1cf8f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: outline\\nTask: S3 Bucket Backups\\nCron: 40 3 * * *
-DURATION:PT5M
-DTSTART:20261129T034000Z
-SUMMARY:[outline] S3 Bucket Backups
-UID:9563788d-2d99-5892-b42a-5ff1685e0440@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: pocket-id-operator\\nTask: S3 Backups (Synology NAS)\\nCron: 45 3 * * *
-DURATION:PT5M
-DTSTART:20261129T034500Z
-SUMMARY:[pocket-id-operator] S3 Backups (Synology NAS)
-UID:d376c1cc-c4a3-5cec-9cfa-7780cb4a0ab0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T035000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:5a5aa849-d8fe-5fd1-a25d-56636d3894e3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: reactive-resume\\nTask: S3 Bucket Backups\\nCron: 50 3 * * *
-DURATION:PT5M
-DTSTART:20261129T035000Z
-SUMMARY:[reactive-resume] S3 Bucket Backups
-UID:653935ab-a6f7-53aa-9c60-1254159ff58b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: web-assets\\nTask: S3 Backups (Synology NAS)\\nCron: 55 3 * * *
-DURATION:PT5M
-DTSTART:20261129T035500Z
-SUMMARY:[web-assets] S3 Backups (Synology NAS)
-UID:c96d3674-7d7e-58a0-83f2-40465eb8cd72@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T040000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:4423624e-e92e-5873-9df3-4ca9010d99cd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: foldergram\\nTask: Foldergram Tasks\\nCron: 0 4 * * 0
-DURATION:PT5M
-DTSTART:20261129T040000Z
-SUMMARY:[foldergram] Foldergram Tasks
-UID:20ad1948-3427-5617-a11e-cf31b3ccd7ce@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: openbao\\nTask: Openbao Tasks\\nCron: 0 4 * * *
-DURATION:PT5M
-DTSTART:20261129T040000Z
-SUMMARY:[openbao] Openbao Tasks
-UID:0974bbdd-7487-5bb9-946c-07c66be72605@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: talos\\nTask: S3 Bucket Backups\\nCron: 0 4 * * *
-DURATION:PT5M
-DTSTART:20261129T040000Z
-SUMMARY:[talos] S3 Bucket Backups
-UID:38bbb589-e7e9-52e8-a9a1-50d5a4332dd1@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T041000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:b2667457-ebae-58b9-aca1-53124496ddd7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T042000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:147f77f3-3219-5baa-a736-5f6b5fc84f73@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T043000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:23852b3c-9ad6-57a1-a12f-18505cba698d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T044000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:39628763-cd42-5dbf-a7ab-745fa1464e26@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T045000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:15824b5f-ee86-51d1-a65e-1a3e4291d562@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: affine\\nTask: Postgres Backups\\nCron: 0 0 5 * * *
-DURATION:PT5M
-DTSTART:20261129T050000Z
-SUMMARY:[affine] Postgres Backups
-UID:859e96a1-c534-539a-9d02-f1b908646fc6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T050000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:82a2ba69-0dc0-5cea-bb76-429bf8d9884c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: blocky\\nTask: Postgres Backups\\nCron: 0 5 5 * * *
-DURATION:PT5M
-DTSTART:20261129T050500Z
-SUMMARY:[blocky] Postgres Backups
-UID:9ae2cd59-a565-5577-8f4c-79374c339819@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T051000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:c5bb5005-be8e-5618-9acb-a02b5fc4d060@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: dawarich\\nTask: Postgres Backups\\nCron: 0 10 5 * * *
-DURATION:PT5M
-DTSTART:20261129T051000Z
-SUMMARY:[dawarich] Postgres Backups
-UID:012ee327-49d4-51d1-9660-9289ac26fb23@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: donetick\\nTask: Postgres Backups\\nCron: 0 15 5 * * *
-DURATION:PT5M
-DTSTART:20261129T051500Z
-SUMMARY:[donetick] Postgres Backups
-UID:1499d56f-ac8e-5fab-8b0d-651466f484d4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T052000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:b78bb430-504e-57f9-9d2a-434e516b0ce3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: freshrss\\nTask: Postgres Backups\\nCron: 0 20 5 * * *
-DURATION:PT5M
-DTSTART:20261129T052000Z
-SUMMARY:[freshrss] Postgres Backups
-UID:10d93914-3e28-5284-81b9-73ed90a0a724@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grafana-operator\\nTask: Postgres Backups\\nCron: 0 25 5 * * *
-DURATION:PT5M
-DTSTART:20261129T052500Z
-SUMMARY:[grafana-operator] Postgres Backups
-UID:ee3c1719-1934-5823-ae1e-37a56e1e62f7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T053000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:be5d1351-1ef4-5bb5-b4b8-4291b658590b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: harbor\\nTask: Postgres Backups\\nCron: 0 30 5 * * *
-DURATION:PT5M
-DTSTART:20261129T053000Z
-SUMMARY:[harbor] Postgres Backups
-UID:016d4fed-2e13-5d7b-b1a8-7495e203ba4c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: homebox\\nTask: Postgres Backups\\nCron: 0 35 5 * * *
-DURATION:PT5M
-DTSTART:20261129T053500Z
-SUMMARY:[homebox] Postgres Backups
-UID:ad9d880f-c8e1-579b-9058-1420998196f2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T054000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:4b2b89f3-d727-5693-86be-0fae4354787e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261129T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:ada93990-80d7-5fde-ae04-0eee62fbc2c2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261129T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:ada93990-80d7-5fde-ae04-0eee62fbc2c2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
-DURATION:PT5M
-DTSTART:20261129T054500Z
-SUMMARY:[kaneo] Postgres Backups
-UID:9aae189f-c567-5c8d-a98e-25b4abf1a625@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T055000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:dc8d47b0-4b78-5692-bcee-1cbcf2a13787@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lidarr\\nTask: Postgres Backups\\nCron: 0 50 5 * * *
-DURATION:PT5M
-DTSTART:20261129T055000Z
-SUMMARY:[lidarr] Postgres Backups
-UID:ecd47b3d-21f2-5216-99f5-065c000d6a33@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lychee\\nTask: Postgres Backups\\nCron: 0 55 5 * * *
-DURATION:PT5M
-DTSTART:20261129T055500Z
-SUMMARY:[lychee] Postgres Backups
-UID:abcdc2bb-4881-508a-b42c-6e4322633b67@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T060000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:da1cd40b-7e21-5c37-be19-988ca99720e9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
-DURATION:PT5M
-DTSTART:20261129T060000Z
-SUMMARY:[gitea] Gitea Tasks
-UID:888c1df5-801f-510b-ba63-45c5402639fe@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: matrix-synapse\\nTask: Postgres Backups\\nCron: 0 0 6 * * *
-DURATION:PT5M
-DTSTART:20261129T060000Z
-SUMMARY:[matrix-synapse] Postgres Backups
-UID:837ffcaf-08cd-54db-aafb-b2e8fd146a09@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: mealie\\nTask: Postgres Backups\\nCron: 0 5 6 * * *
-DURATION:PT5M
-DTSTART:20261129T060500Z
-SUMMARY:[mealie] Postgres Backups
-UID:ca5a66ca-66ad-532c-9cb1-9a1ce03cbb00@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T061000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:12c5b156-e5bc-52cd-8e99-ddc2654157a1@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: memos\\nTask: Postgres Backups\\nCron: 0 10 6 * * *
-DURATION:PT5M
-DTSTART:20261129T061000Z
-SUMMARY:[memos] Postgres Backups
-UID:7f264df7-b112-5582-b2dc-8488915f06bf@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: n8n\\nTask: Postgres Backups\\nCron: 0 15 6 * * *
-DURATION:PT5M
-DTSTART:20261129T061500Z
-SUMMARY:[n8n] Postgres Backups
-UID:08201ca1-1e06-59f1-a102-e723f59af63c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T062000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:434a000c-da64-5ab3-8d76-d61b84c3f38a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: n8n\\nTask: Postgres Backups\\nCron: 0 20 6 * * *
-DURATION:PT5M
-DTSTART:20261129T062000Z
-SUMMARY:[n8n] Postgres Backups
-UID:69d884f7-d821-5921-a059-4d20843cc1b8@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: navidrome\\nTask: Postgres Backups\\nCron: 0 25 6 * * *
-DURATION:PT5M
-DTSTART:20261129T062500Z
-SUMMARY:[navidrome] Postgres Backups
-UID:0d38853f-ed94-593e-add5-8c1b372e97f9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T063000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:db3d15c7-cb8e-5b6d-a970-0e105de47aeb@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: ntfy\\nTask: Postgres Backups\\nCron: 0 30 6 * * *
-DURATION:PT5M
-DTSTART:20261129T063000Z
-SUMMARY:[ntfy] Postgres Backups
-UID:39e7072c-96c2-5dc5-8c66-dc65127259bc@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: open-archiver\\nTask: Postgres Backups\\nCron: 0 35 6 * * *
-DURATION:PT5M
-DTSTART:20261129T063500Z
-SUMMARY:[open-archiver] Postgres Backups
-UID:aa9516f4-ce06-53c9-a41e-92cd75189a67@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T064000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:02f99da2-0061-5961-953c-89d81420f89c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 40 6 * * *
-DURATION:PT5M
-DTSTART:20261129T064000Z
-SUMMARY:[outline] Postgres Backups
-UID:caee9a81-1cf6-5fdf-851c-4bb938665b64@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: paperless-ngx\\nTask: Postgres Backups\\nCron: 0 45 6 * * *
-DURATION:PT5M
-DTSTART:20261129T064500Z
-SUMMARY:[paperless-ngx] Postgres Backups
-UID:aaf07a20-140d-5df3-9069-68778b9c4c20@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T065000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:7656445c-6d53-5cbc-99c5-6ef31d9847ba@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 50 6 * * *
-DURATION:PT5M
-DTSTART:20261129T065000Z
-SUMMARY:[pipedash] Postgres Backups
-UID:6abaeffe-9398-56ea-8398-0281dd7af8bc@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: pocket-id-operator\\nTask: Postgres Backups\\nCron: 0 55 6 * * *
-DURATION:PT5M
-DTSTART:20261129T065500Z
-SUMMARY:[pocket-id-operator] Postgres Backups
-UID:7cf684dc-eea4-5d4c-a316-6dd09ef079a4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T070000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:ca157667-b986-53c6-a518-54b15ea32bc4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
-DURATION:PT5M
-DTSTART:20261129T070000Z
-SUMMARY:[postiz] Postgres Backups
-UID:db6e8f08-6b68-5511-ab8c-9af35d162af6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
-DURATION:PT5M
-DTSTART:20261129T070500Z
-SUMMARY:[radarr] Postgres Backups
-UID:422c0662-0c14-5270-a948-c0b4da96e7ff@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T071000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:2fce39da-496f-5fc3-953e-734d3b2dbe91@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: radarr-4k\\nTask: Postgres Backups\\nCron: 0 10 7 * * *
-DURATION:PT5M
-DTSTART:20261129T071000Z
-SUMMARY:[radarr-4k] Postgres Backups
-UID:7cb777b8-9ea2-519d-8ca7-5b05779b9f90@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: radarr-anime\\nTask: Postgres Backups\\nCron: 0 15 7 * * *
-DURATION:PT5M
-DTSTART:20261129T071500Z
-SUMMARY:[radarr-anime] Postgres Backups
-UID:e5426944-4fef-57f0-a7eb-b89ddbe4c9d3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T072000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:f4158fd0-85c6-57e4-acac-9e2d1d41c357@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: radarr-standup\\nTask: Postgres Backups\\nCron: 0 20 7 * * *
-DURATION:PT5M
-DTSTART:20261129T072000Z
-SUMMARY:[radarr-standup] Postgres Backups
-UID:441e7c5b-282e-5272-8bda-34b274dab739@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: reactive-resume\\nTask: Postgres Backups\\nCron: 0 25 7 * * *
-DURATION:PT5M
-DTSTART:20261129T072500Z
-SUMMARY:[reactive-resume] Postgres Backups
-UID:6ac69bfc-aabf-51c4-981d-fb57b6685a8c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: actual\\nTask: VolSync Backups\\nCron: 30 7 * * *
-DURATION:PT5M
-DTSTART:20261129T073000Z
-SUMMARY:[actual] VolSync Backups
-UID:708429d1-3613-5523-be96-f9e58bfe5443@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T073000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:46c0ff79-7e12-5c53-a754-4d5e518e0725@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
-DURATION:PT5M
-DTSTART:20261129T073000Z
-SUMMARY:[rybbit] Postgres Backups
-UID:1006198f-dc07-58bd-9bf8-14a5fe8eddda@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 35 7 * * *
-DURATION:PT5M
-DTSTART:20261129T073500Z
-SUMMARY:[ai-gateway] VolSync Backups
-UID:4f818620-b9ad-5c51-a825-af5bf3b2bf95@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sonarr\\nTask: Postgres Backups\\nCron: 0 35 7 * * *
-DURATION:PT5M
-DTSTART:20261129T073500Z
-SUMMARY:[sonarr] Postgres Backups
-UID:8b10b665-31dd-594f-ba16-5b920b155918@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: audiobookshelf\\nTask: VolSync Backups\\nCron: 40 7 * * *
-DURATION:PT5M
-DTSTART:20261129T074000Z
-SUMMARY:[audiobookshelf] VolSync Backups
-UID:a6d33c3e-5889-5575-920f-73a2034a73c0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T074000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:ab0ffea2-d36d-5518-b9e8-42c498b49682@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sonarr-4k\\nTask: Postgres Backups\\nCron: 0 40 7 * * *
-DURATION:PT5M
-DTSTART:20261129T074000Z
-SUMMARY:[sonarr-4k] Postgres Backups
-UID:2c9eba05-ec53-58cb-a95a-3b82360bea96@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: audiobookshelf\\nTask: VolSync Backups\\nCron: 45 7 * * *
-DURATION:PT5M
-DTSTART:20261129T074500Z
-SUMMARY:[audiobookshelf] VolSync Backups
-UID:1ed9f3a7-dea2-503e-a102-e77d28ce39bf@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sonarr-anime\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
-DURATION:PT5M
-DTSTART:20261129T074500Z
-SUMMARY:[sonarr-anime] Postgres Backups
-UID:37c12272-74bd-5b35-8e50-69c16eb5798e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: audiobookshelf\\nTask: VolSync Backups\\nCron: 50 7 * * *
-DURATION:PT5M
-DTSTART:20261129T075000Z
-SUMMARY:[audiobookshelf] VolSync Backups
-UID:a6eb8ba1-04f1-5e95-a6bb-277141025623@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T075000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:7444b24e-0d12-52c0-8823-b1d323d70c41@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sparkyfitness\\nTask: Postgres Backups\\nCron: 0 50 7 * * *
-DURATION:PT5M
-DTSTART:20261129T075000Z
-SUMMARY:[sparkyfitness] Postgres Backups
-UID:57410b6d-3385-506b-b4e7-ab493d6852d3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 55 7 * * *
-DURATION:PT5M
-DTSTART:20261129T075500Z
-SUMMARY:[backrest] VolSync Backups
-UID:0bd865e4-d7a3-587f-9b1e-e1ab3891effd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: streamystats\\nTask: Postgres Backups\\nCron: 0 55 7 * * *
-DURATION:PT5M
-DTSTART:20261129T075500Z
-SUMMARY:[streamystats] Postgres Backups
-UID:16ee0b28-fe35-5ef0-a468-da1d266fec35@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 0 8 * * *
-DURATION:PT5M
-DTSTART:20261129T080000Z
-SUMMARY:[backrest] VolSync Backups
-UID:5839903f-d5a8-5fe0-a07d-b0bf335d6011@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T080000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:f60c6497-eb62-5ce6-b302-91176a89b2ef@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: thingport\\nTask: Postgres Backups\\nCron: 0 0 8 * * *
-DURATION:PT5M
-DTSTART:20261129T080000Z
-SUMMARY:[thingport] Postgres Backups
-UID:94d89513-ee9e-5af4-b2b5-b0057fc195a4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: bazarr\\nTask: VolSync Backups\\nCron: 5 8 * * *
-DURATION:PT5M
-DTSTART:20261129T080500Z
-SUMMARY:[bazarr] VolSync Backups
-UID:5f5d6d31-41b6-5857-8d26-5bc29f02c961@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: vaultwarden\\nTask: Postgres Backups\\nCron: 0 5 8 * * *
-DURATION:PT5M
-DTSTART:20261129T080500Z
-SUMMARY:[vaultwarden] Postgres Backups
-UID:80595af8-951e-5ce5-af21-06699ed6e9f3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T081000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:e9200159-04d7-5e68-b9b0-d3e534924f86@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 10 8 * * *
-DURATION:PT5M
-DTSTART:20261129T081000Z
-SUMMARY:[dawarich] VolSync Backups
-UID:6200c63d-7008-5a98-bdb3-7a9d1ebf7d7c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: yamtrack\\nTask: Postgres Backups\\nCron: 0 10 8 * * *
-DURATION:PT5M
-DTSTART:20261129T081000Z
-SUMMARY:[yamtrack] Postgres Backups
-UID:53a598a2-f242-5694-a837-1eece472d79c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 15 8 * * *
-DURATION:PT5M
-DTSTART:20261129T081500Z
-SUMMARY:[dawarich] VolSync Backups
-UID:aa1b2d96-aeed-51f2-b853-644d19e9d5e9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T082000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:7ed935e4-85bf-57ef-ba5c-3cf69bf7fb69@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 20 8 * * *
-DURATION:PT5M
-DTSTART:20261129T082000Z
-SUMMARY:[dawarich] VolSync Backups
-UID:ef651641-e8eb-5c8b-b55c-134d6151185d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: foldergram\\nTask: VolSync Backups\\nCron: 25 8 * * *
-DURATION:PT5M
-DTSTART:20261129T082500Z
-SUMMARY:[foldergram] VolSync Backups
-UID:1e483cab-868e-5413-bbb5-88a7c583fa96@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T083000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:1284a528-de67-5d78-ad67-6b9a3385598e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: freshrss\\nTask: VolSync Backups\\nCron: 30 8 * * *
-DURATION:PT5M
-DTSTART:20261129T083000Z
-SUMMARY:[freshrss] VolSync Backups
-UID:37eb64e1-2abd-59a4-a7dd-e051afa50ce5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: frigate\\nTask: VolSync Backups\\nCron: 35 8 * * *
-DURATION:PT5M
-DTSTART:20261129T083500Z
-SUMMARY:[frigate] VolSync Backups
-UID:b723e239-d6b3-5795-b5e7-b7ccc8dffcc3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T084000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:d57718e5-7a54-5e81-a3f5-663b9ef37bc4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
-DURATION:PT5M
-DTSTART:20261129T084000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:1f68e41b-5a77-580d-99f4-132d592f0403@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 45 8 * * *
-DURATION:PT5M
-DTSTART:20261129T084500Z
-SUMMARY:[grocy] VolSync Backups
-UID:149afc16-93e3-5afa-a73c-350393b76d0f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T085000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:1feab913-4c6e-58f6-8dd3-139321f1e79e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 50 8 * * *
-DURATION:PT5M
-DTSTART:20261129T085000Z
-SUMMARY:[home-assistant] VolSync Backups
-UID:3c702018-b482-5d44-a269-591504e315fd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 55 8 * * *
-DURATION:PT5M
-DTSTART:20261129T085500Z
-SUMMARY:[houndarr] VolSync Backups
-UID:983c65a4-7594-5cf2-b661-4a7e29b77c61@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T090000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:427b0282-c43c-5840-8468-a3df113abc46@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261129T090000Z
-SUMMARY:[diun] Diun Tasks
-UID:26db1906-f007-5da3-9e43-b79c2cb1ad4c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
-DURATION:PT5M
-DTSTART:20261129T090000Z
-SUMMARY:[immich] VolSync Backups
-UID:59ed3806-56e5-5c1e-b576-0f67ee3ec5ad@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: jellyfin\\nTask: VolSync Backups\\nCron: 5 9 * * *
-DURATION:PT5M
-DTSTART:20261129T090500Z
-SUMMARY:[jellyfin] VolSync Backups
-UID:37ea264f-ce19-50a6-b90b-4b4f673c6ef6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T091000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:ace9dd74-9439-5b2f-89b2-c56ee67261e4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 10 9 * * *
-DURATION:PT5M
-DTSTART:20261129T091000Z
-SUMMARY:[job-ops] VolSync Backups
-UID:532d90c5-9013-578c-a145-9b96aff79759@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: karakeep\\nTask: VolSync Backups\\nCron: 15 9 * * *
-DURATION:PT5M
-DTSTART:20261129T091500Z
-SUMMARY:[karakeep] VolSync Backups
-UID:b008b430-d7e2-5726-8b52-f14044da664a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T092000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:b5c612fd-ab1e-5689-9578-ad62b5bfd10c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: komodo\\nTask: VolSync Backups\\nCron: 20 9 * * *
-DURATION:PT5M
-DTSTART:20261129T092000Z
-SUMMARY:[komodo] VolSync Backups
-UID:4b575f7d-a37a-5521-aa49-3feefa927e33@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: lidarr\\nTask: VolSync Backups\\nCron: 25 9 * * *
-DURATION:PT5M
-DTSTART:20261129T092500Z
-SUMMARY:[lidarr] VolSync Backups
-UID:27286526-3560-57e1-949d-a49ab67b3eb8@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: actual\\nTask: VolSync Backups\\nCron: 30 9 * * 0
-DURATION:PT5M
-DTSTART:20261129T093000Z
-SUMMARY:[actual] VolSync Backups
-UID:da57c43a-b8ad-5bfc-9710-18ed17e2d8c5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T093000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:7ef3525f-ec46-5002-8d76-2e253b1404f7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 30 9 * * *
-DURATION:PT5M
-DTSTART:20261129T093000Z
-SUMMARY:[matrix-synapse] VolSync Backups
-UID:98732cad-8a68-51a3-9a6a-029c8b249b5b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: bazarr\\nTask: VolSync Backups\\nCron: 35 9 * * 0
-DURATION:PT5M
-DTSTART:20261129T093500Z
-SUMMARY:[bazarr] VolSync Backups
-UID:0f72de0f-cbd0-56db-b364-e367705f930c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 35 9 * * *
-DURATION:PT5M
-DTSTART:20261129T093500Z
-SUMMARY:[matrix-synapse] VolSync Backups
-UID:1caf642d-15f1-51c6-a869-adec44f4d9b7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T094000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:aa496403-a44d-5b7f-87f5-7cdafa84f81b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 9 * * 0
-DURATION:PT5M
-DTSTART:20261129T094000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:d6fb0430-a202-521e-9a63-26eed6e9c6b2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 40 9 * * *
-DURATION:PT5M
-DTSTART:20261129T094000Z
-SUMMARY:[matrix-synapse] VolSync Backups
-UID:7b48f0b2-e21e-563c-83b3-53bef165fda7@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: karakeep\\nTask: VolSync Backups\\nCron: 45 9 * * 0
-DURATION:PT5M
-DTSTART:20261129T094500Z
-SUMMARY:[karakeep] VolSync Backups
-UID:6ac87d26-2e85-529a-9caa-6d8c0a8b1565@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 45 9 * * *
-DURATION:PT5M
-DTSTART:20261129T094500Z
-SUMMARY:[matrix-synapse] VolSync Backups
-UID:106aad2f-bb14-565d-9c6e-7956fec54617@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T095000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:6baaf782-e556-5ec2-94f6-361b5ed6dd81@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: mealie\\nTask: VolSync Backups\\nCron: 50 9 * * *
-DURATION:PT5M
-DTSTART:20261129T095000Z
-SUMMARY:[mealie] VolSync Backups
-UID:55b9098b-9d65-57fa-bc01-36b5e2437c8c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
-DURATION:PT5M
-DTSTART:20261129T095500Z
-SUMMARY:[medialyze] VolSync Backups
-UID:c380e7e5-8238-5f7f-80a2-46d61b268022@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 9 * * 0
-DURATION:PT5M
-DTSTART:20261129T095500Z
-SUMMARY:[paperless-ngx] VolSync Backups
-UID:2bf9176a-1d51-5a66-a857-d48f9f07f894@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T100000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:e1ff61b0-df78-582a-9a85-6f0f0af15c2f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 0 10 * * *
-DURATION:PT5M
-DTSTART:20261129T100000Z
-SUMMARY:[music-grabber] VolSync Backups
-UID:148760da-2895-5370-983b-51eb8081510c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 0 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T100000Z
-SUMMARY:[prowlarr] VolSync Backups
-UID:d0d54c32-4491-5e58-b125-bf1a0ca35bdf@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: n8n\\nTask: VolSync Backups\\nCron: 5 10 * * *
-DURATION:PT5M
-DTSTART:20261129T100500Z
-SUMMARY:[n8n] VolSync Backups
-UID:91ca306a-4132-5bf6-be9d-8f437d16eb86@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: rybbit\\nTask: VolSync Backups\\nCron: 5 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T100500Z
-SUMMARY:[rybbit] VolSync Backups
-UID:20589c4d-51d8-5ab9-a137-e00ccf6b07bd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T101000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:1f1c9890-8a9c-5eb7-80ec-767936029cd3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: navidrome\\nTask: VolSync Backups\\nCron: 10 10 * * *
-DURATION:PT5M
-DTSTART:20261129T101000Z
-SUMMARY:[navidrome] VolSync Backups
-UID:c2870592-a14b-5028-a777-d53feb5edb74@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sparkyfitness\\nTask: VolSync Backups\\nCron: 10 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T101000Z
-SUMMARY:[sparkyfitness] VolSync Backups
-UID:01d9fc69-78fc-528a-b686-19b41c21bba0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 15 10 * * *
-DURATION:PT5M
-DTSTART:20261129T101500Z
-SUMMARY:[paperless-ngx] VolSync Backups
-UID:b6e3cb33-6a24-50bb-b760-1eb8f66b6be2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: vaultwarden\\nTask: VolSync Backups\\nCron: 15 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T101500Z
-SUMMARY:[vaultwarden] VolSync Backups
-UID:fe5efc88-5d9f-5802-8bb3-2985c081e40f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T102000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:8c2cc444-d73f-5093-9bc9-33ae95452d34@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 20 10 * * *
-DURATION:PT5M
-DTSTART:20261129T102000Z
-SUMMARY:[paperless-ngx] VolSync Backups
-UID:66fa2ff1-96a7-55f0-96b8-dab5b06d3b89@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 25 10 * * *
-DURATION:PT5M
-DTSTART:20261129T102500Z
-SUMMARY:[paperless-ngx] VolSync Backups
-UID:495bb935-24ac-5e57-9de0-82a9f1740dd8@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: actual\\nTask: VolSync Backups\\nCron: 30 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T103000Z
-SUMMARY:[actual] VolSync Backups
-UID:cb0eafdd-e226-5dad-a980-d47a4c8f4b4e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T103000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:bf7ba304-9ab3-590d-b931-4555db5e009e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 30 10 * * *
-DURATION:PT5M
-DTSTART:20261129T103000Z
-SUMMARY:[paperless-ngx] VolSync Backups
-UID:c62b2652-6de2-5fbf-85c0-0e03568af820@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: bazarr\\nTask: VolSync Backups\\nCron: 35 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T103500Z
-SUMMARY:[bazarr] VolSync Backups
-UID:563cb5bd-89a9-5144-89a9-8926c61cea1c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 10 * * *
-DURATION:PT5M
-DTSTART:20261129T103500Z
-SUMMARY:[pipedash] VolSync Backups
-UID:ce7d0b70-e23a-555b-8011-b69614ce49b9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T104000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:73e9bc87-a7ea-5694-a5b7-76353ad9cd08@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T104000Z
-SUMMARY:[grimmory] VolSync Backups
-UID:1c5b2857-0821-5f6e-9368-35484bd453b0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: posterizarr\\nTask: VolSync Backups\\nCron: 40 10 * * *
-DURATION:PT5M
-DTSTART:20261129T104000Z
-SUMMARY:[posterizarr] VolSync Backups
-UID:6a978209-f6cd-5c68-9def-4c194d2d830a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: karakeep\\nTask: VolSync Backups\\nCron: 45 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T104500Z
-SUMMARY:[karakeep] VolSync Backups
-UID:2e953a22-a32d-51bc-bb69-2a353efb7e71@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
-DURATION:PT5M
-DTSTART:20261129T104500Z
-SUMMARY:[postiz] VolSync Backups
-UID:ae9620f7-a2ec-57b9-a6c0-df50759ef1ad@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T105000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:9a62db87-c9c1-54e2-959c-8f440c191243@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: mealie\\nTask: VolSync Backups\\nCron: 50 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T105000Z
-SUMMARY:[mealie] VolSync Backups
-UID:05f17f11-fcc7-54d3-bf71-3e2afa0814e9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
-DURATION:PT5M
-DTSTART:20261129T105000Z
-SUMMARY:[postiz] VolSync Backups
-UID:d6e79fa7-76c5-53c1-8bc1-fc50cab698ff@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 10 * * 0
-DURATION:PT5M
-DTSTART:20261129T105500Z
-SUMMARY:[paperless-ngx] VolSync Backups
-UID:3a709874-d49a-578a-a99f-3c1a33af597d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 10 * * *
-DURATION:PT5M
-DTSTART:20261129T105500Z
-SUMMARY:[pricebuddy] VolSync Backups
-UID:8e551817-8929-5d1a-96e1-90506dcf9ae8@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T110000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:3fc83207-b260-5401-9163-1abf74ae2a21@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 0 11 * * 0
-DURATION:PT5M
-DTSTART:20261129T110000Z
-SUMMARY:[prowlarr] VolSync Backups
-UID:5924c4fc-570e-5d11-a2b0-6eabcf3c6dd8@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 0 11 * * *
-DURATION:PT5M
-DTSTART:20261129T110000Z
-SUMMARY:[prowlarr] VolSync Backups
-UID:a5cba9be-44c2-5f5a-8787-bde57fa2f867@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 5 11 * * *
-DURATION:PT5M
-DTSTART:20261129T110500Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:ed89e500-52d6-512e-99a1-3a5ab1a4bc48@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: rybbit\\nTask: VolSync Backups\\nCron: 5 11 * * 0
-DURATION:PT5M
-DTSTART:20261129T110500Z
-SUMMARY:[rybbit] VolSync Backups
-UID:52f5b2a5-cfb8-5bed-b1a3-f63fbbf9bdb4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T111000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:3fb43b6c-6acd-5fce-9b12-afa87aef9f6f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 10 11 * * *
-DURATION:PT5M
-DTSTART:20261129T111000Z
-SUMMARY:[qbittorrent] VolSync Backups
-UID:69988ff6-08be-5f3f-91fc-2c1d8c7f4408@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sparkyfitness\\nTask: VolSync Backups\\nCron: 10 11 * * 0
-DURATION:PT5M
-DTSTART:20261129T111000Z
-SUMMARY:[sparkyfitness] VolSync Backups
-UID:b33125f5-8755-5e9b-bd6e-3c7e6362bd3f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: radarr\\nTask: VolSync Backups\\nCron: 15 11 * * *
-DURATION:PT5M
-DTSTART:20261129T111500Z
-SUMMARY:[radarr] VolSync Backups
-UID:bd08e218-3378-5b47-9745-656fe39bea29@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: vaultwarden\\nTask: VolSync Backups\\nCron: 15 11 * * 0
-DURATION:PT5M
-DTSTART:20261129T111500Z
-SUMMARY:[vaultwarden] VolSync Backups
-UID:8a82d8f9-2f76-5018-86d9-52405d37f8ec@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T112000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:dc4f4200-e7a9-5e4b-b595-b72023392e73@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: radarr-4k\\nTask: VolSync Backups\\nCron: 20 11 * * *
-DURATION:PT5M
-DTSTART:20261129T112000Z
-SUMMARY:[radarr-4k] VolSync Backups
-UID:ae6846f6-0554-5c16-9a48-18e9ee1472e3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: radarr-anime\\nTask: VolSync Backups\\nCron: 25 11 * * *
-DURATION:PT5M
-DTSTART:20261129T112500Z
-SUMMARY:[radarr-anime] VolSync Backups
-UID:15964b15-32e8-5666-83f1-f87a9d6c8ea9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T113000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:70d25feb-8cec-5c45-a9ad-8f4e5b6f2332@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: radarr-standup\\nTask: VolSync Backups\\nCron: 30 11 * * *
-DURATION:PT5M
-DTSTART:20261129T113000Z
-SUMMARY:[radarr-standup] VolSync Backups
-UID:f12450db-5283-56f5-a4a4-895b6ba4822b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: rybbit\\nTask: VolSync Backups\\nCron: 35 11 * * *
-DURATION:PT5M
-DTSTART:20261129T113500Z
-SUMMARY:[rybbit] VolSync Backups
-UID:91cb63e5-f931-5800-ad28-dd800e01a1fe@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T114000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:76bcd037-d8e4-5420-923f-bcbbd8581fd2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: searxng\\nTask: VolSync Backups\\nCron: 40 11 * * *
-DURATION:PT5M
-DTSTART:20261129T114000Z
-SUMMARY:[searxng] VolSync Backups
-UID:dcff7b98-8040-5643-8bb1-7d65bcb91283@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: seerr\\nTask: VolSync Backups\\nCron: 45 11 * * *
-DURATION:PT5M
-DTSTART:20261129T114500Z
-SUMMARY:[seerr] VolSync Backups
-UID:9567db1d-7e51-56c9-8576-78ee58fc223a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T115000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:a87b0a9f-5661-5137-b703-af4d9ee47cbd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: shelfmark\\nTask: VolSync Backups\\nCron: 50 11 * * *
-DURATION:PT5M
-DTSTART:20261129T115000Z
-SUMMARY:[shelfmark] VolSync Backups
-UID:987e1232-32f0-59ca-8aaa-65c75b95d75e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sonarr\\nTask: VolSync Backups\\nCron: 55 11 * * *
-DURATION:PT5M
-DTSTART:20261129T115500Z
-SUMMARY:[sonarr] VolSync Backups
-UID:e89cedeb-9eba-5b83-9b5f-b27b34a3b098@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T120000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:9b7e3be4-1d64-5dea-bb2d-52f3c2f801ce@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
-DURATION:PT5M
-DTSTART:20261129T120000Z
-SUMMARY:[gitea] Gitea Tasks
-UID:cf9ddd81-12c7-5c62-859c-ed63c42c03d9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sonarr-4k\\nTask: VolSync Backups\\nCron: 0 12 * * *
-DURATION:PT5M
-DTSTART:20261129T120000Z
-SUMMARY:[sonarr-4k] VolSync Backups
-UID:164eafb7-b1c6-57a5-8cd9-207554e9d3f1@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sonarr-anime\\nTask: VolSync Backups\\nCron: 5 12 * * *
-DURATION:PT5M
-DTSTART:20261129T120500Z
-SUMMARY:[sonarr-anime] VolSync Backups
-UID:8874d527-b8df-5220-8cf7-f4728cb4d39f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T121000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:50bd285a-dd6d-54da-8b59-58748569fcda@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: sparkyfitness\\nTask: VolSync Backups\\nCron: 10 12 * * *
-DURATION:PT5M
-DTSTART:20261129T121000Z
-SUMMARY:[sparkyfitness] VolSync Backups
-UID:75b8f16b-33bd-5ef1-9bb3-2de05d03507e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: subwave\\nTask: VolSync Backups\\nCron: 15 12 * * *
-DURATION:PT5M
-DTSTART:20261129T121500Z
-SUMMARY:[subwave] VolSync Backups
-UID:be841d04-c30d-5c3c-ac71-46378e810bb6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T122000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:44f7b03f-e2d0-5013-ad8e-0e8524672aaa@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: tdarr\\nTask: VolSync Backups\\nCron: 20 12 * * *
-DURATION:PT5M
-DTSTART:20261129T122000Z
-SUMMARY:[tdarr] VolSync Backups
-UID:aa21b611-124a-57db-996a-211848eacc09@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: tdarr\\nTask: VolSync Backups\\nCron: 25 12 * * *
-DURATION:PT5M
-DTSTART:20261129T122500Z
-SUMMARY:[tdarr] VolSync Backups
-UID:68dd8f06-7f99-53be-bea2-8ce9c480ca5f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T123000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:1a3267ab-73a0-5b37-a369-a3391c9fb15a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: thingport\\nTask: VolSync Backups\\nCron: 30 12 * * *
-DURATION:PT5M
-DTSTART:20261129T123000Z
-SUMMARY:[thingport] VolSync Backups
-UID:a0382ab3-9c9f-5c99-9e06-040f47de1df1@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: trek\\nTask: VolSync Backups\\nCron: 35 12 * * *
-DURATION:PT5M
-DTSTART:20261129T123500Z
-SUMMARY:[trek] VolSync Backups
-UID:583f3e75-24db-58b9-8ef7-a7dcfbfddd5c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T124000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:db43fd29-bf73-552a-b862-5c5dc41d284d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: trek\\nTask: VolSync Backups\\nCron: 40 12 * * *
-DURATION:PT5M
-DTSTART:20261129T124000Z
-SUMMARY:[trek] VolSync Backups
-UID:00388a41-52fe-5866-af37-9b93903f266b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: vaultwarden\\nTask: VolSync Backups\\nCron: 45 12 * * *
-DURATION:PT5M
-DTSTART:20261129T124500Z
-SUMMARY:[vaultwarden] VolSync Backups
-UID:bbdeff68-33c0-5497-832a-ef2b0363e249@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T125000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:98d5404e-7d90-5522-9dc8-34417d387353@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T130000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:c5b7dc14-7770-504f-a013-abbb1852db79@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T131000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:a7b45c15-d341-5ba1-b98c-725c91ecfeb0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T132000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:0b73e98e-2dda-565b-848c-d2c8ce953922@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T133000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:568bbb4b-d653-5c95-831e-d19b5c3bf26c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T134000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:d6a4d3d9-78e0-5733-b9ff-efc7b7e38bcc@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T135000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:130e6ad2-95f0-573e-b3e7-cb9bd3151ec6@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T140000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:3652fd46-ac19-5e5d-98e4-ae2dab0ea59c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T141000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:02fa6061-8cc2-5b79-8213-8b835a24396f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T142000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:4c735a54-a63c-5e93-807a-b9482c5a6996@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T143000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:b742a917-e333-56ef-9146-23948c7c215f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T144000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:dea4c89d-eada-5cc4-ac6a-890bfe02fae4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T145000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:6e829d8e-0b24-53a2-a259-07973ababe08@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T150000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:393388cb-27a7-5c15-8bc9-d58a9ddb73a2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T151000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:656ce952-8316-5d70-bb22-d4097e595da2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T152000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:40b306b4-1cd9-5386-90c9-56417cdcb0fb@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T153000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:68db3ed1-6750-5e35-8236-71fa7ebf516c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T154000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:c39c10bb-7ea3-5d91-9942-5a4d38c1d480@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T155000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:7f7f63de-339d-5ac7-9fdb-f862379a68c4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T160000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:35157eaa-81b0-58cc-b585-abe92725f11b@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T161000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:ead0ff98-b331-5953-b575-902f6761539e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T162000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:5add13f9-f193-5d12-9fe8-65731356f29e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T163000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:4d556bd1-7d01-5f4e-bd3b-182a0a0b29c5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T164000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:e0f02e54-1a28-5b8a-8d5c-6194e8b4bbae@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T165000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:38ba027b-4af4-5863-9ade-e73b3950a985@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T170000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:45076ae0-2a28-56f8-9364-2736c75d9f78@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T171000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:15eea12e-fb81-5abe-9a11-071368efc9ae@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T172000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:97b18801-2d33-57b7-8e86-f8083df51373@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T173000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:ac1675c4-a375-5ad3-ae2a-a0c5144e740e@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T174000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:c41b8413-612d-5546-86e1-08ccb273ef5d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T175000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:93c6059c-a4eb-5746-b9a7-a9cb3846359d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T180000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:85994bf3-58b8-5206-9721-11732aae7d1f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
-DURATION:PT5M
-DTSTART:20261129T180000Z
-SUMMARY:[gitea] Gitea Tasks
-UID:b6792fbc-a7a6-5060-873a-9a6a58d540d9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T181000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:f9732b81-9ce2-5835-b5a9-b073bbd26905@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T182000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:8724d75b-ecfd-53ab-a299-9a5a045c9928@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T183000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:58f51be6-42be-50ac-8920-9449cfc04d05@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T184000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:1df9768e-7f22-531a-a89c-f54632434237@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T185000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:962f8187-915d-55bb-9ddd-82aa1b781ee3@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T190000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:356eee51-0c94-566e-885e-9ed86ea6d822@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T191000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:e3be96a7-9a18-5a73-8e13-dbe41ef3adac@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T192000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:f5f97934-3e95-5cfa-8737-86f9c6f8b81a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T193000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:ee9947f0-a88e-570e-b472-17f789c72ec2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T194000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:c1d7cb6c-5163-5238-9968-63b39a35d3b9@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T195000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:6dae55a8-d986-5468-849d-968354396195@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T200000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:015288fa-3dec-578b-8b99-230c7c186e04@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T201000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:b0d2e86f-86e4-5b70-88a8-e3b7d8bbb521@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T202000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:8d999367-3cc7-570f-961e-ff18778231d0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T203000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:507fe94b-5c15-583a-bbaa-691e4ba67290@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T204000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:838a06ae-8962-50fa-b22d-951821330ca2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T205000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:be6384a6-790a-55bb-8092-3c3cb593db39@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T210000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:0e70683c-17cb-52ce-887c-4fac0f214c72@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T211000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:d190d14b-4954-5edf-8c2a-ccf662bafed0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T212000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:6bbe4f18-7712-5526-979e-ae5c4d0302d1@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T213000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:1f1071f9-8e90-5c1a-af0f-3c6913839ec5@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T214000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:2a371f5e-34d6-5c3d-86ec-07c7258c69bd@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T215000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:54674c27-c333-57ab-af81-a11faed25597@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T220000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:6aea8645-3ba8-57d4-91d3-8fbb5d4fb63f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T221000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:5934d07a-7d4d-5672-b599-80dfff6c0925@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T222000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:a7e4d813-87f4-5f69-804d-841bfacc228c@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T223000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:75b7554f-9271-5018-8412-13b26dd23684@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T224000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:32982775-92cc-54b0-8578-33ede6b78a45@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T225000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:81d0573a-022d-5714-9bfc-443866f410ea@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T230000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:e0d59a85-00f1-5ce5-ab5d-e5777632415a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T231000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:64d094d1-94bf-584f-84a9-0cdd0b18b435@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T232000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:8f507b27-525c-5da8-b0ce-1e75ade09578@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T233000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:17f4b3cc-f851-56c8-8298-00894d2f2578@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T234000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:1a08a866-b064-534e-a87b-a693a8e580d1@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
-DTSTART:20261129T235000Z
-SUMMARY:[cloudnative-pg] Postgres Backups
-UID:6fd784ba-b8d1-5472-9cb9-592dcf50f98a@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
-DURATION:PT5M
 DTSTART:20261130T000000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:f70ecb27-5e4d-5939-8f5d-d1c2e421402e@alexlebens.dev
@@ -2646,13 +497,6 @@ DURATION:PT5M
 DTSTART:20261130T054000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:97ea8f2f-830e-57c6-a017-9a4c73f54fa0@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261130T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:89c06028-fe13-5fb3-852c-014f1a2dd6fc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
@@ -4741,13 +2585,6 @@ SUMMARY:[immich] Postgres Backups
 UID:29497543-6f7c-534f-9f70-3caf56829c4f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261201T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:29497543-6f7c-534f-9f70-3caf56829c4f@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
 DURATION:PT5M
 DTSTART:20261201T054500Z
@@ -6820,13 +4657,6 @@ SUMMARY:[immich] Postgres Backups
 UID:831c44d2-a505-5ee9-97c6-3b3ce15deeca@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261202T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:831c44d2-a505-5ee9-97c6-3b3ce15deeca@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
 DURATION:PT5M
 DTSTART:20261202T054500Z
@@ -7730,6 +5560,13 @@ SUMMARY:[radarr] VolSync Backups
 UID:abad0011-0b2d-582d-ba36-8317be4934ad@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T112000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0cb674b0-871b-5a18-8b36-14eeef736260@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: radarr-4k\\nTask: VolSync Backups\\nCron: 20 11 * * *
 DURATION:PT5M
 DTSTART:20261202T112000Z
@@ -7742,6 +5579,13 @@ DURATION:PT5M
 DTSTART:20261202T112500Z
 SUMMARY:[radarr-anime] VolSync Backups
 UID:a2f1c77f-fcc1-5102-a6a7-3e23c8ec4f27@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T113000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:844ef17b-f4e4-5b62-b305-d8b057885525@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: radarr-standup\\nTask: VolSync Backups\\nCron: 30 11 * * *
@@ -7758,6 +5602,13 @@ SUMMARY:[rybbit] VolSync Backups
 UID:37d9c331-f55f-5286-b030-91fe5f7346de@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T114000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:66992724-84b0-5374-803e-6475a893dab1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: searxng\\nTask: VolSync Backups\\nCron: 40 11 * * *
 DURATION:PT5M
 DTSTART:20261202T114000Z
@@ -7772,6 +5623,13 @@ SUMMARY:[seerr] VolSync Backups
 UID:84d1d33a-fbda-5c5a-877f-5677f6a70d3e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T115000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f904f3e1-1da6-5527-9ed3-1cf9653c5c03@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: shelfmark\\nTask: VolSync Backups\\nCron: 50 11 * * *
 DURATION:PT5M
 DTSTART:20261202T115000Z
@@ -7784,6 +5642,13 @@ DURATION:PT5M
 DTSTART:20261202T115500Z
 SUMMARY:[sonarr] VolSync Backups
 UID:62bab7e3-d805-518c-bf82-4f921aa51c3d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T120000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:185c69fe-241e-54c5-a9e9-e326d1ba7abc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
@@ -7807,6 +5672,13 @@ SUMMARY:[sonarr-anime] VolSync Backups
 UID:59f728ea-5b46-5034-b04c-bee8636018eb@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T121000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:4913c5c8-b131-5a6c-b31d-a62742d56d9b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: sparkyfitness\\nTask: VolSync Backups\\nCron: 10 12 * * *
 DURATION:PT5M
 DTSTART:20261202T121000Z
@@ -7819,6 +5691,13 @@ DURATION:PT5M
 DTSTART:20261202T121500Z
 SUMMARY:[subwave] VolSync Backups
 UID:9337c08c-992b-5985-bafd-d0fe33e9d878@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T122000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0b88f4bd-e1d3-59fb-8239-df7d3172bb05@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: tdarr\\nTask: VolSync Backups\\nCron: 20 12 * * *
@@ -7835,6 +5714,13 @@ SUMMARY:[tdarr] VolSync Backups
 UID:06c4ef35-9697-5c8f-81d9-8f7ec1f9b77d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T123000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6896f313-ba1b-55ff-96fd-0f3510438edb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: thingport\\nTask: VolSync Backups\\nCron: 30 12 * * *
 DURATION:PT5M
 DTSTART:20261202T123000Z
@@ -7847,6 +5733,13 @@ DURATION:PT5M
 DTSTART:20261202T123500Z
 SUMMARY:[trek] VolSync Backups
 UID:5ec15090-354f-5a57-a743-73aba44b1157@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T124000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f7ba8e88-efc4-5e77-85e5-3f775ae25e42@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: trek\\nTask: VolSync Backups\\nCron: 40 12 * * *
@@ -7863,11 +5756,487 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:db52f822-f68d-57e2-9a04-b09d7a77ffc8@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T125000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:1f94077f-0a6b-5768-891e-32125560972e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T130000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:cd838ac4-5235-509a-91bd-43f8cad50949@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T131000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f2457912-5bb7-5ecd-a7e4-a035a1fdf566@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T132000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:b0ed08f8-ee43-58d8-a323-dc4da95775f8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T133000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:60e2767a-e578-5cc3-b478-d97cb139053d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T134000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:313db8c9-6f28-5650-bb1e-93b208e2960d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T135000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a6d807af-3b6a-511c-91b8-3dd05337fa53@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T140000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a180a194-220f-5d62-8f01-5ea94bcaedee@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T141000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f20f4a87-3af5-5e22-9cfd-7f3929896c9b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T142000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:d67de49f-daec-5264-9854-93783c8b13e8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T143000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:33e3b96a-1c72-5db9-8594-f73dd0b228d7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T144000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:84a5217b-6b0e-5b95-ac53-22abbfc8aeeb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T145000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:d23fcef9-4e42-56b5-b90d-d6f6fa3b1f9e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T150000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:cb28a20a-1197-5751-bd84-1aeda7802a1b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T151000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:d059b499-32c0-5eee-b80f-aa1323ab2ae3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T152000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:5744990f-9008-59bb-ba5e-cf4b5c947a92@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T153000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a36c0a7f-52a9-546e-a797-b44292b44ddb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T154000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:9c89d737-7d7e-58c3-9589-3046f024ff6e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T155000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:8da823ca-974d-5bd2-866e-62c350f233d1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T160000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:d2296c57-e71c-5f5c-9991-b159e91beaf7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T161000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:c5c32919-068c-5152-ad07-d7d5fd7f590a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T162000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6529021c-e2c3-5b7b-a40e-c1c6ff90cdcd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T163000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6eb2480e-66b6-5259-9344-3fbf5c5ee986@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T164000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:1a4e8679-68b0-5767-87ac-c763b426ce8d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T165000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:febdfcd9-50a4-56fa-b19f-803539e32948@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T170000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:de26de0b-1815-5c29-b8ec-15fa2af01770@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T171000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:9b4f2d0c-5f58-5b6b-9e7c-52245f478a4f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T172000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:ad41b4cf-3ba2-519e-9743-9ad4d5e054cc@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T173000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:b5e72882-53e4-593e-90c8-2ed951dace4b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T174000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:4968d1d9-bb11-5e11-a0bb-a1fad2585092@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T175000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:e29a3942-b39a-588f-8e76-36a9d8bb8fbd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T180000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:3fd20703-e08e-565f-8e55-b0bc590b4131@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
 DURATION:PT5M
 DTSTART:20261202T180000Z
 SUMMARY:[gitea] Gitea Tasks
 UID:3060ea0e-0ede-59eb-80ea-2332edf5c1a8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T181000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:211c6648-ac28-5e7c-b8a0-9f865cf049a6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T182000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:660ed852-2f8f-5d87-91f0-666b29e40055@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T183000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0aa2177a-a88c-5087-9fc3-20e00f15fbcb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T184000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:7d38068f-a931-5e70-a0d6-ae6a8cc615b2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T185000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:4069e8db-e4ab-5a6f-a092-a0ddcba15457@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T190000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:2a1e02fa-faa3-55f2-86aa-283bb101cdb7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T191000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:4fdbed42-71e5-519f-9409-6afb7409755f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T192000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:09305144-9768-554c-a350-bb511f66a02a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T193000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:7cc9d684-bd4c-5bc1-85f1-808e00a04627@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T194000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:64e172ce-a8bf-5431-9eef-41eed66c29ce@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T195000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:1295ceda-3d89-5352-93d9-ef0aa9eb8973@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T200000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:7be418aa-5ab4-5806-9330-600db9341389@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T201000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a5f5c06f-1a17-597d-86f3-943581fe4dbb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T202000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:2f20c167-cd22-5e9a-941f-a48473f6ff6b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T203000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:71463066-337f-5b5a-bbaa-077908d6a187@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T204000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0b5df51a-9054-570c-96e7-c01d18b9b82d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T205000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:bccb728d-dcda-50f6-914e-9cd98be7d9f2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T210000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:fe7ae2a5-2876-54dc-85c3-d64bffd6edf1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T211000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a88be384-f030-5c4b-b1c9-aa1098374c57@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T212000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:5edc5045-a5b3-5985-9612-1004764e37b1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T213000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:67908c9e-d847-52d9-a0a7-ef22394a46e4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T214000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:1044d867-4df4-5206-9389-7d062e02ecb2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T215000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:27b1991d-8195-5459-ad63-04dbf36e7a7e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T220000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:4016f6ca-9e0d-5e53-a7f8-c404410fb3d1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T221000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:96417e9d-8753-536d-8815-26e2f0014d1a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T222000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:29df2696-28cc-5826-aafd-40dfac1868f8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T223000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:19682755-61f6-5ce3-8492-52d56bef36c3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T224000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:50028405-02b9-5ddd-9e93-1f212d56a0d0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T225000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:21b36963-14da-5c1e-b08e-975bd5ca6f45@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T230000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:c0d885cc-6007-5cb7-b4c8-97bae7ab64bf@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T231000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:b061eb3d-2bf4-5e75-a341-db4bddfdc4fc@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T232000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:077679fc-0abb-536c-8f36-a4bbeabf882a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T233000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f959df02-f575-540f-ab75-ceac6413d0e6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T234000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0f032557-9d11-5fc7-ace2-e290929101dc@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261202T235000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:37dc5467-6474-59a8-8c1f-4435d87bd796@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T000000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:4fc9a187-1cf5-5a57-82a0-530fa8cd5140@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
@@ -7912,6 +6281,90 @@ SUMMARY:[librechat] S3 Bucket Backups
 UID:f7c31106-6590-5cbf-8d61-6cebc661c694@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T001000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:4e1504db-8b7a-5ae3-82ef-d54ede978b5d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T002000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:51263226-58f0-5d6f-b89c-e84fbd8ca99d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T003000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a917a45a-0951-55b4-8c07-4f405bc81be2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T004000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:168123f6-497f-59be-b445-15fe424849b9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T005000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:52faf43f-567f-51d2-b21a-3a8e54a98c76@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T010000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:113e0a11-0de6-55af-bb3f-6df841f27ed4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T011000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:d627c41a-f8ba-5fba-ae0e-25edd2920b23@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T012000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:78830a17-9579-5c27-913e-6e4e416ca783@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T013000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a571a9c9-4d86-50a5-b3ae-dbfe7a97cb6f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T014000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:2115c101-4e7f-54b1-967d-f935d349fefd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T015000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:15a3a0b9-653a-5ec5-82f7-333de006734d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T020000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:e376f06b-6f50-5334-9c20-534700973e1f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Backblaze B2)\\nCron: 0 2 * * 4
 DURATION:PT5M
 DTSTART:20261203T020000Z
@@ -7933,6 +6386,27 @@ SUMMARY:[outline] S3 Bucket Backups
 UID:2b504cdb-fb13-5917-a40b-62e24832c1d1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T021000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:8fba3aa2-b1df-5299-8a98-99073b40d456@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T022000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f5e1114a-0a28-5557-af6c-a9897ba5d205@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T023000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:586ea745-0045-5527-8d4b-fcdc721bd299@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: S3 Backups (Raspberry Pi)\\nCron: 30 2 * * 4
 DURATION:PT5M
 DTSTART:20261203T023000Z
@@ -7947,11 +6421,32 @@ SUMMARY:[outline] S3 Bucket Backups
 UID:a75a9276-6c9c-5edd-802b-63d41bd30305@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T024000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:fa983e3d-60b2-5622-b9e1-29e0e94b8a43@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T025000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a4bf6508-b381-5b4f-8aa2-27b33bd573f4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261203T030000Z
 SUMMARY:[affine] S3 Bucket Backups
 UID:e2399339-1160-587b-8644-962bd3853eec@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T030000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:37027a75-9bce-529a-928f-82b80fa1d54d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
@@ -7975,6 +6470,13 @@ SUMMARY:[donetick] S3 Bucket Backups
 UID:d6bd38e2-91ae-5f00-a81f-021710cf14b2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T031000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f44ab2f6-db32-5596-b119-97e8c150d4d0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
 DURATION:PT5M
 DTSTART:20261203T031000Z
@@ -7987,6 +6489,13 @@ DURATION:PT5M
 DTSTART:20261203T031500Z
 SUMMARY:[kaneo] S3 Backups (Synology NAS)
 UID:5be53309-1894-5511-bcd8-1c3b99d0e973@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T032000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:4ae17376-b8b2-596b-b69f-d484d4d835ef@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: karakeep\\nTask: S3 Backups (Synology NAS)\\nCron: 20 3 * * *
@@ -8003,6 +6512,13 @@ SUMMARY:[librechat] S3 Backups (Synology NAS)
 UID:8f4e1e87-9e64-5baf-9fac-316ae094497c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T033000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:24d9fcc1-f155-540f-a783-77c46989c491@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: memos\\nTask: S3 Backups (Synology NAS)\\nCron: 30 3 * * *
 DURATION:PT5M
 DTSTART:20261203T033000Z
@@ -8015,6 +6531,13 @@ DURATION:PT5M
 DTSTART:20261203T033500Z
 SUMMARY:[ntfy] S3 Backups (Synology NAS)
 UID:d8624a35-69ac-57e7-b21b-dc23830e2331@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T034000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:3b08e6bb-b27f-591d-84f2-f268ca71ff15@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: S3 Bucket Backups\\nCron: 40 3 * * *
@@ -8031,6 +6554,13 @@ SUMMARY:[pocket-id-operator] S3 Backups (Synology NAS)
 UID:4a4cb5fa-50df-58bc-af36-1532a6362f5a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T035000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:5a98797d-f9fc-57c9-913a-84ac9a64b697@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: reactive-resume\\nTask: S3 Bucket Backups\\nCron: 50 3 * * *
 DURATION:PT5M
 DTSTART:20261203T035000Z
@@ -8043,6 +6573,13 @@ DURATION:PT5M
 DTSTART:20261203T035500Z
 SUMMARY:[web-assets] S3 Backups (Synology NAS)
 UID:ab59db3c-d3e5-5ccc-a9c1-e9c8cd4215f4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T040000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:3c24ebac-07cc-50d9-89af-6b13af041624@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: openbao\\nTask: Openbao Tasks\\nCron: 0 4 * * *
@@ -8059,6 +6596,41 @@ SUMMARY:[talos] S3 Bucket Backups
 UID:cf68ee2a-2014-564d-b0cb-294b515882f3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T041000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:dd82d08b-f607-5521-bcc8-41c88a37fdc0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T042000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:2f8f5d6f-0824-5480-8aca-2ed1e090510c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T043000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6f5f5472-8d6c-5d30-ae4a-5185afadb347@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T044000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f2512a62-6711-557f-a386-d0fccef13bf8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T045000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a3a24618-c5fa-5387-a384-1a9ab8b4ce47@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: affine\\nTask: Postgres Backups\\nCron: 0 0 5 * * *
 DURATION:PT5M
 DTSTART:20261203T050000Z
@@ -8066,11 +6638,25 @@ SUMMARY:[affine] Postgres Backups
 UID:8d514c1d-e308-57c0-8c1e-af2c52be898a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T050000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:ded9a15c-d844-5007-b65d-062222db2530@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: blocky\\nTask: Postgres Backups\\nCron: 0 5 5 * * *
 DURATION:PT5M
 DTSTART:20261203T050500Z
 SUMMARY:[blocky] Postgres Backups
 UID:1b2947eb-7472-592a-ad4d-56692a1a1e10@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T051000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:e6727ae0-8351-5243-bf92-ae4bab557f28@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: Postgres Backups\\nCron: 0 10 5 * * *
@@ -8087,6 +6673,13 @@ SUMMARY:[donetick] Postgres Backups
 UID:8a3440c9-2fa4-5ace-b9c9-e03d7cbd30b8@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T052000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:10ff2d02-ccb2-58cf-9fa2-e829fde2997e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: freshrss\\nTask: Postgres Backups\\nCron: 0 20 5 * * *
 DURATION:PT5M
 DTSTART:20261203T052000Z
@@ -8099,6 +6692,13 @@ DURATION:PT5M
 DTSTART:20261203T052500Z
 SUMMARY:[grafana-operator] Postgres Backups
 UID:d07a3946-5292-5a05-a8ac-d45b6cfe3b7d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T053000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0710f987-9979-5ca2-84df-3dbf1e256e5a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: harbor\\nTask: Postgres Backups\\nCron: 0 30 5 * * *
@@ -8115,11 +6715,11 @@ SUMMARY:[homebox] Postgres Backups
 UID:7b0ed844-56fe-573d-8eaa-4b83d316bf3d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261203T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:00186d75-9438-56ba-ba1c-96aef4e49834@alexlebens.dev
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f010afb1-ae45-5486-b4a9-cfd3cc0bd38f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
@@ -8136,6 +6736,13 @@ SUMMARY:[kaneo] Postgres Backups
 UID:09f860f4-52be-5ab3-ae55-b6ef10aa3747@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T055000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:ba8f34f2-e88f-5616-b698-1625eb4ab612@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: lidarr\\nTask: Postgres Backups\\nCron: 0 50 5 * * *
 DURATION:PT5M
 DTSTART:20261203T055000Z
@@ -8148,6 +6755,13 @@ DURATION:PT5M
 DTSTART:20261203T055500Z
 SUMMARY:[lychee] Postgres Backups
 UID:0dce36d2-dce1-5765-9381-78f69c729cb5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T060000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6b570784-3f39-501f-a426-62af42c71a96@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
@@ -8171,6 +6785,13 @@ SUMMARY:[mealie] Postgres Backups
 UID:b1508187-0f58-59d6-a606-fcbda98d132b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T061000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6f2aeb20-c066-571f-bcd0-a8c8405186e1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: memos\\nTask: Postgres Backups\\nCron: 0 10 6 * * *
 DURATION:PT5M
 DTSTART:20261203T061000Z
@@ -8183,6 +6804,13 @@ DURATION:PT5M
 DTSTART:20261203T061500Z
 SUMMARY:[n8n] Postgres Backups
 UID:1ab28629-3dc7-518c-a6d0-3d1513fefefa@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T062000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:486a10fa-3cb5-589e-8e69-be2dc8fc6da4@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: n8n\\nTask: Postgres Backups\\nCron: 0 20 6 * * *
@@ -8199,6 +6827,13 @@ SUMMARY:[navidrome] Postgres Backups
 UID:c705db82-2cbe-50bd-baa6-b075d58b3143@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T063000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:806b1b3f-751c-5383-8c86-a23d2632d900@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: ntfy\\nTask: Postgres Backups\\nCron: 0 30 6 * * *
 DURATION:PT5M
 DTSTART:20261203T063000Z
@@ -8211,6 +6846,13 @@ DURATION:PT5M
 DTSTART:20261203T063500Z
 SUMMARY:[open-archiver] Postgres Backups
 UID:6ccdd2db-6454-5cff-8b40-9974d77e4af6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T064000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:8ae20604-7a6b-5943-b740-30e517759a55@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 40 6 * * *
@@ -8227,6 +6869,13 @@ SUMMARY:[paperless-ngx] Postgres Backups
 UID:be837e4a-cbad-55a3-b146-9ee9da311468@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T065000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6b07696a-49a1-51b8-a9a5-7304b8b77306@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 50 6 * * *
 DURATION:PT5M
 DTSTART:20261203T065000Z
@@ -8239,6 +6888,13 @@ DURATION:PT5M
 DTSTART:20261203T065500Z
 SUMMARY:[pocket-id-operator] Postgres Backups
 UID:4b6ed688-d264-538d-9501-e75509aed3d7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T070000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0ef8072f-e0de-5dba-af54-d4c053d30a1b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
@@ -8255,6 +6911,13 @@ SUMMARY:[radarr] Postgres Backups
 UID:c1c9741e-358b-54b7-b8f2-f71693c48ccc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T071000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6241d0d5-c032-5d86-bdd8-912f123096f4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: radarr-4k\\nTask: Postgres Backups\\nCron: 0 10 7 * * *
 DURATION:PT5M
 DTSTART:20261203T071000Z
@@ -8267,6 +6930,13 @@ DURATION:PT5M
 DTSTART:20261203T071500Z
 SUMMARY:[radarr-anime] Postgres Backups
 UID:86f1a986-c268-54e8-ab9e-ec619a48fcca@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T072000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:c494f2e9-c081-546f-80bc-e1fca622e07d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: radarr-standup\\nTask: Postgres Backups\\nCron: 0 20 7 * * *
@@ -8288,6 +6958,13 @@ DURATION:PT5M
 DTSTART:20261203T073000Z
 SUMMARY:[actual] VolSync Backups
 UID:24bc71a5-0523-5184-8542-3b73aede9c78@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T073000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:8283411a-b6fd-5add-a4bb-11f556f19809@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
@@ -8318,6 +6995,13 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:e560252d-84ae-5d86-9c4f-b373592f6be1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T074000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:f69d83c8-91a7-50f9-a33b-eeb8a784ed80@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: sonarr-4k\\nTask: Postgres Backups\\nCron: 0 40 7 * * *
 DURATION:PT5M
 DTSTART:20261203T074000Z
@@ -8344,6 +7028,13 @@ DURATION:PT5M
 DTSTART:20261203T075000Z
 SUMMARY:[audiobookshelf] VolSync Backups
 UID:e42a1e3d-e623-5c17-b000-9a926321811b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T075000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0145c818-468c-594b-8135-e89356ca0349@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: sparkyfitness\\nTask: Postgres Backups\\nCron: 0 50 7 * * *
@@ -8374,6 +7065,13 @@ SUMMARY:[backrest] VolSync Backups
 UID:706c7b84-462d-5f9c-995d-8b38ad3ba95f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T080000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:6d2fcc8e-9f4c-51e2-a04b-b53f8039fa97@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: thingport\\nTask: Postgres Backups\\nCron: 0 0 8 * * *
 DURATION:PT5M
 DTSTART:20261203T080000Z
@@ -8393,6 +7091,13 @@ DURATION:PT5M
 DTSTART:20261203T080500Z
 SUMMARY:[vaultwarden] Postgres Backups
 UID:f76cc0fb-5688-5944-891f-66439426f694@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T081000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:3335bb95-ab1a-56cd-84c0-2d3c33132dc5@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 10 8 * * *
@@ -8416,6 +7121,13 @@ SUMMARY:[dawarich] VolSync Backups
 UID:c49632ab-7fd5-593d-b064-1bbdbb90614f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T082000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:edf86cd7-59c4-5558-88dc-b30b9b413406@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 20 8 * * *
 DURATION:PT5M
 DTSTART:20261203T082000Z
@@ -8428,6 +7140,13 @@ DURATION:PT5M
 DTSTART:20261203T082500Z
 SUMMARY:[foldergram] VolSync Backups
 UID:e5aae5ed-fd9e-57c4-873c-b11e93c2b34a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T083000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:0912d42a-e812-5de7-8176-914cdc0f3ac9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: freshrss\\nTask: VolSync Backups\\nCron: 30 8 * * *
@@ -8444,6 +7163,13 @@ SUMMARY:[frigate] VolSync Backups
 UID:2051532a-3f18-5868-a03b-934670bed581@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T084000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:5cca5318-97c1-5136-b5c7-ea525d24239d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
 DURATION:PT5M
 DTSTART:20261203T084000Z
@@ -8458,6 +7184,13 @@ SUMMARY:[grocy] VolSync Backups
 UID:7e0b6e95-908a-5cb0-9377-dc556359476b@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T085000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:09369dcb-5ea1-521f-86ac-36185b892866@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 50 8 * * *
 DURATION:PT5M
 DTSTART:20261203T085000Z
@@ -8470,6 +7203,13 @@ DURATION:PT5M
 DTSTART:20261203T085500Z
 SUMMARY:[houndarr] VolSync Backups
 UID:3c99be86-0aa6-55d2-9c72-0ee2246be1d5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T090000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:34f2056a-dd8a-5a61-97a9-d470dc8ccae8@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
@@ -8493,6 +7233,13 @@ SUMMARY:[jellyfin] VolSync Backups
 UID:cfa2dd22-61b4-5f7e-85e7-32e77dcf840a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T091000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:955f9ac3-b019-5887-93d1-ae4001644455@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 10 9 * * *
 DURATION:PT5M
 DTSTART:20261203T091000Z
@@ -8505,6 +7252,13 @@ DURATION:PT5M
 DTSTART:20261203T091500Z
 SUMMARY:[karakeep] VolSync Backups
 UID:4367dafb-d631-53d4-94d9-b79cdea2f315@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T092000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:85cbd98b-970a-5c63-b6a9-f1ecfbbce6c8@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: komodo\\nTask: VolSync Backups\\nCron: 20 9 * * *
@@ -8528,6 +7282,13 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:24e275dc-6a47-5a49-8597-8aa956833e1e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T093000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:a46e8623-6285-545c-8258-837448934c79@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 30 9 * * *
 DURATION:PT5M
 DTSTART:20261203T093000Z
@@ -8547,6 +7308,13 @@ DURATION:PT5M
 DTSTART:20261203T093500Z
 SUMMARY:[matrix-synapse] VolSync Backups
 UID:69b56ca8-d108-519f-a86b-43b6c44fbbf0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T094000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:50d4799f-5f3f-5a87-8a4c-1c6fe6b9abc3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 40 9 * * 4
@@ -8577,6 +7345,13 @@ SUMMARY:[matrix-synapse] VolSync Backups
 UID:3fc91397-2ac8-5f53-825e-76f4cea8985c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T095000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:c3ee2c70-8270-5d7d-878f-fb0b8f70397d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: mealie\\nTask: VolSync Backups\\nCron: 50 9 * * *
 DURATION:PT5M
 DTSTART:20261203T095000Z
@@ -8603,6 +7378,13 @@ DURATION:PT5M
 DTSTART:20261203T095500Z
 SUMMARY:[postiz] VolSync Backups
 UID:53e494e8-33b5-59f8-a41e-319d2b4f2839@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T100000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:ce0a58af-dd16-5887-921e-bf29239e0fad@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 0 10 * * *
@@ -8633,6 +7415,13 @@ SUMMARY:[sonarr] VolSync Backups
 UID:32fc8c49-68a1-5c44-bb21-0d76072c51c2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T101000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:51dd96d1-0fe3-5285-a155-08007e1647a0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: navidrome\\nTask: VolSync Backups\\nCron: 10 10 * * *
 DURATION:PT5M
 DTSTART:20261203T101000Z
@@ -8652,6 +7441,13 @@ DURATION:PT5M
 DTSTART:20261203T101500Z
 SUMMARY:[paperless-ngx] VolSync Backups
 UID:a6eeb6b1-0aa1-571f-b628-b9c806bed107@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T102000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:601b907e-a22a-5e2b-8a69-fb45ad4535cd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 20 10 * * *
@@ -8675,6 +7471,13 @@ SUMMARY:[audiobookshelf] VolSync Backups
 UID:0cb9cb23-4987-55e1-b8b9-52026248b668@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T103000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:69908949-63c3-5eae-9702-7be6963a3d36@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 30 10 * * *
 DURATION:PT5M
 DTSTART:20261203T103000Z
@@ -8694,6 +7497,13 @@ DURATION:PT5M
 DTSTART:20261203T103500Z
 SUMMARY:[pipedash] VolSync Backups
 UID:b2c79395-db9b-570a-8ea4-6d377f957273@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T104000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:ac5f1905-984f-5290-a938-13b4319e192a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 40 10 * * 4
@@ -8724,6 +7534,13 @@ SUMMARY:[postiz] VolSync Backups
 UID:4be03233-7dd0-54fb-a3ec-52c1c46f3915@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T105000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:95512c15-5686-5a69-801b-4a6434256d2b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: navidrome\\nTask: VolSync Backups\\nCron: 50 10 * * 4
 DURATION:PT5M
 DTSTART:20261203T105000Z
@@ -8752,6 +7569,13 @@ SUMMARY:[pricebuddy] VolSync Backups
 UID:ba1c2e7c-8bb7-5927-85d2-cf3d9ba8d0a6@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T110000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:c3ed5dae-2a3f-5462-8e3f-aa2ed8e94bfd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 0 11 * * *
 DURATION:PT5M
 DTSTART:20261203T110000Z
@@ -8778,6 +7602,13 @@ DURATION:PT5M
 DTSTART:20261203T110500Z
 SUMMARY:[sonarr] VolSync Backups
 UID:2694fb46-6a88-5742-95cc-17056aa0cde1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
+DURATION:PT5M
+DTSTART:20261203T111000Z
+SUMMARY:[cloudnative-pg] Postgres Backups
+UID:265a7ee4-8590-559d-93ad-ceb088a51fcd@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 10 11 * * *
@@ -9184,13 +8015,6 @@ DURATION:PT5M
 DTSTART:20261204T053500Z
 SUMMARY:[homebox] Postgres Backups
 UID:145a16c0-c5ba-5d29-94fd-d2c74d1c52a2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261204T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:7b22a3fe-ebcd-59b5-aea5-e70ae7792adf@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
@@ -10248,13 +9072,6 @@ DURATION:PT5M
 DTSTART:20261205T053500Z
 SUMMARY:[homebox] Postgres Backups
 UID:d7aa3419-da5b-5d6f-9bde-038be87ba3e4@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261205T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:e7bad8be-bbab-55de-96bb-b3625abe7d3c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
@@ -11391,13 +10208,6 @@ SUMMARY:[immich] Postgres Backups
 UID:fb30e6d6-bcdf-5e1b-8847-c5f77d37f60d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261206T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:fb30e6d6-bcdf-5e1b-8847-c5f77d37f60d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
 DURATION:PT5M
 DTSTART:20261206T054500Z
@@ -12476,13 +11286,6 @@ SUMMARY:[immich] Postgres Backups
 UID:ce68d9e2-14c7-5280-a5bb-19d3c6027433@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261207T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:ce68d9e2-14c7-5280-a5bb-19d3c6027433@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
 DURATION:PT5M
 DTSTART:20261207T054500Z
@@ -13538,13 +12341,6 @@ DURATION:PT5M
 DTSTART:20261208T053500Z
 SUMMARY:[homebox] Postgres Backups
 UID:082b3e23-02b8-5cb0-aa3f-e9c66b2fc977@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261208T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:d7713b68-ab42-5606-a10b-e299dfc16253@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
@@ -14618,13 +13414,6 @@ SUMMARY:[immich] Postgres Backups
 UID:c0c9d827-a1fb-510e-866e-2344e14ee4ca@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261209T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:c0c9d827-a1fb-510e-866e-2344e14ee4ca@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
 DURATION:PT5M
 DTSTART:20261209T054500Z
@@ -15680,13 +14469,6 @@ DURATION:PT5M
 DTSTART:20261210T053500Z
 SUMMARY:[homebox] Postgres Backups
 UID:60e437c2-5c9d-5bfd-8361-2a4a6529cf1d@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261210T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:297ef7b5-f902-57b0-b348-59e6fe7fc6b7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
@@ -16760,13 +15542,6 @@ SUMMARY:[immich] Postgres Backups
 UID:6ec50450-ee53-549c-add9-9cb6db91d740@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261211T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:6ec50450-ee53-549c-add9-9cb6db91d740@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
 DURATION:PT5M
 DTSTART:20261211T054500Z
@@ -17824,13 +16599,6 @@ SUMMARY:[immich] Postgres Backups
 UID:45caa5bc-c7be-581c-b4e8-82f0e66c26a2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
-DURATION:PT5M
-DTSTART:20261212T054000Z
-SUMMARY:[immich] Postgres Backups
-UID:45caa5bc-c7be-581c-b4e8-82f0e66c26a2@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
 DURATION:PT5M
 DTSTART:20261212T054500Z
@@ -18641,5 +17409,1139 @@ DURATION:PT5M
 DTSTART:20261212T180000Z
 SUMMARY:[gitea] Gitea Tasks
 UID:1ba47e04-39bf-5ca5-bb9c-c56cb5597bf6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:242c2444-426d-5c5f-ad6f-d78cc68952fd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Postgres Backups\\nCron: 0 0 0 * * *
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[gitea] Postgres Backups
+UID:ba83d17a-ba61-5e49-860f-cad0c3af16ef@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: S3 Bucket Backups\\nCron: 0 0 * * 0
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[gitea] S3 Bucket Backups
+UID:28dc2fab-1611-554f-aa6a-3f92a17e9cc0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: S3 Bucket Backups\\nCron: 0 0 * * 0
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[gitea] S3 Bucket Backups
+UID:28dc2fab-1611-554f-aa6a-3f92a17e9cc0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: S3 Bucket Backups\\nCron: 0 0 * * *
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[gitea] S3 Bucket Backups
+UID:e2ccbe0d-b79c-50b1-bd44-b55310f9c44f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: VolSync Backups\\nCron: 0 0 * * *
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[gitea] VolSync Backups
+UID:51e59747-ce07-5e05-949c-5bfff724a0b4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: komodo\\nTask: S3 Bucket Backups\\nCron: 0 0 * * *
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[komodo] S3 Bucket Backups
+UID:8a4a8c2f-79b1-58fb-a46b-01a0db084a7f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: librechat\\nTask: S3 Bucket Backups\\nCron: 0 0 * * *
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[librechat] S3 Bucket Backups
+UID:ae91666f-14ac-5abe-800c-89ab2a980afa@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: n8n-sandbox\\nTask: N8n-sandbox Tasks\\nCron: 0 0 * * 0
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[n8n-sandbox] N8n-sandbox Tasks
+UID:978713e9-3ef4-5fb7-b536-9a0aefd8b0ca@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 0 * * 0
+DURATION:PT5M
+DTSTART:20261213T000000Z
+SUMMARY:[talos] Talos Tasks
+UID:ec3447db-93f6-5328-a383-38f270745c80@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 10 0 * * 0
+DURATION:PT5M
+DTSTART:20261213T001000Z
+SUMMARY:[talos] Talos Tasks
+UID:14a334bb-038c-51d5-a316-3f3cadb39122@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 20 0 * * 0
+DURATION:PT5M
+DTSTART:20261213T002000Z
+SUMMARY:[talos] Talos Tasks
+UID:869bbfe9-5c81-5768-8a20-30d210447899@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 0 2 * * 0
+DURATION:PT5M
+DTSTART:20261213T020000Z
+SUMMARY:[affine] S3 Bucket Backups
+UID:aba63e41-7578-57e9-b334-074adcb1f829@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 2 * * *
+DURATION:PT5M
+DTSTART:20261213T020000Z
+SUMMARY:[talos] Talos Tasks
+UID:031de080-0be8-52ca-b782-dc24cd75333f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: memos\\nTask: S3 Backups (Backblaze B2)\\nCron: 5 2 * * 0
+DURATION:PT5M
+DTSTART:20261213T020500Z
+SUMMARY:[memos] S3 Backups (Backblaze B2)
+UID:bf4932f9-2413-5fe3-809b-cbf0d76fa671@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: reactive-resume\\nTask: S3 Backups (Backblaze B2)\\nCron: 10 2 * * 0
+DURATION:PT5M
+DTSTART:20261213T021000Z
+SUMMARY:[reactive-resume] S3 Backups (Backblaze B2)
+UID:4c15489e-aad5-55a2-9ed8-282fc2db2bea@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 30 2 * * 0
+DURATION:PT5M
+DTSTART:20261213T023000Z
+SUMMARY:[affine] S3 Bucket Backups
+UID:279f7936-eb63-5219-9776-1c1f1811bd0c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: memos\\nTask: S3 Backups (Raspberry Pi)\\nCron: 35 2 * * 0
+DURATION:PT5M
+DTSTART:20261213T023500Z
+SUMMARY:[memos] S3 Backups (Raspberry Pi)
+UID:d3635be3-8d8e-5802-ae92-0d93acf128ea@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: reactive-resume\\nTask: S3 Bucket Backups\\nCron: 40 2 * * 0
+DURATION:PT5M
+DTSTART:20261213T024000Z
+SUMMARY:[reactive-resume] S3 Bucket Backups
+UID:0ab1f6e5-fd86-5661-9b0e-b7d04efcd485@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261213T030000Z
+SUMMARY:[affine] S3 Bucket Backups
+UID:7cda1db2-8d18-5a2a-bff3-c6c3e9339f88@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261213T030000Z
+SUMMARY:[stack] Stack Tasks
+UID:35bc9303-0f0b-5bd4-802a-ffd96a67e5e3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: talos\\nTask: S3 Bucket Backups\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261213T030000Z
+SUMMARY:[talos] S3 Bucket Backups
+UID:ecd79307-d144-56ec-a046-1bb280e06448@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: donetick\\nTask: S3 Bucket Backups\\nCron: 5 3 * * *
+DURATION:PT5M
+DTSTART:20261213T030500Z
+SUMMARY:[donetick] S3 Bucket Backups
+UID:76113df5-7e63-59fa-9b18-d3afb4cdf621@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: S3 Bucket Backups\\nCron: 10 3 * * *
+DURATION:PT5M
+DTSTART:20261213T031000Z
+SUMMARY:[homebox] S3 Bucket Backups
+UID:fa2179e0-b29f-544c-a56b-a7153d20571b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: kaneo\\nTask: S3 Backups (Synology NAS)\\nCron: 15 3 * * *
+DURATION:PT5M
+DTSTART:20261213T031500Z
+SUMMARY:[kaneo] S3 Backups (Synology NAS)
+UID:93773e91-e9fa-5d93-a485-78cbb9386024@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: karakeep\\nTask: S3 Backups (Synology NAS)\\nCron: 20 3 * * *
+DURATION:PT5M
+DTSTART:20261213T032000Z
+SUMMARY:[karakeep] S3 Backups (Synology NAS)
+UID:307cd11b-b1a0-5201-beb6-cc1cb5674142@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: librechat\\nTask: S3 Backups (Synology NAS)\\nCron: 25 3 * * *
+DURATION:PT5M
+DTSTART:20261213T032500Z
+SUMMARY:[librechat] S3 Backups (Synology NAS)
+UID:718de1a0-8fc0-51bf-b05b-34e2d3b4f7cb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: memos\\nTask: S3 Backups (Synology NAS)\\nCron: 30 3 * * *
+DURATION:PT5M
+DTSTART:20261213T033000Z
+SUMMARY:[memos] S3 Backups (Synology NAS)
+UID:c0d0781d-61f2-51bc-a887-d20df306e039@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ntfy\\nTask: S3 Backups (Synology NAS)\\nCron: 35 3 * * *
+DURATION:PT5M
+DTSTART:20261213T033500Z
+SUMMARY:[ntfy] S3 Backups (Synology NAS)
+UID:46acd8ae-99eb-5da6-ae14-f10cc118115d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: outline\\nTask: S3 Bucket Backups\\nCron: 40 3 * * *
+DURATION:PT5M
+DTSTART:20261213T034000Z
+SUMMARY:[outline] S3 Bucket Backups
+UID:5ef34730-64b7-5e06-b629-7121e0f4aa4c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pocket-id-operator\\nTask: S3 Backups (Synology NAS)\\nCron: 45 3 * * *
+DURATION:PT5M
+DTSTART:20261213T034500Z
+SUMMARY:[pocket-id-operator] S3 Backups (Synology NAS)
+UID:a9b271ed-7fdf-5fdf-b558-ceb9b117acd7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: reactive-resume\\nTask: S3 Bucket Backups\\nCron: 50 3 * * *
+DURATION:PT5M
+DTSTART:20261213T035000Z
+SUMMARY:[reactive-resume] S3 Bucket Backups
+UID:1b595d42-df29-5e72-839d-135dd6039994@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: web-assets\\nTask: S3 Backups (Synology NAS)\\nCron: 55 3 * * *
+DURATION:PT5M
+DTSTART:20261213T035500Z
+SUMMARY:[web-assets] S3 Backups (Synology NAS)
+UID:46bbbfba-baac-541e-a9b1-3d9f62f2a11b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: foldergram\\nTask: Foldergram Tasks\\nCron: 0 4 * * 0
+DURATION:PT5M
+DTSTART:20261213T040000Z
+SUMMARY:[foldergram] Foldergram Tasks
+UID:bbb4a942-76eb-5e44-b125-e34f3da131e1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: openbao\\nTask: Openbao Tasks\\nCron: 0 4 * * *
+DURATION:PT5M
+DTSTART:20261213T040000Z
+SUMMARY:[openbao] Openbao Tasks
+UID:203ecbb4-4f3a-5900-ad59-0613bf5bd371@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: talos\\nTask: S3 Bucket Backups\\nCron: 0 4 * * *
+DURATION:PT5M
+DTSTART:20261213T040000Z
+SUMMARY:[talos] S3 Bucket Backups
+UID:76d29f69-11c5-573a-83e5-f30ce500d223@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: affine\\nTask: Postgres Backups\\nCron: 0 0 5 * * *
+DURATION:PT5M
+DTSTART:20261213T050000Z
+SUMMARY:[affine] Postgres Backups
+UID:45c40ea0-d1cb-51d8-a196-9e1c67c2ccf9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: blocky\\nTask: Postgres Backups\\nCron: 0 5 5 * * *
+DURATION:PT5M
+DTSTART:20261213T050500Z
+SUMMARY:[blocky] Postgres Backups
+UID:abc98673-e282-5d93-9124-5bb47767e5ba@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: dawarich\\nTask: Postgres Backups\\nCron: 0 10 5 * * *
+DURATION:PT5M
+DTSTART:20261213T051000Z
+SUMMARY:[dawarich] Postgres Backups
+UID:0df3197c-7205-5263-9d57-5c139a805bf9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: donetick\\nTask: Postgres Backups\\nCron: 0 15 5 * * *
+DURATION:PT5M
+DTSTART:20261213T051500Z
+SUMMARY:[donetick] Postgres Backups
+UID:e377f585-0e9d-5342-9e93-199e5561930f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: freshrss\\nTask: Postgres Backups\\nCron: 0 20 5 * * *
+DURATION:PT5M
+DTSTART:20261213T052000Z
+SUMMARY:[freshrss] Postgres Backups
+UID:01599e48-6f50-5faf-9083-4a631f07aa82@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grafana-operator\\nTask: Postgres Backups\\nCron: 0 25 5 * * *
+DURATION:PT5M
+DTSTART:20261213T052500Z
+SUMMARY:[grafana-operator] Postgres Backups
+UID:5acf1e1b-a10e-5faa-a57c-34783b76bef2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: harbor\\nTask: Postgres Backups\\nCron: 0 30 5 * * *
+DURATION:PT5M
+DTSTART:20261213T053000Z
+SUMMARY:[harbor] Postgres Backups
+UID:e4fc9b95-d24d-50a5-b5f2-ec9d00666b5c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: homebox\\nTask: Postgres Backups\\nCron: 0 35 5 * * *
+DURATION:PT5M
+DTSTART:20261213T053500Z
+SUMMARY:[homebox] Postgres Backups
+UID:43d7cd6d-eb4a-5251-9394-63014da8d000@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: immich\\nTask: Postgres Backups\\nCron: 0 40 5 * * *
+DURATION:PT5M
+DTSTART:20261213T054000Z
+SUMMARY:[immich] Postgres Backups
+UID:70279e94-ac28-5fe3-ac06-59caa599c769@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: kaneo\\nTask: Postgres Backups\\nCron: 0 45 5 * * *
+DURATION:PT5M
+DTSTART:20261213T054500Z
+SUMMARY:[kaneo] Postgres Backups
+UID:bbc8d7b4-52bc-5a59-a645-5f3828af2340@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: lidarr\\nTask: Postgres Backups\\nCron: 0 50 5 * * *
+DURATION:PT5M
+DTSTART:20261213T055000Z
+SUMMARY:[lidarr] Postgres Backups
+UID:19b2ec06-de5a-542f-8068-213d348978fd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: lychee\\nTask: Postgres Backups\\nCron: 0 55 5 * * *
+DURATION:PT5M
+DTSTART:20261213T055500Z
+SUMMARY:[lychee] Postgres Backups
+UID:93d6302a-9400-5e2a-a19f-d6593c5a05c5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
+DURATION:PT5M
+DTSTART:20261213T060000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:0d686443-6e5a-5d00-b0d8-634fb098b98d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: matrix-synapse\\nTask: Postgres Backups\\nCron: 0 0 6 * * *
+DURATION:PT5M
+DTSTART:20261213T060000Z
+SUMMARY:[matrix-synapse] Postgres Backups
+UID:67d3b97e-7205-555d-a827-f1dcf58b0d38@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: mealie\\nTask: Postgres Backups\\nCron: 0 5 6 * * *
+DURATION:PT5M
+DTSTART:20261213T060500Z
+SUMMARY:[mealie] Postgres Backups
+UID:20f0b379-46c3-5d89-8395-031e5b4c7cf4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: memos\\nTask: Postgres Backups\\nCron: 0 10 6 * * *
+DURATION:PT5M
+DTSTART:20261213T061000Z
+SUMMARY:[memos] Postgres Backups
+UID:fc210fac-88ca-549f-bd65-60154b9752ff@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: n8n\\nTask: Postgres Backups\\nCron: 0 15 6 * * *
+DURATION:PT5M
+DTSTART:20261213T061500Z
+SUMMARY:[n8n] Postgres Backups
+UID:105ced48-b9fa-5e9f-a81c-2e56b3ef9dac@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: n8n\\nTask: Postgres Backups\\nCron: 0 20 6 * * *
+DURATION:PT5M
+DTSTART:20261213T062000Z
+SUMMARY:[n8n] Postgres Backups
+UID:229c7db7-eb79-5ad7-9421-71bcd55e6e26@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: navidrome\\nTask: Postgres Backups\\nCron: 0 25 6 * * *
+DURATION:PT5M
+DTSTART:20261213T062500Z
+SUMMARY:[navidrome] Postgres Backups
+UID:c012a5f8-67c6-5765-ad23-9e8ee6aad360@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ntfy\\nTask: Postgres Backups\\nCron: 0 30 6 * * *
+DURATION:PT5M
+DTSTART:20261213T063000Z
+SUMMARY:[ntfy] Postgres Backups
+UID:91453f05-70af-5d58-a64d-883613eebbc9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: open-archiver\\nTask: Postgres Backups\\nCron: 0 35 6 * * *
+DURATION:PT5M
+DTSTART:20261213T063500Z
+SUMMARY:[open-archiver] Postgres Backups
+UID:af42d1ec-ce82-5a78-a535-606bc3cf5473@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: outline\\nTask: Postgres Backups\\nCron: 0 40 6 * * *
+DURATION:PT5M
+DTSTART:20261213T064000Z
+SUMMARY:[outline] Postgres Backups
+UID:63a2ece9-dc65-59dd-b301-b08acae84583@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: paperless-ngx\\nTask: Postgres Backups\\nCron: 0 45 6 * * *
+DURATION:PT5M
+DTSTART:20261213T064500Z
+SUMMARY:[paperless-ngx] Postgres Backups
+UID:c9d53d3f-caf4-52d4-9a77-f1c426f7f3b3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: Postgres Backups\\nCron: 0 50 6 * * *
+DURATION:PT5M
+DTSTART:20261213T065000Z
+SUMMARY:[pipedash] Postgres Backups
+UID:89446911-fe85-5ffe-8b0a-ccdcdc5093df@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pocket-id-operator\\nTask: Postgres Backups\\nCron: 0 55 6 * * *
+DURATION:PT5M
+DTSTART:20261213T065500Z
+SUMMARY:[pocket-id-operator] Postgres Backups
+UID:54f7502b-c767-5ab5-ba1b-895e4668f4e9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: postiz\\nTask: Postgres Backups\\nCron: 0 0 7 * * *
+DURATION:PT5M
+DTSTART:20261213T070000Z
+SUMMARY:[postiz] Postgres Backups
+UID:a3e74c3a-b408-531d-bf35-f859fdc6e50b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: radarr\\nTask: Postgres Backups\\nCron: 0 5 7 * * *
+DURATION:PT5M
+DTSTART:20261213T070500Z
+SUMMARY:[radarr] Postgres Backups
+UID:db2fadfa-a601-5352-805c-85f8028bd5a5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: radarr-4k\\nTask: Postgres Backups\\nCron: 0 10 7 * * *
+DURATION:PT5M
+DTSTART:20261213T071000Z
+SUMMARY:[radarr-4k] Postgres Backups
+UID:595fb9cb-a7f3-52e9-9c05-dc59ac7e6613@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: radarr-anime\\nTask: Postgres Backups\\nCron: 0 15 7 * * *
+DURATION:PT5M
+DTSTART:20261213T071500Z
+SUMMARY:[radarr-anime] Postgres Backups
+UID:79d89500-54f3-59f2-aefb-b0892afa3a6f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: radarr-standup\\nTask: Postgres Backups\\nCron: 0 20 7 * * *
+DURATION:PT5M
+DTSTART:20261213T072000Z
+SUMMARY:[radarr-standup] Postgres Backups
+UID:b997e525-d3c7-5fd7-8c71-067f07516246@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: reactive-resume\\nTask: Postgres Backups\\nCron: 0 25 7 * * *
+DURATION:PT5M
+DTSTART:20261213T072500Z
+SUMMARY:[reactive-resume] Postgres Backups
+UID:7942d53f-0c6f-558a-b363-c2bc57e37865@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: actual\\nTask: VolSync Backups\\nCron: 30 7 * * *
+DURATION:PT5M
+DTSTART:20261213T073000Z
+SUMMARY:[actual] VolSync Backups
+UID:d80a0753-3073-5d09-92f5-03bf20486810@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: rybbit\\nTask: Postgres Backups\\nCron: 0 30 7 * * *
+DURATION:PT5M
+DTSTART:20261213T073000Z
+SUMMARY:[rybbit] Postgres Backups
+UID:4a6d8625-e07f-5978-8d53-ffef76196acb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: ai-gateway\\nTask: VolSync Backups\\nCron: 35 7 * * *
+DURATION:PT5M
+DTSTART:20261213T073500Z
+SUMMARY:[ai-gateway] VolSync Backups
+UID:1df589e1-0c03-506a-bd8e-69ab4fc20082@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sonarr\\nTask: Postgres Backups\\nCron: 0 35 7 * * *
+DURATION:PT5M
+DTSTART:20261213T073500Z
+SUMMARY:[sonarr] Postgres Backups
+UID:ce66fd42-2539-514f-bcd7-d2703bbdab0a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: audiobookshelf\\nTask: VolSync Backups\\nCron: 40 7 * * *
+DURATION:PT5M
+DTSTART:20261213T074000Z
+SUMMARY:[audiobookshelf] VolSync Backups
+UID:32e03714-71ad-5271-90b8-cbe167bc36e5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sonarr-4k\\nTask: Postgres Backups\\nCron: 0 40 7 * * *
+DURATION:PT5M
+DTSTART:20261213T074000Z
+SUMMARY:[sonarr-4k] Postgres Backups
+UID:d3e70be8-20cb-54b6-9edc-27746ac9d014@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: audiobookshelf\\nTask: VolSync Backups\\nCron: 45 7 * * *
+DURATION:PT5M
+DTSTART:20261213T074500Z
+SUMMARY:[audiobookshelf] VolSync Backups
+UID:fd27be30-a134-5425-b1d7-718c801e05b8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sonarr-anime\\nTask: Postgres Backups\\nCron: 0 45 7 * * *
+DURATION:PT5M
+DTSTART:20261213T074500Z
+SUMMARY:[sonarr-anime] Postgres Backups
+UID:97143e10-a1c3-5b8c-89b4-3a4a87085477@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: audiobookshelf\\nTask: VolSync Backups\\nCron: 50 7 * * *
+DURATION:PT5M
+DTSTART:20261213T075000Z
+SUMMARY:[audiobookshelf] VolSync Backups
+UID:b5a85334-3195-5dd2-913c-effad7142238@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sparkyfitness\\nTask: Postgres Backups\\nCron: 0 50 7 * * *
+DURATION:PT5M
+DTSTART:20261213T075000Z
+SUMMARY:[sparkyfitness] Postgres Backups
+UID:222c82fd-d164-5bbb-95ef-5951d419420b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 55 7 * * *
+DURATION:PT5M
+DTSTART:20261213T075500Z
+SUMMARY:[backrest] VolSync Backups
+UID:083f844e-4b90-5629-814b-c5f561c36d1e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: streamystats\\nTask: Postgres Backups\\nCron: 0 55 7 * * *
+DURATION:PT5M
+DTSTART:20261213T075500Z
+SUMMARY:[streamystats] Postgres Backups
+UID:dc82461c-14ef-5178-8a37-8682d59fe2b6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: backrest\\nTask: VolSync Backups\\nCron: 0 8 * * *
+DURATION:PT5M
+DTSTART:20261213T080000Z
+SUMMARY:[backrest] VolSync Backups
+UID:be2bf3a1-d16f-5636-9b13-185040f15ed1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: thingport\\nTask: Postgres Backups\\nCron: 0 0 8 * * *
+DURATION:PT5M
+DTSTART:20261213T080000Z
+SUMMARY:[thingport] Postgres Backups
+UID:7a9fec76-0e93-5487-8001-156d99dbb28e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: bazarr\\nTask: VolSync Backups\\nCron: 5 8 * * *
+DURATION:PT5M
+DTSTART:20261213T080500Z
+SUMMARY:[bazarr] VolSync Backups
+UID:aad5bccf-ea7e-53c3-becf-7b73fd9d9879@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: vaultwarden\\nTask: Postgres Backups\\nCron: 0 5 8 * * *
+DURATION:PT5M
+DTSTART:20261213T080500Z
+SUMMARY:[vaultwarden] Postgres Backups
+UID:f95f741f-1936-5250-bcee-2e537613d8e2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 10 8 * * *
+DURATION:PT5M
+DTSTART:20261213T081000Z
+SUMMARY:[dawarich] VolSync Backups
+UID:b020a437-e64c-5c5b-abb8-b13a2b498efd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: yamtrack\\nTask: Postgres Backups\\nCron: 0 10 8 * * *
+DURATION:PT5M
+DTSTART:20261213T081000Z
+SUMMARY:[yamtrack] Postgres Backups
+UID:3ad644f8-994c-51ef-9ade-47abc3ea874e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 15 8 * * *
+DURATION:PT5M
+DTSTART:20261213T081500Z
+SUMMARY:[dawarich] VolSync Backups
+UID:571deba1-922f-55fa-a980-527875c99721@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: dawarich\\nTask: VolSync Backups\\nCron: 20 8 * * *
+DURATION:PT5M
+DTSTART:20261213T082000Z
+SUMMARY:[dawarich] VolSync Backups
+UID:b2c9f78f-a073-57be-a5fe-0d3680569624@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: foldergram\\nTask: VolSync Backups\\nCron: 25 8 * * *
+DURATION:PT5M
+DTSTART:20261213T082500Z
+SUMMARY:[foldergram] VolSync Backups
+UID:49402f5c-9ba4-518f-b4c8-56ab869d12d3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: freshrss\\nTask: VolSync Backups\\nCron: 30 8 * * *
+DURATION:PT5M
+DTSTART:20261213T083000Z
+SUMMARY:[freshrss] VolSync Backups
+UID:78410821-6950-5655-a645-fe07a8bce02e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: frigate\\nTask: VolSync Backups\\nCron: 35 8 * * *
+DURATION:PT5M
+DTSTART:20261213T083500Z
+SUMMARY:[frigate] VolSync Backups
+UID:d5dc8f2a-c437-537c-aaed-1f06e13a3653@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 8 * * *
+DURATION:PT5M
+DTSTART:20261213T084000Z
+SUMMARY:[grimmory] VolSync Backups
+UID:0ebd3f26-13d8-5388-98fb-b36a9c3572ec@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grocy\\nTask: VolSync Backups\\nCron: 45 8 * * *
+DURATION:PT5M
+DTSTART:20261213T084500Z
+SUMMARY:[grocy] VolSync Backups
+UID:b36e911a-1976-523b-918d-8d212f67fcb7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: home-assistant\\nTask: VolSync Backups\\nCron: 50 8 * * *
+DURATION:PT5M
+DTSTART:20261213T085000Z
+SUMMARY:[home-assistant] VolSync Backups
+UID:9ad1e413-c2a3-5e50-9ffa-b008fd9fd1f3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: houndarr\\nTask: VolSync Backups\\nCron: 55 8 * * *
+DURATION:PT5M
+DTSTART:20261213T085500Z
+SUMMARY:[houndarr] VolSync Backups
+UID:9969b6cd-2a57-5cf5-94d3-9b61c70fb981@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: diun\\nTask: Diun Tasks\\nCron: 0 9 * * *
+DURATION:PT5M
+DTSTART:20261213T090000Z
+SUMMARY:[diun] Diun Tasks
+UID:d5694453-0058-5113-afb9-ebf97947ae20@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: immich\\nTask: VolSync Backups\\nCron: 0 9 * * *
+DURATION:PT5M
+DTSTART:20261213T090000Z
+SUMMARY:[immich] VolSync Backups
+UID:bcb539b4-a2d8-56ea-9e95-2a0d9d780df5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: jellyfin\\nTask: VolSync Backups\\nCron: 5 9 * * *
+DURATION:PT5M
+DTSTART:20261213T090500Z
+SUMMARY:[jellyfin] VolSync Backups
+UID:c014478e-df5b-5491-bbdb-e9346d2e4e55@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: job-ops\\nTask: VolSync Backups\\nCron: 10 9 * * *
+DURATION:PT5M
+DTSTART:20261213T091000Z
+SUMMARY:[job-ops] VolSync Backups
+UID:50db9734-de08-5864-a272-05b71a305e91@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: karakeep\\nTask: VolSync Backups\\nCron: 15 9 * * *
+DURATION:PT5M
+DTSTART:20261213T091500Z
+SUMMARY:[karakeep] VolSync Backups
+UID:f1cc29fe-5877-5506-b120-079bc95c9e41@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: komodo\\nTask: VolSync Backups\\nCron: 20 9 * * *
+DURATION:PT5M
+DTSTART:20261213T092000Z
+SUMMARY:[komodo] VolSync Backups
+UID:48dec244-4dc1-56c7-a40e-efee4a5fdfa6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: lidarr\\nTask: VolSync Backups\\nCron: 25 9 * * *
+DURATION:PT5M
+DTSTART:20261213T092500Z
+SUMMARY:[lidarr] VolSync Backups
+UID:f330f78e-3cde-55e0-a348-83d24f80213f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: actual\\nTask: VolSync Backups\\nCron: 30 9 * * 0
+DURATION:PT5M
+DTSTART:20261213T093000Z
+SUMMARY:[actual] VolSync Backups
+UID:1c6ca670-0923-528f-9add-7c2070ccf961@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 30 9 * * *
+DURATION:PT5M
+DTSTART:20261213T093000Z
+SUMMARY:[matrix-synapse] VolSync Backups
+UID:21265c93-1d6a-5c1e-a9b0-61f1cc4e5ba5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: bazarr\\nTask: VolSync Backups\\nCron: 35 9 * * 0
+DURATION:PT5M
+DTSTART:20261213T093500Z
+SUMMARY:[bazarr] VolSync Backups
+UID:73b4853f-db69-57e5-9ffb-8d99637ef971@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 35 9 * * *
+DURATION:PT5M
+DTSTART:20261213T093500Z
+SUMMARY:[matrix-synapse] VolSync Backups
+UID:5da64046-00c6-5ee6-a485-f5b3a9c3d652@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 9 * * 0
+DURATION:PT5M
+DTSTART:20261213T094000Z
+SUMMARY:[grimmory] VolSync Backups
+UID:15bec3a7-1493-5af3-a9ab-b8aec6f5bbba@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 40 9 * * *
+DURATION:PT5M
+DTSTART:20261213T094000Z
+SUMMARY:[matrix-synapse] VolSync Backups
+UID:bd040594-a97e-5fdb-a616-655c97e55038@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: karakeep\\nTask: VolSync Backups\\nCron: 45 9 * * 0
+DURATION:PT5M
+DTSTART:20261213T094500Z
+SUMMARY:[karakeep] VolSync Backups
+UID:c5e0552b-44c0-5e5c-a01b-7495abcfe29e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: matrix-synapse\\nTask: VolSync Backups\\nCron: 45 9 * * *
+DURATION:PT5M
+DTSTART:20261213T094500Z
+SUMMARY:[matrix-synapse] VolSync Backups
+UID:3adcae77-0c27-58a5-a3ef-7935a72ab7cb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: mealie\\nTask: VolSync Backups\\nCron: 50 9 * * *
+DURATION:PT5M
+DTSTART:20261213T095000Z
+SUMMARY:[mealie] VolSync Backups
+UID:4c7b97da-ffa4-53ad-a2e4-0f3c2666095e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: medialyze\\nTask: VolSync Backups\\nCron: 55 9 * * *
+DURATION:PT5M
+DTSTART:20261213T095500Z
+SUMMARY:[medialyze] VolSync Backups
+UID:42a8fa80-8157-5627-8168-c000f60c80f3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 9 * * 0
+DURATION:PT5M
+DTSTART:20261213T095500Z
+SUMMARY:[paperless-ngx] VolSync Backups
+UID:0c592960-faed-54ab-b29a-b14ba8532ebc@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: music-grabber\\nTask: VolSync Backups\\nCron: 0 10 * * *
+DURATION:PT5M
+DTSTART:20261213T100000Z
+SUMMARY:[music-grabber] VolSync Backups
+UID:80916728-c822-54a2-863f-e7fe498d3aa0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 0 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T100000Z
+SUMMARY:[prowlarr] VolSync Backups
+UID:57a22692-ecd8-5b47-aa1e-1649493f9c9e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: n8n\\nTask: VolSync Backups\\nCron: 5 10 * * *
+DURATION:PT5M
+DTSTART:20261213T100500Z
+SUMMARY:[n8n] VolSync Backups
+UID:548e46f0-7813-56f0-890d-42f34e99993f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: rybbit\\nTask: VolSync Backups\\nCron: 5 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T100500Z
+SUMMARY:[rybbit] VolSync Backups
+UID:4e3b5389-580a-53fe-9aaf-40295c1f3118@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: navidrome\\nTask: VolSync Backups\\nCron: 10 10 * * *
+DURATION:PT5M
+DTSTART:20261213T101000Z
+SUMMARY:[navidrome] VolSync Backups
+UID:b9b95320-c059-50a1-9b87-317550f0b146@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sparkyfitness\\nTask: VolSync Backups\\nCron: 10 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T101000Z
+SUMMARY:[sparkyfitness] VolSync Backups
+UID:e92a9c5b-4329-59ef-835a-0b57c61b6ec0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 15 10 * * *
+DURATION:PT5M
+DTSTART:20261213T101500Z
+SUMMARY:[paperless-ngx] VolSync Backups
+UID:42a0d919-c48c-583b-85ad-f878a06df1aa@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: vaultwarden\\nTask: VolSync Backups\\nCron: 15 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T101500Z
+SUMMARY:[vaultwarden] VolSync Backups
+UID:e0de6295-0eed-560d-95ea-958a1759d712@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 20 10 * * *
+DURATION:PT5M
+DTSTART:20261213T102000Z
+SUMMARY:[paperless-ngx] VolSync Backups
+UID:4d62a785-bdcc-521a-ad38-2281cd6371aa@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 25 10 * * *
+DURATION:PT5M
+DTSTART:20261213T102500Z
+SUMMARY:[paperless-ngx] VolSync Backups
+UID:7dcebf05-67ce-5639-991e-057c41aff64f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: actual\\nTask: VolSync Backups\\nCron: 30 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T103000Z
+SUMMARY:[actual] VolSync Backups
+UID:7e9c37cd-16b0-5ff7-b445-a4c3aa8faf78@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 30 10 * * *
+DURATION:PT5M
+DTSTART:20261213T103000Z
+SUMMARY:[paperless-ngx] VolSync Backups
+UID:dd01fb7d-47e1-56b0-964b-e68ca506daad@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: bazarr\\nTask: VolSync Backups\\nCron: 35 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T103500Z
+SUMMARY:[bazarr] VolSync Backups
+UID:40f3f49c-06af-5c28-bdf6-957799b567e7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pipedash\\nTask: VolSync Backups\\nCron: 35 10 * * *
+DURATION:PT5M
+DTSTART:20261213T103500Z
+SUMMARY:[pipedash] VolSync Backups
+UID:19b1a28f-9e6f-5cc9-8f04-369a25a642ed@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: grimmory\\nTask: VolSync Backups\\nCron: 40 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T104000Z
+SUMMARY:[grimmory] VolSync Backups
+UID:71095ca2-54d3-56f7-b694-d19d3612f77b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: posterizarr\\nTask: VolSync Backups\\nCron: 40 10 * * *
+DURATION:PT5M
+DTSTART:20261213T104000Z
+SUMMARY:[posterizarr] VolSync Backups
+UID:b870405d-779a-5990-a3e0-739e852cf978@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: karakeep\\nTask: VolSync Backups\\nCron: 45 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T104500Z
+SUMMARY:[karakeep] VolSync Backups
+UID:4c8298e1-5d2c-5aea-adc0-05ed84ca26dd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 45 10 * * *
+DURATION:PT5M
+DTSTART:20261213T104500Z
+SUMMARY:[postiz] VolSync Backups
+UID:0c0888c2-0000-5550-a613-01ecd0c6243a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: mealie\\nTask: VolSync Backups\\nCron: 50 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T105000Z
+SUMMARY:[mealie] VolSync Backups
+UID:102aa1ef-946d-578a-a4dc-0c243ba9fee5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: postiz\\nTask: VolSync Backups\\nCron: 50 10 * * *
+DURATION:PT5M
+DTSTART:20261213T105000Z
+SUMMARY:[postiz] VolSync Backups
+UID:1f2bd0fb-50e3-558d-9be8-722f024dcd9d@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 55 10 * * 0
+DURATION:PT5M
+DTSTART:20261213T105500Z
+SUMMARY:[paperless-ngx] VolSync Backups
+UID:e987b40e-35a0-5c26-a4f8-9190906ee5ea@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: pricebuddy\\nTask: VolSync Backups\\nCron: 55 10 * * *
+DURATION:PT5M
+DTSTART:20261213T105500Z
+SUMMARY:[pricebuddy] VolSync Backups
+UID:880bb5a9-533e-5bce-8a86-a493270bee3c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 0 11 * * *
+DURATION:PT5M
+DTSTART:20261213T110000Z
+SUMMARY:[prowlarr] VolSync Backups
+UID:1b96372a-2dcc-5d5b-a040-67d239985f14@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: prowlarr\\nTask: VolSync Backups\\nCron: 0 11 * * 0
+DURATION:PT5M
+DTSTART:20261213T110000Z
+SUMMARY:[prowlarr] VolSync Backups
+UID:879a5a0c-3e85-5aeb-8c0e-01a124d763e5@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 5 11 * * *
+DURATION:PT5M
+DTSTART:20261213T110500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:ab420e76-cf16-59ea-9fc2-f94d405b73fd@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: rybbit\\nTask: VolSync Backups\\nCron: 5 11 * * 0
+DURATION:PT5M
+DTSTART:20261213T110500Z
+SUMMARY:[rybbit] VolSync Backups
+UID:24e3f3f9-ce37-5d53-a9db-730a0a60a456@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 10 11 * * *
+DURATION:PT5M
+DTSTART:20261213T111000Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:89116821-cd99-5765-817f-30251a1e2f85@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sparkyfitness\\nTask: VolSync Backups\\nCron: 10 11 * * 0
+DURATION:PT5M
+DTSTART:20261213T111000Z
+SUMMARY:[sparkyfitness] VolSync Backups
+UID:93cf44c0-9a3a-5404-9976-2e13a12b13c4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: radarr\\nTask: VolSync Backups\\nCron: 15 11 * * *
+DURATION:PT5M
+DTSTART:20261213T111500Z
+SUMMARY:[radarr] VolSync Backups
+UID:9c4bb200-10cf-5c44-9a73-4c97fd5315e0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: vaultwarden\\nTask: VolSync Backups\\nCron: 15 11 * * 0
+DURATION:PT5M
+DTSTART:20261213T111500Z
+SUMMARY:[vaultwarden] VolSync Backups
+UID:c9f50c13-d11b-5da9-ad44-724eb5696df9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: radarr-4k\\nTask: VolSync Backups\\nCron: 20 11 * * *
+DURATION:PT5M
+DTSTART:20261213T112000Z
+SUMMARY:[radarr-4k] VolSync Backups
+UID:db5ec112-d435-5986-8da2-ed9456b83f10@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: radarr-anime\\nTask: VolSync Backups\\nCron: 25 11 * * *
+DURATION:PT5M
+DTSTART:20261213T112500Z
+SUMMARY:[radarr-anime] VolSync Backups
+UID:ffcb877a-b3f5-5b1a-8dad-1a6cad7450e1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: radarr-standup\\nTask: VolSync Backups\\nCron: 30 11 * * *
+DURATION:PT5M
+DTSTART:20261213T113000Z
+SUMMARY:[radarr-standup] VolSync Backups
+UID:6722cfc5-8fe2-51e9-80a3-39300f4c78b4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: rybbit\\nTask: VolSync Backups\\nCron: 35 11 * * *
+DURATION:PT5M
+DTSTART:20261213T113500Z
+SUMMARY:[rybbit] VolSync Backups
+UID:28a7c88c-bc7d-52a8-9532-18035f59d057@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: searxng\\nTask: VolSync Backups\\nCron: 40 11 * * *
+DURATION:PT5M
+DTSTART:20261213T114000Z
+SUMMARY:[searxng] VolSync Backups
+UID:c9b04aa1-1f32-5b75-bff6-ade192bfc49f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: seerr\\nTask: VolSync Backups\\nCron: 45 11 * * *
+DURATION:PT5M
+DTSTART:20261213T114500Z
+SUMMARY:[seerr] VolSync Backups
+UID:e237f5e4-275a-572b-8454-92f32d8a29ac@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: shelfmark\\nTask: VolSync Backups\\nCron: 50 11 * * *
+DURATION:PT5M
+DTSTART:20261213T115000Z
+SUMMARY:[shelfmark] VolSync Backups
+UID:00575f16-3b01-56ec-a43f-6d65de8f95a6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sonarr\\nTask: VolSync Backups\\nCron: 55 11 * * *
+DURATION:PT5M
+DTSTART:20261213T115500Z
+SUMMARY:[sonarr] VolSync Backups
+UID:dcbfe40b-0483-5b27-bc1f-53734117cf1a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
+DURATION:PT5M
+DTSTART:20261213T120000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:a9b1a0fd-cfcd-5ce6-8000-8734c6e6ddc2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sonarr-4k\\nTask: VolSync Backups\\nCron: 0 12 * * *
+DURATION:PT5M
+DTSTART:20261213T120000Z
+SUMMARY:[sonarr-4k] VolSync Backups
+UID:6f680a3a-7470-5d3c-9f76-17d0efd0fa3c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sonarr-anime\\nTask: VolSync Backups\\nCron: 5 12 * * *
+DURATION:PT5M
+DTSTART:20261213T120500Z
+SUMMARY:[sonarr-anime] VolSync Backups
+UID:7a1ea1f2-c8d5-51e2-8ef2-a413051e90a4@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: sparkyfitness\\nTask: VolSync Backups\\nCron: 10 12 * * *
+DURATION:PT5M
+DTSTART:20261213T121000Z
+SUMMARY:[sparkyfitness] VolSync Backups
+UID:e154079b-73f6-514a-8df8-05715b68a8fc@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: subwave\\nTask: VolSync Backups\\nCron: 15 12 * * *
+DURATION:PT5M
+DTSTART:20261213T121500Z
+SUMMARY:[subwave] VolSync Backups
+UID:e23a1cb6-cd58-5499-b96c-1286e1aea1a3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: tdarr\\nTask: VolSync Backups\\nCron: 20 12 * * *
+DURATION:PT5M
+DTSTART:20261213T122000Z
+SUMMARY:[tdarr] VolSync Backups
+UID:9bf8a7d3-57fc-54eb-82f0-a899045fc2a8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: tdarr\\nTask: VolSync Backups\\nCron: 25 12 * * *
+DURATION:PT5M
+DTSTART:20261213T122500Z
+SUMMARY:[tdarr] VolSync Backups
+UID:394f3112-72c2-5238-8b56-c7ba44c9cc8a@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: thingport\\nTask: VolSync Backups\\nCron: 30 12 * * *
+DURATION:PT5M
+DTSTART:20261213T123000Z
+SUMMARY:[thingport] VolSync Backups
+UID:cc280614-856e-5270-877d-7712acc10d30@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: trek\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261213T123500Z
+SUMMARY:[trek] VolSync Backups
+UID:0371d8cb-2985-538c-9964-855b88700ad8@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: trek\\nTask: VolSync Backups\\nCron: 40 12 * * *
+DURATION:PT5M
+DTSTART:20261213T124000Z
+SUMMARY:[trek] VolSync Backups
+UID:bb07e3b3-7dd6-5c37-8024-d6eb2d1a9ac3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: vaultwarden\\nTask: VolSync Backups\\nCron: 45 12 * * *
+DURATION:PT5M
+DTSTART:20261213T124500Z
+SUMMARY:[vaultwarden] VolSync Backups
+UID:db49998b-10ee-5f3b-88a9-a974e84a1cfa@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
+DURATION:PT5M
+DTSTART:20261213T180000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:0f4fd30e-1352-590a-a31d-369bae0c8560@alexlebens.dev
 END:VEVENT
 END:VCALENDAR
