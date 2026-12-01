@@ -30,9 +30,9 @@ Manages Custom Resource Definitions (CRDs) including:
 
 ### Controller Architecture & Decoupled Observability
 
-The operator runs in the `garage-operator` namespace with decoupled telemetry and alert rules:
+The operator runs in the `garage-operator` namespace with decoupled telemetry:
 
-- **Operator Metrics & Alerts**: Dispatches controller health metrics via `ServiceMonitor` and includes Prometheus alerting rules for controller operations and cluster reconciliation failures.
+- **Operator Metrics**: Dispatches controller health metrics via `ServiceMonitor`. Garage alerting rules are centralized in [Kube Prometheus Stack](./kube-prometheus-stack.md) (`PrometheusRule/garage`) so they cover all tiers (`ps02sn`, `cl01tl`, and `ps10rp`) independently of the operator lifecycle.
 - **Cluster Isolation**: Storage clusters are provisioned as independent standalone charts (`garage-b` in namespace `garage-b`), allowing independent upgrades, lifecycle management, and resource allocation.
 - **Controller Scope**: Operates as a cluster-wide Kubernetes controller reconciling `GarageCluster` resources across dedicated namespaces.
 

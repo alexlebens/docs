@@ -45,7 +45,7 @@ External bare-metal hosts and standalone IoT hardware are integrated directly vi
 - **DNS Infrastructure**: Scrapes PowerDNS metrics on local DNS resolvers (`ps08rp`, `ps09rp`).
 - **Hardware & Power Telemetry**: Monitors Eaton UPS runtime, battery charge, and power consumption via `nut-exporter` (`ps08rp`), and server remote management via [PiKVM](../../Hardware/Raspberry%20Pi/pikvm.md) (`dv02kv`).
 - **IoT & Environment**: Ingests temperature, humidity, CO2, and PM2.5 metrics from [AirGradient One](../../Hardware/IoT/airgradient-one.md) monitors (`it01ag`).
-- **Distributed Storage**: Scrapes Garage S3 storage engine metrics from [ps10rp](../../Hardware/Raspberry%20Pi/ps10rp.md) over Tailscale using bearer token authentication.
+- **Distributed Storage**: Scrapes Garage S3 storage engine metrics from [ps10rp](../../Hardware/Raspberry%20Pi/ps10rp.md) over Tailscale using bearer token authentication, and hosts the centralized `garage` `PrometheusRule` covering availability, storage, cluster health, and quota alerts across `ps02sn`, `cl01tl` (`cluster-b`), and `ps10rp`.
 - **Synthetic Blackbox Probes**: In-cluster and external Blackbox probers continuously monitor HTTP 2xx uptime for all core cluster endpoints and public ingress routes.
 
 ### Authentication & Security
