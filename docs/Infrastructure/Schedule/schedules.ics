@@ -226,6 +226,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:92ad65dd-66ac-5b4d-9af6-971f17d45ca9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261201T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:db0d190c-4fa8-54dd-af2f-3f4059c9307f@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261201T030000Z
@@ -2261,6 +2268,13 @@ DURATION:PT5M
 DTSTART:20261202T030000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:fbed2fc8-ddf0-5809-8fa3-7f23ede531af@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261202T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:d93bb7fd-5ca8-5913-bdc9-57936e3d0f35@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
@@ -4300,6 +4314,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:37027a75-9bce-529a-928f-82b80fa1d54d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261203T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:8fa3e721-91da-5ef0-a32a-54f0712b51d2@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261203T030000Z
@@ -6337,6 +6358,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:c4d11999-7536-5f21-972d-226c350f655d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261204T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:8dd2225e-3dc3-5440-9959-098b47ac6bb0@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261204T030000Z
@@ -7688,6 +7716,13 @@ SUMMARY:[affine] S3 Bucket Backups
 UID:9673bbbc-1b80-5dc8-9c75-f41801d12ab3@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261205T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:cfb6d493-e7e5-58f2-8288-65988007f323@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261205T030000Z
@@ -8759,6 +8794,13 @@ SUMMARY:[affine] S3 Bucket Backups
 UID:bc2be842-f8c1-5e5e-b9f0-571b98f8d88a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261206T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:0062f06c-3f9e-58a8-b7a2-4518e80c27af@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261206T030000Z
@@ -9795,6 +9837,13 @@ SUMMARY:[affine] S3 Bucket Backups
 UID:f186bec6-0a7d-55bc-9ae6-2149b8f846e1@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261207T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:747beaa2-192c-5f43-b3ea-205d83185af1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261207T030000Z
@@ -10822,6 +10871,13 @@ DURATION:PT5M
 DTSTART:20261208T030000Z
 SUMMARY:[affine] S3 Bucket Backups
 UID:415d7af1-1fb0-5a63-9956-e857fc238553@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261208T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:11f0771a-4ba6-5ccb-9baa-d5a2550186d2@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
@@ -11853,6 +11909,13 @@ SUMMARY:[affine] S3 Bucket Backups
 UID:c6a958eb-49c2-54d8-bdc9-df79c7e1b19f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261209T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:e31ee4dc-7ec1-5f86-b457-02971aaa16ca@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261209T030000Z
@@ -12880,6 +12943,13 @@ DURATION:PT5M
 DTSTART:20261210T030000Z
 SUMMARY:[affine] S3 Bucket Backups
 UID:87e21cf6-ebf7-5093-81b7-e35b70cbbfe3@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261210T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:05cc1889-d298-5943-8c13-2f00ae938e45@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
@@ -13911,6 +13981,13 @@ SUMMARY:[affine] S3 Bucket Backups
 UID:e61090a6-b6eb-51be-8159-7b00d34a6b26@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261211T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:c33ff3b0-38ae-5526-bda3-b764ef01a44c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261211T030000Z
@@ -14917,6 +14994,13 @@ DURATION:PT5M
 DTSTART:20261212T030000Z
 SUMMARY:[affine] S3 Bucket Backups
 UID:19081684-803a-58e2-8261-a73ff5994984@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261212T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:bd94bc36-3b41-536a-9934-7f03f76cba34@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
@@ -15990,6 +16074,13 @@ SUMMARY:[affine] S3 Bucket Backups
 UID:7cda1db2-8d18-5a2a-bff3-c6c3e9339f88@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261213T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:8b2d9eff-d13c-5c72-9609-254e240839eb@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *
 DURATION:PT5M
 DTSTART:20261213T030000Z
@@ -17024,6 +17115,13 @@ DURATION:PT5M
 DTSTART:20261214T030000Z
 SUMMARY:[affine] S3 Bucket Backups
 UID:a656b5d9-de63-5c86-a6c2-066428d05ee1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 3 * * *
+DURATION:PT5M
+DTSTART:20261214T030000Z
+SUMMARY:[gitea] Gitea Tasks
+UID:9dbe2181-3486-55c6-aeeb-8ad03a77336e@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: stack\\nTask: Stack Tasks\\nCron: 0 3 * * *

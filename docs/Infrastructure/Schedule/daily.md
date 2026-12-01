@@ -21,6 +21,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
+    | 03:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
@@ -268,6 +269,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
+    | 03:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |

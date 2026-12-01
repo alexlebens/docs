@@ -41,6 +41,7 @@ The cluster runs dedicated Gitea Actions runners (`act_runner`) deployed as a St
 - **Docker-in-Docker Execution**: Pipelines run containerized workloads using DinD (`docker:dind`), providing consistent build environments without socket-mounting the Kubernetes host.
 - **Automated Workflows**: Powers all CI/CD pipelines including linting, Helm chart and manifest rendering tests, container image builds/releases, and automated security scans. See the [Workflows Documentation](../../Infrastructure/Configuration/workflows.md) for full pipeline specs.
 - **Secret Integration**: Workflows authenticate to OpenBao via projected Kubernetes ServiceAccount tokens (`audience: openbao`) to dynamically retrieve build secrets and credentials without static token injection.
+- **S3 Actions Cache & Pruning**: Runners store Actions caches in `gitea-assets/actions-cache` on [`garage-b`](garage-b.md). Because `gitea-runner` disables built-in eviction when `cache.s3` is enabled and Garage does not support S3 lifecycle rules, the `gitea-actions-cache-prune` CronJob runs daily (`0 3 * * *` America/Chicago) to delete cache entries whose metadata `usedAt` is older than 7 days along with orphaned blobs.
 
 ### GitOps Core & Cluster Criticality
 
@@ -88,6 +89,7 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 | Job Type          | Schedule      |
 | ----------------- | ------------- |
 | Gitea Tasks       | `0 */6 * * *` |
+| Gitea Tasks       | `0 3 * * *`   |
 | Postgres Backups  | `0 0 0 * * *` |
 | S3 Bucket Backups | `0 0 * * *`   |
 | S3 Bucket Backups | `0 0 * * 0`   |
