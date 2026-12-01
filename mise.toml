@@ -9,7 +9,7 @@ GITEA_URL = "{{ env.GITEA_URL | default(value='https://gitea.alexlebens.dev') }}
 [tools]
 bats = "1.14.0"
 caddy = "2.11.9"
-jactionlint = "2.6.0"
+jactionlint = "2.7.0"
 lychee = "0.24.2"
 prettier = "3.10.1"
 python = "3.15.2"
