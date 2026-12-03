@@ -24,10 +24,10 @@ On `ps09rp`, it interfaces with a USB ALSA audio device to encode an RTSP audio 
 - **Host**: `ps09rp`
 - **Compose Location**: `infrastructure/hosts/ps09rp/mediamtx`
 - **Container**: `mediamtx`
-    - **Image**: `bluenviron/mediamtx:1.21.4-ffmpeg`
+    - **Image**: `bluenviron/mediamtx:1.22.0-ffmpeg`
     - **Ports**: `8554/tcp`, `8554/udp` (RTSP)
     - **Hardware Devices**: `/dev/snd` mounted with `privileged: true`
-    - **Pipeline**: Captures ALSA device `plughw:CARD=A28,DEV=0`, applies RNNoise neural speech denoising and normalization filters (`highpass`, `lowpass`, `equalizer`, `afftdn`, `volume`, `arnndn`, `speechnorm`), encodes with AAC, and publishes RTSP path `rtsp://127.0.0.1:8554/mic`
+    - **Pipeline**: Captures ALSA device `plughw:CARD=A28,DEV=0`, applies RNNoise neural speech denoising and normalization filters (`highpass`, `lowpass`, `equalizer`, `afftdn`, `volume`, `arnndn`, `speechnorm`, `alimiter`), encodes with AAC, and publishes RTSP path `rtsp://127.0.0.1:8554/mic`
 
 ## Schedules & Backups
 
