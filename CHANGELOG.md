@@ -2,6 +2,99 @@
 
 <!-- version list -->
 
+## v1.81.0 (2026-12-03)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`8b8f25f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8b8f25ffd6234c2ca3033b424e1d142bfdfe6ac1))
+
+- **deps**: Update dependency jactionlint to v2.7.0
+  ([`5e3d2cd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5e3d2cdc68a57d536947925c958f02fdf79efd24))
+
+- **deps**: Update dependency prettier to v3.10.2
+  ([`6f92b6c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6f92b6cf77478193bc36d614e9fca03ec6f10503))
+
+- **deps**: Update dependency shellcheck to v0.12.0
+  ([`9eaee0f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9eaee0f3290265cf683da8c5dce516a4aeeaf381))
+
+- **deps**: Update dependency trivy to v0.77.0
+  ([`51bb34e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/51bb34ebf6874efcdf454fbfd60ce16cd4856138))
+
+- **deps**: Update dependency uv to v0.13.12
+  ([`fc70a33`](http://gitea.alexlebens.dev/alexlebens/docs/commit/fc70a3303d518b279d2b2435ab4b5da5128ba19c))
+
+- **deps**: Update zensical to v0.1.5
+  ([`60d0a37`](http://gitea.alexlebens.dev/alexlebens/docs/commit/60d0a37ef208b5bc8c4efea77cd8d9be9a8bcc98))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`fa91793`](http://gitea.alexlebens.dev/alexlebens/docs/commit/fa91793128e14fc413e996cece93a789421e6370))
+
+- Auto-sync documentation infrastructure
+  ([`9459662`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9459662750fb6cf232e5e19e0f17cf4e622169a1))
+
+- Auto-sync documentation infrastructure
+  ([`cd1372b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cd1372b9364cfda83391138da9372c695335376c))
+
+- Auto-sync documentation infrastructure
+  ([`7dd284f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7dd284f3919a4a1aad723e6955735c7fa722985b))
+
+- Auto-sync documentation infrastructure
+  ([`7f9d297`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7f9d2974d36c067c4fce3c3279ae29cdba53c16b))
+
+- Auto-sync documentation infrastructure
+  ([`f0786fc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f0786fcdecfc01e75bc0f0b7fbf040e150191c5e))
+
+- Auto-sync documentation infrastructure
+  ([`f7d2362`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f7d2362817c9559973863b82559d3444de76cfb8))
+
+### Features
+
+- Add admin and read keys for cs01bb
+  ([`a7e87ac`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a7e87acf80b5a204880c73ca2edd6bafb44d6b6a))
+
+- Add generic garage rules
+  ([`3a80a22`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3a80a229ca5782b61d9c55eaaf443c1e97171b70))
+
+- Add host updates
+  ([`755df4f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/755df4f9630bba98a961e0f324c8941a95686324))
+
+- Add job to prune cache
+  ([`a44f750`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a44f750b2fe360ec1cb9436fb5bbb7dedbd30b9d))
+
+- Add multi cluster plan for config
+  ([`d6af303`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d6af30311f0378f69201e33e7a5d34a1bdc2cf1f))
+
+- Add plans
+  ([`1d9085c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1d9085cc36b650708b94a56d4e9fa0d42284efae))
+
+- Add post quantum planning doc
+  ([`79ba515`](http://gitea.alexlebens.dev/alexlebens/docs/commit/79ba515a20a5da5572c4734b865700a8e47a5d11))
+
+- Add renovate ai workflow plan
+  ([`33dc0f2`](http://gitea.alexlebens.dev/alexlebens/docs/commit/33dc0f231c897c08dd5ecce5efe18f7df5d9abcd))
+
+- Add triage with homlesgpt
+  ([`6917082`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6917082c3bd63de157dc25b2911dd0a6ad0ec222))
+
+- Integrate with kaneo
+  ([`06f4ee4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/06f4ee4cdc66df6b5c6391ee0e5606217e757b66))
+
+- Refactor to remove old key paths
+  ([`0b08d35`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0b08d35de93eee2f3ff532cad59b2f4b2b28ad44))
+
+- Refactor to use new config structure in bao
+  ([`a339fba`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a339fba3cf3cd3d451f225b5dfc71c3bafa6ed78))
+
+- Remove some apps
+  ([`956946d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/956946d1f1af1b5c6522fa952431d19f0752fdd9))
+
+- Update configuration of garage on ps02sn
+  ([`4f8934a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4f8934a8634792f041045722b9c4e80d97599656))
+
+
 ## v1.80.0 (2026-11-29)
 
 ### Documentation
