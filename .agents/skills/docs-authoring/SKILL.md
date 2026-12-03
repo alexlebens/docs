@@ -40,6 +40,7 @@ Every markdown page in `docs/docs/` follows a section-specific structure, frontm
 | **Hardware & Devices**                                     | `docs/Hardware/**/<device>.md`                  | [references/hardware.md](references/hardware.md)                           |
 | **Helm Charts**                                            | `docs/Helm Charts/<chart>.md`                   | [references/helm-chart.md](references/helm-chart.md)                       |
 | **Infrastructure Architecture & Config**                   | `docs/Infrastructure/Configuration/<topic>.md`  | [references/infrastructure-config.md](references/infrastructure-config.md) |
+| **Infrastructure Plans**                                   | `docs/Infrastructure/Plans/<plan>.md`           | Follow existing plan pages and sync with Kaneo (`kaneo` skill §3)          |
 | **Guides & Runbooks (SOPs)**                               | `docs/Guides/<Category>/<guide>.md`             | [references/guide.md](references/guide.md)                                 |
 | **Code Snippets & Section Indexes**                        | `docs/Code Snippets/<topic>.md` & `**/index.md` | [references/snippets-and-indexes.md](references/snippets-and-indexes.md)   |
 
