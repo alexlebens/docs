@@ -181,20 +181,46 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 | `id_rsa_host` (+ `-cert.pub`) | RSA (3072-bit) | `ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp` | None (`cipher=none`) | Rotate to `mldsa44-ed25519` on OpenSSH 10.6+ hosts; Ed25519 on older hosts (e.g., `ps02sn`); verify SSH CA cert support |
 | `id_rsa_vault` | RSA (3072-bit) | Vault / OpenBao | None (`cipher=none`) | Add passphrase; migrate off RSA-3072 to Ed25519 or `mldsa44-ed25519` once supported |
 
-1. **Verify SSH PQ key exchange** against every homelab host (`ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp`):
+#### Homelab Host OpenSSH & PQ Readiness
+
+| Host | Remote OpenSSH Version | Active KEX (with macOS Override) | `mldsa44-ed25519` Ready? | Upgrade Path |
+| :--- | :--- | :--- | :--- | :--- |
+| `pikvm` | `OpenSSH_10.3` (Arch / PiKVM) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Run `pikvm-update` once Arch/PiKVM ships OpenSSH 10.6+ (likely first host ready) |
+| `pd05wd` | `OpenSSH_10.2p1` (Ubuntu) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Keep `apt` updated; upgrade to next Ubuntu release / OpenSSH 10.6+ when available |
+| `unifi` | `OpenSSH_10.0p2` (Debian 13) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Managed via UniFi OS firmware updates |
+| `ps08rp` | `OpenSSH_9.2p1` (Debian 12) | `sntrup761x25519-sha512` | **No** (needs 10.6+) | Upgrade OS to Debian 13 (Trixie) for `mlkem768x25519-sha256`; future Debian 14 / backports for 10.6+ |
+| `ps09rp` | `OpenSSH_9.2p1` (Debian 12) | `sntrup761x25519-sha512` | **No** (needs 10.6+) | Upgrade OS to Debian 13 (Trixie) for `mlkem768x25519-sha256`; future Debian 14 / backports for 10.6+ |
+| `ps10rp` | `OpenSSH_9.2p1` (Debian 12) | `sntrup761x25519-sha512@openssh.com` | **No** (needs 10.6+) | Upgrade OS to Debian 13 (Trixie) for `mlkem768x25519-sha256`; future Debian 14 / backports for 10.6+ |
+| `ps02sn` | `OpenSSH_8.2` (Synology DSM) | `curve25519-sha256` (classical) | **No** (needs 10.6+) | Blocked on Synology DSM OpenSSH updates; keep SSH restricted to LAN/Tailscale and use Ed25519 |
+
+1. **Override macOS's classical KEX preference in `~/.ssh/config`:**
+
+    > [!WARNING]
+    > macOS ships `/etc/ssh/crypto/apple.conf` with `KexAlgorithms ^ecdh-sha2-nistp256`, which prepends classical `ecdh-sha2-nistp256` ahead of OpenSSH's post-quantum defaults and silently downgrades PQ-capable hosts (`pikvm`, `pd05wd`, `unifi`, `ps08rp`, `ps09rp`).
+
+    Prepend hybrid PQ algorithms in `~/.ssh/config` using `^` (this preserves classical fallback so older hosts like `ps02sn` continue working without breakage):
+
+    ```sshconfig
+    Host *
+      KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+    ```
+
+    Verify negotiated KEX per host:
 
     ```bash
     ssh -vv <host> 2>&1 | grep "kex: algorithm"
     ```
 
-    Confirm `mlkem768x25519-sha256` is selected. Upgrade any host still running OpenSSH `< 9.9`. Optionally enforce PQ KEX per-host in `~/.ssh/config`:
+2. **Audit SSH key usage before rotating or retiring keys:**
+    - Map where each key is referenced across remote `~/.ssh/authorized_keys`, GitHub, Gitea, Renovate config, Gitea Actions periphery, and Vault / OpenBao (`id_rsa_vault`, `id_rsa_host-cert.pub`) so no automation or host access breaks during rotation.
 
-    ```sshconfig
-    Host ps02sn ps08rp ps09rp pd05wd ps10rp
-      KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
-    ```
+3. **Upgrade homelab hosts to support PQ KEX (`mlkem768x25519-sha256`) and `mldsa44-ed25519`:**
+    - **Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`):** Already negotiate hybrid PQ KEX (`sntrup761x25519-sha512`) with the `~/.ssh/config` override. Upgrade to **Debian 13 (Trixie)** (`OpenSSH 10.0+`) to move to NIST-standardized `mlkem768x25519-sha256`, and watch for Debian 14 / backports for OpenSSH `10.6+` (`mldsa44-ed25519`).
+    - **Ubuntu (`pd05wd`) & Arch/PiKVM (`pikvm`):** Already negotiate `mlkem768x25519-sha256`. Keep `apt` / `pikvm-update` current; `pikvm` (Arch-based) will likely receive OpenSSH `10.6+` first.
+    - **UniFi (`unifi`):** Already negotiates `mlkem768x25519-sha256` on Debian 13 (`OpenSSH_10.0p2`); follow standard UniFi OS firmware updates.
+    - **Synology DSM (`ps02sn`):** Ships `OpenSSH_8.2` with no PQ KEX or `mldsa44-ed25519`. Because Synology lags behind upstream OpenSSH, keep SSH bound to LAN/Tailscale only, migrate its auth key from RSA-3072 to Ed25519, and re-check after major DSM updates.
 
-2. **Add passphrase encryption at rest** to interactive private keys (all active workstation keys currently use `cipher=none`, `kdf=none`):
+4. **Add passphrase encryption at rest** to interactive private keys (all active workstation keys currently use `cipher=none`, `kdf=none`):
 
     ```bash
     ssh-keygen -p -f ~/.ssh/<key>
@@ -208,11 +234,11 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
       UseKeychain yes
     ```
 
-3. **Migrate legacy RSA-3072 keys on hosts not yet running OpenSSH 10.6+** (such as Synology DSM on `ps02sn`):
+5. **Migrate legacy RSA-3072 keys on hosts not yet running OpenSSH 10.6+** (all 7 hosts today):
     - Replace `id_rsa_host` / `id_rsa_vault` with standard `ed25519` (`ssh-keygen -t ed25519`) as a clean interim step where `mldsa44-ed25519` is not yet accepted.
     - Because `id_rsa_host` is paired with an SSH certificate (`id_rsa_host-cert.pub`), verify whether the SSH CA (Vault / OpenBao) supports signing `ed25519` or `mldsa44-ed25519` keys before retiring the RSA cert.
 
-4. **Rotate supported hosts to hybrid post-quantum keys (`mldsa44-ed25519`):**
+6. **Rotate supported hosts to hybrid post-quantum keys (`mldsa44-ed25519`) once OpenSSH 10.6+ is available:**
 
     > [!IMPORTANT]
     > **Upgrade to OpenSSH 10.6+ before generating PQ user keys.** Local `OpenSSH_10.5p1` uses the experimental `ssh-mldsa44-ed25519@openssh.com` key format. OpenSSH 10.6 standardized this to `ssh-mldsa44-ed25519` (without the `@openssh.com` suffix), and keys created on 10.5 must be regenerated for 10.6+. Both client and server must run OpenSSH 10.6+.
@@ -264,9 +290,11 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 
 ## Rollout Order & Verification Checklist
 
+- [x] Override `/etc/ssh/crypto/apple.conf` in `~/.ssh/config` (`KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com`) and verify PQ KEX across `pikvm`, `pd05wd`, `unifi`, `ps08rp`, `ps09rp`, and `ps10rp` (with classical fallback intact for `ps02sn`).
 - [ ] Verify `X25519MLKEM768` on public endpoints and deploy default Traefik `TLSOption` (`minVersion: VersionTLS13`).
-- [ ] Verify `mlkem768x25519-sha256` across all SSH hosts (`ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp`) and add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
-- [ ] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072: rotate to `mldsa44-ed25519` on hosts upgraded to OpenSSH 10.6+ (and to Ed25519 on older hosts like `ps02sn`), archiving retired keys in `~/.ssh/old-keys/`.
+- [ ] Audit where each workstation SSH key is used (hosts, GitHub, Gitea, Renovate, Gitea Actions, Vault/OpenBao), then add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
+- [ ] Upgrade Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`) to Debian 13 (Trixie) for `mlkem768x25519-sha256` KEX, and track OpenSSH 10.6+ availability across hosts (and DSM updates for `ps02sn`).
+- [ ] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072: move to Ed25519 now, then rotate to `mldsa44-ed25519` as hosts reach OpenSSH 10.6+, archiving retired keys in `~/.ssh/old-keys/`.
 - [ ] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
 - [ ] Enable Cilium IPsec transparent encryption (`AES-256-GCM`) on `cl01tl` with keys managed via OpenBao + ESO, and verify with `cilium encrypt status`.
 - [ ] Provision internal `cert-manager` certs for OpenBao and transition OpenBao's TCP listener, Raft `retry_join`, ESO `ClusterSecretStore`, and unsealers from HTTP to TLS 1.3.
