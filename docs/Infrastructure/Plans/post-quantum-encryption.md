@@ -1,0 +1,272 @@
+---
+title: Post-Quantum Encryption Transition
+description: Homelab encryption inventory and phased implementation plan for transitioning TLS, cluster networking, secrets, and personal tooling to post-quantum cryptography
+icon: material/shield-lock-outline
+---
+
+<h1 align="center">Post-Quantum Encryption Transition</h1>
+
+<figure markdown="span">
+  ![OpenBao](/images/logos/openbao.webp){ width="250" loading=lazy .no-image-shadow }
+  <figcaption>Phased roadmap for auditing homelab encryption layers and enabling post-quantum key exchange and quantum-resistant transport across <code>cl01tl</code>, VPNs, and local tooling.</figcaption>
+</figure>
+
+</br>
+
+## Overview
+
+- **Tracking:** [INF-120](https://kaneo.alexlebens.dev/homelab/task/INF-120/post-quantum-encryption-transition) (Kaneo)
+
+Transitioning to post-quantum cryptography (PQC) prioritizes protecting **key exchange** today against *harvest-now, decrypt-later* attacks using NIST-standardized hybrid algorithms (`X25519MLKEM768` / `mlkem768x25519-sha256`). Symmetric encryption at rest and in transit (AES-256-GCM, ChaCha20-Poly1305) is already considered quantum-resistant, and authentication signatures (TLS certificates, SSH/Git signing keys) are not vulnerable to offline retroactive decryption.
+
+This plan is split into two parts:
+
+1. **Encryption Inventory** — a complete overview of where encryption is used across `cl01tl`, networking, storage, and local tooling, along with its current PQC status.
+2. **Recommended Implementation Steps** — prioritized actions, verification commands, and official implementation guides for [Traefik](../../Applications/cl01tl/traefik.md), [Cilium](../../Applications/cl01tl/cilium.md), [OpenBao](../../Applications/cl01tl/openbao.md), and local tooling.
+
+```mermaid
+flowchart TD
+    Client["Client / Browser / SSH<br/>(X25519MLKEM768 / mlkem768x25519-sha256)"] -->|"Public HTTPS (TLS 1.3)"| Edge["Cloudflare / Traefik v3.8.0<br/>(Hybrid PQ KEX Default)"]
+    Client -->|"Mesh VPN"| TS["Tailscale v1.104.7<br/>(WireGuard: Classical Curve25519)"]
+    Edge -->|"In-Cluster Traffic"| Cilium["Cilium 1.20.5<br/>(Unencrypted -> Target: IPsec AES-256-GCM)"]
+    TS -->|"Ingress / Node Access"| Cilium
+    Cilium -->|"Secrets & Raft"| Bao["OpenBao 2.7.3<br/>(Storage: AES-256-GCM; Listener: HTTP -> Target: TLS 1.3)"]
+    Cilium -->|"Backups & Disks"| Storage["Talos LUKS2 / VolSync / Backrest<br/>(Symmetric AES-256 / ChaCha20-Poly1305)"]
+```
+
+---
+
+## Part 1: Overview of Where Encryption Is Used
+
+| Layer | Component | Current Version / Config | Mechanism | Current PQC Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ingress TLS** | [Traefik](../../Applications/cl01tl/traefik.md) | `v3.8.0` (no custom `TLSOption`) | Go `crypto/tls` TLS 1.3 (`X25519MLKEM768` default) | **Hybrid PQ Active** — verify & pin `minVersion: VersionTLS13` |
+| **Edge / DNS Proxy** | Cloudflare | Managed edge + origin TLS | `X25519MLKEM768` on edge and origin | **Hybrid PQ Active** |
+| **Certificates (PKI)** | [cert-manager](../../Applications/cl01tl/cert-manager.md) | `v1.21.3` (Let's Encrypt) | ECDSA / RSA leaf certificates | **No Action Needed** — auth signatures aren't vulnerable to HNDL |
+| **Pod-to-Pod Network** | [Cilium](../../Applications/cl01tl/cilium.md) | `1.20.5` (`encryption` disabled) | Plaintext native routing | **Unencrypted** — enable IPsec (`AES-256-GCM`) for PQ-safe transport |
+| **Mesh VPN** | [Tailscale](../../Applications/cl01tl/tailscale-operator.md) | `v1.104.7` | WireGuard (`Curve25519` ECDH) | **Classical Only** — WireGuard lacks protocol agility; rely on inner PQ TLS/SSH |
+| **Secrets Engine** | [OpenBao](../../Applications/cl01tl/openbao.md) | `2.7.3` (`tls_disable = 1`) | AES-256-GCM at rest; HTTP internally | **At-Rest PQ-Safe / In-Transit Unencrypted** — enable internal TLS |
+| **Node OS & etcd** | [Talos Linux](../../Applications/cl01tl/talos.md) | Talos `v1alpha1` | LUKS2 (`AES-XTS-256`), etcd AES-256, Go TLS API | **PQ-Safe** — symmetric at rest; keep Talos updated for Go PQ TLS |
+| **Backups** | [VolSync](../../Applications/cl01tl/volsync.md) & [Backrest](../../Applications/cl01tl/backrest.md) | Restic / Kopia | AES-256 / ChaCha20-Poly1305 | **PQ-Safe** — ensure 256-bit random repository passphrases |
+| **Remote Shell (KEX)** | OpenSSH (local workstation) | `OpenSSH_10.5p1` | `mlkem768x25519-sha256` default KEX | **Hybrid PQ Active** — verify remote hosts run OpenSSH 9.9+; upgrade to 10.6+ for standardized PQ keys |
+| **SSH User Keys** | Local `~/.ssh` keypairs | 4× Ed25519, 2× RSA-3072 (`cipher=none`) | Asymmetric auth + `id_rsa_host-cert.pub` | **Hardening Needed** — add passphrases; migrate RSA-3072 to Ed25519 or `mldsa44-ed25519` (OpenSSH 10.6+) |
+| **File / Secret Encryption** | `age` (local workstation) | `v1.3.2` | Native `X25519` (default) or hybrid `ML-KEM-768 + X25519` (`-pq`) | **Opt-In Available** — generate new `age1pq1...` keys with `age-keygen -pq` |
+| **Git / SSH Signing** | GitHub & Gitea `ed25519` keys | Standard Ed25519 | Asymmetric signatures | **Wait on Ecosystem** — keep Ed25519 until GitHub/Gitea (`x/crypto/ssh`) accept `ssh-mldsa44-ed25519` |
+
+> [!NOTE]
+> **Why Tailscale & Cilium WireGuard Are Not Natively PQ:** WireGuard intentionally rejects cryptographic protocol agility and fixes its handshake to Curve25519 ECDH. For cluster-internal traffic, Cilium's **IPsec** mode uses symmetric pre-shared keys (AES-256-GCM), which is quantum-resistant today. For Tailscale traffic, end-to-end PQ TLS (Traefik) and PQ SSH inside the tunnel provide quantum resistance without waiting for a WireGuard protocol revision.
+
+---
+
+## Part 2: Recommended Implementation Steps
+
+### Step 1: Verify & Harden Traefik Ingress TLS (Quick Win)
+
+Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but adding an explicit default `TLSOption` prevents accidental TLS 1.2 downgrades and documents the intended curve priority.
+
+1. **Verify current negotiation** from a client with OpenSSL 3.5+ (or a recent `curl` / browser DevTools Security tab):
+
+    ```bash
+    openssl s_client -connect docs.alexlebens.dev:443 -groups X25519MLKEM768 </dev/null 2>/dev/null \
+      | grep -E "Protocol|Server Temp Key|Peer signature"
+    ```
+
+2. **Add a default `TLSOption`** in `infrastructure/clusters/cl01tl/helm/traefik/templates/tls-option.yaml`:
+
+    ```yaml
+    apiVersion: traefik.io/v1alpha1
+    kind: TLSOption
+    metadata:
+      name: default
+      namespace: traefik
+    spec:
+      minVersion: VersionTLS13
+      curvePreferences:
+        - X25519MLKEM768
+        - X25519
+        - CurveP256
+    ```
+
+    > [!WARNING]
+    > Never define `curvePreferences` without listing `X25519MLKEM768` — omitting it overrides Go's defaults and disables post-quantum key exchange. Also verify any legacy IoT/LAN clients that require TLS 1.2 before enforcing `VersionTLS13` globally (create a separate `tls12` `TLSOption` for exceptions if needed).
+
+3. **Official Reference:** [Traefik HTTPS & TLS Options](https://doc.traefik.io/traefik/https/tls/)
+
+---
+
+### Step 2: Enable Cilium IPsec Transparent Encryption on `cl01tl`
+
+Because Cilium's WireGuard mode relies on classical Curve25519 handshakes, **IPsec transparent encryption** (symmetric AES-256-GCM via Linux XFRM) is the recommended path for quantum-resistant pod-to-pod and node-to-node encryption across `cl01tl`.
+
+1. **Create and store the IPsec key** in [OpenBao](../../Applications/cl01tl/openbao.md) and sync it into `kube-system` as a Kubernetes `Secret` (`cilium-ipsec-keys`) via `ExternalSecret`. Format for `rfc4106(gcm(aes))` with a 256-bit key + 32-bit salt (36 random bytes / 72 hex chars):
+
+    ```bash
+    # Format: <key-id> <algo> <key-hex> <icv-len>
+    echo "3 rfc4106(gcm(aes)) $(openssl rand -hex 36) 128"
+    ```
+
+2. **Enable IPsec in `infrastructure/clusters/cl01tl/helm/cilium/values.yaml`:**
+
+    ```yaml
+    cilium:
+      encryption:
+        enabled: true
+        type: ipsec
+        nodeEncryption: true
+        ipsec:
+          keyFile: /etc/ipsec/keys
+          mountPath: /etc/ipsec
+          secretName: cilium-ipsec-keys
+    ```
+
+3. **Verify Talos kernel & MTU compatibility** before rolling out:
+    - Confirm Talos nodes support Linux XFRM / `esp4` and `rfc4106(gcm(aes))` and that inter-node firewalls permit IP protocol 50 (ESP).
+    - Verify encryption status after ArgoCD sync:
+
+        ```bash
+        cilium encrypt status
+        ```
+
+4. **Plan periodic key rotation:** Increment the key ID (e.g., `3` -> `4`) in OpenBao when rotating keys; Cilium performs hitless IPsec key rotation automatically when the mounted secret updates.
+5. **Official References:**
+    - [Cilium Transparent Encryption Overview](https://docs.cilium.io/en/stable/security/network/encryption/)
+    - [Cilium IPsec Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-ipsec/)
+    - [Cilium WireGuard Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-wireguard/) *(for comparison)*
+
+---
+
+### Step 3: Enable Internal TLS on OpenBao HA Raft Listeners
+
+OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cluster-internal listener currently sets `tls_disable = 1`. Enabling TLS on the TCP listener upgrades internal API and Raft peer traffic to Go's TLS 1.3 stack (`X25519MLKEM768` by default).
+
+1. **Issue an internal certificate via [cert-manager](../../Applications/cl01tl/cert-manager.md):**
+    - Create a `Certificate` resource in namespace `openbao` covering `openbao.openbao.svc`, `openbao.openbao.svc.cluster.local`, `openbao-internal`, and `*.openbao-internal` (for Raft peer SANs), backed by an internal CA `ClusterIssuer`.
+2. **Mount the TLS secret and update the TCP listener** in `infrastructure/clusters/cl01tl/helm/openbao/values.yaml`:
+
+    ```hcl
+    listener "tcp" {
+      tls_disable              = 0
+      address                  = "[::]:8200"
+      cluster_address          = "[::]:8201"
+      tls_cert_file            = "/openbao/userconfig/openbao-tls/tls.crt"
+      tls_key_file             = "/openbao/userconfig/openbao-tls/tls.key"
+      tls_client_ca_file       = "/openbao/userconfig/openbao-tls/ca.crt"
+      tls_min_version          = "tls13"
+      tls_auto_reload          = true
+      tls_auto_reload_interval = "30s"
+    }
+    ```
+
+    - Update `api_addr` and `cluster_addr` to `https://`, and configure `leader_ca_cert_file` in each `retry_join` stanza inside `storage "raft"`.
+    - Update downstream consumers (`ExternalSecrets` `ClusterSecretStore`, `openbao-unseal`, `openbao-snapshot-agent`, and Traefik `ServersTransport`) to connect over `https://` and trust the internal CA bundle.
+
+3. **Official References:**
+    - [OpenBao TCP Listener Configuration (`tls_*` & `tls_auto_reload`)](https://openbao.org/docs/configuration/listener/tcp/)
+    - [OpenBao Helm HA Raft with TLS Example](https://openbao.org/docs/platform/k8s/helm/examples/ha-tls/)
+    - [OpenBao Helm Standalone TLS Example](https://openbao.org/docs/platform/k8s/helm/examples/standalone-tls/)
+    - [OpenBao Integrated Storage (Raft) Configuration](https://openbao.org/docs/configuration/storage/raft/)
+
+---
+
+### Step 4: Harden & Rotate SSH Keys and KEX
+
+#### Current Workstation SSH Key Inventory
+
+| Key | Algorithm | Targets / Usage | At-Rest Encryption | Rotation Target |
+| :--- | :--- | :--- | :--- | :--- |
+| `id_ed25519_github` | Ed25519 (256-bit) | `github.com` | None (`cipher=none`) | Add passphrase; keep Ed25519 until GitHub supports `ssh-mldsa44-ed25519` |
+| `id_ed25519_gitea` | Ed25519 (256-bit) | `gitea.alexlebens.dev` | None (`cipher=none`) | Add passphrase; keep Ed25519 until Gitea / Go `x/crypto/ssh` supports `ssh-mldsa44-ed25519` |
+| `id_ed25519_renovate_bot` | Ed25519 (256-bit) | Renovate automation | None (`cipher=none`) | Keep Ed25519 until Gitea supports `ssh-mldsa44-ed25519` |
+| `id_gitea_periphery` | Ed25519 (256-bit) | Gitea Actions periphery | None (`cipher=none`) | Keep Ed25519 until Gitea supports `ssh-mldsa44-ed25519` |
+| `id_rsa_host` (+ `-cert.pub`) | RSA (3072-bit) | `ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp` | None (`cipher=none`) | Rotate to `mldsa44-ed25519` on OpenSSH 10.6+ hosts; Ed25519 on older hosts (e.g., `ps02sn`); verify SSH CA cert support |
+| `id_rsa_vault` | RSA (3072-bit) | Vault / OpenBao | None (`cipher=none`) | Add passphrase; migrate off RSA-3072 to Ed25519 or `mldsa44-ed25519` once supported |
+
+1. **Verify SSH PQ key exchange** against every homelab host (`ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp`):
+
+    ```bash
+    ssh -vv <host> 2>&1 | grep "kex: algorithm"
+    ```
+
+    Confirm `mlkem768x25519-sha256` is selected. Upgrade any host still running OpenSSH `< 9.9`. Optionally enforce PQ KEX per-host in `~/.ssh/config`:
+
+    ```sshconfig
+    Host ps02sn ps08rp ps09rp pd05wd ps10rp
+      KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+    ```
+
+2. **Add passphrase encryption at rest** to interactive private keys (all active workstation keys currently use `cipher=none`, `kdf=none`):
+
+    ```bash
+    ssh-keygen -p -f ~/.ssh/<key>
+    ```
+
+    Enable macOS Keychain integration in `~/.ssh/config` so passphrases unlock seamlessly:
+
+    ```sshconfig
+    Host *
+      AddKeysToAgent yes
+      UseKeychain yes
+    ```
+
+3. **Migrate legacy RSA-3072 keys on hosts not yet running OpenSSH 10.6+** (such as Synology DSM on `ps02sn`):
+    - Replace `id_rsa_host` / `id_rsa_vault` with standard `ed25519` (`ssh-keygen -t ed25519`) as a clean interim step where `mldsa44-ed25519` is not yet accepted.
+    - Because `id_rsa_host` is paired with an SSH certificate (`id_rsa_host-cert.pub`), verify whether the SSH CA (Vault / OpenBao) supports signing `ed25519` or `mldsa44-ed25519` keys before retiring the RSA cert.
+
+4. **Rotate supported hosts to hybrid post-quantum keys (`mldsa44-ed25519`):**
+
+    > [!IMPORTANT]
+    > **Upgrade to OpenSSH 10.6+ before generating PQ user keys.** Local `OpenSSH_10.5p1` uses the experimental `ssh-mldsa44-ed25519@openssh.com` key format. OpenSSH 10.6 standardized this to `ssh-mldsa44-ed25519` (without the `@openssh.com` suffix), and keys created on 10.5 must be regenerated for 10.6+. Both client and server must run OpenSSH 10.6+.
+
+    1. **Verify `ssh-mldsa44-ed25519` support** on the workstation (e.g., via `brew install openssh` if macOS still ships 10.5p1) and each target host:
+
+        ```bash
+        ssh -V
+        ssh <host> 'ssh -Q key | grep mldsa'
+        ```
+
+        Confirm `ssh-mldsa44-ed25519` (without `@openssh.com`) is listed on both sides.
+
+    2. **Generate the new hybrid PQ key** (set a strong passphrase when prompted):
+
+        ```bash
+        ssh-keygen -t mldsa44-ed25519 -f ~/.ssh/id_mldsa44_ed25519_host -C "alexanderlebens@gmail.com"
+        ```
+
+    3. **Deploy the new public key alongside the existing key** (never remove the old key before verifying login):
+
+        ```bash
+        ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519_host.pub <host>
+        ```
+
+    4. **Update `~/.ssh/config`** to point `IdentityFile` for each upgraded host to `~/.ssh/id_mldsa44_ed25519_host`, then verify both PQ KEX and PQ key authentication:
+
+        ```bash
+        ssh -v <host> 2>&1 | grep -E 'kex: algorithm|Server accepts key'
+        ```
+
+    5. **Retire old keys:** Once verified, remove the old public key line from `~/.ssh/authorized_keys` on the remote host and archive the retired local keypair into `~/.ssh/old-keys/`.
+
+---
+
+### Step 5: Harden Local Secret Encryption (`age`) & Backups
+
+1. **Generate a hybrid post-quantum `age` identity** (`age` `v1.3.2` supports native ML-KEM-768 + X25519):
+
+    ```bash
+    age-keygen -pq -o ~/.config/age/pq-key.txt
+    ```
+
+    Use the resulting `age1pq1...` recipient for any newly encrypted files or secret archives.
+
+2. **Audit backup passphrases:** Verify Restic/Kopia repository passphrases used by [VolSync](../../Applications/cl01tl/volsync.md) and [Backrest](../../Applications/cl01tl/backrest.md) have at least 256 bits of entropy (e.g., 32+ random bytes / 43+ base64 characters).
+
+---
+
+## Rollout Order & Verification Checklist
+
+- [ ] Verify `X25519MLKEM768` on public endpoints and deploy default Traefik `TLSOption` (`minVersion: VersionTLS13`).
+- [ ] Verify `mlkem768x25519-sha256` across all SSH hosts (`ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp`) and add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
+- [ ] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072: rotate to `mldsa44-ed25519` on hosts upgraded to OpenSSH 10.6+ (and to Ed25519 on older hosts like `ps02sn`), archiving retired keys in `~/.ssh/old-keys/`.
+- [ ] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
+- [ ] Enable Cilium IPsec transparent encryption (`AES-256-GCM`) on `cl01tl` with keys managed via OpenBao + ESO, and verify with `cilium encrypt status`.
+- [ ] Provision internal `cert-manager` certs for OpenBao and transition OpenBao's TCP listener, Raft `retry_join`, ESO `ClusterSecretStore`, and unsealers from HTTP to TLS 1.3.
