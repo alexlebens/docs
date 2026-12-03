@@ -104,7 +104,7 @@ Regenerate or fetch credentials when needed:
 # Regenerate talosconfig from default-config/secrets.yaml into ./talosconfig
 mise run creds:talosconfig
 
-# Fetch kubeconfig from the first control plane (10.232.1.11)
+# Fetch kubeconfig from the first control plane (10.232.1.15)
 mise run creds:kubeconfig
 ```
 
