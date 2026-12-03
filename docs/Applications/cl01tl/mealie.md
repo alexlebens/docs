@@ -55,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v3.31.0`
+- **Version:** `v3.32.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/mealie)
 - **App Sources:**
     - [github.com/mealie-recipes/mealie](https://github.com/mealie-recipes/mealie)
