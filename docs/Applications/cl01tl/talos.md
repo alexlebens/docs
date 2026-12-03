@@ -34,7 +34,6 @@ Automated tooling and scheduled tasks for maintaining the underlying immutable T
 | ----------------- | ------------ |
 | S3 Bucket Backups | `0 3 * * *`  |
 | S3 Bucket Backups | `0 4 * * *`  |
-| Talos Tasks       | `0 0 * * 0`  |
 | Talos Tasks       | `0 2 * * *`  |
 | Talos Tasks       | `10 0 * * 0` |
 | Talos Tasks       | `20 0 * * 0` |

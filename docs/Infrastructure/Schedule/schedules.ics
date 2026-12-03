@@ -6169,13 +6169,6 @@ SUMMARY:[n8n-sandbox] N8n-sandbox Tasks
 UID:bd92a0ca-829e-5328-a00a-10dfcdef4976@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
-DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 0 * * 0
-DURATION:PT5M
-DTSTART:20261206T000000Z
-SUMMARY:[talos] Talos Tasks
-UID:926266f4-b9d6-5a29-a5e6-018363f70d65@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261206T001000Z
@@ -13923,13 +13916,6 @@ DURATION:PT5M
 DTSTART:20261213T000000Z
 SUMMARY:[n8n-sandbox] N8n-sandbox Tasks
 UID:978713e9-3ef4-5fb7-b536-9a0aefd8b0ca@alexlebens.dev
-END:VEVENT
-BEGIN:VEVENT
-DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 0 0 * * 0
-DURATION:PT5M
-DTSTART:20261213T000000Z
-SUMMARY:[talos] Talos Tasks
-UID:ec3447db-93f6-5328-a383-38f270745c80@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 10 0 * * 0
