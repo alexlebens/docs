@@ -5322,6 +5322,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2026-12-06T00:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 0 * * 0"
+  },
+  {
     "timestamp": "2026-12-06T00:40:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",

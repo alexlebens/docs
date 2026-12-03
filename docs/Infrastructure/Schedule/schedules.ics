@@ -6211,6 +6211,13 @@ SUMMARY:[cloudnative-pg] Postgres Backups
 UID:4d0b811a-45a5-59ab-98ef-fc4dd0239451@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 30 0 * * 0
+DURATION:PT5M
+DTSTART:20261206T003000Z
+SUMMARY:[talos] Talos Tasks
+UID:1a61202f-041c-5111-b63b-e4a84c5edf60@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261206T004000Z
@@ -13937,6 +13944,13 @@ DURATION:PT5M
 DTSTART:20261213T002000Z
 SUMMARY:[talos] Talos Tasks
 UID:869bbfe9-5c81-5768-8a20-30d210447899@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: talos\\nTask: Talos Tasks\\nCron: 30 0 * * 0
+DURATION:PT5M
+DTSTART:20261213T003000Z
+SUMMARY:[talos] Talos Tasks
+UID:fea4e8e2-f651-5c66-9673-fcc8547da2ef@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: affine\\nTask: S3 Bucket Backups\\nCron: 0 2 * * 0

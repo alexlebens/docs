@@ -21,6 +21,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 00:20 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:20 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `20 0 * * 0` |
     | 00:30 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
+    | 00:30 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `30 0 * * 0` |
     | 00:40 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:50 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 01:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |

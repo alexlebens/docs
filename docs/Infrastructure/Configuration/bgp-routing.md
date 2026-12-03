@@ -36,15 +36,15 @@ BGP peering is established between each Kubernetes worker node and the UniFi UDM
 | **Keepalive Time**   | `30s`              | Frequency of BGP keepalive heartbeat packets         |
 | **Connect Retry**    | `120s`             | Retry interval if a connection attempt drops         |
 | **Graceful Restart** | Enabled (`120s`)   | Preserves forwarding state during agent restarts     |
-| **Node Scope**       | Worker nodes only  | Control-plane nodes are excluded via label selector  |
+| **Node Scope**       | BGP peer nodes     | Selected via `bgp-peer=true` label                   |
 
 #### Participating Nodes
 
-Only dedicated compute/worker nodes peer with the UDM-Pro (`node-role.kubernetes.io/control-plane DoesNotExist`):
+All Intel NUC nodes with the `bgp-peer=true` label peer with the UDM-Pro:
 
+- `talos-8k1-aii` (`10.232.1.15`)
 - `talos-cp0-5ig` (`10.232.1.21`)
 - `talos-v3c-hef` (`10.232.1.22`)
-- `talos-ix7-xku` (`10.232.1.23`)
 
 ---
 
@@ -75,9 +75,9 @@ graph TD
     Client["Client / Internet"] --> UDM["Ubiquiti UDM-Pro<br/>(10.232.0.1, AS 64512)"]
 
     subgraph BGP_ECMP["Equal-Cost Multi-Path (ECMP)"]
-        UDM -. BGP Route .-> W1["Worker 1: talos-cp0-5ig<br/>(10.232.1.21, AS 64513)"]
-        UDM -. BGP Route .-> W2["Worker 2: talos-v3c-hef<br/>(10.232.1.22, AS 64513)"]
-        UDM -. BGP Route .-> W3["Worker 3: talos-ix7-xku<br/>(10.232.1.23, AS 64513)"]
+        UDM -. BGP Route .-> W1["NUC 1: talos-8k1-aii<br/>(10.232.1.15, AS 64513)"]
+        UDM -. BGP Route .-> W2["NUC 2: talos-cp0-5ig<br/>(10.232.1.21, AS 64513)"]
+        UDM -. BGP Route .-> W3["NUC 3: talos-v3c-hef<br/>(10.232.1.22, AS 64513)"]
     end
 
     W1 --> eBPF1["Cilium eBPF socketLB"]
@@ -89,9 +89,9 @@ graph TD
     eBPF3 --> Pods
 ```
 
-1. **Route Learning:** The UDM-Pro receives three identical BGP path advertisements for each `/32` LoadBalancer IP, with next-hops `10.232.1.21`, `10.232.1.22`, and `10.232.1.23`.
-2. **ECMP Hashing:** The UDM-Pro programs a multi-path route into its hardware/kernel routing table, distributing traffic across all three worker nodes using 5-tuple flow hashing.
-3. **eBPF Packet Processing:** When a packet reaches any worker node, Cilium's eBPF socket-level load balancing (`socketLB`) intercepts the packet and translates the destination directly to the backend Pod IP, avoiding kube-proxy iptables overhead and unnecessary node hops.
+1. **Route Learning:** The UDM-Pro receives three identical BGP path advertisements for each `/32` LoadBalancer IP, with next-hops `10.232.1.15`, `10.232.1.21`, and `10.232.1.22`.
+2. **ECMP Hashing:** The UDM-Pro programs a multi-path route into its hardware/kernel routing table, distributing traffic across all three NUC nodes using 5-tuple flow hashing.
+3. **eBPF Packet Processing:** When a packet reaches any NUC node, Cilium's eBPF socket-level load balancing (`socketLB`) intercepts the packet and translates the destination directly to the backend Pod IP, avoiding kube-proxy iptables overhead and unnecessary node hops.
 
 ---
 
@@ -105,10 +105,10 @@ To establish peering with Cilium, BGP must be enabled and configured on the UniF
     - Set **Router ASN** to `64512`.
 
 2. **Add BGP Neighbors:**
-    - Add each Kubernetes worker node as an active neighbor:
+    - Add each NUC node as an active neighbor:
+        - **Neighbor IP:** `10.232.1.15` (talos-8k1-aii) | **Remote ASN:** `64513`
         - **Neighbor IP:** `10.232.1.21` (talos-cp0-5ig) | **Remote ASN:** `64513`
         - **Neighbor IP:** `10.232.1.22` (talos-v3c-hef) | **Remote ASN:** `64513`
-        - **Neighbor IP:** `10.232.1.23` (talos-ix7-xku) | **Remote ASN:** `64513`
     - Enable **Multi-Path (ECMP)** in UniFi to ensure routes from all three peers are installed concurrently.
 
 3. **Verify Routes in UniFi:**
