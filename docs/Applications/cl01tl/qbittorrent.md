@@ -15,6 +15,7 @@ icon: simple/qbittorrent
 <div align="center">
   <a href="https://grafana.alexlebens.dev/goto/dfoyf6ipd6eiob?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
   <a href="https://qbittorrent.alexlebens.dev" class="md-button md-button--app">Qbittorrent</a>
+  <a href="https://qbm.alexlebens.dev" class="md-button md-button--app">Qbm</a>
   <a href="https://qui.alexlebens.dev" class="md-button md-button--app">Qui</a>
 </div>
 
@@ -27,15 +28,15 @@ qBittorrent is the central BitTorrent client for the homelab, orchestrating auto
 The deployment operates three distinct controllers working in concert:
 
 - **`main` Controller:** Runs qBittorrent behind Gluetun VPN with an OAuth2-Proxy sidecar for SSO authentication, an `esanchezm/prometheus-qbittorrent-exporter` sidecar for telemetry, and a log streaming container.
-- **`qbit-manage` Controller:** Automated torrent management daemon that cleans unregistered torrents, removes stalled trackers, manages tags/categories, harmonizes cross-seeding, and sends notification webhooks via an embedded Apprise API container.
+- **`qbit-manage` Controller:** Automated torrent management daemon with a built-in Web UI secured via native Pocket ID OIDC SSO and backed by persistent Ceph storage, handling unregistered torrent cleanup, stalled tracker tagging, category/tag management, share limits, and notification webhooks via an embedded Apprise API container.
 - **`qui` Controller:** Modern alternative web frontend ([qUI](https://github.com/autobrr/qui)) with native Pocket ID OIDC integration, providing a responsive interface for managing active torrents.
 
 ### Key Features
 
 - **Isolated VPN Networking:** Torrents download exclusively through a Gluetun WireGuard tunnel configured with AirVPN port forwarding and built-in killswitch firewall rules.
-- **Automated Torrent Curation:** [qbit-manage](https://github.com/StuffAnThings/qbit_manage) continuously monitors downloads, cleans up orphans, categorizes releases, and enforces ratio/seeding rules.
+- **Automated Torrent Curation:** [qbit-manage](https://github.com/StuffAnThings/qbit_manage) continuously monitors downloads, cleans up orphans, categorizes releases, and enforces ratio/seeding rules, with an interactive Web UI at `qbm.alexlebens.dev`.
 - **Alternative Web Interface:** Deploys [qUI](https://github.com/autobrr/qui) alongside the native WebUI, enabling quick mobile-friendly management and unified instance inspection.
-- **Authentication & SSO:** Native Web UI access is protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar, while qUI utilizes native OIDC SSO against Pocket ID.
+- **Authentication & SSO:** Native qBittorrent Web UI access is protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar, while both qUI and qBit Manage utilize native OIDC SSO against Pocket ID.
 - **Notification Pipeline:** Dispatches alert webhooks through an Apprise container integrated with the homelab notification mesh.
 - **Tiered Backups:** Application configurations and torrent resume states backed up across Ceph storage using VolSync targets across local NAS (Tier A), off-site Pi (Tier C), and cloud object storage (Tier D).
 - **Observability:** Prometheus metrics collected from `prometheus-qbittorrent-exporter`, `oauth2-proxy`, and `qui` endpoints, scraped via dedicated `ServiceMonitor` definitions and visualized in Grafana.
@@ -54,6 +55,9 @@ The deployment operates three distinct controllers working in concert:
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
+| VolSync Backups | `10 10 * * 5` |
+| VolSync Backups | `10 11 * * 5` |
+| VolSync Backups | `35 12 * * *` |
 | VolSync Backups | `50 10 * * *` |
 | VolSync Backups | `55 10 * * *` |
 | VolSync Backups | `55 10 * * 5` |
