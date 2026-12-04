@@ -79,7 +79,6 @@ Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but add
         default:
           minVersion: VersionTLS13
           curvePreferences:
-            - SecP384r1MLKEM1024
             - X25519MLKEM768
             - CurveP384
     ```
@@ -293,4 +292,4 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 - [ ] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072: move to Ed25519 now, then rotate to `mldsa44-ed25519` as hosts reach OpenSSH 10.6+, archiving retired keys in `~/.ssh/old-keys/`.
 - [ ] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
 - [ ] Enable Cilium IPsec transparent encryption (`AES-256-GCM`) on `cl01tl` with keys managed via OpenBao + ESO, and verify with `cilium encrypt status`.
-- [ ] Provision internal `cert-manager` certs for OpenBao and transition OpenBao's TCP listener, Raft `retry_join`, ESO `ClusterSecretStore`, and unsealers from HTTP to TLS 1.3.
+- [x] Provision internal `cert-manager` certs for OpenBao and transition OpenBao's TCP listener, Raft `retry_join`, ESO `ClusterSecretStore`, and unsealers from HTTP to TLS 1.3.
