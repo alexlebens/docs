@@ -15,6 +15,7 @@ icon: simple/qbittorrent
 <div align="center">
   <a href="https://grafana.alexlebens.dev/goto/dfoyf6ipd6eiob?orgId=1" class="md-button md-button--grafana">Grafana Dashboard</a>
   <a href="https://qbittorrent.alexlebens.dev" class="md-button md-button--app">Qbittorrent</a>
+  <a href="https://qbm.alexlebens.dev" class="md-button md-button--app">Qbm</a>
   <a href="https://qui.alexlebens.dev" class="md-button md-button--app">Qui</a>
 </div>
 
@@ -54,6 +55,9 @@ The deployment operates three distinct controllers working in concert:
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
+| VolSync Backups | `10 10 * * 5` |
+| VolSync Backups | `10 11 * * 5` |
+| VolSync Backups | `35 12 * * *` |
 | VolSync Backups | `50 10 * * *` |
 | VolSync Backups | `55 10 * * *` |
 | VolSync Backups | `55 10 * * 5` |

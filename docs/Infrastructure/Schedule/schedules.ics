@@ -1192,6 +1192,13 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:6150513a-e42b-5bcf-90b5-7d8eb93b218d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 10 10 * * 5
+DURATION:PT5M
+DTSTART:20261204T101000Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:0af6b692-5171-5c3a-83f2-4e0afb940a3c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 15 10 * * *
 DURATION:PT5M
 DTSTART:20261204T101500Z
@@ -1365,6 +1372,13 @@ DURATION:PT5M
 DTSTART:20261204T111000Z
 SUMMARY:[cloudnative-pg] Postgres Backups
 UID:bb2a3bfc-fb7f-5b1f-95f7-fc172b119513@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 10 11 * * 5
+DURATION:PT5M
+DTSTART:20261204T111000Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:fa54f9f5-a240-53e8-9d9e-339604c6031c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: radarr-anime\\nTask: VolSync Backups\\nCron: 10 11 * * *
@@ -1547,6 +1561,13 @@ DURATION:PT5M
 DTSTART:20261204T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:9834589b-436a-5b33-a068-96228b921c4e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261204T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:058c31dd-6da9-50bf-af50-49f4a711aca9@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -3570,6 +3591,13 @@ DURATION:PT5M
 DTSTART:20261205T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:2cd8a02c-b2fa-54dc-bfa8-8c7c750f696b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261205T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:34ec1966-629e-589d-9669-8099837ea79a@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
@@ -5672,6 +5700,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:56333e39-4a23-5cda-8020-0a79ec7a9241@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261206T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:b5b289e8-0dac-522a-a344-5f111083c1b6@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: cloudnative-pg\\nTask: Postgres Backups\\nCron: */10 * * * *
 DURATION:PT5M
 DTSTART:20261206T124000Z
@@ -7667,6 +7702,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:1d371af7-6a58-5fe7-80cc-8db4af6a34c4@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261207T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:be70d08c-63de-5e4f-ac01-058c00e7e333@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
 DURATION:PT5M
 DTSTART:20261207T180000Z
@@ -8701,6 +8743,13 @@ DURATION:PT5M
 DTSTART:20261208T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:dd391601-6a61-5094-8236-60331ba04429@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261208T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:78fdcd48-fcd9-5ef2-9982-6944b1df2ad7@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
@@ -9739,6 +9788,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:8eafa0ea-742d-53d8-abfa-da449afa4d86@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261209T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:78e0a475-5ec8-5946-b35a-5a08027e840c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
 DURATION:PT5M
 DTSTART:20261209T180000Z
@@ -10775,6 +10831,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:844d09f6-a951-5292-930a-7f594e77eb23@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261210T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:6714d3a7-0d57-5a38-9309-1dd935a391ce@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
 DURATION:PT5M
 DTSTART:20261210T180000Z
@@ -11538,6 +11601,13 @@ SUMMARY:[paperless-ngx] VolSync Backups
 UID:7e0307a6-ba78-568d-8c25-500e1da6bc9c@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 10 10 * * 5
+DURATION:PT5M
+DTSTART:20261211T101000Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:0f81472a-35c3-52d1-a3c0-139a57e8e3e7@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: paperless-ngx\\nTask: VolSync Backups\\nCron: 15 10 * * *
 DURATION:PT5M
 DTSTART:20261211T101500Z
@@ -11671,6 +11741,13 @@ SUMMARY:[subwave] VolSync Backups
 UID:30cba701-7583-5778-a023-7fb4a7445aad@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 10 11 * * 5
+DURATION:PT5M
+DTSTART:20261211T111000Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:043c0338-62f3-5c2b-90f5-3b48434a6c3b@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: radarr-anime\\nTask: VolSync Backups\\nCron: 10 11 * * *
 DURATION:PT5M
 DTSTART:20261211T111000Z
@@ -11795,6 +11872,13 @@ DURATION:PT5M
 DTSTART:20261211T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:0413a52b-9ee4-5d85-95b6-8d539312a8d1@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261211T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:a0006197-7743-52cf-b2fa-a83152b685ad@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
@@ -12810,6 +12894,13 @@ DURATION:PT5M
 DTSTART:20261212T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:bb4c5db9-ab04-5f65-b469-1300635f940c@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261212T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:0644a24c-7cf0-5e1b-9296-4113e40c761d@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
@@ -13904,6 +13995,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:2c5837c1-e759-54e2-ac74-301983af4a41@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261213T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:fcd994fe-b33b-5ab0-b44c-3379c4e76dc9@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
 DURATION:PT5M
 DTSTART:20261213T180000Z
@@ -14947,6 +15045,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:e4eee51e-f824-5102-ba3e-451404f0cdcc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261214T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:9c188663-55ea-5f6e-9bee-638649b194ec@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
 DURATION:PT5M
 DTSTART:20261214T180000Z
@@ -15981,6 +16086,13 @@ DURATION:PT5M
 DTSTART:20261215T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:37ebcee4-3c38-5f0b-b27c-65bf270dce82@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261215T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:1ea4f6e7-2f03-5667-a250-49bd0ee93e7f@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
@@ -17019,6 +17131,13 @@ SUMMARY:[vaultwarden] VolSync Backups
 UID:18a95d5f-0c93-53de-b0c9-a4e116427513@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261216T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:71a55276-ee4e-5b67-9054-0efc5d516b5e@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *
 DURATION:PT5M
 DTSTART:20261216T180000Z
@@ -18053,6 +18172,13 @@ DURATION:PT5M
 DTSTART:20261217T123000Z
 SUMMARY:[vaultwarden] VolSync Backups
 UID:79c8daab-0efd-5332-8b88-abe89e994241@alexlebens.dev
+END:VEVENT
+BEGIN:VEVENT
+DESCRIPTION:App: qbittorrent\\nTask: VolSync Backups\\nCron: 35 12 * * *
+DURATION:PT5M
+DTSTART:20261217T123500Z
+SUMMARY:[qbittorrent] VolSync Backups
+UID:53878596-5ad6-57aa-8059-00990f7309dc@alexlebens.dev
 END:VEVENT
 BEGIN:VEVENT
 DESCRIPTION:App: gitea\\nTask: Gitea Tasks\\nCron: 0 */6 * * *

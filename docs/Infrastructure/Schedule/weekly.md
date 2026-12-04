@@ -217,6 +217,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 09:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 9 * * 5` |
     | 10:00 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `0 10 * * 5` |
     | 10:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 10 * * 5` |
+    | 10:10 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `10 10 * * 5` |
     | 10:30 | [backrest](../../Applications/cl01tl/backrest.md) | VolSync Backups | `30 10 * * 5` |
     | 10:35 | [freshrss](../../Applications/cl01tl/freshrss.md) | VolSync Backups | `35 10 * * 5` |
     | 10:40 | [jellyfin](../../Applications/cl01tl/jellyfin.md) | VolSync Backups | `40 10 * * 5` |
@@ -225,6 +226,7 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * 5` |
     | 11:00 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `0 11 * * 5` |
     | 11:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 11 * * 5` |
+    | 11:10 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `10 11 * * 5` |
 
 === "Saturday"
 

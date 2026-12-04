@@ -1020,6 +1020,12 @@
     "cron": "10 10 * * *"
   },
   {
+    "timestamp": "2026-12-04T10:10:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "10 10 * * 5"
+  },
+  {
     "timestamp": "2026-12-04T10:15:00Z",
     "app": "paperless-ngx",
     "function": "VolSync Backups",
@@ -1168,6 +1174,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2026-12-04T11:10:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "10 11 * * 5"
   },
   {
     "timestamp": "2026-12-04T11:10:00Z",
@@ -1324,6 +1336,12 @@
     "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
+  },
+  {
+    "timestamp": "2026-12-04T12:35:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "35 12 * * *"
   },
   {
     "timestamp": "2026-12-04T12:40:00Z",
@@ -3058,6 +3076,12 @@
     "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
+  },
+  {
+    "timestamp": "2026-12-05T12:35:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "35 12 * * *"
   },
   {
     "timestamp": "2026-12-05T12:40:00Z",
@@ -4860,6 +4884,12 @@
     "cron": "30 12 * * *"
   },
   {
+    "timestamp": "2026-12-06T12:35:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "35 12 * * *"
+  },
+  {
     "timestamp": "2026-12-06T12:40:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -6570,6 +6600,12 @@
     "cron": "30 12 * * *"
   },
   {
+    "timestamp": "2026-12-07T12:35:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "35 12 * * *"
+  },
+  {
     "timestamp": "2026-12-07T18:00:00Z",
     "app": "gitea",
     "function": "Gitea Tasks",
@@ -7456,6 +7492,12 @@
     "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
+  },
+  {
+    "timestamp": "2026-12-08T12:35:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "35 12 * * *"
   },
   {
     "timestamp": "2026-12-08T18:00:00Z",
@@ -8346,6 +8388,12 @@
     "cron": "30 12 * * *"
   },
   {
+    "timestamp": "2026-12-09T12:35:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "35 12 * * *"
+  },
+  {
     "timestamp": "2026-12-09T18:00:00Z",
     "app": "gitea",
     "function": "Gitea Tasks",
@@ -9232,6 +9280,12 @@
     "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
+  },
+  {
+    "timestamp": "2026-12-10T12:35:00Z",
+    "app": "qbittorrent",
+    "function": "VolSync Backups",
+    "cron": "35 12 * * *"
   },
   {
     "timestamp": "2026-12-10T18:00:00Z",
