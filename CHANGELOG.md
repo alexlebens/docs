@@ -2,6 +2,22 @@
 
 <!-- version list -->
 
+## v1.83.0 (2026-12-04)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`e6f20e0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e6f20e0a49c9b4d3ac13f9797927d53a8d883b9c))
+
+### Features
+
+- Add bootstrapping overview
+  ([`874494d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/874494d273360dee2e90e006157e6bfcd3dc04c1))
+
+- Add planning doc for cl02tl
+  ([`3c7ac18`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3c7ac18806e3ca02360074e36c04913032fc0b2b))
+
+
 ## v1.82.0 (2026-12-04)
 
 ### Documentation
