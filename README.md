@@ -43,7 +43,7 @@ To work with this project locally, you will need the following installed:
     - `mise run serve` — Start local Zensical dev server (`http://localhost:8000`)
     - `mise run build` — Build static documentation site with `--strict` validation
     - `mise run sync:docs [app...]` — Sync application versions, buttons, deployed resources, guides, and sources
-    - `mise run sync:schedules` — Sync backup/job schedules, tables, iCal feed, and Grafana JSON
+    - `mise run sync:schedules` — Sync backup/job schedules, tables, and Grafana JSON
     - `mise run sync:all` — Run both `sync:docs` and `sync:schedules`
     - `mise run check:docs` — Validate app doc parity, `Chart.yaml` home links, and relative links
     - `mise run check:links` — Check built static site for broken links using `lychee`

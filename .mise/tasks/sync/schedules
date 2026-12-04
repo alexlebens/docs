@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-# MISE description="Synchronize backup/job schedules, tables, iCal feed, and Grafana JSON"
+# MISE description="Synchronize backup/job schedules, tables, and Grafana JSON"
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
 #     "pyyaml",
 #     "croniter",
-#     "ics",
 # ]
 # ///
 
@@ -14,7 +13,6 @@ import os
 import re
 import subprocess
 import sys
-import uuid
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -23,12 +21,6 @@ try:
     from croniter import croniter
 except ImportError:
     print("Please install croniter: pip install croniter")
-    sys.exit(1)
-
-try:
-    from ics import Event
-except ImportError:
-    print("Please install ics: pip install ics")
     sys.exit(1)
 
 
@@ -405,60 +397,6 @@ def generate_markdown(schedules):
     return daily_md, weekly_md
 
 
-def generate_ics(schedules):
-    now = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-    end_date = now + timedelta(days=14)
-    start_time = now - timedelta(seconds=1)
-
-    events = []
-
-    for sched in schedules:
-        cron_expr = sched["cron"]
-        func = sched["function"]
-        app = sched["app"]
-
-        try:
-            if len(cron_expr.split()) == 6:
-                c = croniter(cron_expr, start_time, second_at_beginning=True)
-            else:
-                c = croniter(cron_expr, start_time)
-
-            for _ in range(500):
-                nxt = c.get_next(datetime)
-                if nxt >= end_date:
-                    break
-
-                iso_time = nxt.strftime("%Y%m%dT%H%M%SZ")
-                # Deterministic UUID based on app, function, cron, and start time
-                event_uid = str(
-                    uuid.uuid5(uuid.NAMESPACE_DNS, f"{app}.{func}.{cron_expr}.{iso_time}")
-                )
-
-                e = Event()
-                e.name = f"[{app}] {func}"
-                e.begin = nxt
-                e.duration = timedelta(minutes=5)
-                e.description = f"App: {app}\\nTask: {func}\\nCron: {cron_expr}"
-                e.uid = f"{event_uid}@alexlebens.dev"
-                events.append(e)
-        except Exception:
-            pass
-
-    # Sort deterministically by start time, name, and UID
-    events.sort(key=lambda x: (x.begin, x.name, x.uid))
-
-    lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:ics.py - http://git.io/lLljaA",
-    ]
-    for e in events:
-        lines.append(str(e.serialize()))
-    lines.append("END:VCALENDAR")
-
-    return "\r\n".join(lines) + "\r\n"
-
-
 def generate_grafana_json(schedules):
     now = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
     end_date = now + timedelta(days=7)
@@ -582,7 +520,6 @@ if __name__ == "__main__":
     update_app_docs(schedules)
 
     daily_md, weekly_md = generate_markdown(schedules)
-    ics_out = generate_ics(schedules)
     json_out = generate_grafana_json(schedules)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -593,13 +530,10 @@ if __name__ == "__main__":
     with open(OUT_DIR / "weekly.md", "w") as f:
         f.write(weekly_md)
 
-    with open(OUT_DIR / "schedules.ics", "w") as f:
-        f.write(ics_out)
-
     with open(OUT_DIR / "schedules.json", "w") as f:
         f.write(json_out)
 
-    print(f"Generated schedules at {OUT_DIR} (daily.md, weekly.md, schedules.ics, schedules.json)")
+    print(f"Generated schedules at {OUT_DIR} (daily.md, weekly.md, schedules.json)")
 
     try:
         subprocess.run(

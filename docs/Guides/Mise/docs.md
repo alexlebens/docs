@@ -60,7 +60,7 @@ mise run sync:docs
 # Sync a specific application only
 mise run sync:docs <app>
 
-# Sync backup/job schedules, daily/weekly tables, iCal feed, and Grafana JSON
+# Sync backup/job schedules, daily/weekly tables, and Grafana JSON
 mise run sync:schedules
 
 # Run both sync:docs and sync:schedules

@@ -39,7 +39,7 @@ description = "Synchronize application docs, versions, endpoints, and deployed r
 run = "uv run python .mise/tasks/sync/docs"
 
 [tasks."sync:schedules"]
-description = "Synchronize backup/job schedules, tables, iCal feed, and Grafana JSON"
+description = "Synchronize backup/job schedules, tables, and Grafana JSON"
 run = "uv run python .mise/tasks/sync/schedules"
 
 [tasks."sync:all"]
