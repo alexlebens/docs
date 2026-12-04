@@ -2,6 +2,28 @@
 
 <!-- version list -->
 
+## v1.84.0 (2026-12-04)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`f5f7176`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f5f717615546671a06bf34bef7453efcbbb5804c))
+
+### Features
+
+- Anchor on week start
+  ([`6bba883`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6bba883c468dd2a8d68b1e7dfb73a7bf31c7ac4b))
+
+- Anchor to a fixed time to generate schedules
+  ([`eb5b4a3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/eb5b4a3bcf9239e130819f6a103bd3e6d2a6d8c3))
+
+- Deterministic sorting
+  ([`f35ad01`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f35ad0196dd7a24e1a5608360c486e16e6cf745d))
+
+- Remove icalendar generation
+  ([`bc4bb2a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/bc4bb2a39b713b13cef633096b702bb852ce6a8c))
+
+
 ## v1.83.0 (2026-12-04)
 
 ### Documentation
