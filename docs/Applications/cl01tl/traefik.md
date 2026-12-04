@@ -25,7 +25,7 @@ Traefik acts as the primary ingress controller and Gateway API implementation fo
 ### Key Features
 
 - **Kubernetes Gateway API:** Serves as the `Gateway` (`traefik-gateway`) matching and routing `HTTPRoute` resources across namespaces.
-- **TLS Termination & Cert-Manager:** Automatically provisions wildcard and domain TLS certificates via Let's Encrypt DNS-01 ACME challenges, with a default `TLSOption` enforcing TLS 1.3 (`VersionTLS13`) and prioritizing post-quantum hybrid key exchange (`X25519MLKEM768`, `X25519`, `CurveP384`).
+- **TLS Termination & Cert-Manager:** Automatically provisions wildcard and domain TLS certificates via Let's Encrypt DNS-01 ACME challenges, with a default `TLSOption` enforcing TLS 1.3 (`VersionTLS13`) and prioritizing post-quantum hybrid key exchange (`SecP384r1MLKEM1024`, `X25519MLKEM768`, `CurveP384`).
 - **HTTP/3 & Modern Protocols:** Configured with HTTP/3 support and trusted proxy header forwarding.
 - **Observability:** Metrics collected via Prometheus `ServiceMonitor` with traffic and latency visualization dashboards in Grafana.
 

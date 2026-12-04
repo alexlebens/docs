@@ -79,8 +79,8 @@ Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but add
         default:
           minVersion: VersionTLS13
           curvePreferences:
+            - SecP384r1MLKEM1024
             - X25519MLKEM768
-            - X25519
             - CurveP384
     ```
 
