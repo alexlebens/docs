@@ -478,6 +478,8 @@ def update_app_docs(schedules):
                     seen.add(key)
                     unique_items.append(it)
 
+            unique_items.sort(key=lambda it: (it["function"], it["cron"]))
+
             lines.append("| Job Type | Schedule |")
             lines.append("|---|---|")
             for it in unique_items:
@@ -493,15 +495,13 @@ def update_app_docs(schedules):
         section_content = "\n".join(lines)
 
         content = md_file.read_text()
-        pattern = re.compile(
-            r"\n*## Schedules & Backups.*?(?=\n## Guides|\n## Sources|\Z)", re.DOTALL
-        )
+        pattern = re.compile(r"\n*## Schedules & Backups.*?(?=\n+## |\Z)", re.DOTALL)
         if pattern.search(content):
-            content = pattern.sub(f"\n\n{section_content}", content)
-        elif "## Guides" in content:
-            content = content.replace("## Guides", f"{section_content}\n\n## Guides", 1)
-        elif "## Sources" in content:
-            content = content.replace("## Sources", f"{section_content}\n\n## Sources", 1)
+            content = pattern.sub(lambda _: f"\n\n{section_content}", content, count=1)
+        elif "\n## Guides" in content:
+            content = content.replace("\n## Guides", f"\n\n{section_content}\n\n## Guides", 1)
+        elif "\n## Sources" in content:
+            content = content.replace("\n## Sources", f"\n\n{section_content}\n\n## Sources", 1)
         else:
             content = content.rstrip() + f"\n\n{section_content}\n"
 
