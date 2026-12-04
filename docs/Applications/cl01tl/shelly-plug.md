@@ -28,7 +28,7 @@ Plugs are connected to the homelab UPS and desktop surge protector to monitor to
 
 - **Energy Telemetry & Cost Modeling:** Collects live wattage, voltage, and cumulative kilowatt-hour usage, applying time-of-use cost calculations.
 - **Dedicated Exporter Controllers:** Runs parallel PHP-based scrapers targeting discrete physical smart plugs across the internal network.
-- **External Routing:** Exposes Shelly web administration interfaces over Traefik IngressRoutes.
+- **External Routing:** Exposes Shelly web administration interfaces via Gateway API `HTTPRoute`s backed by static `EndpointSlice`s.
 - **Observability:** Metrics scraped via `ServiceMonitor` definitions and visualized via automated Grafana operator dashboards and alerts.
 
 ## Deployed Resources
