@@ -15,6 +15,8 @@ icon: material/server-network
 
 ## Overview & Design Goals
 
+- **Related Plan:** [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md) (PXE boot, ArgoCD hub-spoke bootstrap, and workload migration for `cl02tl`)
+
 The `talos-config` repository currently manages a single cluster (`cl01tl`) with cluster metadata hardcoded in `mise.toml`, node inventory in a top-level `nodes.yaml`, and cluster-specific identity mixed into shared `patches/`.
 
 Converting `talos-config` into a multi-cluster system requires:
