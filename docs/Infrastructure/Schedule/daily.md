@@ -146,7 +146,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:20 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `20 12 * * *` |
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
-    | 12:35 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `35 12 * * *` |
     | 18:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
 
 === "VolSync Backups"
@@ -215,7 +214,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:20 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `20 12 * * *` |
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
-    | 12:35 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `35 12 * * *` |
 
 === "Postgres Backups"
 
