@@ -27,7 +27,7 @@ This plan is split into two parts:
 ```mermaid
 flowchart TD
     Client["Client / Browser / SSH<br/>(X25519MLKEM768 / mlkem768x25519-sha256)"] -->|"Public HTTPS (TLS 1.3)"| Edge["Cloudflare / Traefik v3.8.0<br/>(Hybrid PQ KEX Default)"]
-    Client -->|"Mesh VPN"| TS["Tailscale v1.104.7<br/>(WireGuard: Classical Curve25519)"]
+    Client -->|"Mesh VPN"| TS["Tailscale v1.106+<br/>(Hybrid PQ: ML-KEM-768 + X25519)"]
     Edge -->|"In-Cluster Traffic"| Cilium["Cilium 1.20.5<br/>(Unencrypted -> Target: IPsec AES-256-GCM)"]
     TS -->|"Ingress / Node Access"| Cilium
     Cilium -->|"Secrets & Raft"| Bao["OpenBao 2.7.3<br/>(Storage: AES-256-GCM; Listener: HTTP -> Target: TLS 1.3)"]
@@ -44,7 +44,7 @@ flowchart TD
 | **Edge / DNS Proxy** | Cloudflare | Managed edge + origin TLS | `X25519MLKEM768` on edge and origin | **Hybrid PQ Active** |
 | **Certificates (PKI)** | [cert-manager](../../Applications/cl01tl/cert-manager.md) | `v1.21.3` (Let's Encrypt) | ECDSA / RSA leaf certificates | **No Action Needed** — auth signatures aren't vulnerable to HNDL |
 | **Pod-to-Pod Network** | [Cilium](../../Applications/cl01tl/cilium.md) | `1.20.5` (`encryption` disabled) | Plaintext native routing | **Unencrypted** — enable IPsec (`AES-256-GCM`) for PQ-safe transport |
-| **Mesh VPN** | [Tailscale](../../Applications/cl01tl/tailscale-operator.md) | `v1.104.7` | WireGuard (`Curve25519` ECDH) | **Classical Only** — WireGuard lacks protocol agility; rely on inner PQ TLS/SSH |
+| **Mesh VPN** | [Tailscale](../../Applications/cl01tl/tailscale-operator.md) | `v1.106.3` (`cl01tl`) / `1.104.7` (local) | WireGuard + `ML-KEM-768` hybrid handshake (`v1.106+`) | **Hybrid PQ Active on `cl01tl`** — upgrade local/host clients to `v1.106+` and verify `hybrid-pq` via `tailscale status --verbose` |
 | **Secrets Engine** | [OpenBao](../../Applications/cl01tl/openbao.md) | `2.7.3` (`tls_disable = 1`) | AES-256-GCM at rest; HTTP internally | **At-Rest PQ-Safe / In-Transit Unencrypted** — enable internal TLS |
 | **Node OS & etcd** | [Talos Linux](../../Applications/cl01tl/talos.md) | Talos `v1alpha1` | LUKS2 (`AES-XTS-256`), etcd AES-256, Go TLS API | **PQ-Safe** — symmetric at rest; keep Talos updated for Go PQ TLS |
 | **Backups** | [VolSync](../../Applications/cl01tl/volsync.md) & [Backrest](../../Applications/cl01tl/backrest.md) | Restic / Kopia | AES-256 / ChaCha20-Poly1305 | **PQ-Safe** — ensure 256-bit random repository passphrases |
@@ -54,7 +54,7 @@ flowchart TD
 | **Git / SSH Signing** | GitHub & Gitea `ed25519` keys | Standard Ed25519 | Asymmetric signatures | **Wait on Ecosystem** — keep Ed25519 until GitHub/Gitea (`x/crypto/ssh`) accept `ssh-mldsa44-ed25519` |
 
 > [!NOTE]
-> **Why Tailscale & Cilium WireGuard Are Not Natively PQ:** WireGuard intentionally rejects cryptographic protocol agility and fixes its handshake to Curve25519 ECDH. For cluster-internal traffic, Cilium's **IPsec** mode uses symmetric pre-shared keys (AES-256-GCM), which is quantum-resistant today. For Tailscale traffic, end-to-end PQ TLS (Traefik) and PQ SSH inside the tunnel provide quantum resistance without waiting for a WireGuard protocol revision.
+> **Cilium WireGuard vs. Tailscale `v1.106+`:** Standard WireGuard fixes its handshake to classical Curve25519 ECDH, which is why Cilium's **IPsec** mode (symmetric `AES-256-GCM`) is used for quantum-resistant pod-to-pod traffic on `cl01tl`. Tailscale `v1.106+` layers an ephemeral `ML-KEM-768 + X25519` hybrid key agreement on top of WireGuard automatically whenever both peers run `v1.106+` (falling back to classical WireGuard for older peers).
 
 ---
 
@@ -286,6 +286,7 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 ## Rollout Order & Verification Checklist
 
 - [x] Override `/etc/ssh/crypto/apple.conf` in `~/.ssh/config` (`KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com`) and verify PQ KEX across `pikvm`, `pd05wd`, `unifi`, `ps08rp`, `ps09rp`, and `ps10rp` (with classical fallback intact for `ps02sn`).
+- [ ] Upgrade local and host Tailscale clients to `v1.106+` (matching `tailscale-operator` `v1.106.3` on `cl01tl`) and verify `hybrid-pq` handshakes via `tailscale status --verbose`.
 - [ ] Verify `X25519MLKEM768` on public endpoints and deploy default Traefik `TLSOption` (`minVersion: VersionTLS13`).
 - [ ] Audit where each workstation SSH key is used (hosts, GitHub, Gitea, Renovate, Gitea Actions, Vault/OpenBao), then add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
 - [ ] Upgrade Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`) to Debian 13 (Trixie) for `mlkem768x25519-sha256` KEX, and track OpenSSH 10.6+ availability across hosts (and DSM updates for `ps02sn`).
