@@ -36,7 +36,7 @@ DOCS_DIR = Path(
 INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
 OUT_DIR = DOCS_DIR / "docs" / "Infrastructure" / "Schedule"
 APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications"
-# Fixed UTC reference Sunday so Markdown tables are deterministic across days and timezones
+# Fixed UTC reference Sunday so generated schedules are deterministic across days and timezones
 REFERENCE_WEEK_START = datetime(2025, 1, 5, 0, 0, 0, tzinfo=timezone.utc)
 
 
@@ -399,7 +399,7 @@ def generate_markdown(schedules):
 
 
 def generate_grafana_json(schedules):
-    now = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    now = REFERENCE_WEEK_START
     end_date = now + timedelta(days=7)
     start_time = now - timedelta(seconds=1)
     events = []
@@ -420,8 +420,7 @@ def generate_grafana_json(schedules):
                 if nxt >= end_date:
                     break
 
-                # Make timezone aware (local, assuming UTC here for grafana simplification)
-                # We will output as ISO 8601 with Z
+                # Output UTC timestamp as ISO 8601 with Z
                 iso_time = nxt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
                 events.append(
@@ -435,8 +434,8 @@ def generate_grafana_json(schedules):
         except Exception:
             pass
 
-    # Sort deterministically by timestamp, app, and function
-    events.sort(key=lambda ev: (ev["timestamp"], ev["app"], ev["function"]))
+    # Sort deterministically by timestamp, app, function, and cron
+    events.sort(key=lambda ev: (ev["timestamp"], ev["app"], ev["function"], ev["cron"]))
 
     return json.dumps(events, indent=2) + "\n"
 
