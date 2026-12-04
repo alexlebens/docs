@@ -95,23 +95,22 @@ Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but add
 
 Because Cilium's WireGuard mode relies on classical Curve25519 handshakes, **IPsec transparent encryption** (symmetric AES-256-GCM via Linux XFRM) is the recommended path for quantum-resistant pod-to-pod and node-to-node encryption across `cl01tl`.
 
-1. **Create and store the IPsec key** in [OpenBao](../../Applications/cl01tl/openbao.md) and sync it into `kube-system` as a Kubernetes `Secret` (`cilium-ipsec-keys`) via `ExternalSecret`. Format for `rfc4106(gcm(aes))` with a 256-bit key + 32-bit salt (36 random bytes / 72 hex chars):
+1. **Create and store the IPsec key** in [OpenBao](../../Applications/cl01tl/openbao.md) at `/cl01tl/cilium/encryption` (property `ipsec-key`) and sync it into `kube-system` as a Kubernetes `Secret` (`cilium-ipsec-keys`) via `ExternalSecret` (`infrastructure/clusters/cl01tl/helm/cilium/templates/external-secret.yaml`) **before** enabling IPsec so Cilium pods do not stall on a missing secret mount. Format for `rfc4106(gcm(aes))` with a 256-bit key + 32-bit salt (36 random bytes / 72 hex chars):
 
     ```bash
     # Format: <key-id> <algo> <key-hex> <icv-len>
     echo "3 rfc4106(gcm(aes)) $(openssl rand -hex 36) 128"
     ```
 
-2. **Enable IPsec in `infrastructure/clusters/cl01tl/helm/cilium/values.yaml`:**
+2. **Enable IPsec in `infrastructure/clusters/cl01tl/helm/cilium/values.yaml`** (after confirming `Secret/cilium-ipsec-keys` is synced in `kube-system`; `nodeEncryption` only applies to WireGuard in Cilium 1.20):
 
     ```yaml
     cilium:
       encryption:
         enabled: true
         type: ipsec
-        nodeEncryption: true
         ipsec:
-          keyFile: /etc/ipsec/keys
+          keyFile: keys
           mountPath: /etc/ipsec
           secretName: cilium-ipsec-keys
     ```
