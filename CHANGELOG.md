@@ -2,6 +2,34 @@
 
 <!-- version list -->
 
+## v1.82.0 (2026-12-04)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`ab7cdab`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ab7cdab215505b4b0cf73bc75151eaf8583ad7eb))
+
+- Auto-sync documentation infrastructure
+  ([`efb5066`](http://gitea.alexlebens.dev/alexlebens/docs/commit/efb506602239a0a851a79ede6aca0b02ce78922c))
+
+### Features
+
+- Rebsae
+  ([`bd96f2c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/bd96f2c84e2f40459a8453c5bb113afed8d0e772))
+
+- Update config
+  ([`687c23c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/687c23c571901f39e366eeb567d286f7bfb62db1))
+
+- Update docs for media
+  ([`9b5be37`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9b5be379e0533f428842efd71a9df0937fe8e73f))
+
+- Update docs for new control plane nuc
+  ([`60655ac`](http://gitea.alexlebens.dev/alexlebens/docs/commit/60655aca3f6a35f74114df9a53dc1496aa1a2da1))
+
+- Update endpoints
+  ([`f474f1a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f474f1ac9e54175e032937ad281378f807813cde))
+
+
 ## v1.81.0 (2026-12-03)
 
 ### Chores
