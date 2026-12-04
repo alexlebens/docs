@@ -68,23 +68,20 @@ Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but add
 
     ```bash
     openssl s_client -connect docs.alexlebens.dev:443 -groups X25519MLKEM768 </dev/null 2>/dev/null \
-      | grep -E "Protocol|Server Temp Key|Peer signature"
+      | grep -iE "Protocol|Temp Key|group|Peer signature"
     ```
 
-2. **Add a default `TLSOption`** in `infrastructure/clusters/cl01tl/helm/traefik/templates/tls-option.yaml`:
+2. **Add a default `TLSOption`** via `traefik.tlsOptions.default` in `infrastructure/clusters/cl01tl/helm/traefik/values.yaml` (rendered by the upstream Traefik Helm chart as the `default` `TLSOption` in namespace `traefik`):
 
     ```yaml
-    apiVersion: traefik.io/v1alpha1
-    kind: TLSOption
-    metadata:
-      name: default
-      namespace: traefik
-    spec:
-      minVersion: VersionTLS13
-      curvePreferences:
-        - X25519MLKEM768
-        - X25519
-        - CurveP256
+    traefik:
+      tlsOptions:
+        default:
+          minVersion: VersionTLS13
+          curvePreferences:
+            - X25519MLKEM768
+            - X25519
+            - CurveP384
     ```
 
     > [!WARNING]
