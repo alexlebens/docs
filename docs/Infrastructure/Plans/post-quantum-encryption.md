@@ -28,7 +28,7 @@ This plan is split into two parts:
 flowchart TD
     Client["Client / Browser / SSH<br/>(X25519MLKEM768 / mlkem768x25519-sha256)"] -->|"Public HTTPS (TLS 1.3)"| Edge["Cloudflare / Traefik v3.8.0<br/>(Hybrid PQ KEX Default)"]
     Client -->|"Mesh VPN"| TS["Tailscale v1.106+<br/>(Hybrid PQ: ML-KEM-768 + X25519)"]
-    Edge -->|"In-Cluster Traffic"| Cilium["Cilium 1.20.5<br/>(Unencrypted -> Target: IPsec AES-256-GCM)"]
+    Edge -->|"In-Cluster Traffic"| Cilium["Cilium 1.20.5<br/>(WireGuard ChaCha20-Poly1305)"]
     TS -->|"Ingress / Node Access"| Cilium
     Cilium -->|"Secrets & Raft"| Bao["OpenBao 2.7.3<br/>(Storage: AES-256-GCM; Listener: HTTP -> Target: TLS 1.3)"]
     Cilium -->|"Backups & Disks"| Storage["Talos LUKS2 / VolSync / Backrest<br/>(Symmetric AES-256 / ChaCha20-Poly1305)"]
@@ -43,7 +43,7 @@ flowchart TD
 | **Ingress TLS** | [Traefik](../../Applications/cl01tl/traefik.md) | `v3.8.0` (no custom `TLSOption`) | Go `crypto/tls` TLS 1.3 (`X25519MLKEM768` default) | **Hybrid PQ Active** — verify & pin `minVersion: VersionTLS13` |
 | **Edge / DNS Proxy** | Cloudflare | Managed edge + origin TLS | `X25519MLKEM768` on edge and origin | **Hybrid PQ Active** |
 | **Certificates (PKI)** | [cert-manager](../../Applications/cl01tl/cert-manager.md) | `v1.21.3` (Let's Encrypt) | ECDSA / RSA leaf certificates | **No Action Needed** — auth signatures aren't vulnerable to HNDL |
-| **Pod-to-Pod Network** | [Cilium](../../Applications/cl01tl/cilium.md) | `1.20.5` (`encryption` disabled) | Plaintext native routing | **Unencrypted** — enable IPsec (`AES-256-GCM`) for PQ-safe transport |
+| **Pod-to-Pod Network** | [Cilium](../../Applications/cl01tl/cilium.md) | `1.20.5` (`encryption.type: wireguard`) | WireGuard (`ChaCha20-Poly1305` / `Curve25519`) | **WireGuard Target** — IPsec hit `hostNetwork` XFRM MTU drops on Talos; use WireGuard (`nodeEncryption: false`) until Cilium adds PQ WireGuard or `ztunnel` |
 | **Mesh VPN** | [Tailscale](../../Applications/cl01tl/tailscale-operator.md) | `v1.106.3` (`cl01tl`) / `1.104.7` (local) | WireGuard + `ML-KEM-768` hybrid handshake (`v1.106+`) | **Hybrid PQ Active on `cl01tl`** — upgrade local/host clients to `v1.106+` and verify `hybrid-pq` via `tailscale status --verbose` |
 | **Secrets Engine** | [OpenBao](../../Applications/cl01tl/openbao.md) | `2.7.3` (`tls_disable = 1`) | AES-256-GCM at rest; HTTP internally | **At-Rest PQ-Safe / In-Transit Unencrypted** — enable internal TLS |
 | **Node OS & etcd** | [Talos Linux](../../Applications/cl01tl/talos.md) | Talos `v1alpha1` | LUKS2 (`AES-XTS-256`), etcd AES-256, Go TLS API | **PQ-Safe** — symmetric at rest; keep Talos updated for Go PQ TLS |
@@ -90,43 +90,33 @@ Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but add
 
 ---
 
-### Step 2: Enable Cilium IPsec Transparent Encryption on `cl01tl`
+### Step 2: Enable Cilium WireGuard Transparent Encryption on `cl01tl`
 
-Because Cilium's WireGuard mode relies on classical Curve25519 handshakes, **IPsec transparent encryption** (symmetric AES-256-GCM via Linux XFRM) is the recommended path for quantum-resistant pod-to-pod and node-to-node encryption across `cl01tl`.
+> [!NOTE]
+> **Why WireGuard instead of IPsec on `cl01tl`:** Testing Cilium IPsec on Talos (`autoDirectNodeRoutes` + `1500` NIC MTU) hit `XfrmOutStateModeError` drops on `hostNetwork` pods (Ceph CSI, `kube-apiserver`) and `kubeprism` (`127.0.0.1:7445`) restart stalls from stale kernel XFRM state. Cilium WireGuard (`cilium_wg0`, `nodeEncryption: false`) avoids Linux XFRM completely, auto-manages tunnel MTU and per-node keys via `CiliumNode`, and can upgrade to PQ key exchange once Cilium/WireGuard adds it (or via `encryption.type: ztunnel`).
 
-1. **Create and store the IPsec key** in [OpenBao](../../Applications/cl01tl/openbao.md) at `/cl01tl/cilium/encryption` (property `ipsec-key`) and sync it into `kube-system` as a Kubernetes `Secret` (`cilium-ipsec-keys`) via `ExternalSecret` (`infrastructure/clusters/cl01tl/helm/cilium/templates/external-secret.yaml`) **before** enabling IPsec so Cilium pods do not stall on a missing secret mount. Format for `rfc4106(gcm(aes))` with a 256-bit key + 32-bit salt (36 random bytes / 72 hex chars):
-
-    ```bash
-    # Format: <key-id> <algo> <key-hex> <icv-len>
-    echo "3 rfc4106(gcm(aes)) $(openssl rand -hex 36) 128"
-    ```
-
-2. **Enable IPsec in `infrastructure/clusters/cl01tl/helm/cilium/values.yaml`** (after confirming `Secret/cilium-ipsec-keys` is synced in `kube-system`; `nodeEncryption` only applies to WireGuard in Cilium 1.20):
+1. **Enable WireGuard in `infrastructure/clusters/cl01tl/helm/cilium/values.yaml`:**
 
     ```yaml
     cilium:
       encryption:
         enabled: true
-        type: ipsec
-        ipsec:
-          keyFile: keys
-          mountPath: /etc/ipsec
-          secretName: cilium-ipsec-keys
+        type: wireguard
+        nodeEncryption: false
     ```
 
-3. **Verify Talos kernel & MTU compatibility** before rolling out:
-    - Confirm Talos nodes support Linux XFRM / `esp4` and `rfc4106(gcm(aes))` and that inter-node firewalls permit IP protocol 50 (ESP).
-    - Verify encryption status after ArgoCD sync:
+2. **Verify encryption status** after ArgoCD sync:
 
-        ```bash
-        cilium encrypt status
-        ```
+    ```bash
+    kubectl -n kube-system exec ds/cilium -c cilium-agent -- cilium-dbg encrypt status
+    ```
 
-4. **Plan periodic key rotation:** Increment the key ID (e.g., `3` -> `4`) in OpenBao when rotating keys; Cilium performs hitless IPsec key rotation automatically when the mounted secret updates.
-5. **Official References:**
+    Confirm `Encryption: Wireguard` and `Interface: cilium_wg0`.
+
+3. **Official References:**
     - [Cilium Transparent Encryption Overview](https://docs.cilium.io/en/stable/security/network/encryption/)
-    - [Cilium IPsec Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-ipsec/)
-    - [Cilium WireGuard Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-wireguard/) *(for comparison)*
+    - [Cilium WireGuard Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-wireguard/)
+    - [Cilium IPsec Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-ipsec/) *(for comparison)*
 
 ---
 
@@ -292,5 +282,5 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 - [ ] Upgrade Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`) to Debian 13 (Trixie) for `mlkem768x25519-sha256` KEX, and track OpenSSH 10.6+ availability across hosts (and DSM updates for `ps02sn`).
 - [ ] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072: move to Ed25519 now, then rotate to `mldsa44-ed25519` as hosts reach OpenSSH 10.6+, archiving retired keys in `~/.ssh/old-keys/`.
 - [ ] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
-- [ ] Enable Cilium IPsec transparent encryption (`AES-256-GCM`) on `cl01tl` with keys managed via OpenBao + ESO, and verify with `cilium encrypt status`.
+- [ ] Enable Cilium WireGuard transparent encryption (`nodeEncryption: false`) on `cl01tl` and verify with `cilium-dbg encrypt status`.
 - [x] Provision internal `cert-manager` certs for OpenBao and transition OpenBao's TCP listener, Raft `retry_join`, ESO `ClusterSecretStore`, and unsealers from HTTP to TLS 1.3.
