@@ -25,12 +25,12 @@ OpenBao operates as the foundational secret management and encryption-as-a-servi
 
 ### Key Features
 
-- **High Availability & Raft Storage:** Deployed as a 3-node HA cluster utilizing Integrated Raft storage backed by high-performance Ceph block storage (`ceph-block`).
+- **High Availability & Raft Storage:** Deployed as a 3-node HA cluster utilizing Integrated Raft storage backed by high-performance Ceph block storage (`ceph-block`), with internal TLS 1.3 (`openbao-tls` issued by an internal `cert-manager` CA) and `tls_auto_reload` securing API and Raft peer traffic.
 - **Automated Shamir Unsealing:** Auto-unsealed across nodes via three independent `vault-unseal` deployments managing Shamir shards (threshold 3 of 5).
 - **Cluster-Wide Secret Delivery:** Exposes a KV v2 secrets engine (`secret/`) consumed by workloads via the External Secrets Operator (`ClusterSecretStore: openbao`) and Secrets Store CSI Driver.
 - **Multi-Tier Scheduled Backups:** Daily automated snapshot agent (`0 4 * * *`) pushing snapshots to Garage S3 Tier A (`s3://openbao-backups`), with secondary offsite S3 replications to Raspberry Pi (Tier C) and Backblaze B2 (Tier D).
 - **Authentication Engines:** Integrated with Pocket ID via native OIDC SSO for web UI access, alongside Kubernetes ServiceAccount authentication for automated workload secret injection.
-- **Observability:** Monitored with Prometheus metrics (`/v1/sys/metrics`), ServiceMonitor telemetry, Grafana platform dashboard, and synthetic health probes via Prometheus Blackbox exporter (`common-helpers`) internally (`http://openbao.openbao:8200`) and externally (`https://bao.alexlebens.dev`).
+- **Observability:** Monitored with Prometheus metrics (`/v1/sys/metrics`), ServiceMonitor telemetry, Grafana platform dashboard, and synthetic external health probes via Prometheus Blackbox exporter (`common-helpers`) at `https://bao.alexlebens.dev`.
 
 ### Architecture & Secret Delivery
 
