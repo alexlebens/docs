@@ -44,7 +44,7 @@ flowchart TD
 | **Edge / DNS Proxy** | Cloudflare | Managed edge + origin TLS | `X25519MLKEM768` on edge and origin | **Hybrid PQ Active** |
 | **Certificates (PKI)** | [cert-manager](../../Applications/cl01tl/cert-manager.md) | `v1.21.3` (Let's Encrypt) | ECDSA / RSA leaf certificates | **No Action Needed** — auth signatures aren't vulnerable to HNDL |
 | **Pod-to-Pod Network** | [Cilium](../../Applications/cl01tl/cilium.md) | `1.20.5` (`encryption.type: wireguard`) | WireGuard (`ChaCha20-Poly1305` / `Curve25519`) | **WireGuard Target** — IPsec hit `hostNetwork` XFRM MTU drops on Talos; use WireGuard (`nodeEncryption: false`) until Cilium adds PQ WireGuard or `ztunnel` |
-| **Mesh VPN** | [Tailscale](../../Applications/cl01tl/tailscale-operator.md) | `v1.106.3` (`cl01tl`) / `1.104.7` (local) | WireGuard + `ML-KEM-768` hybrid handshake (`v1.106+`) | **Hybrid PQ Active on `cl01tl`** — upgrade local/host clients to `v1.106+` and verify `hybrid-pq` via `tailscale status --verbose` |
+| **Mesh VPN** | [Tailscale](../../Applications/cl01tl/tailscale-operator.md) | `v1.106.3` (`cl01tl`) / `v1.106.4` (local) | WireGuard + `ML-KEM-768` hybrid handshake (`v1.106+`) | **Hybrid PQ Active** — verify `hybrid-pq` handshakes via `tailscale status --verbose` and keep remaining host clients updated to `v1.106+` |
 | **Secrets Engine** | [OpenBao](../../Applications/cl01tl/openbao.md) | `2.7.3` (`tls_disable = 1`) | AES-256-GCM at rest; HTTP internally | **At-Rest PQ-Safe / In-Transit Unencrypted** — enable internal TLS |
 | **Node OS & etcd** | [Talos Linux](../../Applications/cl01tl/talos.md) | Talos `v1alpha1` | LUKS2 (`AES-XTS-256`), etcd AES-256, Go TLS API | **PQ-Safe** — symmetric at rest; keep Talos updated for Go PQ TLS |
 | **Backups** | [VolSync](../../Applications/cl01tl/volsync.md) & [Backrest](../../Applications/cl01tl/backrest.md) | Restic / Kopia | AES-256 / ChaCha20-Poly1305 | **PQ-Safe** — ensure 256-bit random repository passphrases |
@@ -173,7 +173,7 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 | `pikvm` | `OpenSSH_10.3` (Arch / PiKVM) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Run `pikvm-update` once Arch/PiKVM ships OpenSSH 10.6+ (likely first host ready) |
 | `pd05wd` | `OpenSSH_10.2p1` (Ubuntu) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Keep `apt` updated; upgrade to next Ubuntu release / OpenSSH 10.6+ when available |
 | `unifi` | `OpenSSH_10.0p2` (Debian 13) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Managed via UniFi OS firmware updates |
-| `ps08rp` | `OpenSSH_9.2p1` (Debian 12) | `sntrup761x25519-sha512` | **No** (needs 10.6+) | Upgrade OS to Debian 13 (Trixie) for `mlkem768x25519-sha256`; future Debian 14 / backports for 10.6+ |
+| `ps08rp` | `OpenSSH_10.0p2` (Debian 13) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Upgraded to Debian 13 (Trixie); watch for Debian 14 / backports for OpenSSH `10.6+` |
 | `ps09rp` | `OpenSSH_9.2p1` (Debian 12) | `sntrup761x25519-sha512` | **No** (needs 10.6+) | Upgrade OS to Debian 13 (Trixie) for `mlkem768x25519-sha256`; future Debian 14 / backports for 10.6+ |
 | `ps10rp` | `OpenSSH_9.2p1` (Debian 12) | `sntrup761x25519-sha512@openssh.com` | **No** (needs 10.6+) | Upgrade OS to Debian 13 (Trixie) for `mlkem768x25519-sha256`; future Debian 14 / backports for 10.6+ |
 | `ps02sn` | `OpenSSH_8.2` (Synology DSM) | `curve25519-sha256` (classical) | **No** (needs 10.6+) | Blocked on Synology DSM OpenSSH updates; keep SSH restricted to LAN/Tailscale and use Ed25519 |
@@ -200,7 +200,7 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
     - Map where each key is referenced across remote `~/.ssh/authorized_keys`, GitHub, Gitea, Renovate config, Gitea Actions periphery, and Vault / OpenBao (`id_rsa_vault`, `id_rsa_host-cert.pub`) so no automation or host access breaks during rotation.
 
 3. **Upgrade homelab hosts to support PQ KEX (`mlkem768x25519-sha256`) and `mldsa44-ed25519`:**
-    - **Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`):** Already negotiate hybrid PQ KEX (`sntrup761x25519-sha512`) with the `~/.ssh/config` override. Upgrade to **Debian 13 (Trixie)** (`OpenSSH 10.0+`) to move to NIST-standardized `mlkem768x25519-sha256`, and watch for Debian 14 / backports for OpenSSH `10.6+` (`mldsa44-ed25519`).
+    - **Debian 12/13 hosts (`ps08rp`, `ps09rp`, `ps10rp`):** `ps08rp` is already upgraded to **Debian 13 (Trixie)** (`OpenSSH_10.0p2`, `mlkem768x25519-sha256`). `ps09rp` and `ps10rp` already negotiate hybrid PQ KEX (`sntrup761x25519-sha512`) with the `~/.ssh/config` override; upgrade them to Debian 13 when ready, and watch for Debian 14 / backports for OpenSSH `10.6+` (`mldsa44-ed25519`).
     - **Ubuntu (`pd05wd`) & Arch/PiKVM (`pikvm`):** Already negotiate `mlkem768x25519-sha256`. Keep `apt` / `pikvm-update` current; `pikvm` (Arch-based) will likely receive OpenSSH `10.6+` first.
     - **UniFi (`unifi`):** Already negotiates `mlkem768x25519-sha256` on Debian 13 (`OpenSSH_10.0p2`); follow standard UniFi OS firmware updates.
     - **Synology DSM (`ps02sn`):** Ships `OpenSSH_8.2` with no PQ KEX or `mldsa44-ed25519`. Because Synology lags behind upstream OpenSSH, keep SSH bound to LAN/Tailscale only, migrate its auth key from RSA-3072 to Ed25519, and re-check after major DSM updates.
@@ -276,10 +276,10 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 ## Rollout Order & Verification Checklist
 
 - [x] Override `/etc/ssh/crypto/apple.conf` in `~/.ssh/config` (`KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com`) and verify PQ KEX across `pikvm`, `pd05wd`, `unifi`, `ps08rp`, `ps09rp`, and `ps10rp` (with classical fallback intact for `ps02sn`).
-- [ ] Upgrade local and host Tailscale clients to `v1.106+` (matching `tailscale-operator` `v1.106.3` on `cl01tl`) and verify `hybrid-pq` handshakes via `tailscale status --verbose`.
+- [x] Upgrade local and host Tailscale clients to `v1.106+` (matching `tailscale-operator` `v1.106.3` on `cl01tl`) and verify `hybrid-pq` handshakes via `tailscale status --verbose`.
 - [x] Verify `X25519MLKEM768` on public endpoints and deploy default Traefik `TLSOption` (`minVersion: VersionTLS13`).
 - [ ] Audit where each workstation SSH key is used (hosts, GitHub, Gitea, Renovate, Gitea Actions, Vault/OpenBao), then add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
-- [ ] Upgrade Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`) to Debian 13 (Trixie) for `mlkem768x25519-sha256` KEX, and track OpenSSH 10.6+ availability across hosts (and DSM updates for `ps02sn`).
+- [ ] Upgrade Debian 12 hosts (`ps09rp`, `ps10rp`; `ps08rp` complete) to Debian 13 (Trixie) for `mlkem768x25519-sha256` KEX, and track OpenSSH 10.6+ availability across hosts (and DSM updates for `ps02sn`).
 - [ ] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072: move to Ed25519 now, then rotate to `mldsa44-ed25519` as hosts reach OpenSSH 10.6+, archiving retired keys in `~/.ssh/old-keys/`.
 - [ ] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
 - [x] Enable Cilium WireGuard transparent encryption (`nodeEncryption: false`) on `cl01tl` and verify with `cilium-dbg encrypt status`.
