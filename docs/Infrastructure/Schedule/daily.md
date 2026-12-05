@@ -122,31 +122,31 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:45 | [prowlarr](../../Applications/cl01tl/prowlarr.md) | VolSync Backups | `45 10 * * *` |
     | 10:50 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `50 10 * * *` |
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * *` |
-    | 11:00 | [radarr](../../Applications/cl01tl/radarr.md) | VolSync Backups | `0 11 * * *` |
-    | 11:05 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `5 11 * * *` |
-    | 11:10 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | VolSync Backups | `10 11 * * *` |
-    | 11:15 | [radarr-standup](../../Applications/cl01tl/radarr-standup.md) | VolSync Backups | `15 11 * * *` |
-    | 11:20 | [rybbit](../../Applications/cl01tl/rybbit.md) | VolSync Backups | `20 11 * * *` |
-    | 11:25 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `25 11 * * *` |
-    | 11:30 | [seerr](../../Applications/cl01tl/seerr.md) | VolSync Backups | `30 11 * * *` |
-    | 11:35 | [shelfmark](../../Applications/cl01tl/shelfmark.md) | VolSync Backups | `35 11 * * *` |
-    | 11:40 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `40 11 * * *` |
-    | 11:45 | [sonarr-4k](../../Applications/cl01tl/sonarr-4k.md) | VolSync Backups | `45 11 * * *` |
-    | 11:50 | [sonarr-anime](../../Applications/cl01tl/sonarr-anime.md) | VolSync Backups | `50 11 * * *` |
-    | 11:55 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | VolSync Backups | `55 11 * * *` |
+    | 11:00 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `0 11 * * *` |
+    | 11:05 | [radarr](../../Applications/cl01tl/radarr.md) | VolSync Backups | `5 11 * * *` |
+    | 11:10 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `10 11 * * *` |
+    | 11:15 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | VolSync Backups | `15 11 * * *` |
+    | 11:20 | [radarr-standup](../../Applications/cl01tl/radarr-standup.md) | VolSync Backups | `20 11 * * *` |
+    | 11:25 | [rybbit](../../Applications/cl01tl/rybbit.md) | VolSync Backups | `25 11 * * *` |
+    | 11:30 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `30 11 * * *` |
+    | 11:35 | [seerr](../../Applications/cl01tl/seerr.md) | VolSync Backups | `35 11 * * *` |
+    | 11:40 | [shelfmark](../../Applications/cl01tl/shelfmark.md) | VolSync Backups | `40 11 * * *` |
+    | 11:45 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `45 11 * * *` |
+    | 11:50 | [sonarr-4k](../../Applications/cl01tl/sonarr-4k.md) | VolSync Backups | `50 11 * * *` |
+    | 11:55 | [sonarr-anime](../../Applications/cl01tl/sonarr-anime.md) | VolSync Backups | `55 11 * * *` |
 
     ### Afternoon & Evening (12:00 – 23:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
     | 12:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
-    | 12:00 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `0 12 * * *` |
-    | 12:05 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `5 12 * * *` |
+    | 12:00 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | VolSync Backups | `0 12 * * *` |
+    | 12:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 12 * * *` |
     | 12:10 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `10 12 * * *` |
-    | 12:15 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `15 12 * * *` |
-    | 12:20 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `20 12 * * *` |
+    | 12:15 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `15 12 * * *` |
+    | 12:20 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `20 12 * * *` |
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
-    | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
-    | 12:35 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `35 12 * * *` |
+    | 12:30 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `30 12 * * *` |
+    | 12:35 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `35 12 * * *` |
     | 18:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
 
 === "VolSync Backups"
@@ -196,26 +196,26 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 10:45 | [prowlarr](../../Applications/cl01tl/prowlarr.md) | VolSync Backups | `45 10 * * *` |
     | 10:50 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `50 10 * * *` |
     | 10:55 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `55 10 * * *` |
-    | 11:00 | [radarr](../../Applications/cl01tl/radarr.md) | VolSync Backups | `0 11 * * *` |
-    | 11:05 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `5 11 * * *` |
-    | 11:10 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | VolSync Backups | `10 11 * * *` |
-    | 11:15 | [radarr-standup](../../Applications/cl01tl/radarr-standup.md) | VolSync Backups | `15 11 * * *` |
-    | 11:20 | [rybbit](../../Applications/cl01tl/rybbit.md) | VolSync Backups | `20 11 * * *` |
-    | 11:25 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `25 11 * * *` |
-    | 11:30 | [seerr](../../Applications/cl01tl/seerr.md) | VolSync Backups | `30 11 * * *` |
-    | 11:35 | [shelfmark](../../Applications/cl01tl/shelfmark.md) | VolSync Backups | `35 11 * * *` |
-    | 11:40 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `40 11 * * *` |
-    | 11:45 | [sonarr-4k](../../Applications/cl01tl/sonarr-4k.md) | VolSync Backups | `45 11 * * *` |
-    | 11:50 | [sonarr-anime](../../Applications/cl01tl/sonarr-anime.md) | VolSync Backups | `50 11 * * *` |
-    | 11:55 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | VolSync Backups | `55 11 * * *` |
-    | 12:00 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `0 12 * * *` |
-    | 12:05 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `5 12 * * *` |
+    | 11:00 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `0 11 * * *` |
+    | 11:05 | [radarr](../../Applications/cl01tl/radarr.md) | VolSync Backups | `5 11 * * *` |
+    | 11:10 | [radarr-4k](../../Applications/cl01tl/radarr-4k.md) | VolSync Backups | `10 11 * * *` |
+    | 11:15 | [radarr-anime](../../Applications/cl01tl/radarr-anime.md) | VolSync Backups | `15 11 * * *` |
+    | 11:20 | [radarr-standup](../../Applications/cl01tl/radarr-standup.md) | VolSync Backups | `20 11 * * *` |
+    | 11:25 | [rybbit](../../Applications/cl01tl/rybbit.md) | VolSync Backups | `25 11 * * *` |
+    | 11:30 | [searxng](../../Applications/cl01tl/searxng.md) | VolSync Backups | `30 11 * * *` |
+    | 11:35 | [seerr](../../Applications/cl01tl/seerr.md) | VolSync Backups | `35 11 * * *` |
+    | 11:40 | [shelfmark](../../Applications/cl01tl/shelfmark.md) | VolSync Backups | `40 11 * * *` |
+    | 11:45 | [sonarr](../../Applications/cl01tl/sonarr.md) | VolSync Backups | `45 11 * * *` |
+    | 11:50 | [sonarr-4k](../../Applications/cl01tl/sonarr-4k.md) | VolSync Backups | `50 11 * * *` |
+    | 11:55 | [sonarr-anime](../../Applications/cl01tl/sonarr-anime.md) | VolSync Backups | `55 11 * * *` |
+    | 12:00 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | VolSync Backups | `0 12 * * *` |
+    | 12:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 12 * * *` |
     | 12:10 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `10 12 * * *` |
-    | 12:15 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `15 12 * * *` |
-    | 12:20 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `20 12 * * *` |
+    | 12:15 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `15 12 * * *` |
+    | 12:20 | [thingport](../../Applications/cl01tl/thingport.md) | VolSync Backups | `20 12 * * *` |
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
-    | 12:30 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `30 12 * * *` |
-    | 12:35 | [qbittorrent](../../Applications/cl01tl/qbittorrent.md) | VolSync Backups | `35 12 * * *` |
+    | 12:30 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `30 12 * * *` |
+    | 12:35 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `35 12 * * *` |
 
 === "Postgres Backups"
 

@@ -1039,7 +1039,7 @@
   },
   {
     "timestamp": "2025-01-05T10:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 10 * * 0"
   },
@@ -1051,7 +1051,7 @@
   },
   {
     "timestamp": "2025-01-05T10:05:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "5 10 * * 0"
   },
@@ -1195,25 +1195,25 @@
   },
   {
     "timestamp": "2025-01-05T11:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 11 * * *"
   },
   {
     "timestamp": "2025-01-05T11:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 11 * * 0"
   },
   {
     "timestamp": "2025-01-05T11:05:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "5 11 * * *"
   },
   {
     "timestamp": "2025-01-05T11:05:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "5 11 * * 0"
   },
@@ -1225,7 +1225,7 @@
   },
   {
     "timestamp": "2025-01-05T11:10:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "10 11 * * *"
   },
@@ -1237,7 +1237,7 @@
   },
   {
     "timestamp": "2025-01-05T11:15:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "15 11 * * *"
   },
@@ -1249,13 +1249,13 @@
   },
   {
     "timestamp": "2025-01-05T11:20:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "20 11 * * *"
   },
   {
     "timestamp": "2025-01-05T11:25:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "25 11 * * *"
   },
@@ -1267,13 +1267,13 @@
   },
   {
     "timestamp": "2025-01-05T11:30:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "30 11 * * *"
   },
   {
     "timestamp": "2025-01-05T11:35:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "35 11 * * *"
   },
@@ -1285,13 +1285,13 @@
   },
   {
     "timestamp": "2025-01-05T11:40:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "40 11 * * *"
   },
   {
     "timestamp": "2025-01-05T11:45:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "45 11 * * *"
   },
@@ -1303,13 +1303,13 @@
   },
   {
     "timestamp": "2025-01-05T11:50:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "50 11 * * *"
   },
   {
     "timestamp": "2025-01-05T11:55:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "55 11 * * *"
   },
@@ -1327,13 +1327,13 @@
   },
   {
     "timestamp": "2025-01-05T12:00:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
   },
   {
     "timestamp": "2025-01-05T12:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
@@ -1351,7 +1351,7 @@
   },
   {
     "timestamp": "2025-01-05T12:15:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "15 12 * * *"
   },
@@ -1363,7 +1363,7 @@
   },
   {
     "timestamp": "2025-01-05T12:20:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "20 12 * * *"
   },
@@ -1381,13 +1381,13 @@
   },
   {
     "timestamp": "2025-01-05T12:30:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
   },
   {
     "timestamp": "2025-01-05T12:35:00Z",
-    "app": "qbittorrent",
+    "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
   },
@@ -2803,7 +2803,7 @@
   },
   {
     "timestamp": "2025-01-06T10:00:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "0 10 * * 1"
   },
@@ -2815,7 +2815,7 @@
   },
   {
     "timestamp": "2025-01-06T10:05:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "5 10 * * 1"
   },
@@ -2833,7 +2833,7 @@
   },
   {
     "timestamp": "2025-01-06T10:10:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "10 10 * * 1"
   },
@@ -2959,25 +2959,25 @@
   },
   {
     "timestamp": "2025-01-06T11:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 11 * * *"
   },
   {
     "timestamp": "2025-01-06T11:00:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "0 11 * * 1"
   },
   {
     "timestamp": "2025-01-06T11:05:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "5 11 * * *"
   },
   {
     "timestamp": "2025-01-06T11:05:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "5 11 * * 1"
   },
@@ -2989,19 +2989,19 @@
   },
   {
     "timestamp": "2025-01-06T11:10:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "10 11 * * *"
   },
   {
     "timestamp": "2025-01-06T11:10:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "10 11 * * 1"
   },
   {
     "timestamp": "2025-01-06T11:15:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "15 11 * * *"
   },
@@ -3013,13 +3013,13 @@
   },
   {
     "timestamp": "2025-01-06T11:20:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "20 11 * * *"
   },
   {
     "timestamp": "2025-01-06T11:25:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "25 11 * * *"
   },
@@ -3031,13 +3031,13 @@
   },
   {
     "timestamp": "2025-01-06T11:30:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "30 11 * * *"
   },
   {
     "timestamp": "2025-01-06T11:35:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "35 11 * * *"
   },
@@ -3049,13 +3049,13 @@
   },
   {
     "timestamp": "2025-01-06T11:40:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "40 11 * * *"
   },
   {
     "timestamp": "2025-01-06T11:45:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "45 11 * * *"
   },
@@ -3067,13 +3067,13 @@
   },
   {
     "timestamp": "2025-01-06T11:50:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "50 11 * * *"
   },
   {
     "timestamp": "2025-01-06T11:55:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "55 11 * * *"
   },
@@ -3091,13 +3091,13 @@
   },
   {
     "timestamp": "2025-01-06T12:00:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
   },
   {
     "timestamp": "2025-01-06T12:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
@@ -3115,7 +3115,7 @@
   },
   {
     "timestamp": "2025-01-06T12:15:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "15 12 * * *"
   },
@@ -3127,7 +3127,7 @@
   },
   {
     "timestamp": "2025-01-06T12:20:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "20 12 * * *"
   },
@@ -3145,13 +3145,13 @@
   },
   {
     "timestamp": "2025-01-06T12:30:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
   },
   {
     "timestamp": "2025-01-06T12:35:00Z",
-    "app": "qbittorrent",
+    "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
   },
@@ -4561,7 +4561,7 @@
   },
   {
     "timestamp": "2025-01-07T10:00:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "0 10 * * 2"
   },
@@ -4573,7 +4573,7 @@
   },
   {
     "timestamp": "2025-01-07T10:05:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "5 10 * * 2"
   },
@@ -4591,7 +4591,7 @@
   },
   {
     "timestamp": "2025-01-07T10:10:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "10 10 * * 2"
   },
@@ -4717,25 +4717,25 @@
   },
   {
     "timestamp": "2025-01-07T11:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 11 * * *"
   },
   {
     "timestamp": "2025-01-07T11:00:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "0 11 * * 2"
   },
   {
     "timestamp": "2025-01-07T11:05:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "5 11 * * *"
   },
   {
     "timestamp": "2025-01-07T11:05:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "5 11 * * 2"
   },
@@ -4747,19 +4747,19 @@
   },
   {
     "timestamp": "2025-01-07T11:10:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "10 11 * * *"
   },
   {
     "timestamp": "2025-01-07T11:10:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "10 11 * * 2"
   },
   {
     "timestamp": "2025-01-07T11:15:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "15 11 * * *"
   },
@@ -4771,13 +4771,13 @@
   },
   {
     "timestamp": "2025-01-07T11:20:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "20 11 * * *"
   },
   {
     "timestamp": "2025-01-07T11:25:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "25 11 * * *"
   },
@@ -4789,13 +4789,13 @@
   },
   {
     "timestamp": "2025-01-07T11:30:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "30 11 * * *"
   },
   {
     "timestamp": "2025-01-07T11:35:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "35 11 * * *"
   },
@@ -4807,13 +4807,13 @@
   },
   {
     "timestamp": "2025-01-07T11:40:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "40 11 * * *"
   },
   {
     "timestamp": "2025-01-07T11:45:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "45 11 * * *"
   },
@@ -4825,13 +4825,13 @@
   },
   {
     "timestamp": "2025-01-07T11:50:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "50 11 * * *"
   },
   {
     "timestamp": "2025-01-07T11:55:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "55 11 * * *"
   },
@@ -4849,13 +4849,13 @@
   },
   {
     "timestamp": "2025-01-07T12:00:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
   },
   {
     "timestamp": "2025-01-07T12:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
@@ -4873,7 +4873,7 @@
   },
   {
     "timestamp": "2025-01-07T12:15:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "15 12 * * *"
   },
@@ -4885,7 +4885,7 @@
   },
   {
     "timestamp": "2025-01-07T12:20:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "20 12 * * *"
   },
@@ -4903,13 +4903,13 @@
   },
   {
     "timestamp": "2025-01-07T12:30:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
   },
   {
     "timestamp": "2025-01-07T12:35:00Z",
-    "app": "qbittorrent",
+    "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
   },
@@ -6319,7 +6319,7 @@
   },
   {
     "timestamp": "2025-01-08T10:00:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "0 10 * * 3"
   },
@@ -6331,7 +6331,7 @@
   },
   {
     "timestamp": "2025-01-08T10:05:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "5 10 * * 3"
   },
@@ -6475,25 +6475,25 @@
   },
   {
     "timestamp": "2025-01-08T11:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:00:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "0 11 * * 3"
   },
   {
     "timestamp": "2025-01-08T11:05:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "5 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:05:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "5 11 * * 3"
   },
@@ -6505,7 +6505,7 @@
   },
   {
     "timestamp": "2025-01-08T11:10:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "10 11 * * *"
   },
@@ -6517,55 +6517,55 @@
   },
   {
     "timestamp": "2025-01-08T11:15:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "15 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:20:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "20 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:25:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "25 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:30:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "30 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:35:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "35 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:40:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "40 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:45:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "45 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:50:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "50 11 * * *"
   },
   {
     "timestamp": "2025-01-08T11:55:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "55 11 * * *"
   },
@@ -6577,13 +6577,13 @@
   },
   {
     "timestamp": "2025-01-08T12:00:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
   },
   {
     "timestamp": "2025-01-08T12:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
@@ -6595,13 +6595,13 @@
   },
   {
     "timestamp": "2025-01-08T12:15:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "15 12 * * *"
   },
   {
     "timestamp": "2025-01-08T12:20:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "20 12 * * *"
   },
@@ -6613,13 +6613,13 @@
   },
   {
     "timestamp": "2025-01-08T12:30:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
   },
   {
     "timestamp": "2025-01-08T12:35:00Z",
-    "app": "qbittorrent",
+    "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
   },
@@ -7255,7 +7255,7 @@
   },
   {
     "timestamp": "2025-01-09T10:00:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "0 10 * * 4"
   },
@@ -7267,7 +7267,7 @@
   },
   {
     "timestamp": "2025-01-09T10:05:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "5 10 * * 4"
   },
@@ -7279,7 +7279,7 @@
   },
   {
     "timestamp": "2025-01-09T10:10:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "10 10 * * 4"
   },
@@ -7375,91 +7375,91 @@
   },
   {
     "timestamp": "2025-01-09T11:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:00:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "0 11 * * 4"
   },
   {
     "timestamp": "2025-01-09T11:05:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "5 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:05:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "5 11 * * 4"
   },
   {
     "timestamp": "2025-01-09T11:10:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "10 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:10:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "10 11 * * 4"
   },
   {
     "timestamp": "2025-01-09T11:15:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "15 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:20:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "20 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:25:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "25 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:30:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "30 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:35:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "35 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:40:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "40 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:45:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "45 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:50:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "50 11 * * *"
   },
   {
     "timestamp": "2025-01-09T11:55:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "55 11 * * *"
   },
@@ -7471,13 +7471,13 @@
   },
   {
     "timestamp": "2025-01-09T12:00:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
   },
   {
     "timestamp": "2025-01-09T12:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
@@ -7489,13 +7489,13 @@
   },
   {
     "timestamp": "2025-01-09T12:15:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "15 12 * * *"
   },
   {
     "timestamp": "2025-01-09T12:20:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "20 12 * * *"
   },
@@ -7507,13 +7507,13 @@
   },
   {
     "timestamp": "2025-01-09T12:30:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
   },
   {
     "timestamp": "2025-01-09T12:35:00Z",
-    "app": "qbittorrent",
+    "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
   },
@@ -8149,7 +8149,7 @@
   },
   {
     "timestamp": "2025-01-10T10:00:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "0 10 * * 5"
   },
@@ -8161,7 +8161,7 @@
   },
   {
     "timestamp": "2025-01-10T10:05:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "5 10 * * 5"
   },
@@ -8173,7 +8173,7 @@
   },
   {
     "timestamp": "2025-01-10T10:10:00Z",
-    "app": "qbittorrent",
+    "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "10 10 * * 5"
   },
@@ -8269,91 +8269,91 @@
   },
   {
     "timestamp": "2025-01-10T11:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:00:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "0 11 * * 5"
   },
   {
     "timestamp": "2025-01-10T11:05:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "5 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:05:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "5 11 * * 5"
   },
   {
     "timestamp": "2025-01-10T11:10:00Z",
-    "app": "qbittorrent",
-    "function": "VolSync Backups",
-    "cron": "10 11 * * 5"
-  },
-  {
-    "timestamp": "2025-01-10T11:10:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "10 11 * * *"
   },
   {
+    "timestamp": "2025-01-10T11:10:00Z",
+    "app": "vaultwarden",
+    "function": "VolSync Backups",
+    "cron": "10 11 * * 5"
+  },
+  {
     "timestamp": "2025-01-10T11:15:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "15 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:20:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "20 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:25:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "25 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:30:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "30 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:35:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "35 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:40:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "40 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:45:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "45 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:50:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "50 11 * * *"
   },
   {
     "timestamp": "2025-01-10T11:55:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "55 11 * * *"
   },
@@ -8365,13 +8365,13 @@
   },
   {
     "timestamp": "2025-01-10T12:00:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
   },
   {
     "timestamp": "2025-01-10T12:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
@@ -8383,13 +8383,13 @@
   },
   {
     "timestamp": "2025-01-10T12:15:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "15 12 * * *"
   },
   {
     "timestamp": "2025-01-10T12:20:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "20 12 * * *"
   },
@@ -8401,13 +8401,13 @@
   },
   {
     "timestamp": "2025-01-10T12:30:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
   },
   {
     "timestamp": "2025-01-10T12:35:00Z",
-    "app": "qbittorrent",
+    "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
   },
@@ -9037,7 +9037,7 @@
   },
   {
     "timestamp": "2025-01-11T10:00:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "0 10 * * 6"
   },
@@ -9049,7 +9049,7 @@
   },
   {
     "timestamp": "2025-01-11T10:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 10 * * 6"
   },
@@ -9151,85 +9151,85 @@
   },
   {
     "timestamp": "2025-01-11T11:00:00Z",
-    "app": "radarr",
+    "app": "qbittorrent",
     "function": "VolSync Backups",
     "cron": "0 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:00:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "0 11 * * 6"
   },
   {
     "timestamp": "2025-01-11T11:05:00Z",
-    "app": "radarr-4k",
+    "app": "radarr",
     "function": "VolSync Backups",
     "cron": "5 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 11 * * 6"
   },
   {
     "timestamp": "2025-01-11T11:10:00Z",
-    "app": "radarr-anime",
+    "app": "radarr-4k",
     "function": "VolSync Backups",
     "cron": "10 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:15:00Z",
-    "app": "radarr-standup",
+    "app": "radarr-anime",
     "function": "VolSync Backups",
     "cron": "15 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:20:00Z",
-    "app": "rybbit",
+    "app": "radarr-standup",
     "function": "VolSync Backups",
     "cron": "20 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:25:00Z",
-    "app": "searxng",
+    "app": "rybbit",
     "function": "VolSync Backups",
     "cron": "25 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:30:00Z",
-    "app": "seerr",
+    "app": "searxng",
     "function": "VolSync Backups",
     "cron": "30 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:35:00Z",
-    "app": "shelfmark",
+    "app": "seerr",
     "function": "VolSync Backups",
     "cron": "35 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:40:00Z",
-    "app": "sonarr",
+    "app": "shelfmark",
     "function": "VolSync Backups",
     "cron": "40 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:45:00Z",
-    "app": "sonarr-4k",
+    "app": "sonarr",
     "function": "VolSync Backups",
     "cron": "45 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:50:00Z",
-    "app": "sonarr-anime",
+    "app": "sonarr-4k",
     "function": "VolSync Backups",
     "cron": "50 11 * * *"
   },
   {
     "timestamp": "2025-01-11T11:55:00Z",
-    "app": "sparkyfitness",
+    "app": "sonarr-anime",
     "function": "VolSync Backups",
     "cron": "55 11 * * *"
   },
@@ -9241,13 +9241,13 @@
   },
   {
     "timestamp": "2025-01-11T12:00:00Z",
-    "app": "subwave",
+    "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
   },
   {
     "timestamp": "2025-01-11T12:05:00Z",
-    "app": "tdarr",
+    "app": "subwave",
     "function": "VolSync Backups",
     "cron": "5 12 * * *"
   },
@@ -9259,13 +9259,13 @@
   },
   {
     "timestamp": "2025-01-11T12:15:00Z",
-    "app": "thingport",
+    "app": "tdarr",
     "function": "VolSync Backups",
     "cron": "15 12 * * *"
   },
   {
     "timestamp": "2025-01-11T12:20:00Z",
-    "app": "trek",
+    "app": "thingport",
     "function": "VolSync Backups",
     "cron": "20 12 * * *"
   },
@@ -9277,13 +9277,13 @@
   },
   {
     "timestamp": "2025-01-11T12:30:00Z",
-    "app": "vaultwarden",
+    "app": "trek",
     "function": "VolSync Backups",
     "cron": "30 12 * * *"
   },
   {
     "timestamp": "2025-01-11T12:35:00Z",
-    "app": "qbittorrent",
+    "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
   },

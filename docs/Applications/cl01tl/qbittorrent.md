@@ -55,9 +55,9 @@ The deployment operates three distinct controllers working in concert:
 
 | Job Type        | Schedule      |
 | --------------- | ------------- |
-| VolSync Backups | `10 10 * * 5` |
-| VolSync Backups | `10 11 * * 5` |
-| VolSync Backups | `35 12 * * *` |
+| VolSync Backups | `0 10 * * 0`  |
+| VolSync Backups | `0 11 * * *`  |
+| VolSync Backups | `0 11 * * 0`  |
 | VolSync Backups | `50 10 * * *` |
 | VolSync Backups | `55 10 * * *` |
 | VolSync Backups | `55 10 * * 5` |

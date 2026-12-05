@@ -52,9 +52,9 @@ Within the media processing stack, this standard HD/1080p Radarr instance coordi
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
 | Postgres Backups | `0 0 7 * * *` |
-| VolSync Backups  | `0 10 * * 0`  |
-| VolSync Backups  | `0 11 * * *`  |
-| VolSync Backups  | `0 11 * * 0`  |
+| VolSync Backups  | `0 10 * * 1`  |
+| VolSync Backups  | `0 11 * * 1`  |
+| VolSync Backups  | `5 11 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
