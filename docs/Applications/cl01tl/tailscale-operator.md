@@ -25,7 +25,7 @@ The Tailscale Kubernetes Operator automates WireGuard-based mesh networking betw
 
 ### Key Features
 
-- **High-Availability Subnet Router:** Deploys a redundant 2-replica `Connector` (`subnet-router-local`) advertising cluster and local network CIDRs (`192.168.1.0/24`, `10.230.0.0/24`, `10.232.0.0/22`) to all tailnet nodes.
+- **High-Availability Subnet Router:** Deploys a redundant 2-replica `Connector` (`subnet-router-local`) advertising cluster and local network CIDRs (`192.168.1.0/24`, `10.230.0.0/24`, `10.232.0.0/22`, `10.234.0.0/24`) to all tailnet nodes.
 - **Cluster MagicDNS Integration (`DNSConfig`):** Runs an in-cluster nameserver (`tailscale/k8s-nameserver`) with a dedicated static ClusterIP (`10.97.20.219`) allowing pods to resolve `.boreal-beaufort.ts.net` MagicDNS hostnames directly.
 - **Standardized ProxyClass Configuration:** Defines a cluster-wide `default` `ProxyClass` enforcing `RuntimeDefault` seccomp profiles, resource requests, and automated Prometheus metric scraping via `ServiceMonitor`.
 - **Remote Host Tailnet Egress:** Automatically provisions `ExternalName` and proxy endpoints for off-cluster nodes, including monitoring agents (`alloy-ps10rp`, `node-exporter-ps10rp`, `blackbox-exporter-ps10rp`), LLM servers (`llama-server-pd05wd`, `forge-pd05wd`), and remote services (`gitea-ps10rp`, `home-ps10rp`).
