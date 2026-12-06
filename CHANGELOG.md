@@ -2,6 +2,96 @@
 
 <!-- version list -->
 
+## v1.85.0 (2026-12-06)
+
+### Chores
+
+- **deps**: Update dependency uv to v0.13.13
+  ([`4fa6e3d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4fa6e3dff6dd22d4a2d53af07908cd9cf07d1e76))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`a2483e0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a2483e0922ee2f732ae01fbe1cdfcd2bd49a3e63))
+
+- Auto-sync documentation infrastructure
+  ([`fa8806d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/fa8806d08a3f1ebc55cfd9a182fbc9c2f2ca49e7))
+
+- Auto-sync documentation infrastructure
+  ([`1937cdc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1937cdcf0d0108cd5f918d69bc474f2733e559ba))
+
+- Auto-sync documentation infrastructure
+  ([`2fea53e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2fea53e3bc2bb1f47f603c48279906619be586b5))
+
+- **cilium**: Document transparent IPsec encryption
+  ([`43c0a1b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/43c0a1b9dccac7710f78897168c951c39b2f3e6b))
+
+- **cilium**: Document WireGuard transparent encryption and PQC roadmap
+  ([`30fca14`](http://gitea.alexlebens.dev/alexlebens/docs/commit/30fca14ecd27d2d48037a1791ee31ad14e5b2bab))
+
+- **cloudnative-pg**: Document WAL divergence auto-remediation
+  ([`2594bc4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2594bc422687bb9b0c78d0339b803159f78525a4))
+
+- **komodo,pqc**: Document ephemeral CI SSH certs and PQ age key
+  ([`23d13d2`](http://gitea.alexlebens.dev/alexlebens/docs/commit/23d13d2881fadebb1714ead75ee06ac3ae612432))
+
+- **openbao**: Document internal TLS 1.3 and cert-manager CA
+  ([`58709e7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/58709e7347a4cba12896395007a04d450a4d425b))
+
+- **pqc**: Add upstream watchlist and finalize SSH rotation status
+  ([`4815c66`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4815c669f579e1c48e4615b6851735ea9b4a55a5))
+
+- **pqc**: Add upstream watchlist and future hardening addendum
+  ([`1f98c97`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1f98c97c460ab918104c043fec92cca035f020e7))
+
+- **pqc**: Clarify Cilium IPsec two-stage rollout and keyFile config
+  ([`b1a0dc3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b1a0dc35927995508ba6f710204fb5b1be89a07a))
+
+- **pqc**: Complete Step 5 backup entropy audit and VolSync 256-bit rotation
+  ([`4265e90`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4265e90105ade49fb2d3d9608e4888202d2b65b3))
+
+- **pqc**: Document Tailscale v1.106+ ML-KEM-768 hybrid PQ support
+  ([`204142f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/204142f54b3c7b4d7f0cff28bdd7d0c440c92537))
+
+- **pqc**: Mark Traefik TLS and Cilium WireGuard steps complete
+  ([`5d07c09`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5d07c09bf004f6e0ed1ed83969407b1e9f2a13eb))
+
+- **pqc**: Migrate SSH keys to ECDSA-521 and mark Step 4 complete
+  ([`fe75442`](http://gitea.alexlebens.dev/alexlebens/docs/commit/fe754429e2d245330d657baedc6c7b4b9cc325e3))
+
+- **pqc**: Note Rook-Ceph msgr2 encryption history and kernel 7.0+ aes256k dependency
+  ([`0f6866a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0f6866a77d8ae9471ec536963c48466688c818fc))
+
+- **pqc**: Record ps09rp Debian 13 upgrade
+  ([`34dd831`](http://gitea.alexlebens.dev/alexlebens/docs/commit/34dd831770f94300d7d0529bd9d8b7704e06b13b))
+
+- **pqc**: Record ps10rp Debian 13 upgrade
+  ([`cb25846`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cb25846e9907c02e3747cbb9c9738225e5157eef))
+
+- **pqc**: Record Tailscale 1.106.4 and ps08rp Debian 13 upgrades
+  ([`c3b3d54`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c3b3d54d1b386b2301bfab41218780ba91ab1f01))
+
+- **pqc**: Update Traefik TLSOption curves and mark OpenBao TLS complete
+  ([`a078e8a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a078e8a9481c8ab311757da502bcbb36329ac2da))
+
+- **shelly-plug**: Document TraefikService and ExternalName HTTPRoute backing
+  ([`0613ce7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0613ce70c7486f8e140267942084c9e2190538ad))
+
+- **tailscale-operator**: Document 10.234.0.0/24 advertised subnet route
+  ([`630b1bd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/630b1bdcf33cc01065ec383dcb8dfcad1b8fbdfe))
+
+- **traefik**: Document default TLS 1.3 and X25519MLKEM768 TLSOption
+  ([`d0026ad`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d0026ad8e55fa1f8a193a47faab3694ff4352c28))
+
+- **traefik**: Update TLSOption curvePreferences to SecP384r1MLKEM1024
+  ([`5fe31ef`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5fe31ef9d83e066bf6034545602e871aa22348d3))
+
+### Features
+
+- Update external routing to Gateway API HTTPRoutes
+  ([`4a8f345`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4a8f345be11c944b66e18edc5f04ebda3999d62e))
+
+
 ## v1.84.0 (2026-12-04)
 
 ### Documentation
