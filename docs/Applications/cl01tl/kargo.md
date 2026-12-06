@@ -21,6 +21,10 @@ Declarative GitOps promotion engine on `cl01tl` that automates Helm manifest ren
 ### GitOps Promotion Architecture
 
 - **Role in Cluster**: Replaces custom CI manifest-rendering workflows (`render-manifests.yaml` and `argocd-sync.yaml`) with native `Warehouse`, `Stage`, and `Promotion` CRDs (see [GitLab & Kargo Migration Plan](../../Infrastructure/Plans/gitlab-kargo-migration.md)).
+- **`cl01tl` Project & Pilot Stages**: Manages the `cl01tl` Kargo `Project`, `ProjectConfig`, reusable `render-helm-chart` `PromotionTask`, and per-app `Warehouse` + `Stage` resources (starting with `blog` and `docs` as pilot apps).
+- **PR-Gated Promotion Pipeline**: On changes to `clusters/cl01tl/helm/<app>/**` on `main`, `Warehouse` creates Freight and `ProjectConfig` auto-triggers the `Stage`, which runs `git-clone` → `git-clear` → `helm-template` → `git-commit` → `git-push` → `git-open-pr` → `git-wait-for-pr` (into `manifests`) → `argocd-update`.
+- **Shared Gitea Credentials**: An `ExternalSecret` (`kargo-gitea-credentials`) in `kargo-shared-resources` syncs `/cl01tl/gitea/users/bot` (`token`) from OpenBao with `kargo.akuity.io/cred-type: git`.
+- **Argo CD Authorization**: `application-set-cl01tl` stamps `kargo.akuity.io/authorized-stage: 'cl01tl:<app>'` on generated Argo CD Applications so `argocd-update` can trigger and track syncs.
 - **Components**: Runs `kargo-api`, `kargo-controller`, `kargo-management-controller`, `kargo-webhooks-server`, `kargo-external-webhooks-server`, and the hourly `kargo-garbage-collector` CronJob in the `kargo` namespace.
 - **Security Hardening**: All workloads run non-root with `readOnlyRootFilesystem: true`, dropped `ALL` capabilities, and `RuntimeDefault` seccomp profiles; `kargo-controller` mounts an `emptyDir` volume at `/tmp` for transient Git and Helm workspaces.
 
