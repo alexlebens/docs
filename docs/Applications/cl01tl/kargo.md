@@ -44,6 +44,7 @@ Declarative GitOps promotion engine on `cl01tl` that automates Helm manifest ren
 ### Observability
 
 - **Metrics**: Prometheus `ServiceMonitor` resources are enabled for `kargo-controller`, `kargo-management-controller`, and `kargo-webhooks-server`.
+- **Prometheus Alerts**: `PrometheusRule/kargo` fires Alertmanager → [ntfy](./ntfy.md) alerts for `KargoPromotionStepFailed`, `KargoStageNotReady`, and `KargoControllerDown`.
 - **Probers**: Health endpoints (`/healthz`) are monitored internally (`http://kargo-api.kargo:80/healthz`) and externally (`https://kargo.alexlebens.dev/healthz`) via Blackbox probes.
 
 ## Schedules & Backups
