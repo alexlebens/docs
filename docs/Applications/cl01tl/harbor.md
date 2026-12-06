@@ -33,7 +33,8 @@ Storage is backed by [Garage](./garage-b.md), which is NVMe backed.
 - **Pull-Through Caching Proxy:** Accelerates cluster pod startup and prevents upstream rate limiting by caching Docker Hub and GHCR image layers.
 - **S3 Object Storage Backend:** Registry blobs and chart packages are backed by in-cluster Tier B Garage S3 (`harbor-registry` on [`garage-b`](garage-b.md)).
 - **Vulnerability Scanning:** Built-in Trivy security scanner continuously analyzes container images for known CVEs with a persistent 10Gi Ceph block cache.
-- **Dedicated Database & Caching:** Supported by a dedicated CloudNative-PG Postgres 18 cluster with scheduled daily backups and a high-throughput Valkey cache.
+- **Dedicated Database & Caching:** Supported by a dedicated CloudNativePG Postgres 18 cluster (`switchoverDelay: 30`) with scheduled daily backups and an HA Valkey cluster (`3` Valkey replicas + `3` Sentinels + `2` HAProxy pods) connected via `harbor-valkey-haproxy.harbor:6379`.
+- **High Availability Topology:** Core components (`portal`, `core`, `jobservice`, `registry`, `exporter`) run 2 replicas each with `RollingUpdate`, `topologySpreadConstraints` (`maxSkew: 1`, `DoNotSchedule`), and `minAvailable: 1` `PodDisruptionBudget`s.
 - **Authentication & RBAC:** Single sign-on integrated with Pocket ID (OIDC) restricted to platform administrators.
 - **Observability:** Metrics scraped across portal, core, jobservice, and registry via Prometheus ServiceMonitor (`harbor-exporter`), complemented by synthetic Blackbox probes and a dedicated Grafana dashboard.
 

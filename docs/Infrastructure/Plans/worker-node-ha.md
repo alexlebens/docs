@@ -119,7 +119,7 @@ flowchart TD
 | Service                                                      | Component & Current Spec                                                                                                      | Survives Worker Outage? | Gaps Identified                                                                                                                                                                  |
 | :----------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [**Blocky**](../../Applications/cl01tl/blocky.md) & PowerDNS | `blocky` (`3`, spread, `minAvailable: 2` PDB), `powerdns` (`3`, spread, `minAvailable: 2` PDB), CNPG (`3`, `switchoverDelay: 30`), `blocky-valkey` (`2`, `redis.required: false`) | **Yes**                 | None — `blocky` and `powerdns` spread across all 3 workers with PDBs, and Blocky falls back to its local in-memory cache during `blocky-valkey` reboots (`redis.required: false`). |
-| [**Harbor**](../../Applications/cl01tl/harbor.md)            | `core`/`registry`/`portal`/`jobservice`/`exporter` (`replicas: 2`, `minAvailable: 1` PDBs), CNPG (`3`), `harbor-valkey` (`2`) | **No**                  | Core Deployments have PDBs but lack `podAntiAffinity`/spread (can stack both replicas on one NUC); `harbor-valkey` lacks Sentinel/HAProxy. `harbor-trivy` (`1`) is non-blocking. |
+| [**Harbor**](../../Applications/cl01tl/harbor.md)            | `core`/`registry`/`portal`/`jobservice`/`exporter` (`2`, `RollingUpdate`, spread, `minAvailable: 1` PDBs), CNPG (`3`, `switchoverDelay: 30`), `harbor-valkey` (3 Valkey + 3 Sentinel + 2 HAProxy) | **Yes**                 | None — core Deployments spread with PDBs and `RollingUpdate`, `harbor-valkey` uses Sentinel + HAProxy. `harbor-trivy` (`1`, `ceph-block`) remains non-blocking for pulls/pushes. |
 | [**Vaultwarden**](../../Applications/cl01tl/vaultwarden.md)  | `vaultwarden` (`1`, `ceph-block` RWO), CNPG (`3`), `cloudflared` (`2`, anti-aff)                                              | **No** _(singleton)_    | Single-instance design; relies on `ceph-block` RWO reattach (~15–20s if pre-evicted, ~5m+ if uncordoned `--drain=false` node goes down unexpectedly).                            |
 | [**ntfy**](../../Applications/cl01tl/ntfy.md)                | `ntfy` (`1`, `Recreate`, no PVC), CNPG (`3`), `cloudflared` (`2`, anti-aff)                                                   | **No** _(singleton)_    | Single-instance deployment; stateless (Postgres-backed), so pre-migration recovers in a few seconds, whereas `--drain=false` waits for node reboot.                              |
 
@@ -175,7 +175,7 @@ Phase 1 eliminates accidental co-location and single-replica platform bottleneck
         - `gitea` (`replicas: 3`, `minAvailable: 2`) & `anubis` (`replicas: 2`, `minAvailable: 1`)
         - `argocd` (`server`, `repo-server`, `applicationset-controller`, `dex-server` — `topologySpreadConstraints` + `minAvailable: 1` PDBs — **implemented**)
         - `blocky` & `powerdns` (`replicas: 3`, `minAvailable: 2` — **implemented**)
-        - `harbor` (`core`, `registry`, `portal`, `jobservice`, `exporter` — add `topologySpreadConstraints` across hostnames alongside existing PDBs)
+        - `harbor` (`core`, `registry`, `portal`, `jobservice`, `exporter` — `topologySpreadConstraints` + `RollingUpdate` + existing PDBs — **implemented**)
         - `external-secrets` (`webhook` `replicaCount: 2` + spread; add spread to main controller)
 
 ### Phase 2 — Opt-In Valkey HA (`Sentinel + HAProxy`) for Critical Apps Only
@@ -186,7 +186,7 @@ The shared [valkey](../../Helm%20Charts/valkey.md) chart (`helm-charts/charts/va
 > **Keep HA opt-in per app** rather than enabling it globally in the base `valkey` chart:
 >
 > - Enabling Sentinel (3 pods) + HAProxy (2 pods) + 3rd Valkey replica adds **+6 pods per Valkey cluster** (from 2 to 8 pods).
-> - Enabling it only on the **4 critical Valkey clusters** (`argocd-valkey` **implemented**, plus remaining `gitea-valkey`, `gitea-valkey-anubis`, `harbor-valkey`) adds **+24 pods cluster-wide** (~8 pods per worker), whereas enabling it across all ~20 Valkey instances would add ~120 pods and trigger `max-pods: 250` pressure again. (`blocky-valkey` stays lightweight at 2 pods because Blocky uses `redis.required: false` and falls back to its local in-memory cache.)
+> - Enabling it only on the **4 critical Valkey clusters** (`argocd-valkey` and `harbor-valkey` **implemented**, plus remaining `gitea-valkey`, `gitea-valkey-anubis`) adds **+24 pods cluster-wide** (~8 pods per worker), whereas enabling it across all ~20 Valkey instances would add ~120 pods and trigger `max-pods: 250` pressure again. (`blocky-valkey` stays lightweight at 2 pods because Blocky uses `redis.required: false` and falls back to its local in-memory cache.)
 
 For each of the remaining critical Valkey instances, override the subchart values in the app's `values.yaml` (and update client connection URLs if needed so apps point at the HAProxy service on port `6379` rather than a static pod, or configure `service` routing via HAProxy):
 
@@ -213,7 +213,7 @@ valkey:
                       topologyKey: kubernetes.io/hostname
 ```
 
-_(Note: verify `valkey-helm` service naming when `haproxy.enabled: true` — by default HAProxy exposes a separate `-haproxy` Service unless mapped over the main service, so update `CONN_STR` / `externalRedis.host` in Gitea and Harbor (already updated in Argo CD), or add a wrapper helper in `helm-charts/charts/valkey`.)_
+_(Note: verify `valkey-helm` service naming when `haproxy.enabled: true` — by default HAProxy exposes a separate `-haproxy` Service unless mapped over the main service, so update `CONN_STR` / `externalRedis.host` in Gitea (already updated in Argo CD and Harbor), or add a wrapper helper in `helm-charts/charts/valkey`.)_
 
 ### Phase 3 — Selective Pre-Migration Before Planned Worker Upgrades
 
