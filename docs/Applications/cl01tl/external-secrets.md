@@ -26,8 +26,8 @@ External Secrets Operator (ESO) automates the retrieval, decryption, and lifecyc
 
 - **Cluster-Wide Secret Store (`ClusterSecretStore`):** Configures an authenticated `openbao` backend pointing to `http://openbao-internal.openbao:8200` using Kubernetes ServiceAccount token projection (`role: external-secrets`, `audience: openbao`).
 - **Declarative Synchronization (`ExternalSecret`):** Workloads define target secrets, refresh intervals, and key mappings declaratively without exposing raw secrets in Git repositories.
-- **High-Availability Controller:** Runs 3 replicas with leader election enabled and a `PodDisruptionBudget` (`minAvailable: 1`) to ensure uninterrupted secret reconciliation.
-- **Admission Webhook & Cert-Controller:** Validates `ExternalSecret` and `SecretStore` CRDs dynamically while managing TLS certificates automatically.
+- **High-Availability Controller:** Runs 3 replicas with leader election enabled, `topologySpreadConstraints` (`maxSkew: 1`, `DoNotSchedule`), and a `PodDisruptionBudget` (`minAvailable: 1`) to ensure uninterrupted secret reconciliation.
+- **Admission Webhook & Cert-Controller:** Runs 2 `external-secrets-webhook` replicas spread across workers (`maxSkew: 1`, `DoNotSchedule`) with a `minAvailable: 1` `PodDisruptionBudget` to validate `ExternalSecret` and `SecretStore` CRDs without disruption, alongside `cert-controller` managing TLS certificates automatically.
 - **Observability:** Scraped via `ServiceMonitor` with Prometheus metrics exposed on the [External Secrets Grafana Dashboard](https://grafana.alexlebens.dev/goto/bfoyeqtx8agw0c?orgId=1), monitoring reconciliation durations, sync errors, and active worker counts.
 
 ## Deployed Resources

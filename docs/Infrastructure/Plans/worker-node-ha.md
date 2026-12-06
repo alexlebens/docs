@@ -104,7 +104,7 @@ flowchart TD
 | [**OpenBao**](../../Applications/cl01tl/openbao.md)                   | 3-pod Raft `StatefulSet` on `ceph-block` w/ anti-affinity + `maxUnavailable: 1` PDB; 3 `openbao-unseal` Deployments (anti-aff, `tolerationSeconds: 30`) | **Yes**                      | None — all 3 workers host an `openbao` Raft pod and an `openbao-unseal` controller.                                                                                  |
 | [**CloudNativePG**](../../Applications/cl01tl/cloudnative-pg.md)      | 3-instance clusters across all 3 NUCs (`local-path`); `cloudnative-pg` & `plugin-barman-cloud` (`2`, spread, `minAvailable: 1` PDBs) | **Yes**                      | None — leader-elected 2-replica operators trigger failovers immediately across reboots; `switchoverDelay: 30` is configured per critical cluster.                                                                                                    |
 | [**Garage Tier B**](../../Applications/cl01tl/garage-b.md)            | 3 storage `StatefulSet`s w/ anti-affinity (`RF=3`, quorum 2/3)                                               | **Yes**                      | Storage layer is HA; `garage-ui` (`replicas: 1`) is non-critical.                                                                                                                                                                                                                    |
-| [**External Secrets**](../../Applications/cl01tl/external-secrets.md) | Controller `replicas: 3` (`minAvailable: 1` PDB); webhook & cert-controller `replicas: 1`                    | **Partial**                  | Main controller lacks pod spread; single-replica `external-secrets-webhook` blocks Secret/ExternalSecret mutations during its host's reboot.                                                                                                                                         |
+| [**External Secrets**](../../Applications/cl01tl/external-secrets.md) | Controller `replicas: 3` (spread, `minAvailable: 1` PDB); webhook `replicas: 2` (spread, `minAvailable: 1` PDB); cert-controller `1` | **Yes**                      | None — controller and admission webhook stay available across worker reboots (`cert-controller` is periodic only).                                                                                                                                         |
 
 ### Tier 1A — Critical Applications (`gitea`, `argocd`, `pocket-id`)
 
@@ -190,7 +190,7 @@ Phase 1 eliminates accidental co-location and single-replica platform bottleneck
         - `argocd` (`server`, `repo-server`, `applicationset-controller`, `dex-server` — `topologySpreadConstraints` + `minAvailable: 1` PDBs — **implemented**)
         - `blocky` & `powerdns` (`replicas: 3`, `minAvailable: 2` — **implemented**)
         - `harbor` (`core`, `registry`, `portal`, `jobservice`, `exporter` — `topologySpreadConstraints` + `RollingUpdate` + existing PDBs — **implemented**)
-        - `external-secrets` (`webhook` `replicaCount: 2` + spread; add spread to main controller)
+        - `external-secrets` (`webhook` `replicaCount: 2` + spread + `minAvailable: 1` PDB; spread added to main controller — **implemented**)
 
 ### Phase 2 — Opt-In Valkey HA (`Sentinel + HAProxy`) for Critical Apps Only
 
