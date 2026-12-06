@@ -30,7 +30,8 @@ Widely integrated across homelab infrastructure either natively (e.g., Harbor we
 - **Pub/Sub Notification Engine:** Lightweight Go daemon serving pub/sub endpoints with topic authentication, access control (`NTFY_AUTH_DEFAULT_ACCESS: "deny-all"`), rate limiting, and cached delivery.
 - **Dedicated PostgreSQL Database:** Backed by CloudNativePG (`ntfy-postgresql-18-cluster`) for persistent user state, topic permissions, and notification history.
 - **S3 Object Storage Attachments:** Caches attachments and media uploads directly in Tier B Garage S3 (`ntfy-assets` on [`garage-b`](garage-b.md)) with automated cross-tier replication to Tier A (Synology NAS) and Tier C (Raspberry Pi).
-- **Public & Remote Connectivity:** Ingress routed through Traefik gateway (`ntfy.alexlebens.dev`) with a dedicated Cloudflare Tunnel (`cloudflared`) sidecar for mobile notification delivery.
+- **Public & Remote Connectivity:** Ingress routed through Traefik gateway (`ntfy.alexlebens.dev`) with a dedicated Cloudflare Tunnel (`cloudflared`, 2 replicas with `minAvailable: 1` `PodDisruptionBudget`) for mobile notification delivery.
+- **High Availability:** Runs as a stateless `Recreate` singleton backed by a 3-instance CloudNativePG cluster (`switchoverDelay: 30`) and Garage S3 (`RF=3`), with `homelab.alexlebens.dev/ha-pre-evict: "true"`, `tolerationSeconds: 30`, and 2s readiness/startup probes for ~3–5s planned pre-migration.
 - **Automated Webhook Templating:** Uses custom webhook notification templates mounted from a dedicated ConfigMap (`/etc/ntfy/templates`) for rich message formatting.
 
 ## Deployed Resources
