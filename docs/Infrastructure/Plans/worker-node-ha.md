@@ -100,7 +100,7 @@ flowchart TD
 | [**Traefik**](../../Applications/cl01tl/traefik.md)                   | 3-node `DaemonSet`, `externalTrafficPolicy: Cluster`                                                         | **Yes**                      | None — every node runs Traefik and routes around down backends.                                                                                                                                                                                                                      |
 | [**Cilium**](../../Applications/cl01tl/cilium.md)                     | `DaemonSet` + 2 `cilium-operator` replicas w/ anti-affinity                                                  | **Yes**                      | None — BGP/LB and dataplane tolerate node reboots.                                                                                                                                                                                                                                   |
 | [**CoreDNS**](../../Applications/cl01tl/coredns.md)                   | `replicas: 3`, `lameduck 5s`, `topologySpreadConstraints` (`maxSkew: 1`), `minAvailable: 2` PDB                                | **Yes**                      | None — spread across nodes with `minAvailable: 2` PDB and `system-cluster-critical` priority.                                                                                                                                                                                        |
-| [**Rook-Ceph**](../../Applications/cl01tl/rook-ceph.md)               | 3 Mons (RPis), 3 OSDs (1/NUC), 2 MGRs (anti-aff), 2 MDS (`active` + `standby-replay`, `minAvailable: 1` PDB) | **Partial**                  | `cephFileSystems.ceph-filesystem.metadataServer` lacks `placement.podAntiAffinity` (`a` & `b` co-located on `talos-ix7-xku`). `cephfs`/`rbd` CSI `ctrlplugin` and `rook-ceph-operator` are `replicas: 1` (existing mounts survive; new volume attaches pause ~1–2m if host reboots). |
+| [**Rook-Ceph**](../../Applications/cl01tl/rook-ceph.md)               | 3 Mons (RPis), 3 OSDs (1/NUC), 2 MGRs (anti-aff), 2 MDS (anti-aff, `minAvailable: 1` PDB), `rbd`/`cephfs` CSI `ctrlplugin` (`2`, anti-aff, PDB) | **Yes**                      | None for storage/mounts/provisioning — `rook-ceph-operator` & `ceph-csi-controller-manager` remain `replicas: 1` (existing mounts and HA CSI controller plugins continue working uninterrupted during operator host reboots). |
 | [**OpenBao**](../../Applications/cl01tl/openbao.md)                   | 3-pod Raft `StatefulSet` on `ceph-block` w/ anti-affinity + `maxUnavailable: 1` PDB                          | **Partial**                  | All 3 `openbao-unseal-unseal-{1,2,3}` Deployments (`Recreate`, no anti-affinity) stacked on `talos-cp0-5ig` — an unseal pod restart cannot unseal a peer if `talos-cp0-5ig` is down simultaneously.                                                                                  |
 | [**CloudNativePG**](../../Applications/cl01tl/cloudnative-pg.md)      | 3-instance clusters across all 3 NUCs (`local-path`)                                                         | **Partial**                  | `cloudnative-pg` operator is `replicas: 1` (failovers/reconciles pause while operator host reboots). `switchoverDelay` defaults to `3600` (1h); `nodeMaintenanceWindow` is unset.                                                                                                    |
 | [**Garage Tier B**](../../Applications/cl01tl/garage-b.md)            | 3 storage `StatefulSet`s w/ anti-affinity (`RF=3`, quorum 2/3)                                               | **Yes**                      | Storage layer is HA; `garage-ui` (`replicas: 1`) is non-critical.                                                                                                                                                                                                                    |
@@ -131,32 +131,46 @@ flowchart TD
 
 Phase 1 eliminates accidental co-location and single-replica platform bottlenecks without adding stateful storage overhead.
 
-1. **Rook-Ceph MDS Anti-Affinity & CSI HA** (`infrastructure/clusters/cl01tl/helm/rook-ceph/values.yaml`):
+1. **Rook-Ceph MDS Anti-Affinity & CSI HA** (`infrastructure/clusters/cl01tl/helm/rook-ceph/values.yaml` — **implemented**):
 
-    - Add `metadataServer.placement` to `cephFileSystems` so `rook-ceph-mds-ceph-filesystem-a` and `-b` never land on the same worker.
-    - Increase CSI provisioner replicas (`cephfs` / `rbd` `ctrlplugin`) from `1` to `2` so volume provisioning/attachments do not stall if a CSI host reboots.
+    - `rook-ceph-cluster.cephFileSystems.ceph-filesystem.spec.metadataServer.placement.podAntiAffinity` is configured so `rook-ceph-mds-ceph-filesystem-a` and `-b` never land on the same worker.
+    - `ceph-csi-drivers` `rbd` and `cephfs` `controllerPlugin`s are scaled to `replicas: 2` with `podAntiAffinity` and `minAvailable: 1` `PodDisruptionBudget`s so volume provisioning and attachments do not stall if a CSI host reboots.
 
     ```yaml
-    cephClusterSpec:
-        csi:
-            provisionerReplicas: 2
+    ceph-csi-drivers:
+        operatorConfig:
+            driverSpecDefaults:
+                controllerPlugin:
+                    replicas: 2
+        drivers:
+            rbd:
+                controllerPlugin:
+                    replicas: 2
+                    affinity:
+                        podAntiAffinity: ...
+            cephfs:
+                controllerPlugin:
+                    replicas: 2
+                    affinity:
+                        podAntiAffinity: ...
 
-    cephFileSystems:
-        - name: ceph-filesystem
-          spec:
-              metadataServer:
-                  activeCount: 1
-                  activeStandby: true
-                  placement:
-                      podAntiAffinity:
-                          requiredDuringSchedulingIgnoredDuringExecution:
-                              - labelSelector:
-                                    matchExpressions:
-                                        - key: app
-                                          operator: In
-                                          values:
-                                              - rook-ceph-mds
-                                topologyKey: kubernetes.io/hostname
+    rook-ceph-cluster:
+        cephFileSystems:
+            - name: ceph-filesystem
+              spec:
+                  metadataServer:
+                      activeCount: 1
+                      activeStandby: true
+                      placement:
+                          podAntiAffinity:
+                              requiredDuringSchedulingIgnoredDuringExecution:
+                                  - labelSelector:
+                                        matchExpressions:
+                                            - key: app
+                                              operator: In
+                                              values:
+                                                  - rook-ceph-mds
+                                    topologyKey: kubernetes.io/hostname
     ```
 
 2. **Spread `openbao-unseal` Pods Across All 3 Workers** (`infrastructure/clusters/cl01tl/helm/openbao/values.yaml`):

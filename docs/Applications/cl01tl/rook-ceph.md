@@ -32,6 +32,7 @@ The cluster is managed declaratively by the Rook operator, which orchestrates Ce
 - **Storage CSI Snapshotting:** Native integration with [Snapshot Controller](./snapshot-controller.md) and [VolSync](./volsync.md) to generate point-in-time snapshots for off-site backups.
 - **Ceph Management Dashboard:** Web administration interface protected behind Pocket ID (OIDC SSO) via an OAuth2-Proxy sidecar.
 - **Observability:** Comprehensive telemetry scraped by Prometheus `ServiceMonitor` resources and visualized on dedicated Grafana Ceph dashboards.
+- **High Availability:** Runs 3 Monitors across Raspberry Pi control-plane nodes, 3 OSDs across worker nodes, 2 MGRs, 2 active/standby CephFS MDS pods with `podAntiAffinity`, and 2-replica `rbd` and `cephfs` CSI controller plugins (`ceph-csi-drivers`) with `podAntiAffinity` and `minAvailable: 1` `PodDisruptionBudget`s.
 
 ## Deployed Resources
 
