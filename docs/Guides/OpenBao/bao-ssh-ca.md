@@ -58,12 +58,12 @@ EOH
 Generate the ssh key to use to authenticate to your hosts. This is the one to keep in your home dir, `~/.ssh`.
 
 ```bash
-ssh-keygen -t rsa -C "<email address>"
+ssh-keygen -t ecdsa -b 521 -C "<email address>"
 ```
 
 ### Configure SSH to use the Key and Cert
 
-Ssh will default to using the cert when using a matching name like `id_rsa_host-cert.pub` as shown in the renewal certificate section later.
+Ssh will default to using the cert when using a matching name like `id_ecdsa_521_host-cert.pub` as shown in the renewal certificate section later.
 
 The User should be the username that is on the host that you want to log into with, and it should be used as the _default_user_ in the role created earlier.
 
@@ -73,7 +73,7 @@ Set the IdentityFile to your user key that has been generated.
 Host ps08rp
     Hostname 10.232.1.51
     User <user name>
-    IdentityFile ~/.ssh/id_rsa_host
+    IdentityFile ~/.ssh/id_ecdsa_521_host
 ```
 
 ## Operations
@@ -109,7 +109,7 @@ Host ps08rp
 Sign the client cert, on your computer, with the OpenBao CA.
 
 ```bash
-bao write -field=signed_key ssh-client-signer/sign/<role> public_key=@$HOME/.ssh/id_rsa_host.pub > ~/.ssh/id_rsa_host-cert.pub
+bao write -field=signed_key ssh-client-signer/sign/<role> public_key=@$HOME/.ssh/id_ecdsa_521_host.pub > ~/.ssh/id_ecdsa_521_host-cert.pub
 ```
 
 I added the following to my [.zshrc](https://zsh.sourceforge.io/) to make this easier. Now I just run "bao-renew" before I need to ssh.
@@ -117,7 +117,7 @@ I added the following to my [.zshrc](https://zsh.sourceforge.io/) to make this e
 ```bash
 # OpenBao
 export BAO_ADDR="https://bao.alexlebens.dev"
-alias bao-renew='bao write -field=signed_key ssh-client-signer/sign/<role> public_key=@$HOME/.ssh/id_rsa_host.pub > ~/.ssh/id_rsa_host-cert.pub'
+alias bao-renew='bao write -field=signed_key ssh-client-signer/sign/<role> public_key=@$HOME/.ssh/id_ecdsa_521_host.pub > ~/.ssh/id_ecdsa_521_host-cert.pub'
 ```
 
 ### View Cert Details
@@ -125,5 +125,5 @@ alias bao-renew='bao write -field=signed_key ssh-client-signer/sign/<role> publi
 For troubleshooting purposes or clarification use the follow to inspect the cert.
 
 ```bash
-ssh-keygen -Lf ~/.ssh/id_rsa_host-cert.pub
+ssh-keygen -Lf ~/.ssh/id_ecdsa_521_host-cert.pub
 ```

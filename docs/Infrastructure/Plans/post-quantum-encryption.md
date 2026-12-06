@@ -49,7 +49,7 @@ flowchart TD
 | **Node OS & etcd** | [Talos Linux](../../Applications/cl01tl/talos.md) | Talos `v1alpha1` | LUKS2 (`AES-XTS-256`), etcd AES-256, Go TLS API | **PQ-Safe** — symmetric at rest; keep Talos updated for Go PQ TLS |
 | **Backups** | [VolSync](../../Applications/cl01tl/volsync.md) & [Backrest](../../Applications/cl01tl/backrest.md) | Restic / Kopia | AES-256 / ChaCha20-Poly1305 | **PQ-Safe** — ensure 256-bit random repository passphrases |
 | **Remote Shell (KEX)** | OpenSSH (local workstation) | `OpenSSH_10.5p1` | `mlkem768x25519-sha256` default KEX | **Hybrid PQ Active** — verify remote hosts run OpenSSH 9.9+; upgrade to 10.6+ for standardized PQ keys |
-| **SSH User Keys** | Local `~/.ssh` keypairs | 4× Ed25519, 2× RSA-3072 (`cipher=none`) | Asymmetric auth + `id_rsa_host-cert.pub` | **Hardening Needed** — add passphrases; migrate RSA-3072 to Ed25519 or `mldsa44-ed25519` (OpenSSH 10.6+) |
+| **SSH User Keys** | Local `~/.ssh` keypairs | 3× `ecdsa-sha2-nistp521` (passphrase + macOS Keychain) | Asymmetric auth + `id_ecdsa_521_host-cert.pub` | **Hardened** — rotated off RSA-3072 / ECC-256; wait on OpenSSH 10.6+ / forge support for `mldsa44-ed25519` |
 | **File / Secret Encryption** | `age` (local workstation) | `v1.3.2` | Native `X25519` (default) or hybrid `ML-KEM-768 + X25519` (`-pq`) | **Opt-In Available** — generate new `age1pq1...` keys with `age-keygen -pq` |
 | **Git / SSH Signing** | GitHub & Gitea `ed25519` keys | Standard Ed25519 | Asymmetric signatures | **Wait on Ecosystem** — keep Ed25519 until GitHub/Gitea (`x/crypto/ssh`) accept `ssh-mldsa44-ed25519` |
 
@@ -159,12 +159,10 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 
 | Key | Algorithm | Targets / Usage | At-Rest Encryption | Rotation Target |
 | :--- | :--- | :--- | :--- | :--- |
-| `id_ed25519_github` | Ed25519 (256-bit) | `github.com` | None (`cipher=none`) | Add passphrase; keep Ed25519 until GitHub supports `ssh-mldsa44-ed25519` |
-| `id_ed25519_gitea` | Ed25519 (256-bit) | `gitea.alexlebens.dev` | None (`cipher=none`) | Add passphrase; keep Ed25519 until Gitea / Go `x/crypto/ssh` supports `ssh-mldsa44-ed25519` |
-| `id_ed25519_renovate_bot` | Ed25519 (256-bit) | Renovate automation | None (`cipher=none`) | Keep Ed25519 until Gitea supports `ssh-mldsa44-ed25519` |
-| `id_gitea_periphery` | Ed25519 (256-bit) | Gitea Actions periphery | None (`cipher=none`) | Keep Ed25519 until Gitea supports `ssh-mldsa44-ed25519` |
-| `id_rsa_host` (+ `-cert.pub`) | RSA (3072-bit) | `ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp` | None (`cipher=none`) | Rotate to `mldsa44-ed25519` on OpenSSH 10.6+ hosts; Ed25519 on older hosts (e.g., `ps02sn`); verify SSH CA cert support |
-| `id_rsa_vault` | RSA (3072-bit) | Vault / OpenBao | None (`cipher=none`) | Add passphrase; migrate off RSA-3072 to Ed25519 or `mldsa44-ed25519` once supported |
+| `id_ecdsa_521_github` | ECDSA P-521 (`nistp521`) | `github.com` | Passphrase + macOS Keychain | Keep `nistp521` until GitHub supports `ssh-mldsa44-ed25519` |
+| `id_ecdsa_521_gitea` | ECDSA P-521 (`nistp521`) | `gitea.alexlebens.dev` | Passphrase + macOS Keychain | Keep `nistp521` until Gitea / Go `x/crypto/ssh` supports `ssh-mldsa44-ed25519` |
+| `id_ecdsa_521_host` (+ `-cert.pub`) | ECDSA P-521 (`nistp521`) | `ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp` | Passphrase + macOS Keychain | Rotate to `mldsa44-ed25519` once hosts reach OpenSSH 10.6+ |
+| *(Archived in `~/.ssh/old-keys/`)* | RSA-3072 / Ed25519 | `id_rsa_host`, `id_rsa_vault` (OpenBao CA backup), `id_ed25519_*`, `id_gitea_periphery` | Retired | Replaced by `id_ecdsa_521_*` (no ECC ≤ 256-bit in active use) |
 
 #### Homelab Host OpenSSH & PQ Readiness
 
@@ -278,9 +276,9 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 - [x] Override `/etc/ssh/crypto/apple.conf` in `~/.ssh/config` (`KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com`) and verify PQ KEX across `pikvm`, `pd05wd`, `unifi`, `ps08rp`, `ps09rp`, and `ps10rp` (with classical fallback intact for `ps02sn`).
 - [x] Upgrade local and host Tailscale clients to `v1.106+` (matching `tailscale-operator` `v1.106.3` on `cl01tl`) and verify `hybrid-pq` handshakes via `tailscale status --verbose`.
 - [x] Verify `X25519MLKEM768` on public endpoints and deploy default Traefik `TLSOption` (`minVersion: VersionTLS13`).
-- [ ] Audit where each workstation SSH key is used (hosts, GitHub, Gitea, Renovate, Gitea Actions, Vault/OpenBao), then add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
+- [x] Audit where each workstation SSH key is used (hosts, GitHub, Gitea, Renovate, Gitea Actions, Vault/OpenBao), then add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
 - [x] Upgrade Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`) to Debian 13 (Trixie) for `mlkem768x25519-sha256` KEX, and track OpenSSH 10.6+ availability across hosts (and DSM updates for `ps02sn`).
-- [ ] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072: move to Ed25519 now, then rotate to `mldsa44-ed25519` as hosts reach OpenSSH 10.6+, archiving retired keys in `~/.ssh/old-keys/`.
+- [x] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072 (and retire ECC ≤ 256-bit keys): moved active workstation keys to passphrase-protected `ecdsa-sha2-nistp521` (`id_ecdsa_521_*`), archiving retired keys in `~/.ssh/old-keys/` (ready to rotate to `mldsa44-ed25519` once OpenSSH 10.6+ lands).
 - [ ] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
 - [x] Enable Cilium WireGuard transparent encryption (`nodeEncryption: false`) on `cl01tl` and verify with `cilium-dbg encrypt status`.
 - [x] Provision internal `cert-manager` certs for OpenBao and transition OpenBao's TCP listener, Raft `retry_join`, ESO `ClusterSecretStore`, and unsealers from HTTP to TLS 1.3.
