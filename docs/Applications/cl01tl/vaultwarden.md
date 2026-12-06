@@ -29,7 +29,8 @@ Vaultwarden is an alternative, lightweight Bitwarden-compatible password and sec
 - **Bitwarden Client Compatibility:** Integrates with official Bitwarden browser extensions, desktop applications, and mobile apps.
 - **Single Sign-On (SSO):** Authenticates via native OpenID Connect (OIDC) against Pocket ID with PKCE and email matching.
 - **PostgreSQL Database Backend:** Persists vaults to CloudNativePG PostgreSQL 18 with automated daily S3 backups.
-- **Dual Ingress Connectivity:** Exposed through Traefik Gateway (`passwords.alexlebens.dev`) and Cloudflare Tunnels (`cloudflared`).
+- **Dual Ingress Connectivity:** Exposed through Traefik Gateway (`passwords.alexlebens.dev`) and Cloudflare Tunnels (`cloudflared`, 2 replicas with `minAvailable: 1` `PodDisruptionBudget`).
+- **High Availability:** Runs as a `Recreate` singleton on `ceph-block` RWO storage with `homelab.alexlebens.dev/ha-pre-evict: "true"`, `tolerationSeconds: 30`, tuned 2s readiness/startup probes, and a 3-instance CloudNativePG cluster (`switchoverDelay: 30`).
 
 ## Deployed Resources
 
