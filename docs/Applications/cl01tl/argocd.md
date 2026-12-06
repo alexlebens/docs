@@ -42,8 +42,8 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 
 ### High Availability & Caching
 
-- **HA Topology**: Running with 2 replicas and soft pod anti-affinity across `server`, `repoServer`, `dex`, and `applicationSet` controllers.
-- **Valkey Caching**: Employs an external Valkey instance (`argocd-valkey.argocd:6379`) for unified caching and state coordination rather than the bundled Redis.
+- **HA Topology**: Runs 2 replicas spread across worker nodes (`topologySpreadConstraints` with `maxSkew: 1` and `DoNotSchedule`) and `minAvailable: 1` `PodDisruptionBudget`s across `server`, `repoServer`, `dex`, and `applicationSet`. The singleton `argocd-application-controller` is labeled `homelab.alexlebens.dev/ha-pre-evict: "true"` for automated pre-migration during worker upgrades/reboots.
+- **Valkey Caching**: Employs an HA external Valkey cluster (`3` Valkey replicas + `3` Sentinels + `2` HAProxy pods, all spread across nodes with PDBs), with Argo CD connecting via `argocd-valkey-haproxy.argocd:6379` for automatic primary failover.
 
 ### Notifications & Alerting
 
