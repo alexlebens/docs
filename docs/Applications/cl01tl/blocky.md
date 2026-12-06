@@ -28,10 +28,10 @@ Serves standard DNS (port 53 UDP/TCP), DNS-over-TLS (port 853), and DNS-over-HTT
 
 ### Key Features
 
-- **High-Availability DNS Proxy:** Runs 3 replicas with rolling update strategy and Cilium LoadBalancer IPAM (`10.234.0.32`), exposed over Tailscale (`tailscale.com/expose: "true"`) with automated Let's Encrypt TLS certificates (`blocky-tls`).
-- **PowerDNS Authoritative Backend:** Bundles 3 replicas of PowerDNS (`pdns-auth-51`) handling the `alexlebens.dev` zone and API integration for automated record creation.
-- **Dedicated PostgreSQL Database:** Powered by CloudNativePG (`powerdns-postgresql-18-cluster`) with Barman object store backups (`0 25 15 * * *`) scheduled to S3.
-- **Distributed Caching:** Backed by a Valkey instance with Prometheus metrics exporter for query acceleration and deduplication.
+- **High-Availability DNS Proxy:** Runs 3 replicas spread across nodes (`topologySpreadConstraints` with `maxSkew: 1` and `DoNotSchedule`), protected by a `minAvailable: 2` `PodDisruptionBudget`, rolling update strategy, and Cilium LoadBalancer IPAM (`10.234.0.32`), exposed over Tailscale (`tailscale.com/expose: "true"`) with automated Let's Encrypt TLS certificates (`blocky-tls`).
+- **PowerDNS Authoritative Backend:** Bundles 3 replicas of PowerDNS (`pdns-auth-51`) spread across nodes (`maxSkew: 1`, `minAvailable: 2` `PodDisruptionBudget`) handling the `alexlebens.dev` zone and API integration for automated record creation.
+- **Dedicated PostgreSQL Database:** Powered by CloudNativePG (`powerdns-postgres-cluster`, `switchoverDelay: 30`) with Barman object store backups (`0 5 5 * * *`) scheduled to S3.
+- **Distributed Caching:** Backed by a Valkey instance (`blocky-valkey`) with Prometheus metrics exporter for query acceleration and deduplication, configured with `redis.required: false` so Blocky seamlessly falls back to its local in-memory cache during Valkey restarts.
 - **Multi-Protocol Serving:** Full support for plaintext DNS (port 53), DoT (port 853), and DoH (port 443) with query logging, caching metrics, and blackbox monitoring.
 
 ## Deployed Resources
