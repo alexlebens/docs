@@ -2,6 +2,67 @@
 
 <!-- version list -->
 
+## v1.86.0 (2026-12-06)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`c1fc136`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c1fc136da13a6fe828bc6ae2ebfc9fd57d5128b5))
+
+- **ha**: Document Pocket ID HA hardening and singleton pre-eviction
+  ([`3e24885`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3e2488592de1c5d52d5d20f4af42c3644150c980))
+
+- **ha**: Mark Argo CD HA and argocd-valkey Sentinel+HAProxy complete
+  ([`a9b511e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a9b511eb39102229ca6900b353007feff03d3968))
+
+- **ha**: Mark CloudNativePG operator HA complete
+  ([`99da592`](http://gitea.alexlebens.dev/alexlebens/docs/commit/99da5922f464d642b94206c02d635d05d4bc3eb2))
+
+- **ha**: Mark CoreDNS and Blocky/PowerDNS HA complete
+  ([`511aedf`](http://gitea.alexlebens.dev/alexlebens/docs/commit/511aedfa4a7d80863bd0df881beeaf5d7f88264a))
+
+- **ha**: Mark External Secrets HA complete
+  ([`4dd70a5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4dd70a52945bbee84612ba323aa4a917a50b365d))
+
+- **ha**: Mark Harbor HA and harbor-valkey Sentinel+HAProxy complete
+  ([`67b26d1`](http://gitea.alexlebens.dev/alexlebens/docs/commit/67b26d1212d7bbae5def0176e8b198371249c9e1))
+
+- **ha**: Mark ntfy HA hardening complete
+  ([`4ee620f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4ee620f6d516c9a59112e845d7e8fbaae24e7095))
+
+- **ha**: Mark OpenBao HA complete
+  ([`d690930`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d690930bab8eb4454f3b8a9ac2db6899b8bf8602))
+
+- **ha**: Mark Rook-Ceph HA complete
+  ([`8c00557`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8c00557e1dbe080c1567b35a1b2e02fb4d3bbb9e))
+
+- **ha**: Mark Vaultwarden HA hardening complete
+  ([`c63ae73`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c63ae730a562db6553d8220c09d450659d6f89cf))
+
+- **kargo**: Add kargo application documentation
+  ([`5325c32`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5325c3231e90f4d404cdf1073eab414079088311))
+
+- **kargo**: Document cl01tl project and pilot promotion pipeline
+  ([`86e128b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/86e128b54d58c5a74127b5d1a44f650d3c3192c2))
+
+- **kargo**: Document direct-push promotion and autoPromote gating
+  ([`a1b3c46`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a1b3c4666b7040b71447a19862b4af32e97ccab4))
+
+- **kargo**: Document webhook-driven warehouse discovery
+  ([`d317589`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d31758959d9b4c6497de96f3e0f7240197eec129))
+
+- **kargo**: Sync kargo sources after pocket-id-client subchart adoption
+  ([`6a9adef`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6a9adef268502d09a250d981ca5047118fc54432))
+
+- **pocket-id-client**: Document client.isPublic option
+  ([`8a58330`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8a583304d042dd51f656d739df8fa9bbc588c070))
+
+### Features
+
+- Update lock
+  ([`f95dbb5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f95dbb5a40de053a59558cffc8e0dee6c02b40fe))
+
+
 ## v1.85.0 (2026-12-06)
 
 ### Chores
