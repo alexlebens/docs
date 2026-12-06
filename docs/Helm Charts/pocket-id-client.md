@@ -66,6 +66,7 @@ Designed for modern web applications that natively implement OIDC authentication
 | `client.clientID`          | string  | `""`                    | Client UUID. If empty, deterministically generated from release name and namespace.           |
 | `client.launchUrl`         | string  | `""`                    | App homepage URL. Defaults to `https://<namespace>.<domain>`.                                 |
 | `client.callbackUrls`      | list    | `[]`                    | List of allowed redirect URIs. Auto-generated in `oauth` mode; required in `oidc` mode.       |
+| `client.isPublic`          | boolean | `false`                 | Mark as a public client (PKCE without a client secret; omits `clientSecretRef` and `ExternalSecret`). |
 | `client.pkceEnabled`       | boolean | `true`                  | Enforce Proof Key for Code Exchange (PKCE).                                                   |
 | `client.skipConsent`       | boolean | `true`                  | Skip user consent approval prompt upon login.                                                 |
 | `client.allowedUserGroups` | list    | `[{"name":"user",...}]` | Pocket ID groups authorized to access this client.                                            |
@@ -142,6 +143,29 @@ externalSecret:
               key: /cl01tl/pocket-id/oidc/immich
               property: scope
 ```
+
+### 3. Public PKCE OIDC Application (`mode: oidc`, `client.isPublic: true`)
+
+Configuration for a public OIDC client (such as [Kargo](../Applications/cl01tl/kargo.md)) that uses PKCE without a client secret:
+
+```yaml
+# values.yaml
+mode: oidc
+
+client:
+    displayName: 'Kargo'
+    description: 'Application lifecycle orchestration and GitOps promotion platform for Kubernetes.'
+    isPublic: true
+    pkceEnabled: true
+    callbackUrls:
+        - 'https://kargo.alexlebens.dev/login'
+        - 'http://localhost/auth/callback'
+    allowedUserGroups:
+        - name: platform-admin
+          namespace: pocket-id-operator
+```
+
+When `client.isPublic` is `true`, `spec.isPublic: true` is set on the `PocketIDOIDCClient`, `spec.clientSecretRef` is omitted, and no `ExternalSecret` is created.
 
 ---
 
