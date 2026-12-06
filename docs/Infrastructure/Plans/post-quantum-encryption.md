@@ -287,7 +287,18 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 - [x] Verify `X25519MLKEM768` on public endpoints and deploy default Traefik `TLSOption` (`minVersion: VersionTLS13`).
 - [x] Audit where each workstation SSH key is used (hosts, GitHub, Gitea, Renovate, Gitea Actions, Vault/OpenBao), then add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
 - [x] Upgrade Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`) to Debian 13 (Trixie) for `mlkem768x25519-sha256` KEX, and track OpenSSH 10.6+ availability across hosts (and DSM updates for `ps02sn`).
-- [x] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072 (and retire ECC ≤ 256-bit keys): moved active workstation keys to passphrase-protected `ecdsa-sha2-nistp521` (`id_ecdsa_521_*`), archiving retired keys in `~/.ssh/old-keys/` (ready to rotate to `mldsa44-ed25519` once OpenSSH 10.6+ lands).
+- [x] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072 (and retire ECC ≤ 256-bit keys): moved active workstation keys to passphrase-protected `ecdsa-sha2-nistp521` (`id_ecdsa_521_*`), deleted `~/.ssh/old-keys/` after backing up `id_rsa_vault` in Vaultwarden and encrypting it on disk to `~/.ssh/id_rsa_vault.tar.gz.age`; rotated Renovate to `ecdsa-sha2-nistp521` and switched Komodo Periphery CI to ephemeral OpenBao SSH CA certs (ready to rotate to `mldsa44-ed25519` once OpenSSH 10.6+ lands).
 - [x] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
 - [x] Enable Cilium WireGuard transparent encryption (`nodeEncryption: false`) on `cl01tl` and verify with `cilium-dbg encrypt status`.
 - [x] Provision internal `cert-manager` certs for OpenBao and transition OpenBao's TCP listener, Raft `retry_join`, ESO `ClusterSecretStore`, and unsealers from HTTP to TLS 1.3.
+
+---
+
+## Upstream Watchlist
+
+The following items are tracked for future upgrades once upstream support lands:
+
+- **OpenSSH 10.6+ (`mldsa44-ed25519`):** Rotate `ecdsa-sha2-nistp521` workstation/CI keys and the OpenBao SSH CA once macOS, Debian, GitHub, and Gitea support hybrid PQ SSH identity keys (and Synology DSM ships OpenSSH 9.9+/10.x for `ps02sn` PQ KEX).
+- **Cilium WireGuard PQ:** Enable post-quantum WireGuard PSK rotation (e.g., Rosenpass) once supported upstream by Cilium.
+- **Traefik Gateway API `TLSOption` ([`traefik/traefik#13818`](https://github.com/traefik/traefik/issues/13818)):** Once `kubernetesGateway` honors `TLSOption/default` (instead of auto-generating per-listener options), LAN Gateway API routes will also hard-reject TLS 1.2 (public traffic already enforces TLS 1.3 at Cloudflare edge, and LAN clients negotiate TLS 1.3 + `X25519MLKEM768` automatically).
+- **X.509 ML-DSA Certificates (`cert-manager` / ACME / CNPG):** Migrate leaf and internal CA certificates from ECDSA/RSA to FIPS 204 ML-DSA once Let's Encrypt, `cert-manager`, and client trust stores adopt them.
