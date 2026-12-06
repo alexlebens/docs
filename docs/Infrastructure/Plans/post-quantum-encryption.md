@@ -302,3 +302,21 @@ The following items are tracked for future upgrades once upstream support lands:
 - **Cilium WireGuard PQ:** Enable post-quantum WireGuard PSK rotation (e.g., Rosenpass) once supported upstream by Cilium.
 - **Traefik Gateway API `TLSOption` ([`traefik/traefik#13818`](https://github.com/traefik/traefik/issues/13818)):** Once `kubernetesGateway` honors `TLSOption/default` (instead of auto-generating per-listener options), LAN Gateway API routes will also hard-reject TLS 1.2 (public traffic already enforces TLS 1.3 at Cloudflare edge, and LAN clients negotiate TLS 1.3 + `X25519MLKEM768` automatically).
 - **X.509 ML-DSA Certificates (`cert-manager` / ACME / CNPG):** Migrate leaf and internal CA certificates from ECDSA/RSA to FIPS 204 ML-DSA once Let's Encrypt, `cert-manager`, and client trust stores adopt them.
+
+---
+
+## Future Hardening Addendum
+
+Additional classical/in-transit and at-rest encryption gaps identified outside the initial PQC scope for future hardening:
+
+### In-Transit
+
+- **Rook-Ceph `msgr2` Wire Encryption (`hostNetwork`):** Enable `network.connections.encryption.enabled: true` in `rook-ceph/values.yaml` (verifying `compression` interaction and CPU overhead). Because Ceph OSDs and monitors run with `hostNetwork: true`, they bypass Cilium WireGuard (`nodeEncryption: false`) and currently replicate over the LAN in plaintext.
+- **Upstream DNS (DoT / DoH):** Forward outbound DNS queries from LAN resolvers to upstream providers over DNS-over-TLS (DoT) or DNS-over-HTTPS (DoH) (e.g., Cloudflare `1.1.1.1` / Quad9 with TLS 1.3 + `X25519MLKEM768`) instead of plain UDP/53.
+- **App-Layer TLS Defense-in-Depth (Optional):** Enable TLS on Valkey (`6379`) and `BackendTLSPolicy` for high-value `HTTPRoute` backends (e.g., Vaultwarden, Pocket ID, Gitea) to encrypt same-node pod-to-pod traffic in addition to Cilium WireGuard cross-node encryption.
+
+### At-Rest (Physical Theft / Disk RMA)
+
+- **Talos Node System Disks (`STATE` / `EPHEMERAL`):** Enable LUKS2 + TPM2 `systemDiskEncryption` in `talos-config/` when reprovisioning nodes to protect containerd layers and local kubelet state (Kubernetes `etcd` Secrets are already encrypted at rest via Talos `secretbox`).
+- **Rook-Ceph OSD Disks:** Enable `encryptedDevice: true` when provisioning or rebuilding Ceph OSDs.
+- **Host Volumes (`ps02sn` / `ps10rp`):** Optional volume/shared-folder encryption for non-Restic data on host storage (VolSync and Backrest backups are already end-to-end encrypted by Restic with AES-256-CTR and 256-bit passphrases before hitting disk).
