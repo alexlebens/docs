@@ -311,7 +311,7 @@ Additional classical/in-transit and at-rest encryption gaps identified outside t
 
 ### In-Transit
 
-- **Rook-Ceph `msgr2` Wire Encryption (`hostNetwork`):** Enable `network.connections.encryption.enabled: true` in `rook-ceph/values.yaml` (verifying `compression` interaction and CPU overhead). Because Ceph OSDs and monitors run with `hostNetwork: true`, they bypass Cilium WireGuard (`nodeEncryption: false`) and currently replicate over the LAN in plaintext.
+- **Rook-Ceph `msgr2` Wire Encryption & CephX `aes256k` (`hostNetwork`):** Ceph OSDs and monitors run with `hostNetwork: true`, bypassing Cilium WireGuard (`nodeEncryption: false`). `network.connections.encryption.enabled` was previously toggled off (`4ba3d47a`, Aug 2026) while keeping `compression.enabled: true` and `requireMsgr2: true`; re-enabling it requires testing `ms_mode=secure` with existing kernel RBD/CephFS mounts and `compression` disabled or verified. Additionally, upgrading `security.cephx.csi.keyType` from `aes` to `aes256k` is gated on Talos shipping **Linux kernel 7.0+**.
 - **Upstream DNS (DoT / DoH):** Forward outbound DNS queries from LAN resolvers to upstream providers over DNS-over-TLS (DoT) or DNS-over-HTTPS (DoH) (e.g., Cloudflare `1.1.1.1` / Quad9 with TLS 1.3 + `X25519MLKEM768`) instead of plain UDP/53.
 - **App-Layer TLS Defense-in-Depth (Optional):** Enable TLS on Valkey (`6379`) and `BackendTLSPolicy` for high-value `HTTPRoute` backends (e.g., Vaultwarden, Pocket ID, Gitea) to encrypt same-node pod-to-pod traffic in addition to Cilium WireGuard cross-node encryption.
 
