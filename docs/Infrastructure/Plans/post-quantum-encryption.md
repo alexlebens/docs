@@ -267,6 +267,10 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 
     Use the resulting `age1pq1...` recipient for any newly encrypted files or secret archives.
 
+    !!! note "Workstation Status"
+
+        Generated `~/.config/age/pq-key.txt` (`age` `v1.4.0`, `age1pq1...` hybrid ML-KEM-768 + X25519 recipient) and used it to encrypt the OpenBao SSH CA key backup on disk (`~/.ssh/id_rsa_vault.tar.gz.age`).
+
 2. **Audit backup passphrases:** Verify Restic/Kopia repository passphrases used by [VolSync](../../Applications/cl01tl/volsync.md) and [Backrest](../../Applications/cl01tl/backrest.md) have at least 256 bits of entropy (e.g., 32+ random bytes / 43+ base64 characters).
 
 ---
