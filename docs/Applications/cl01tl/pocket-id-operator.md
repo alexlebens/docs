@@ -31,6 +31,7 @@ Pocket ID Operator is a Kubernetes operator deployed on the `cl01tl` cluster tha
 - **Secure Dual-Path Connectivity:** Routes external authentication traffic through a Cloudflare Zero Trust tunnel (`cloudflared`) to `auth.alexlebens.dev` while exposing an in-cluster HTTPRoute via Traefik Gateway.
 - **Transactional Notifications:** Integrated with the cluster postfix SMTP relay for sending verification emails, one-time access links, and API key expiration alerts.
 - **Observability:** Monitored using Blackbox availability probes, Prometheus `ServiceMonitor` metrics scraping, and a dedicated Grafana dashboard.
+- **High Availability:** Runs 2 leader-elected `pocket-id-operator` replicas and 2 `cloudflared` replicas (each protected by a `minAvailable: 1` `PodDisruptionBudget`), a 3-instance CloudNativePG cluster (`switchoverDelay: 30`), and Garage Tier B (`RF=3`). Because upstream Pocket ID enforces a single-writer database lock, `pocket-id-instance` remains a stateless `Recreate` singleton (`replicas: 1`) with fast 2s probes and `homelab.alexlebens.dev/ha-pre-evict: "true"` for ~3–5s pre-migration during planned worker upgrades/reboots.
 
 ## Deployed Resources
 
