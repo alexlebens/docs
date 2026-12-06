@@ -273,6 +273,11 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 
 2. **Audit backup passphrases:** Verify Restic/Kopia repository passphrases used by [VolSync](../../Applications/cl01tl/volsync.md) and [Backrest](../../Applications/cl01tl/backrest.md) have at least 256 bits of entropy (e.g., 32+ random bytes / 43+ base64 characters).
 
+    !!! note "Audit & Rotation Completed"
+
+        - **Backrest (`backrest/config.json`)**: Verified both repositories meet or exceed 256-bit entropy (`backblaze` at 64-char hex / 256 bits; `ps10rp-garage` at 48-char mixed / ~315 bits).
+        - **VolSync (`186` secrets across `ps02sn`, `ps10rp`, `cs01bb`)**: Audited at 128-bit (32-char hex) and rotated all 179 initialized Restic repositories to 256-bit (64-char hex) via `restic key add` → OpenBao (`volsync/restic/{ps02sn,ps10rp,cs01bb}`) → `tofu-buckets-apply` → ESO sync → `restic key remove`, verifying snapshot reads across all 179 repositories with zero data loss (the remaining 7 empty/uninitialized PVCs will initialize directly with 256-bit keys).
+
 ---
 
 ## Rollout Order & Verification Checklist
@@ -283,6 +288,6 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 - [x] Audit where each workstation SSH key is used (hosts, GitHub, Gitea, Renovate, Gitea Actions, Vault/OpenBao), then add passphrases + macOS Keychain config (`AddKeysToAgent` / `UseKeychain`) to interactive SSH keys.
 - [x] Upgrade Debian 12 hosts (`ps08rp`, `ps09rp`, `ps10rp`) to Debian 13 (Trixie) for `mlkem768x25519-sha256` KEX, and track OpenSSH 10.6+ availability across hosts (and DSM updates for `ps02sn`).
 - [x] Migrate `id_rsa_host` and `id_rsa_vault` off RSA-3072 (and retire ECC ≤ 256-bit keys): moved active workstation keys to passphrase-protected `ecdsa-sha2-nistp521` (`id_ecdsa_521_*`), archiving retired keys in `~/.ssh/old-keys/` (ready to rotate to `mldsa44-ed25519` once OpenSSH 10.6+ lands).
-- [ ] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
+- [x] Generate a hybrid PQ `age` key (`age-keygen -pq`) and audit VolSync/Backrest repository passphrase entropy.
 - [x] Enable Cilium WireGuard transparent encryption (`nodeEncryption: false`) on `cl01tl` and verify with `cilium-dbg encrypt status`.
 - [x] Provision internal `cert-manager` certs for OpenBao and transition OpenBao's TCP listener, Raft `retry_join`, ESO `ClusterSecretStore`, and unsealers from HTTP to TLS 1.3.
