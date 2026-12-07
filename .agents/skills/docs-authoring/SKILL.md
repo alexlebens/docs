@@ -5,19 +5,19 @@ description: Standards, automation workflows, and section templates for authorin
 
 # Documentation Authoring & Maintenance Workflow
 
-This skill governs creating, updating, and validating documentation in [`docs/`](file:///Users/alexlebens/projects/docs) (built with [Zensical](https://zensical.org)).
+This skill governs creating, updating, and validating documentation in [`docs/`](file:///workspace/docs) (built with [Zensical](https://zensical.org)).
 
 ---
 
 ## 1. Automation First (Never Hand-Edit Managed Sections)
 
-Several sections across the documentation site are managed by automation tasks in `.mise/tasks/`. **Never manually edit** script-managed blocks; run the corresponding `mise` task first (from `docs/` via `mise run <task>`, or globally via `mrd <task>`):
+Several sections across the documentation site are managed by automation tasks in `.mise/tasks/`. **Never manually edit** script-managed blocks; run the corresponding `mise` task first (from `docs/` via `mise run <task>`, or `mise -C /workspace/docs run <task>`):
 
-| Task                 | Command (`docs/` or global `mrd`) | What It Manages                                                                                                                                                                                                                                                                                                            |
-| :------------------- | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`sync:docs`**      | `mise run sync:docs [app...]`     | Updates application header buttons, `## Deployed Resources` (via `.mise/lib/extract_resources.py` reading `infrastructure-manifests/`), `## Guides`, and `## Sources` across `docs/Applications/cl01tl/*.md`. Also scaffolds missing app pages from `.mise/lib/_template.md` and archives orphaned app docs to `archive/`. |
-| **`sync:schedules`** | `mise run sync:schedules`         | Parses cron schedules across `infrastructure/clusters/` and `infrastructure/hosts/`, updates `## Schedules & Backups` in application pages, and regenerates `docs/Infrastructure/Schedule/{daily.md,weekly.md,schedules.json}`.                                                                                            |
-| **`sync:all`**       | `mise run sync:all`               | Runs both `sync:docs` and `sync:schedules`.                                                                                                                                                                                                                                                                                |
+| Task                 | Command (`docs/`)             | What It Manages                                                                                                                                                                                                                                                                                                            |
+| :------------------- | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`sync:docs`**      | `mise run sync:docs [app...]` | Updates application header buttons, `## Deployed Resources` (via `.mise/lib/extract_resources.py` reading `infrastructure-manifests/`), `## Guides`, and `## Sources` across `docs/Applications/cl01tl/*.md`. Also scaffolds missing app pages from `.mise/lib/_template.md` and archives orphaned app docs to `archive/`. |
+| **`sync:schedules`** | `mise run sync:schedules`     | Parses cron schedules across `infrastructure/clusters/` and `infrastructure/hosts/`, updates `## Schedules & Backups` in application pages, and regenerates `docs/Infrastructure/Schedule/{daily.md,weekly.md,schedules.json}`.                                                                                            |
+| **`sync:all`**       | `mise run sync:all`           | Runs both `sync:docs` and `sync:schedules`.                                                                                                                                                                                                                                                                                |
 
 ### Maintaining the Automation Scripts
 
@@ -60,7 +60,7 @@ Every markdown page in `docs/docs/` follows a section-specific structure, frontm
 
 ## 4. Validation Sequence
 
-Before finishing documentation or script changes, run the validation tasks from `docs/` (or via `mrd`):
+Before finishing documentation or script changes, run the validation tasks from `docs/`:
 
 ```bash
 # Validate app doc parity, Chart.yaml home URLs, and relative links

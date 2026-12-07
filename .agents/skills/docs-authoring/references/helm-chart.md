@@ -1,6 +1,6 @@
 # Helm Chart Page Template (`docs/Helm Charts/<chart>.md`)
 
-Pages under `docs/docs/Helm Charts/` document reusable library and application Helm charts maintained in the sibling [`helm-charts/`](file:///Users/alexlebens/projects/helm-charts) repository.
+Pages under `docs/docs/Helm Charts/` document reusable library and application Helm charts maintained in the sibling [`helm-charts/`](file:///workspace/helm-charts) repository.
 
 ## Reference Template
 
