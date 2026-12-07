@@ -26,6 +26,7 @@ Automated tooling and scheduled tasks for maintaining the underlying immutable T
 
 - **Automated etcd Backups:** Generates regular snapshots of the etcd database and syncs them across multi-tier S3 storage buckets for disaster recovery.
 - **Automated Defragmentation:** Executes periodic maintenance jobs to defragment etcd database storage across control plane nodes.
+- **Read-Only Agent RBAC:** Provisions the `agent-readonly` `ServiceAccount` and `ClusterRole` for sandboxed diagnostics (`get`/`list`/`watch` across workloads and CRDs without access to `secrets` or `pods/exec`).
 - **Observability:** Tracks etcd cluster health, storage usage, and leader elections with automated alerts and Grafana dashboards.
 
 ## Schedules & Backups
