@@ -50,7 +50,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.43.6.11212-fa660d0cd-ls336`
+- **Version:** `1.43.6.11212-fa660d0cd-ls337`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/plex)
 - **App Sources:**
     - [www.plex.tv/](https://www.plex.tv/)
