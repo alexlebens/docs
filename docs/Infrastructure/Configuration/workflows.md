@@ -48,6 +48,7 @@ flowchart TD
         TofuBucketsApply["tofu-buckets-apply.yaml\n(OpenTofu S3 Bucket Provisioning)"]
         TofuHarborApply["tofu-harbor-apply.yaml\n(OpenTofu Harbor Projects)"]
         Rebalance["rebalance-backup-schedules.yaml\n(Automated schedule staggering)"]
+        PruneBranches["prune-branches.yaml\n(Prune stale auto/* and tmp/* branches)"]
         Renovate["renovate.yaml\n(Automated dependency updates)"]
     end
 
@@ -65,10 +66,12 @@ flowchart TD
     Merge --> TofuHarborApply
 
     Cron --> Rebalance
+    Cron --> PruneBranches
     Cron --> Render
     Cron --> Renovate
     Manual --> TofuBucketsApply
     Manual --> TofuHarborApply
+    Manual --> PruneBranches
     Manual --> Render
     Manual --> TestDocker
 ```
@@ -91,6 +94,7 @@ The following table summarizes all active workflows configured under `.gitea/wor
 | **Test Docker**                | `test-docker.yaml`                | `pull_request` (`hosts/**`), `workflow_dispatch`                               | Validates host-level Docker Compose stacks across standalone hosts (e.g. Raspberry Pi nodes). Lints Compose specifications and scans container images.                                                             | Docker Compose, dclint, Trivy                    |
 | **Rebalance Backup Schedules** | `rebalance-backup-schedules.yaml` | `schedule` (`0 4 1 * *`), `workflow_dispatch`                                  | Monthly automation that recalculates, balances, and staggers all Postgres, VolSync, and S3 backup cron jobs into collision-free off-peak windows, automatically submitting a PR if changes occur.                  | Python 3, ntfy                                   |
 | **Sync Kargo API Versions**    | `sync-kargo-api-versions.yaml`    | `schedule` (`0 15 * * *`), `pull_request` (closed/merged), `workflow_dispatch` | Scheduled and CRD-event-driven automation that queries live `cl01tl` Kubernetes version and API versions and opens a PR to update `clusters/cl01tl/api-versions.yaml` whenever cluster APIs or Kubernetes version drift. | Kubectl, yq, ntfy                                |
+| **Prune Branches**             | `prune-branches.yaml`             | `schedule` (`0 6 * * 0`), `workflow_dispatch`                                  | Weekly automation that deletes stale `auto/*` and `tmp/*` branches older than 7 days (configurable) when they have no open pull request. Supports a `dry_run` dispatch input.                                   | Python 3, Gitea API, ntfy                        |
 | **Test Renovate**              | `test-renovate.yaml`              | `pull_request` (`renovate.json`, `test-renovate.yaml`)                         | Validates syntax, custom managers, regex managers, and package rules in `renovate.json` using `renovate-config-validator`. Only runs when Renovate configuration changes.                                          | Renovate, Node.js                                |
 | **Test Mise**                  | `test-mise.yaml`                  | `pull_request` (`.mise/**`, `mise.toml`, `pyproject.toml`, `test-mise.yaml`)   | Continuous validation for Bash (ShellCheck, BATS) and Python (Ruff, pytest) `.mise` tasks and libraries.                                                                                                           | ShellCheck, BATS, Ruff, pytest                   |
 | **Test Workflow**              | `test-workflow.yaml`              | `pull_request` (`.gitea/workflows/**`, `test-workflow.yaml`)                   | Continuous linting and validation of Gitea Actions YAML workflow definitions using jactionlint.                                                                                                                    | jactionlint                                      |
