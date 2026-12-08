@@ -33,7 +33,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 
 ### Authentication & RBAC
 
-- **Single Sign-On**: Integrated with [Pocket ID](./pocket-id-operator/) via Dex (`auth.alexlebens.dev`) using OIDC, automatically granting `admin` access to the `platform-admin` user group.
+- **Single Sign-On**: Integrated with [Pocket ID](./pocket-id-operator/) via Dex (`auth.alexlebens.dev`) using OIDC, automatically granting `admin` access to the `platform-admin` user group; the built-in local `admin` account is disabled (`admin.enabled: false`).
 - **Service Accounts**: Configured with dedicated API tokens for automated workflows:
     - [Gitea](./gitea/): Uses `role:ci-diff` to inspect and sync application diffs during CI pipelines.
     - [Homepage](./homepage/): Uses `role:readonly` to power cluster status and deployment metrics on the dashboard.
