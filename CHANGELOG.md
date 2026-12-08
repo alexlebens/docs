@@ -2,6 +2,73 @@
 
 <!-- version list -->
 
+## v1.86.1 (2026-12-08)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`bb34631`](http://gitea.alexlebens.dev/alexlebens/docs/commit/bb34631cad6bcd1495dad8114ae1b5082b23d94f))
+
+- **deps**: Update dependency jactionlint to v2.7.1
+  ([`f59d64e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f59d64e7eac9239f95a5d62029b3a4fb2b32ffae))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`6c32cff`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6c32cff0f924f6f8bb30c8d40005a99d56c83e35))
+
+- Auto-sync documentation infrastructure
+  ([`2473067`](http://gitea.alexlebens.dev/alexlebens/docs/commit/247306726e6d28adb0e5640bdb4441a3e39d0129))
+
+- Auto-sync documentation infrastructure
+  ([`77762b7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/77762b74009728f94580a4f6817dd823ede4ccd0))
+
+- **agents**: Update guidelines and docs-authoring skill for dev container
+  ([`c772cb0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c772cb0ad15584a27fd2ca7103222a41208a2fae))
+
+- **argocd**: Note disabled built-in admin account
+  ([`ad43995`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ad439952e892cc9874b39ca1f22c049e40eee265))
+
+- **cl01tl**: Document Kargo bootstrap, pruning, and common-helpers 1.4.0
+  ([`3316d6f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3316d6ffd360e7e27f5538168dbc24deede1fde9))
+
+- **cl01tl**: Sync common-helpers source links for core charts
+  ([`fe51ed0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/fe51ed09ee3e1be0c8408f00fe8807c7830cbb5f))
+
+- **kargo**: Document blobless sparse git-clone configuration
+  ([`e2e5533`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e2e5533f3c9e009ec108c06da3ee435d47a2a145))
+
+- **kargo**: Document cilium, coredns, and jellyfin no-sync stages
+  ([`044820e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/044820e09be453a5b99c85f47c577e7b2339493c))
+
+- **kargo**: Document PrometheusRule alerts
+  ([`cdd4591`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cdd4591eaa5bf01454a9a2fb1b1c3134af1d744f))
+
+- **kargo**: Generalize cl01tl stage onboarding notes
+  ([`7840956`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7840956289b03f2578dca019694b2dcb7f736230))
+
+- **kargo**: Update scoped gitea bot token path
+  ([`0dafade`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0dafadec1ac2a78b9133934873b4a16f688afdb9))
+
+- **kargo,common-helpers**: Document common-helpers Kargo Warehouse and Stage provisioning
+  ([`dbd7144`](http://gitea.alexlebens.dev/alexlebens/docs/commit/dbd7144d6e5a6b9edd192837fcd117d3fd8e6885))
+
+- **kargo,workflows**: Document blobless sparse clones and prune-branches workflow
+  ([`81bf9f5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/81bf9f5109499c9e272bef4389add90cd66019fc))
+
+- **talos**: Document agent-readonly RBAC
+  ([`c272f5e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c272f5e5bac30766d0185ace0790fdeae0117b98))
+
+- **version-checker**: Update GHCR OpenBao secret path
+  ([`131ba7c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/131ba7c2de644b6ee3f97b711549371e401ce68e))
+
+- **workflows**: Document sync-kargo-api-versions PR and schedule triggers
+  ([`502d740`](http://gitea.alexlebens.dev/alexlebens/docs/commit/502d740329a1518897e820f781f983d279eeaefb))
+
+- **workflows**: Document sync-kargo-api-versions scheduled workflow
+  ([`e71b179`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e71b179754ed2c52ac4d42bbc002f28b0bdb02c0))
+
+
 ## v1.86.0 (2026-12-06)
 
 ### Documentation
