@@ -15,6 +15,7 @@ icon: simple/fedora
 
 ## Overview & Architectural Decisions
 
+- **Tracking:** [INF-123](https://kaneo.alexlebens.dev/homelab/task/INF-123/migrate-cl01tl-and-cl02tl-from-talos-linux-to-fedora-coreos) (Kaneo)
 - **Related Plans:** [Talos Multi-Cluster Architecture](talos-multi-cluster.md) · [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md) · [Critical Service High Availability](worker-node-ha.md)
 - **Related Configuration:** [Cilium BGP & UniFi Routing](../Configuration/bgp-routing.md) · [Synology Docker & GitOps Setup (ps02sn)](../Configuration/synology-docker.md)
 
