@@ -62,7 +62,8 @@ Designed for modern web applications that natively implement OIDC authentication
 | :------------------------- | :------ | :---------------------- | :-------------------------------------------------------------------------------------------- |
 | `mode`                     | string  | `"oauth"`               | Architecture pattern: `"oauth"` or `"oidc"`.                                                  |
 | `client.displayName`       | string  | `""`                    | User-friendly title displayed in Pocket ID dashboard. Defaults to Title Case of release name. |
-| `client.description`       | string  | `""`                    | Brief subtitle shown on the dashboard.                                                        |
+| `client.notes`             | string  | `""`                    | Notes shown on the client in Pocket ID (`spec.notes` in `pocket-id-operator` v1.0.0+).       |
+| `client.description`       | string  | `""`                    | Deprecated alias for `client.notes` (kept as fallback for existing values).                   |
 | `client.clientID`          | string  | `""`                    | Client UUID. If empty, deterministically generated from release name and namespace.           |
 | `client.launchUrl`         | string  | `""`                    | App homepage URL. Defaults to `https://<namespace>.<domain>`.                                 |
 | `client.callbackUrls`      | list    | `[]`                    | List of allowed redirect URIs. Auto-generated in `oauth` mode; required in `oidc` mode.       |
