@@ -1,6 +1,6 @@
 ---
 title: Talos to Fedora CoreOS Migration Plan
-description: Architecture and phased migration plan for moving the cl01tl (Intel NUC) and cl02tl (Raspberry Pi 4) clusters from Talos Linux to Fedora CoreOS
+description: Architecture and phased migration plan for moving the homelab from Talos Linux (cl01tl) to new Fedora CoreOS clusters cl02fd (Raspberry Pi 4) and cl03fd (Intel NUC)
 icon: simple/fedora
 ---
 
@@ -8,10 +8,11 @@ icon: simple/fedora
 
 <figure markdown="span">
   ![Kubernetes](/images/logos/kubernetes.webp){ width="250" loading=lazy .no-image-shadow }
-  <figcaption>Phased architecture and migration plan for transitioning the <code>cl01tl</code> (Intel NUC) and <code>cl02tl</code> (Raspberry Pi 4) clusters from Talos Linux to Fedora CoreOS.</figcaption>
+  <figcaption>Phased architecture and migration plan for transitioning the homelab from Talos Linux (<code>cl01tl</code>) to the new Fedora CoreOS clusters <code>cl02fd</code> (Raspberry Pi 4) and <code>cl03fd</code> (Intel NUC).</figcaption>
 </figure>
 
 </br>
+
 
 ## Overview & Architectural Decisions
 
@@ -19,35 +20,49 @@ icon: simple/fedora
 - **Related Plans:** [Talos Multi-Cluster Architecture](talos-multi-cluster.md) · [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md) · [Critical Service High Availability](worker-node-ha.md)
 - **Related Configuration:** [Cilium BGP & UniFi Routing](../Configuration/bgp-routing.md) · [Synology Docker & GitOps Setup (ps02sn)](../Configuration/synology-docker.md)
 
-This document outlines the plan to migrate the homelab's mixed **Intel NUC (`amd64`)** and **Raspberry Pi 4 (`arm64`)** Kubernetes infrastructure from **Talos Linux** to **Fedora CoreOS (FCOS)** while preserving a low-maintenance, GitOps-driven, "bring your own stack" Kubernetes architecture (**Cilium** with BGP, **Cilium Gateway API** + **Traefik**, and **CoreDNS**).
+This document outlines the plan to move the homelab from **Talos Linux** to **Fedora CoreOS (FCOS)** while keeping a low-maintenance, GitOps-driven, "bring your own stack" Kubernetes architecture (**Cilium** with BGP, **Cilium Gateway API** + **Traefik**, and **CoreDNS**).
+
+Instead of upgrading `cl01tl` in place, the migration creates **new clusters with new identities** and retires the Talos ones. The `fd` suffix marks Fedora clusters (`tl` = Talos).
+
+| Cluster | Hardware | Arch | Role | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| `cl01tl` | 3 Intel NUCs installed (2 more NUCs not yet installed) | `amd64` | Current Talos production cluster; ArgoCD hub | **Retired** at the end of the migration |
+| `cl02fd` | 5× Raspberry Pi 4 (3 control planes + 2 workers) | `arm64` | New FCOS pilot; stateless / out-of-band workloads | Built **first**, with no existing state to protect |
+| `cl03fd` | 5× Intel NUC (3 control planes + 2 workers) | `amd64` | New FCOS production cluster; **ArgoCD hub** | Bootstrapped from the 2 spare NUCs, then grown with the `cl01tl` NUCs |
+| *(future)* | Turing Pi | `arm64` | Additional spoke managed by the `cl03fd` hub | Not planned yet |
 
 ### Key Decisions
 
 - **Target Operating System:** **Fedora CoreOS (FCOS)** chosen over Kairos and plain Debian for its long-term institutional backing (Fedora / Red Hat), large production install base, and automatic background OS patching (`rpm-ostree` + Zincati).
-- **Hypervisor:** **Bare metal** on both Intel NUCs and Raspberry Pi 4s. Proxmox VE is skipped to avoid double OS maintenance, storage passthrough overhead for Rook-Ceph, and lack of official Raspberry Pi support.
-- **Cluster Topology:** Two separate bare-metal clusters running a common FCOS base:
-    - **`cl02tl` (`arm64`):** 5× Raspberry Pi 4 cluster (3 control planes + 2 workers; pilot target first, then stateless/out-of-band workloads offloaded from `cl01tl`).
-    - **`cl01tl` (`amd64`):** 5× Intel NUC cluster (3 control planes + 2 workers, 32–64 GB RAM each, 150+ pods/node, hosting stateful storage, CNPG, OpenBao, Harbor, Gitea, and ArgoCD).
-- **Kubernetes Layer:** **Stripped-down K3s (with embedded `etcd`)** or **upstream `kubeadm`**—with K3s favored for lower Day-2 upgrade overhead via the System Upgrade Controller (SUC), while disabling all bundled add-ons so existing Cilium, Traefik, and CoreDNS manifests drop in cleanly.
-- **Provisioning & Config Management:** Declarative **Butane → Ignition** configs stored in Git, with render-time secrets injected via **SOPS + `age`** (or fetched from **OpenBao** on the host). Intel NUCs on `cl01tl` will PXE boot from an out-of-band **Matchbox + `dnsmasq`** Docker Compose stack on `ps02sn` (`10.232.1.61`); Raspberry Pi 4s on `cl02tl` will be flashed directly (or netbooted via U-Boot/EDK2 UEFI).
+- **Hypervisor:** **Bare metal** on both Intel NUCs and Raspberry Pi 4s. Proxmox VE is skipped to avoid double OS maintenance, storage passthrough overhead, and lack of official Raspberry Pi support.
+- **New clusters, not an in-place rebuild:** `cl02fd` is a no-risk pilot of the entire provisioning path (Butane → Ignition → K3s → Cilium → ArgoCD). `cl03fd` then runs next to `cl01tl` so every app has a rollback until cutover.
+- **Kubernetes Layer:** **Stripped-down K3s (with embedded `etcd`)** or **upstream `kubeadm`**, with K3s favored for lower Day-2 upgrade overhead via the System Upgrade Controller (SUC). All bundled add-ons are disabled so the existing Cilium, Traefik and CoreDNS charts drop in cleanly.
+- **Provisioning & Config Management:** Declarative **Butane → Ignition** configs stored in Git, with render-time secrets injected via **SOPS + `age`**. `cl03fd` NUCs PXE boot from an out-of-band **Matchbox + `dnsmasq`** Compose stack on `ps02sn` (`10.232.1.61`); `cl02fd` Raspberry Pi 4s are flashed directly (or netbooted via U-Boot/EDK2 UEFI later).
+- **GitOps topology:** **Hub and spoke.** The hub ArgoCD lives on `cl03fd` and manages `cl02fd` (and any future cluster) as spokes through label-driven ApplicationSets. Until `cl03fd` exists, `cl01tl`'s ArgoCD is the interim hub for `cl02fd`.
+- **Storage on `cl03fd`:** **TopoLVM** replaces `local-path-provisioner` for node-local NVMe volumes; NFS mounts from `ps02sn` carry over unchanged; the **Rook-Ceph** question is tracked in [Storage](#4-storage-strategy).
 
 ```mermaid
 flowchart TD
     UDM["UniFi UDM-Pro<br/>10.232.0.1 (AS 64512)<br/>DHCP Option 66/67 + BGP"] --> PXE["ps02sn (10.232.1.61)<br/>Matchbox + dnsmasq (Docker Compose)"]
-    Git["Gitea (infrastructure)<br/>os/fcos/ Butane + SOPS/OpenBao"] -. Rendered .ign .-> PXE
+    Git["Gitea (infrastructure)<br/>clusters/*/os Butane + SOPS"] -. Rendered .ign .-> PXE
 
-    subgraph CL02["cl02tl (5x Raspberry Pi 4, arm64 — Pilot)"]
-        RPI["Direct Flash / UEFI<br/>3 CP (etcd) + 2 Workers"]
+    subgraph CL01["cl01tl (Talos, legacy)"]
+        OLD["3 NUCs now<br/>Interim hub for cl02fd"]
     end
 
-    subgraph CL01["cl01tl (5x Intel NUC, amd64 — 10.232.0.0/22)"]
-        NUC["PXE Boot via Matchbox<br/>3 CP (etcd) + 2 Workers"]
+    subgraph CL02["cl02fd (5x Raspberry Pi 4, arm64)"]
+        RPI["Direct flash<br/>3 CP (etcd) + 2 Workers"]
+    end
+
+    subgraph CL03["cl03fd (5x Intel NUC, amd64)"]
+        NUC["PXE boot via Matchbox<br/>3 CP (etcd) + 2 Workers<br/>Hub ArgoCD"]
     end
 
     PXE -->|HTTP Ignition + Rootfs| NUC
-    Argo["ArgoCD Hub (cl01tl)"] -->|Local| NUC
-    Argo -->|cl02tl-api.alexlebens.dev:6443| RPI
-    OB["OpenBao (cl01tl)"] -. External Secrets .-> NUC
+    OLD -. interim .-> RPI
+    NUC -->|hub to spoke| RPI
+    NUC -. future .-> TP["Turing Pi cluster"]
+    OB["OpenBao"] -. External Secrets .-> NUC
     OB -. External Secrets .-> RPI
 ```
 
@@ -65,11 +80,12 @@ flowchart TD
 
 ---
 
+
 ## 2. Kubernetes Layer: Stripped K3s vs. Upstream `kubeadm`
 
-Both stripped K3s and `kubeadm` run 100% CNCF-conformant Kubernetes. Note that `kubeadm` and K3s nodes **cannot** be mixed inside the same cluster, though `cl01tl`'s **ArgoCD** hub can manage both `cl01tl` and `cl02tl` from the `infrastructure` / `infrastructure-manifests` GitOps repositories.
+Both stripped K3s and `kubeadm` run 100% CNCF-conformant Kubernetes. Note that `kubeadm` and K3s nodes **cannot** be mixed inside the same cluster, though the hub **ArgoCD** can manage both kinds from the `infrastructure` / `infrastructure-manifests` GitOps repositories.
 
-### Comparison at `cl01tl` Scale (5 NUCs, 500–1,000+ Pods)
+### Comparison at `cl03fd` Scale (5 NUCs, 500–1,000+ Pods)
 
 | Dimension | Stripped K3s (Embedded `etcd`) | Upstream `kubeadm` |
 | :--- | :--- | :--- |
@@ -101,79 +117,131 @@ sudo kubeadm init --config kubeadm-config.yaml \
   --skip-phases=addon/kube-proxy,addon/coredns
 ```
 
-### Mandatory Tuning for `cl01tl` Density (150–250 Pods per NUC)
+### Mandatory Tuning for `cl03fd` Density (150–250 Pods per NUC)
 
-1. **Embedded `etcd` on 3 of 5 NUCs:** Initialize 3 NUCs as control-plane/`etcd` nodes (`--cluster-init` in K3s) on NVMe storage; join the remaining 2 NUCs as workers. Never use SQLite at this scale.
-2. **Raise `max-pods`:** Default `kubelet` limit is `110`, which is insufficient for `cl01tl`'s ~500+ pods. Set `max-pods: 250` via `--kubelet-arg` or `KubeletConfiguration`.
-3. **Size Pod CIDRs for churn:** Use a `/23` per node (510 IPs) in Cilium IPAM (`10.244.0.0/16` on `cl01tl`, `10.245.0.0/16` on `cl02tl`) rather than `/24` so rolling updates never exhaust IPs.
-4. **Raise Linux `inotify` limits & Harbor mirrors:** Configure higher `fs.inotify.max_user_watches` and `fs.inotify.max_user_instances` in Butane `sysctl` settings, and configure `containerd` registry mirrors pointing to **Harbor** (`cl01tl`) so upstream pulls use the local proxy cache.
+1. **Embedded `etcd` on 3 of 5 NUCs:** Initialize 3 nodes as control-plane/`etcd` servers (`--cluster-init` on the first) on NVMe storage; the rest are workers. During the `cl03fd` bootstrap only a single server exists until more NUCs join. Never use SQLite at this scale.
+2. **Raise `max-pods`:** Default `kubelet` limit is `110`, which is insufficient for `cl01tl`'s current ~500+ pods. Set `max-pods: 250` via `--kubelet-arg` or `KubeletConfiguration`.
+3. **Size Pod CIDRs for churn:** Use a `/23` per node (510 IPs) in Cilium IPAM (`10.245.0.0/16` on `cl02fd`, `10.246.0.0/16` on `cl03fd`; see the [network plan](#multi-cluster-network-plan-proposed)) rather than `/24` so rolling updates never exhaust IPs.
+4. **Raise Linux `inotify` limits & Harbor mirrors:** Configure higher `fs.inotify.max_user_watches` and `fs.inotify.max_user_instances` in Butane `sysctl` settings, and configure `containerd` registry mirrors pointing to **Harbor** so upstream pulls use the local proxy cache.
 
 ---
 
-## 3. Repository Structure & Secret Management
 
-Keep OS provisioning inside the `infrastructure` repository under `os/fcos/` (replacing the host-only `talos-config/` workflow), while ensuring rendered Ignition files (`.ign`) are strictly gitignored.
+---
+
+## 3. Repository Layout & Secret Management
+
+Provisioning lives in the `infrastructure` repository next to what it provisions, following the existing convention (`clusters/<name>/` for cluster config, `hosts/<host>/<service>/` for per-machine Compose stacks). It replaces the host-only `talos-config/` workflow. Rendered Ignition files (`.ign`) are strictly gitignored.
 
 ```text
 infrastructure/
-└── os/fcos/
-    ├── base/
-    │   ├── common.bu          # SSH keys, NTP, sysctls, Harbor mirrors, Zincati defaults
-    │   ├── k3s-server.bu      # Stripped K3s control-plane unit & config
-    │   └── k3s-agent.bu       # Stripped K3s worker unit & config
-    ├── clusters/
-    │   ├── cl02tl/
-    │   │   ├── rpi-01.bu      # Hostname, static IP, storage, imports base/*.bu
-    │   │   └── secrets.sops.yaml
-    │   └── cl01tl/
-    │       ├── talos-8k1-aii.bu  # (or new FCOS hostname) static IP, storage, imports base/*.bu
-    │       └── secrets.sops.yaml
-    ├── dist/                  # GITIGNORED: rendered .ign files with secrets
-    └── pxe/                   # ps02sn PXE stack (compose.yaml, dnsmasq.conf, matchbox/)
+├── os/fcos-base/                 # Shared Butane snippets for every FCOS cluster
+│   ├── common.bu                 # SSH keys, NTP, sysctls, Harbor mirrors, Zincati defaults
+│   ├── k3s-server.bu             # Stripped K3s control-plane unit & config
+│   └── k3s-agent.bu              # Stripped K3s worker unit & config
+├── clusters/
+│   ├── cl01tl/                   # Legacy Talos cluster; frozen, then removed
+│   ├── cl02fd/
+│   │   ├── helm/                 # ArgoCD-synced charts (cluster-specific values)
+│   │   ├── manifests/            # Generated (like cl01tl)
+│   │   ├── api-versions.yaml
+│   │   └── os/
+│   │       ├── nodes/            # One .bu per node: hostname, static IP, disks
+│   │       ├── cluster.env       # Non-secret vars (CIDRs, API endpoint, cluster name/id)
+│   │       ├── secrets.sops.yaml # K3S_TOKEN, fallback password hash
+│   │       └── dist/             # GITIGNORED: rendered .ign files
+│   └── cl03fd/                   # Same shape as cl02fd
+└── hosts/ps02sn/pxe/             # compose.yaml, dnsmasq.conf, matchbox/ (cl03fd NUCs)
 ```
+
+- **`helm/`** is the only part ArgoCD reads. Confirm any ApplicationSet path generators target `clusters/*/helm/*` only, so `os/` is never picked up.
+- **`os/`** contains everything needed to get a node to a running K3s. Cluster-specific values (CIDRs, join endpoint, cluster name/id) come from `cluster.env` so the shared base stays generic.
+- **Chart duplication:** start by copying charts per cluster (Cilium, CoreDNS, Traefik, cert-manager). Factor out a shared chart only once real repetition is visible, since Pi and NUC clusters will differ.
+- **PXE stack** lives in `hosts/ps02sn/pxe/`, like `hosts/ps02sn/garage/`, so Komodo Periphery deploys it from Git without a separate rsync step.
 
 ### Secret Injection & Render Pipeline
 
 - Keep `${PLACEHOLDER}` variables in `.bu` files (e.g., `${K3S_TOKEN}`, fallback password hash).
-- Store bootstrap secrets encrypted in `secrets.sops.yaml` using **SOPS + `age`** (or fetch from **OpenBao** at `https://openbao.alexlebens.dev` via `bao kv get` on the host during rendering).
-- Render locally into `os/fcos/dist/`:
+- Store bootstrap secrets in `secrets.sops.yaml` using **SOPS + `age`**. SOPS is chosen over rendering from OpenBao because a rebuild must work while OpenBao is down.
+- Add `butane`, `sops`, `age` and `coreos-installer` to the infrastructure `mise.toml` and a `mise run fcos-render <cluster> <node>` task wrapping:
 
 ```bash
+cd clusters/cl02fd/os
 sops exec-env secrets.sops.yaml \
-  'envsubst < clusters/cl02tl/rpi-01.bu | butane --strict --files-dir base/ > dist/rpi-01.ign'
+  'set -a; . ./cluster.env; envsubst < nodes/rpi-01.bu | butane --strict --files-dir ../../../os/fcos-base > dist/rpi-01.ign'
 ```
 
 > [!WARNING]
-> Never commit rendered `.ign` files under `os/fcos/dist/` to Git—they contain plaintext cluster join tokens and SSH/fallback credentials.
+> Never commit rendered `.ign` files under `clusters/*/os/dist/`. Add `/clusters/*/os/dist/` to `.gitignore`. They contain plaintext cluster join tokens and SSH/fallback credentials.
 
 ---
 
-## 4. `ps02sn` PXE Stack & Cross-Subnet Networking
+## 4. Storage Strategy
 
-To avoid circular dependencies with Harbor or `cl01tl` during cluster rebuilds, host the PXE stack out-of-band in **Docker Compose on `ps02sn`** (`10.232.1.61`, Synology RS2418RP+ NAS, managed via [Komodo Periphery](../Configuration/synology-docker.md)).
+`cl01tl` uses three kinds of storage today. Each needs a decision on the new clusters.
+
+| Storage | On `cl01tl` | On `cl03fd` | Migration approach |
+| :--- | :--- | :--- | :--- |
+| **NFS** (`ps02sn`) | NFS mounts | Unchanged | Add the new node IPs / subnet to the Synology NFS export rules; the PV definitions move with the app charts. |
+| **`local-path-provisioner`** | Node-local directories | **TopoLVM** (LVM on NVMe) | Restore PVC data from VolSync into new TopoLVM-backed PVCs. |
+| **Rook-Ceph** | Replicated block/fs | **Open decision** | See below. |
+
+### TopoLVM
+
+- TopoLVM provisions LVM logical volumes on a per-node volume group, with capacity-aware scheduling and online expansion. Like `local-path`, volumes are **node-local and not replicated**; protection comes from VolSync snapshots and CNPG replication/backups, and pods are pinned to the node holding their volume.
+- Verify early on `cl02fd` or a spare NUC that `lvm2` is usable on FCOS, that `lvmd` can reach the host VG under **SELinux**, and that the Butane config creates the volume group on the secondary NVMe at first boot (`storage:` or a oneshot `systemd` unit). The root disk must stay out of the VG.
+- Check that every stateful app is acceptable on node-local storage. Apps that rely on Ceph for replication or `ReadWriteMany` need a different answer.
+
+### Rook-Ceph (open decision)
+
+- **Replace it:** move block volumes to TopoLVM plus app-level replication (CNPG, VolSync) and RWX to NFS. This removes the hardest part of the cutover (draining Ceph OSDs across clusters) but means each app gets rebuilt from backups.
+- **Keep it:** run Rook-Ceph on `cl03fd` once enough NUCs are joined (3 OSD hosts for `size: 3`). Until then it can only run `size: 2`, which is risky, so Ceph-backed apps would stay on `cl01tl` until the third NUC moves.
+- Whichever is chosen, **a Ceph cluster cannot be moved between Kubernetes clusters in place.** Data moves via restore from backup or by a new Ceph cluster plus a copy.
+
+> [!CAUTION]
+> When PXE-installing a NUC that currently holds Ceph OSDs or `local-path` data, exclude those data drives from `coreos-installer` target selection. Wipe them with `wipefs` / `sgdisk --zap-all` only once the data has been restored elsewhere.
+
+---
+
+## 5. GitOps: Hub-and-Spoke ArgoCD
+
+- **Hub:** ArgoCD on `cl03fd`. **Spokes:** `cl02fd`, and later the Turing Pi cluster. Each spoke is registered as a cluster Secret carrying labels such as `env`, `arch` and `role`.
+- **ApplicationSets** use a **cluster generator** (selecting on those labels) plus per-cluster values from `clusters/<name>/helm/<app>/`. Adding a cluster is a cluster Secret plus a folder, with no ApplicationSet changes.
+- **Interim:** while `cl03fd` does not exist, `cl01tl`'s ArgoCD manages `cl02fd`. At cutover, `cl02fd` is re-registered in the `cl03fd` hub, which only changes the destination server.
+- **Hub outage:** if the hub is down, syncs stop but workloads keep running. Keep the hub's root app and cluster Secrets restorable from Git and OpenBao.
+- **Spoke credentials:** register spokes using a scoped ServiceAccount token over `https://<cluster>-api.alexlebens.dev:6443` and keep that credential in OpenBao.
+
+### Multi-Cluster Network Plan (proposed)
+
+Choose these now on `cl02fd` so `cl03fd` and any later cluster never need renumbering.
+
+| Setting | `cl01tl` (existing) | `cl02fd` | `cl03fd` |
+| :--- | :--- | :--- | :--- |
+| Pod CIDR | `10.244.0.0/16` | `10.245.0.0/16` | `10.246.0.0/16` |
+| Service CIDR | existing | unique, TBD | unique, TBD |
+| Cilium `cluster.name` / `cluster.id` | n/a | `cl02fd` / `2` | `cl03fd` / `3` |
+| BGP local ASN (peer: UDM-Pro `64512`) | `64513` | `64514` | `64515` |
+| LoadBalancer IP pool | `10.234.0.30–10.234.0.39` | distinct, TBD | distinct, TBD |
+
+---
+
+## 6. `ps02sn` PXE Stack & Cross-Subnet Networking
+
+To avoid circular dependencies with Harbor or any cluster during rebuilds, host the PXE stack out-of-band in **Docker Compose on `ps02sn`** (`10.232.1.61`, Synology RS2418RP+ NAS, managed via [Komodo Periphery](../Configuration/synology-docker.md)) from `hosts/ps02sn/pxe/`. It is needed for `cl03fd`; `cl02fd` is flashed directly.
 
 ### Components
 
 - **Matchbox (`quay.io/poseidon/matchbox`):** Serves `.ign` files and kernel boot arguments over HTTP (`8080/TCP`) mapped by each node's **MAC address**.
-- **`dnsmasq` (`network_mode: host`):** Serves TFTP (`UDP/69`) for the initial `ipxe.efi` bootloader, which immediately chainloads to Matchbox over HTTP for the large FCOS kernel, initramfs, and rootfs (`coreos.live.rootfs_url=http://10.232.1.61:8080/...`).
+- **`dnsmasq` (`network_mode: host`):** Serves TFTP (`UDP/69`) for the initial `ipxe.efi` bootloader, which immediately chainloads to Matchbox over HTTP for the FCOS kernel, initramfs and rootfs (`coreos.live.rootfs_url=http://10.232.1.61:8080/...`).
 
-### Cross-Subnet Setup (UDM-Pro VLANs & `ps02sn`)
+### Cross-Subnet Setup (UDM-Pro)
 
-- In **UniFi Network → Settings → Networks → Cluster VLAN → DHCP Service Management → Network Boot** on the **UDM-Pro** (`10.232.0.1`), configure **DHCP Option 66** (`Next-Server = 10.232.1.61`) and **Option 67** (`Bootfile Name = ipxe.efi`), or configure an **IP Helper / DHCP Relay** if using ProxyDHCP across separate `cl01tl` / `cl02tl` VLANs.
-- Allow **UDP port 69** and **HTTP (`8080/TCP`)** from cluster subnets to `ps02sn` (`10.232.1.61`), ensuring `Established/Related` return traffic is permitted for TFTP high ports.
+- In **UniFi Network → Settings → Networks → Cluster VLAN → DHCP Service Management → Network Boot**, configure **DHCP Option 66** (`Next-Server = 10.232.1.61`) and **Option 67** (`Bootfile Name = ipxe.efi`), or use a DHCP relay / ProxyDHCP across separate VLANs.
+- Allow **UDP 69** and **HTTP 8080/TCP** from cluster subnets to `ps02sn`, and permit `Established/Related` return traffic for TFTP high ports.
 
-### Declarative `ps02sn` Deployment Workflow
+### Deployment & Rendered Ignition
 
-Treat `/volume1/docker/pxe/` on `ps02sn` as a deploy target driven from Git (or via Komodo Periphery):
-
-```bash
-# 1. Sync PXE configs and rendered Ignition files
-rsync -avz --delete os/fcos/pxe/ ps02sn:/volume1/docker/pxe/
-rsync -avz --delete os/fcos/dist/ ps02sn:/volume1/docker/pxe/ignition/
-
-# 2. Apply container updates
-ssh ps02sn "cd /volume1/docker/pxe && docker compose up -d"
-```
+The Compose stack is deployed from Git by Komodo. The rendered, secret-bearing `.ign` files are the exception: they are not in Git, so copy them to the Matchbox data directory on `ps02sn` by hand (or a `mise` task using `rsync` over SSH) after `fcos-render`, and remove them once provisioning ends.
 
 Verify from a cluster subnet:
 
@@ -184,45 +252,55 @@ curl -fsS "http://10.232.1.61:8080/ignition?mac=<NODE_MAC>" | jq .ignition.versi
 
 ---
 
-## 5. Phased Migration Plan
+## 7. Phased Migration Plan
 
-An in-place OS upgrade from Talos Linux to Fedora CoreOS is not supported. Migration will be performed as a phased rebuild and state restore.
+An in-place OS upgrade from Talos to FCOS is not supported, so the migration builds new clusters and restores state.
 
 ### Phase 1: Repository & Render Pipeline
 
-1. Create `os/fcos/` in the `infrastructure` repository and add `os/fcos/dist/` to `.gitignore`.
-2. Write `base/common.bu` (SSH keys, NTP, Cilium/high-density sysctls, Harbor registry mirrors, Zincati config) and stripped K3s bootstrap snippets.
-3. Configure SOPS + `age` (or OpenBao host rendering) and verify `butane --strict` renders clean `.ign` files.
+1. Create `os/fcos-base/` and `clusters/cl02fd/os/` in `infrastructure`, and add `/clusters/*/os/dist/` to `.gitignore`.
+2. Write `common.bu` (SSH keys, NTP, Cilium/high-density sysctls, Harbor mirrors, Zincati) and the stripped K3s server/agent snippets.
+3. Add `butane`, `sops`, `age` and `coreos-installer` to `mise.toml`, add the `fcos-render` task, and verify `butane --strict` renders clean `.ign` files. Add a CI check that renders with dummy secrets.
+4. Confirm ArgoCD/ApplicationSet paths only read `clusters/*/helm/`.
 
-### Phase 2: Raspberry Pi 4 Pilot (`cl02tl`)
+### Phase 2: `cl02fd` Raspberry Pi 4 Pilot
 
-1. Flash one Raspberry Pi 4 boot drive (high-endurance SD card or USB SSD for `etcd` control-plane durability) directly using `coreos-installer` + U-Boot/EDK2 UEFI firmware (`RPI_EFI.fd`) and the rendered `rpi-01.ign` (skipping ARM64 PXE complexity for the initial pilot).
-2. Validate first boot, SELinux behavior, stripped K3s bootstrap, Cilium networking, and CoreDNS.
-3. Let the pilot run and observe at least one automatic **Zincati** OS update and reboot cycle.
-4. Expand to the remaining 4 Raspberry Pi 4s (including `talos-9dl-v0b` and `talos-e85-fhl` once retired from `cl01tl`) and register `cl02tl` in `cl01tl`'s ArgoCD hub (`https://cl02tl-api.alexlebens.dev:6443`).
+1. Flash one Pi (high-endurance SD card or USB SSD for `etcd`) with `coreos-installer` + U-Boot/EDK2 UEFI firmware (`RPI_EFI.fd`) and the rendered `rpi-01.ign`.
+2. Validate first boot, SELinux behavior, stripped K3s bootstrap, Cilium (with the unique CIDRs/ASN/cluster id above) and CoreDNS.
+3. Observe at least one automatic **Zincati** update and reboot cycle.
+4. Expand to the remaining Pis, and register `cl02fd` in `cl01tl`'s ArgoCD (the interim hub) through the new cluster-generator ApplicationSet.
+5. Validate **TopoLVM** and the BGP/Gateway path on this cluster before relying on them at `cl03fd`.
 
-### Phase 3: `ps02sn` PXE Stack
+### Phase 3: `cl02fd` Soak
 
-1. Stand up the containerized **Matchbox + `dnsmasq`** stack on `ps02sn` (`10.232.1.61`).
-2. Download FCOS `x86_64` PXE artifacts (`coreos-installer download -f pxe`) into `assets/`.
-3. Configure UDM-Pro DHCP Options 66/67 and firewall rules for the `cl01tl` subnet (`10.232.0.0/22`), and verify TFTP + Matchbox HTTP endpoints.
+Run non-critical stateless workloads on `cl02fd` for several weeks. Fix all findings in `os/fcos-base/` and the charts before touching production.
 
-### Phase 4: Main Intel NUC Cluster Cutover (`cl01tl`)
+### Phase 4: `cl03fd` Bootstrap on the Spare NUCs
 
-1. **Freeze & verify backups:** Confirm **VolSync** PVC backups in **Garage S3** (`ps02sn`), **CloudNativePG** Barman/S3 snapshots, and **OpenBao** Raft snapshots are current and restorable. Record Pod CIDR (`10.244.0.0/16`), Service CIDR, and Cilium BGP LoadBalancer IP pool (`10.234.0.30–10.234.0.39`).
-2. **Provision NUCs:** PXE boot the 5 Intel NUCs (starting from current NUCs `talos-8k1-aii`, `talos-cp0-5ig`, `talos-v3c-hef` plus the 2 expansion NUCs) to auto-install FCOS to their local NVMe boot drives.
-    > [!CAUTION]
-    > Ensure secondary **Rook-Ceph** OSD and `local-path` storage drives on the Intel NUCs are explicitly excluded from `coreos-installer` target selection. Wipe old OSDs with `wipefs` / `sgdisk --zap-all` only if intentionally rebuilding Rook-Ceph from scratch.
-3. **Bootstrap control plane:** Initialize the 3 control-plane/`etcd` NUCs and join the 2 worker NUCs.
-4. **Restore core plumbing & GitOps:** Deploy **Cilium** (`kubeProxyReplacement: true`, BGP peering ASN `64513` ↔ UDM-Pro `64512`), **CoreDNS**, **Rook-Ceph** / `local-path`, **OpenBao** + **ESO**, and **ArgoCD**. Reconcile **Cilium Gateway API**, **Traefik**, and stateless workloads, then restore CNPG databases and stateful PVCs via VolSync.
-5. **Lock down provisioning:** Rotate bootstrap tokens and disable or restrict the Matchbox HTTP endpoint on `ps02sn` once provisioning is complete.
+1. Stand up the **Matchbox + `dnsmasq`** stack in `hosts/ps02sn/pxe/`, download FCOS `x86_64` PXE artifacts (`coreos-installer download -f pxe`), and configure UDM-Pro DHCP options and firewall rules.
+2. PXE boot the **2 spare NUCs**: one **K3s server** (`--cluster-init`, a single-member `etcd` is valid) and one agent. Do not run a 2-member `etcd`.
+3. Deploy Cilium, CoreDNS, TopoLVM, OpenBao + ESO and the **hub ArgoCD**. Re-register `cl02fd` in this hub.
+4. **Freeze and verify backups:** VolSync snapshots in Garage S3 (`ps02sn`), CNPG Barman/S3 backups and OpenBao Raft snapshots. Do a test restore of each stateful app **before** migrating it.
+
+### Phase 5: Staged Cutover from `cl01tl`
+
+1. Move apps in dependency order: OpenBao + ESO, CNPG and databases, Harbor, Gitea, then the rest. Cut DNS over per app through external-dns so each has a rollback.
+2. Gitea and Harbor are the highest risk. Before moving them, confirm what the out-of-cluster `hosts/ps10rp/gitea` copy actually covers.
+3. When `cl03fd` runs everything, drain and wipe each `cl01tl` NUC one at a time, PXE install FCOS, and join it to `cl03fd`: first to reach 3 control planes, then as workers. Keep the node's data drives excluded from the installer.
+4. If Rook-Ceph is kept, bring it up only once there are enough hosts for the configured `size`.
+5. Rotate bootstrap tokens and lock down the Matchbox endpoint on `ps02sn`.
+
+### Phase 6: Retire `cl01tl`
+
+1. Remove `clusters/cl01tl/`, Talos plans and the `talos-config/` workflow.
+2. Update `docs/` (cluster pages, the other plan documents, schedules) and close INF-123.
 
 ---
 
-## 6. Day-2 Operations on Fedora CoreOS
+## 8. Day-2 Operations on Fedora CoreOS
 
 - **Automatic OS Updates (Zincati):** Configure either staggered `periodic` maintenance windows per node (e.g., Sat/Sun/Mon at 02:00) or `fleet_lock` (Airlock/Kured) so `etcd` and Rook-Ceph quorum are never broken by simultaneous reboots.
 - **Rollbacks:** The previous `rpm-ostree` deployment remains on disk. Roll back via GRUB or `sudo rpm-ostree rollback -r`.
-- **Host Config Changes:** Ignition only runs on first boot. For rare Day-2 host tweaks, either update `/etc/` and mirror the change into `.bu` in Git, or reprovision the node via PXE on `ps02sn`. Keep `rpm-ostree` layered packages to a minimum.
+- **Host Config Changes:** Ignition only runs on first boot. For rare Day-2 host tweaks, either update `/etc/` and mirror the change into `.bu` in Git, or reprovision the node via PXE on `ps02sn` (`cl03fd`) or reflash (`cl02fd`). Keep `rpm-ostree` layered packages to a minimum.
 - **Kubernetes Upgrades:** Handled independently of FCOS—either automatically inside Kubernetes via Rancher's **System Upgrade Controller (SUC)** (if using K3s) or via an Ansible playbook (if using `kubeadm`).
 - **Troubleshooting:** Use SSH, `journalctl -u kubelet` / `journalctl -u k3s`, and `toolbox enter` for privileged debugging tools without mutating the host. Check `ausearch -m avc` if custom `hostPath` mounts (e.g., `local-path` or Rook-Ceph) hit SELinux denials.
