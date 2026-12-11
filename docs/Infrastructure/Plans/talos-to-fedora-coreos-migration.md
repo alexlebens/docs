@@ -37,7 +37,7 @@ Instead of upgrading `cl01tl` in place, the migration creates **new clusters wit
 - **Hypervisor:** **Bare metal** on both Intel NUCs and Raspberry Pi 4s. Proxmox VE is skipped to avoid double OS maintenance, storage passthrough overhead, and lack of official Raspberry Pi support.
 - **New clusters, not an in-place rebuild:** `cl02fd` is a no-risk pilot of the entire provisioning path (Butane → Ignition → K3s → Cilium → ArgoCD). `cl03fd` then runs next to `cl01tl` so every app has a rollback until cutover.
 - **Kubernetes Layer:** **Stripped-down K3s (with embedded `etcd`)** or **upstream `kubeadm`**, with K3s favored for lower Day-2 upgrade overhead via the System Upgrade Controller (SUC). All bundled add-ons are disabled so the existing Cilium, Traefik and CoreDNS charts drop in cleanly.
-- **Provisioning & Config Management:** Declarative **Butane → Ignition** configs stored in Git, with render-time secrets injected via **SOPS + `age`**. `cl03fd` NUCs PXE boot from an out-of-band **Matchbox + `dnsmasq`** Compose stack on `ps02sn` (`10.232.1.61`); `cl02fd` Raspberry Pi 4s are flashed directly (or netbooted via U-Boot/EDK2 UEFI later).
+- **Provisioning & Config Management:** Declarative **Butane → Ignition** configs stored in Git, with render-time secrets injected via **SOPS + `age`**. Both `cl02fd` Raspberry Pi 4s (via EDK2 UEFI + `ipxe-arm64.efi`) and `cl03fd` Intel NUCs (`ipxe.efi`) PXE boot from an out-of-band **Matchbox + `dnsmasq`** Compose stack on `ps02sn` (`10.232.1.61`).
 - **GitOps topology:** **Hub and spoke.** The hub ArgoCD lives on `cl03fd` and manages `cl02fd` (and any future cluster) as spokes through label-driven ApplicationSets. Until `cl03fd` exists, `cl01tl`'s ArgoCD is the interim hub for `cl02fd`.
 - **Storage on `cl03fd`:** **TopoLVM** replaces `local-path-provisioner` for node-local NVMe volumes; NFS mounts from `ps02sn` carry over unchanged; the **Rook-Ceph** question is tracked in [Storage](#4-storage-strategy).
 
@@ -51,13 +51,14 @@ flowchart TD
     end
 
     subgraph CL02["cl02fd (5x Raspberry Pi 4, arm64)"]
-        RPI["Direct flash<br/>3 CP (etcd) + 2 Workers"]
+        RPI["PXE boot via Matchbox<br/>3 CP (etcd) + 2 Workers"]
     end
 
     subgraph CL03["cl03fd (5x Intel NUC, amd64)"]
         NUC["PXE boot via Matchbox<br/>3 CP (etcd) + 2 Workers<br/>Hub ArgoCD"]
     end
 
+    PXE -->|HTTP Ignition + Rootfs| RPI
     PXE -->|HTTP Ignition + Rootfs| NUC
     OLD -. interim .-> RPI
     NUC -->|hub to spoke| RPI
@@ -151,13 +152,13 @@ infrastructure/
 │   │       ├── secrets.sops.yaml # K3S_TOKEN, fallback password hash
 │   │       └── dist/             # GITIGNORED: rendered .ign files
 │   └── cl03fd/                   # Same shape as cl02fd
-└── hosts/ps02sn/pxe/             # compose.yaml, dnsmasq.conf, matchbox/ (cl03fd NUCs)
+└── hosts/ps02sn/matchbox/        # compose.yaml, dnsmasq.conf, groups/, profiles/
 ```
 
 - **`helm/`** is the only part ArgoCD reads. `clusters/cl01tl/helm/stack/templates/application-set.yaml` only scans `clusters/cl01tl/manifests/*`, confirming `clusters/*/os/` is ignored by ArgoCD.
 - **`os/`** contains everything needed to get a node to a running K3s. Cluster-specific values (CIDRs, join endpoint, cluster name/id) come from `cluster.env` so the shared base stays generic.
 - **Chart duplication:** start by copying charts per cluster (Cilium, CoreDNS, Traefik, cert-manager). Factor out a shared chart only once real repetition is visible, since Pi and NUC clusters will differ.
-- **PXE stack** lives in `hosts/ps02sn/pxe/`, like `hosts/ps02sn/garage/`, so Komodo Periphery deploys it from Git without a separate rsync step.
+- **PXE stack** lives in `hosts/ps02sn/matchbox/`, like `hosts/ps02sn/garage/`, so Komodo Periphery deploys it from Git without a separate rsync step.
 
 ### Secret Injection & Render Pipeline
 
@@ -228,7 +229,7 @@ Each new cluster gets its own routed network on the UDM-Pro. They are defined in
 
 | Network | VLAN | Subnet | Gateway | Dynamic DHCP | Network boot |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `cl02fd` | `4` | `10.236.0.0/24` | `10.236.0.1` | `.100–.200` | Off (flashed directly) |
+| `cl02fd` | `4` | `10.236.0.0/24` | `10.236.0.1` | `.100–.200` | On: `10.232.1.61` / `ipxe-arm64.efi` |
 | `cl03fd` | `5` | `10.238.0.0/24` | `10.238.0.1` | `.100–.200` | On: `10.232.1.61` / `ipxe.efi` |
 | `cl04fd` (placeholder for the Turing Pi cluster) | `6` | `10.240.0.0/24` | `10.240.0.1` | `.100–.200` | Off |
 
@@ -240,12 +241,12 @@ Each new cluster gets its own routed network on the UDM-Pro. They are defined in
 
 ## 6. `ps02sn` PXE Stack & Cross-Subnet Networking
 
-To avoid circular dependencies with Harbor or any cluster during rebuilds, host the PXE stack out-of-band in **Docker Compose on `ps02sn`** (`10.232.1.61`, Synology RS2418RP+ NAS, managed via [Komodo Periphery](../Configuration/synology-docker.md)) from `hosts/ps02sn/pxe/`. It is needed for `cl03fd`; `cl02fd` is flashed directly.
+To avoid circular dependencies with Harbor or any cluster during rebuilds, host the PXE stack out-of-band in **Docker Compose on `ps02sn`** (`10.232.1.61`, Synology RS2418RP+ NAS, managed via [Komodo Periphery](../Configuration/synology-docker.md)) from `hosts/ps02sn/matchbox/`. It serves both `cl02fd` (`aarch64`, `ipxe-arm64.efi` + Pi 4 EDK2 UEFI/TFTP firmware) and `cl03fd` (`amd64`, `ipxe.efi`).
 
 ### Components
 
 - **Matchbox (`quay.io/poseidon/matchbox`):** Serves `.ign` files and kernel boot arguments over HTTP (`8080/TCP`) mapped by each node's **MAC address**.
-- **`dnsmasq` (`network_mode: host`):** Serves TFTP (`UDP/69`) for the initial `ipxe.efi` bootloader, which immediately chainloads to Matchbox over HTTP for the FCOS kernel, initramfs and rootfs (`coreos.live.rootfs_url=http://10.232.1.61:8080/...`).
+- **`dnsmasq` (`network_mode: host`):** Serves TFTP (`UDP/69`) for `ipxe-arm64.efi` + Pi 4 UEFI firmware (`cl02fd`) and `ipxe.efi` (`cl03fd`), which immediately chainloads to Matchbox over HTTP for the FCOS kernel, initramfs and rootfs (`coreos.live.rootfs_url=http://10.232.1.61:8080/...`).
 
 ### Cross-Subnet Setup (UDM-Pro)
 
@@ -284,7 +285,7 @@ An in-place OS upgrade from Talos to FCOS is not supported, so the migration bui
 
 ### Phase 2: `cl02fd` Raspberry Pi 4 Pilot
 
-1. Flash one Pi (high-endurance SD card or USB SSD for `etcd`) with `coreos-installer` + U-Boot/EDK2 UEFI firmware (`RPI_EFI.fd`) and the rendered `rpi-01.ign`.
+1. Stand up `hosts/ps02sn/matchbox/` (Matchbox + `dnsmasq`), place Pi 4 EDK2 UEFI firmware + `ipxe-arm64.efi` in `/volume1/docker/matchbox/tftpboot/`, download FCOS `aarch64` PXE artifacts (`coreos-installer download -a aarch64 -f pxe`), and sync `rpi-01.ign`. After one-time Pi 4 EEPROM setup (`BOOT_ORDER=0xf12`, `TFTP_PREFIX=0`), PXE boot `rpi-01` to install FCOS onto its SD card or USB SSD.
 2. Validate first boot, SELinux behavior, stripped K3s bootstrap, Cilium (with the unique CIDRs/ASN/cluster id above) and CoreDNS.
 3. Observe at least one automatic **Zincati** update and reboot cycle.
 4. Expand to the remaining Pis, and register `cl02fd` in `cl01tl`'s ArgoCD (the interim hub) through the new cluster-generator ApplicationSet.
@@ -296,7 +297,7 @@ Run non-critical stateless workloads on `cl02fd` for several weeks. Fix all find
 
 ### Phase 4: `cl03fd` Bootstrap on the Spare NUCs
 
-1. Stand up the **Matchbox + `dnsmasq`** stack in `hosts/ps02sn/pxe/`, download FCOS `x86_64` PXE artifacts (`coreos-installer download -f pxe`), and configure UDM-Pro DHCP options and firewall rules.
+1. Stand up the **Matchbox + `dnsmasq`** stack in `hosts/ps02sn/matchbox/`, download FCOS `x86_64` PXE artifacts (`coreos-installer download -f pxe`), and configure UDM-Pro DHCP options and firewall rules.
 2. PXE boot the **2 spare NUCs**: one **K3s server** (`--cluster-init`, a single-member `etcd` is valid) and one agent. Do not run a 2-member `etcd`.
 3. Deploy Cilium, CoreDNS, TopoLVM, OpenBao + ESO and the **hub ArgoCD**. Re-register `cl02fd` in this hub.
 4. **Freeze and verify backups:** VolSync snapshots in Garage S3 (`ps02sn`), CNPG Barman/S3 backups and OpenBao Raft snapshots. Do a test restore of each stateful app **before** migrating it.
