@@ -2,6 +2,57 @@
 
 <!-- version list -->
 
+## v1.87.0 (2026-12-11)
+
+### Chores
+
+- **deps**: Update dependency python to v3.15.3
+  ([`a5ca783`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a5ca7838d8c3bdec15f639fb0f4e94931994d64c))
+
+- **deps**: Update zensical to v0.1.6
+  ([`4b71fc0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4b71fc03e6f0e2aff53ba52fb43b168d78bf190e))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`f526e50`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f526e504004835121954f62e72b792f5761fe889))
+
+- Auto-sync documentation infrastructure
+  ([`9fdc2b1`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9fdc2b11deb8cecad0794d8217166a2f73b104d1))
+
+- Auto-sync documentation infrastructure
+  ([`8ef6e1d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8ef6e1d0402f49df590e59c1509e2d55674685f3))
+
+- **plans**: Add cluster node networks and networking phase to FCOS migration
+  ([`46f7136`](http://gitea.alexlebens.dev/alexlebens/docs/commit/46f713636ddd1ad8142b69d89ed0233fb334fe6b))
+
+- **plans**: Align Talos to FCOS migration plan with template and homelab topology
+  ([`4aed394`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4aed394e606fb9171c3953c777326915551b221e))
+
+- **plans**: Link Talos to FCOS migration plan with INF-123
+  ([`7bb1ef9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7bb1ef93fe80ef934c20276c7b3d60e7e1096e07))
+
+- **plans**: Record Phase 0/1 completion and cl02fd PXE checkpoint
+  ([`a6cbcf4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a6cbcf4a5b8d9634908dece05bb534d8c52838af))
+
+- **plans**: Rework FCOS migration around cl02fd/cl03fd hub-and-spoke layout
+  ([`4ea2921`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4ea29211647cc7c7a03c42bc9ae69e0a5eee3af4))
+
+- **plans**: Sync FCOS render tooling and cl03fd Rook-Ceph/TopoLVM decisions
+  ([`4fa4bc8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4fa4bc838fad9f85e78adb47d941f55fd68eebd6))
+
+- **plans**: Update FCOS migration plan for cl02fd PXE boot
+  ([`dcb68de`](http://gitea.alexlebens.dev/alexlebens/docs/commit/dcb68debebbb66f10acd4c14e78171e0cf5549ed))
+
+- **pricebuddy**: Update compute cpu request
+  ([`8795183`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8795183d9acafa25c3f4f6678b87b68b0d818bec))
+
+### Features
+
+- Rename
+  ([`4b3d89f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4b3d89fd78faf4ffa9fde027eeb493ec02ebf153))
+
+
 ## v1.86.1 (2026-12-08)
 
 ### Chores
