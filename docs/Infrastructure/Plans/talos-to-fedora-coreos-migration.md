@@ -154,7 +154,7 @@ infrastructure/
 └── hosts/ps02sn/pxe/             # compose.yaml, dnsmasq.conf, matchbox/ (cl03fd NUCs)
 ```
 
-- **`helm/`** is the only part ArgoCD reads. Confirm any ApplicationSet path generators target `clusters/*/helm/*` only, so `os/` is never picked up.
+- **`helm/`** is the only part ArgoCD reads. `clusters/cl01tl/helm/stack/templates/application-set.yaml` only scans `clusters/cl01tl/manifests/*`, confirming `clusters/*/os/` is ignored by ArgoCD.
 - **`os/`** contains everything needed to get a node to a running K3s. Cluster-specific values (CIDRs, join endpoint, cluster name/id) come from `cluster.env` so the shared base stays generic.
 - **Chart duplication:** start by copying charts per cluster (Cilium, CoreDNS, Traefik, cert-manager). Factor out a shared chart only once real repetition is visible, since Pi and NUC clusters will differ.
 - **PXE stack** lives in `hosts/ps02sn/pxe/`, like `hosts/ps02sn/garage/`, so Komodo Periphery deploys it from Git without a separate rsync step.
@@ -162,14 +162,15 @@ infrastructure/
 ### Secret Injection & Render Pipeline
 
 - Keep `${PLACEHOLDER}` variables in `.bu` files (e.g., `${K3S_TOKEN}`, fallback password hash).
-- Store bootstrap secrets in `secrets.sops.yaml` using **SOPS + `age`**. SOPS is chosen over rendering from OpenBao because a rebuild must work while OpenBao is down.
-- Add `butane`, `sops`, `age` and `coreos-installer` to the infrastructure `mise.toml` and a `mise run fcos-render <cluster> <node>` task wrapping:
+- Store bootstrap secrets in `secrets.sops.yaml` using **SOPS + `age`** (using post-quantum `age1pq1...` recipients configured in `.sops.yaml`). SOPS is chosen over rendering from OpenBao because a rebuild must work while OpenBao is down.
+- `age` (`1.4.0`), `sops` (`3.13.3`), and `butane` (`0.29.0`) are pinned in the infrastructure `mise.toml` (while `coreos-installer` is run on the host or via container when flashing).
+- Render locally into `clusters/<cluster>/os/dist/` using `mise run fcos:render`:
 
 ```bash
-cd clusters/cl02fd/os
-sops exec-env secrets.sops.yaml \
-  'set -a; . ./cluster.env; envsubst < nodes/rpi-01.bu | butane --strict --files-dir ../../../os/fcos-base > dist/rpi-01.ign'
+mise run fcos:render cl02fd rpi-01
 ```
+
+- CI validates all `clusters/*/os/nodes/*.bu` configs on pull requests via `.gitea/workflows/test-fcos.yaml` (`mise run check:fcos`), which pre-transpiles `os/fcos-base/*.bu` and renders each node with dummy secrets using `butane --strict`.
 
 > [!WARNING]
 > Never commit rendered `.ign` files under `clusters/*/os/dist/`. Add `/clusters/*/os/dist/` to `.gitignore`. They contain plaintext cluster join tokens and SSH/fallback credentials.
@@ -178,25 +179,23 @@ sops exec-env secrets.sops.yaml \
 
 ## 4. Storage Strategy
 
-`cl01tl` uses three kinds of storage today. Each needs a decision on the new clusters.
+`cl01tl` uses three kinds of storage today. Each has a defined target on `cl03fd`.
 
 | Storage | On `cl01tl` | On `cl03fd` | Migration approach |
 | :--- | :--- | :--- | :--- |
 | **NFS** (`ps02sn`) | NFS mounts | Unchanged | Add the new node IPs / subnet to the Synology NFS export rules; the PV definitions move with the app charts. |
-| **`local-path-provisioner`** | Node-local directories | **TopoLVM** (LVM on NVMe) | Restore PVC data from VolSync into new TopoLVM-backed PVCs. |
-| **Rook-Ceph** | Replicated block/fs | **Open decision** | See below. |
+| **`local-path-provisioner`** | Node-local directories | **TopoLVM** (LVM on NVMe) | Used specifically for node-local storage such as **Garage** and **CNPG**; restore PVC data from VolSync/backups into new TopoLVM-backed PVCs. |
+| **Rook-Ceph** | Replicated block/fs | **Kept on `cl03fd`** | High migration difficulty; Ceph-backed apps remain on `cl01tl` until 3 OSD hosts are available on `cl03fd`. |
 
 ### TopoLVM
 
-- TopoLVM provisions LVM logical volumes on a per-node volume group, with capacity-aware scheduling and online expansion. Like `local-path`, volumes are **node-local and not replicated**; protection comes from VolSync snapshots and CNPG replication/backups, and pods are pinned to the node holding their volume.
+- TopoLVM provisions LVM logical volumes on a per-node volume group, with capacity-aware scheduling and online expansion, and replaces `local-path-provisioner` for node-local NVMe workloads such as **Garage** and **CNPG**. Like `local-path`, volumes are **node-local and not replicated**; protection comes from VolSync snapshots and CNPG replication/backups, and pods are pinned to the node holding their volume.
 - Verify early on `cl02fd` or a spare NUC that `lvm2` is usable on FCOS, that `lvmd` can reach the host VG under **SELinux**, and that the Butane config creates the volume group on the secondary NVMe at first boot (`storage:` or a oneshot `systemd` unit). The root disk must stay out of the VG.
-- Check that every stateful app is acceptable on node-local storage. Apps that rely on Ceph for replication or `ReadWriteMany` need a different answer.
 
-### Rook-Ceph (open decision)
+### Rook-Ceph (kept on `cl03fd`)
 
-- **Replace it:** move block volumes to TopoLVM plus app-level replication (CNPG, VolSync) and RWX to NFS. This removes the hardest part of the cutover (draining Ceph OSDs across clusters) but means each app gets rebuilt from backups.
-- **Keep it:** run Rook-Ceph on `cl03fd` once enough NUCs are joined (3 OSD hosts for `size: 3`). Until then it can only run `size: 2`, which is risky, so Ceph-backed apps would stay on `cl01tl` until the third NUC moves.
-- Whichever is chosen, **a Ceph cluster cannot be moved between Kubernetes clusters in place.** Data moves via restore from backup or by a new Ceph cluster plus a copy.
+- **Rook-Ceph will be kept on `cl03fd`**, though this makes the cutover significantly harder because **a Ceph cluster cannot be moved between Kubernetes clusters in place**.
+- Run Rook-Ceph on `cl03fd` only once at least 3 OSD hosts are joined (avoiding risky `size: 2` operation on the initial 2 spare NUCs). Ceph-backed apps stay on `cl01tl` until the third NUC joins `cl03fd`, and data moves via backup restore or copying into the fresh `cl03fd` Ceph cluster.
 
 > [!CAUTION]
 > When PXE-installing a NUC that currently holds Ceph OSDs or `local-path` data, exclude those data drives from `coreos-installer` target selection. Wipe them with `wipefs` / `sgdisk --zap-all` only once the data has been restored elsewhere.
@@ -280,7 +279,7 @@ An in-place OS upgrade from Talos to FCOS is not supported, so the migration bui
 
 1. Create `os/fcos-base/` and `clusters/cl02fd/os/` in `infrastructure`, and add `/clusters/*/os/dist/` to `.gitignore`.
 2. Write `common.bu` (SSH keys, NTP, Cilium/high-density sysctls, Harbor mirrors, Zincati) and the stripped K3s server/agent snippets.
-3. Add `butane`, `sops`, `age` and `coreos-installer` to `mise.toml`, add the `fcos-render` task, and verify `butane --strict` renders clean `.ign` files. Add a CI check that renders with dummy secrets.
+3. Add `butane`, `sops`, and `age` to `mise.toml` (running `coreos-installer` on the host or via container when flashing), add the `fcos:render` task, and verify `butane --strict` renders clean `.ign` files. Add a CI check (`check:fcos` / `test-fcos.yaml`) that renders with dummy secrets.
 4. Confirm ArgoCD/ApplicationSet paths only read `clusters/*/helm/`.
 
 ### Phase 2: `cl02fd` Raspberry Pi 4 Pilot
