@@ -2,6 +2,36 @@
 
 <!-- version list -->
 
+## v1.87.1 (2026-12-11)
+
+### Chores
+
+- **deps**: Update dependency ruff to v0.17.7
+  ([`db20004`](http://gitea.alexlebens.dev/alexlebens/docs/commit/db2000494cfcf03793026394c6f5a413e59d58dd))
+
+- **deps**: Update dependency uv to v0.13.14
+  ([`0cdfdc4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0cdfdc4508a9541882d56214f86a1277b86ba112))
+
+- **deps**: Update python docker tag to v3.15.3
+  ([`a99e277`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a99e277d292e9059d40046517460bc5c37db3d1b))
+
+- **deps**: Update python to v3.15.3
+  ([`1152f3b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1152f3bf2403f3d6156ca21613dffdc1c9eb841d))
+
+### Continuous Integration
+
+- Update lock
+  ([`10fbe92`](http://gitea.alexlebens.dev/alexlebens/docs/commit/10fbe92aa88f36dc1c31ae2591e9b90d3bf66203))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`cb4c56a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cb4c56a3d74fc21bd94c98572d22094b7b35a8ca))
+
+- Auto-sync documentation infrastructure
+  ([`78adfba`](http://gitea.alexlebens.dev/alexlebens/docs/commit/78adfbad52a22ea5aaa28a50111b3591d06a3395))
+
+
 ## v1.87.0 (2026-12-11)
 
 ### Chores
