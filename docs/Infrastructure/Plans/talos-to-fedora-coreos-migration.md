@@ -246,7 +246,7 @@ To avoid circular dependencies with Harbor or any cluster during rebuilds, host 
 ### Components
 
 - **Matchbox (`quay.io/poseidon/matchbox`):** Serves `.ign` files and kernel boot arguments over HTTP (`8080/TCP`) mapped by each node's **MAC address**.
-- **`dnsmasq` (`network_mode: host`):** Serves TFTP (`UDP/69`) for `ipxe-arm64.efi` + Pi 4 UEFI firmware (`cl02fd`) and `ipxe.efi` (`cl03fd`), which immediately chainloads to Matchbox over HTTP for the FCOS kernel, initramfs and rootfs (`coreos.live.rootfs_url=http://10.232.1.61:8080/...`).
+- **`dnsmasq` (`network_mode: host`):** Serves TFTP (`UDP/69`) for `ipxe-arm64.efi` (`snponly.efi`), `autoexec.ipxe`, and Pi 4 UEFI firmware (`cl02fd`) as well as `ipxe.efi` (`cl03fd`). `autoexec.ipxe` runs on iPXE startup and chainloads `http://10.232.1.61:8080/boot.ipxe` over HTTP so UDM-Pro's static DHCP Option 67 does not loop, pulling the FCOS kernel, initramfs, and rootfs (`coreos.live.rootfs_url=http://10.232.1.61:8080/...`) from Matchbox.
 
 ### Cross-Subnet Setup (UDM-Pro)
 
@@ -255,7 +255,7 @@ To avoid circular dependencies with Harbor or any cluster during rebuilds, host 
 
 ### Deployment & Rendered Ignition
 
-The Compose stack is deployed from Git by Komodo. The rendered, secret-bearing `.ign` files are the exception: they are not in Git, so copy them to the Matchbox data directory on `ps02sn` by hand (or a `mise` task using `rsync` over SSH) after `fcos-render`, and remove them once provisioning ends.
+The Compose stack is deployed from Git by Komodo. The rendered, secret-bearing `.ign` files are the exception: they are not in Git, so copy them to `/volume1/docker/matchbox/ignition/` on `ps02sn` after `mise run fcos:render` (using `scp -O`, since SFTP is disabled on Synology DSM, or `rsync` once enabled), and remove them once provisioning ends.
 
 Verify from a cluster subnet:
 
@@ -270,13 +270,13 @@ curl -fsS "http://10.232.1.61:8080/ignition?mac=<NODE_MAC>" | jq .ignition.versi
 
 An in-place OS upgrade from Talos to FCOS is not supported, so the migration builds new clusters and restores state.
 
-### Phase 0: Networking
+### Phase 0: Networking (Completed)
 
 1. Create the `tofu/unifi/` stack (provider, locals, workflows) and add an API key for the UDM-Pro to OpenBao at `secret/nw01un/tofu` (key `api_key`).
 2. Review the VLAN IDs and subnets against the existing UniFi configuration, then plan and apply through the PR workflow.
 3. Add firewall rules by hand (or via the provider if supported), add BGP neighbors for the new node IPs, and verify routing between the new networks, `ps02sn` (`10.232.1.61`) and the Cluster VLAN.
 
-### Phase 1: Repository & Render Pipeline
+### Phase 1: Repository & Render Pipeline (Completed)
 
 1. Create `os/fcos-base/` and `clusters/cl02fd/os/` in `infrastructure`, and add `/clusters/*/os/dist/` to `.gitignore`.
 2. Write `common.bu` (SSH keys, NTP, Cilium/high-density sysctls, Harbor mirrors, Zincati) and the stripped K3s server/agent snippets.
@@ -285,7 +285,17 @@ An in-place OS upgrade from Talos to FCOS is not supported, so the migration bui
 
 ### Phase 2: `cl02fd` Raspberry Pi 4 Pilot
 
-1. Stand up `hosts/ps02sn/matchbox/` (Matchbox + `dnsmasq`), place Pi 4 EDK2 UEFI firmware + `ipxe-arm64.efi` in `/volume1/docker/matchbox/tftpboot/`, download FCOS `aarch64` PXE artifacts (`coreos-installer download -a aarch64 -f pxe`), and sync `rpi-01.ign`. After one-time Pi 4 EEPROM setup (`BOOT_ORDER=0xf12`, `TFTP_PREFIX=0`), PXE boot `rpi-01` to install FCOS onto its SD card or USB SSD.
+> [!NOTE]
+> **Current Checkpoint (Resume Here)**
+>
+> - **Already staged on `ps02sn` (`/volume1/docker/matchbox/`):** Pi 4 EDK2 UEFI firmware (`RPI_EFI.fd`, `v1.54-rc`), `ipxe-arm64.efi`, `autoexec.ipxe`, Fedora CoreOS `45.20261118.3.1` `aarch64` PXE kernel/initramfs/rootfs, and rendered `ignition/rpi-01.ign`. UDM-Pro firewall rules are updated.
+> - **Remaining before `rpi-01` PXE boots:**
+>   1. Boot `rpi-01` once with temporary Raspberry Pi OS Lite to grab its wired MAC and set its EEPROM (`sudo rpi-eeprom-config --edit`: `BOOT_ORDER=0xf21`, `TFTP_PREFIX=0`), then reboot once to commit.
+>   2. Replace the placeholder MAC in `hosts/ps02sn/matchbox/groups/cl02fd-rpi-01.json`.
+>   3. Commit and merge so `tofu-unifi-apply` sets DHCP Options 66/67 on `cl02fd` and Komodo brings up `hosts/ps02sn/matchbox/` (confirm Synology's built-in TFTP service is off).
+>   4. Insert a wiped SD card, plug `rpi-01` into a VLAN 4 (`cl02fd`) port, and power on.
+
+1. Stand up `hosts/ps02sn/matchbox/` (Matchbox + `dnsmasq`), place Pi 4 EDK2 UEFI firmware + `ipxe-arm64.efi` + `autoexec.ipxe` in `/volume1/docker/matchbox/tftpboot/`, download FCOS `aarch64` PXE artifacts, and sync `rpi-01.ign`. After one-time Pi 4 EEPROM setup (`BOOT_ORDER=0xf21` for SD first / network fallback on blank SD, `TFTP_PREFIX=0`), PXE boot `rpi-01` to install FCOS onto its SD card or USB SSD.
 2. Validate first boot, SELinux behavior, stripped K3s bootstrap, Cilium (with the unique CIDRs/ASN/cluster id above) and CoreDNS.
 3. Observe at least one automatic **Zincati** update and reboot cycle.
 4. Expand to the remaining Pis, and register `cl02fd` in `cl01tl`'s ArgoCD (the interim hub) through the new cluster-generator ApplicationSet.
