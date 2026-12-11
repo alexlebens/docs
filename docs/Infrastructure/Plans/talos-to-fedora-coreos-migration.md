@@ -17,7 +17,7 @@ icon: simple/fedora
 ## Overview & Architectural Decisions
 
 - **Tracking:** [INF-123](https://kaneo.alexlebens.dev/homelab/task/INF-123/migrate-cl01tl-and-cl02tl-from-talos-linux-to-fedora-coreos) (Kaneo)
-- **Related Plans:** [Talos Multi-Cluster Architecture](talos-multi-cluster.md) · [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md) · [Critical Service High Availability](worker-node-ha.md)
+- **Related Plans:** [Talos Multi-Cluster Architecture](talos-multi-cluster.md) · [Raspberry Pi PXE Boot & Stateless Offload (originally named `cl02tl`, now `cl02fd`)](cl02tl-rpi-pxe-boot.md) · [Critical Service High Availability](worker-node-ha.md)
 - **Related Configuration:** [Cilium BGP & UniFi Routing](../Configuration/bgp-routing.md) · [Synology Docker & GitOps Setup (ps02sn)](../Configuration/synology-docker.md)
 
 This document outlines the plan to move the homelab from **Talos Linux** to **Fedora CoreOS (FCOS)** while keeping a low-maintenance, GitOps-driven, "bring your own stack" Kubernetes architecture (**Cilium** with BGP, **Cilium Gateway API** + **Traefik**, and **CoreDNS**).
@@ -221,7 +221,21 @@ Choose these now on `cl02fd` so `cl03fd` and any later cluster never need renumb
 | Service CIDR | existing | unique, TBD | unique, TBD |
 | Cilium `cluster.name` / `cluster.id` | n/a | `cl02fd` / `2` | `cl03fd` / `3` |
 | BGP local ASN (peer: UDM-Pro `64512`) | `64513` | `64514` | `64515` |
-| LoadBalancer IP pool | `10.234.0.30–10.234.0.39` | distinct, TBD | distinct, TBD |
+| LoadBalancer IP pool | `10.234.0.30–10.234.0.39` | `10.237.0.0/24` (proposed) | `10.239.0.0/24` (proposed) |
+
+### Node Networks (OpenTofu-managed UniFi)
+
+Each new cluster gets its own routed network on the UDM-Pro. They are defined in `tofu/unifi/locals.tf` and applied through the `tofu-unifi-plan` / `tofu-unifi-apply` workflows, using the `filipowm/unifi` provider with an API key stored in OpenBao at `secret/nw01un/tofu`.
+
+| Network | VLAN | Subnet | Gateway | Dynamic DHCP | Network boot |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `cl02fd` | `4` | `10.236.0.0/24` | `10.236.0.1` | `.100–.200` | Off (flashed directly) |
+| `cl03fd` | `5` | `10.238.0.0/24` | `10.238.0.1` | `.100–.200` | On: `10.232.1.61` / `ipxe.efi` |
+| `cl04fd` (placeholder for the Turing Pi cluster) | `6` | `10.240.0.0/24` | `10.240.0.1` | `.100–.200` | Off |
+
+- Existing networks are Kitsune (VLAN 2, `10.230.0.0/24`) and Tanuki (VLAN 3, `10.232.0.0/22`, the current cluster network), all with domain `alexlebens.dev`. The new subnets and the sequential VLAN IDs 4–6 are **proposals** that do not overlap them; review before the first apply. Nodes use static or reserved addresses outside the dynamic range.
+- The LoadBalancer pools (`10.237.0.0/24`, `10.239.0.0/24`) are not UniFi networks. They exist only as routes advertised by Cilium BGP.
+- **Not covered by the provider:** BGP peering (the FRR configuration uploaded to the UDM-Pro) and, depending on the provider version, firewall rules. Add BGP neighbors for the new node IPs by hand until a supported path exists. Allow TFTP (`UDP/69`) and Matchbox (`TCP/8080`) from `cl03fd` to `ps02sn`, and node-to-OpenBao, Harbor and Gitea traffic, in the UniFi firewall.
 
 ---
 
@@ -255,6 +269,12 @@ curl -fsS "http://10.232.1.61:8080/ignition?mac=<NODE_MAC>" | jq .ignition.versi
 ## 7. Phased Migration Plan
 
 An in-place OS upgrade from Talos to FCOS is not supported, so the migration builds new clusters and restores state.
+
+### Phase 0: Networking
+
+1. Create the `tofu/unifi/` stack (provider, locals, workflows) and add an API key for the UDM-Pro to OpenBao at `secret/nw01un/tofu` (key `api_key`).
+2. Review the VLAN IDs and subnets against the existing UniFi configuration, then plan and apply through the PR workflow.
+3. Add firewall rules by hand (or via the provider if supported), add BGP neighbors for the new node IPs, and verify routing between the new networks, `ps02sn` (`10.232.1.61`) and the Cluster VLAN.
 
 ### Phase 1: Repository & Render Pipeline
 
