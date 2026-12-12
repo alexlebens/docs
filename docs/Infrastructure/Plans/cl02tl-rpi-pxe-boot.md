@@ -25,10 +25,17 @@ Once the two additional Intel NUCs join `cl01tl` (bringing `cl01tl` to a 5-NUC c
 
 This plan defines:
 
-1. **PXE install & recovery** (`dnsmasq` + static HTTP on `ps02sn`) for `amd64` NUCs and `arm64` Raspberry Pis, with no boot media to flash, wipe or plug in.
+1. **PXE install & recovery** (`dnsmasq` + Caddy static HTTP on `ps02sn`) for `amd64` NUCs and `arm64` Raspberry Pis, with no boot media to flash, wipe or plug in.
 2. **SD-Card & `etcd` Storage Strategy** for `cl02tl`, balancing disk wear against 8 GiB RAM limits and power-loss resilience.
 3. **Upgrade and PXE currency** workflow: image upgrades with `talosctl upgrade`, and the PXE images updated alongside.
 4. **Stateless Workload Offload List** identifying zero-PVC and out-of-band workloads from `cl01tl` to migrate to `cl02tl`.
+
+**Hardware rollout order:**
+
+1. Deploy `hosts/ps02sn/pxe/` and apply `tofu/unifi/` (`cl02tl`, `cl03tl`, and reserved `cl01tl` VLANs).
+2. PXE-install the 2 new Intel NUCs into `cl01tl` on Tanuki (`v1.14.6`).
+3. Drain and remove the remaining 2 Raspberry Pis from `cl01tl`.
+4. Insert blank SD cards into all 5 Raspberry Pis, connect them to `cl02tl` (VLAN 4), and PXE-install `cl02tl`.
 
 ```mermaid
 flowchart TD
@@ -91,9 +98,9 @@ sequenceDiagram
     N->>N: Install to disk, reboot from disk
 ```
 
-- **`dnsmasq` (`network_mode: host`)** serves TFTP (`UDP/69`): `ipxe.efi` and `ipxe-arm64.efi` (`snponly.efi`), `autoexec.ipxe`, and the Pi 4 EDK2 UEFI firmware (`RPI_EFI.fd`, `v1.54-rc`, needed because the Pi 4 EEPROM only speaks TFTP and cannot run iPXE directly).
-- **Static HTTP (nginx or caddy, `8080/TCP`)** serves `/talos/<version>/<arch>/{vmlinuz,initramfs}`.
-- **`autoexec.ipxe`** is the only file that pins the image. It selects the kernel and initramfs for the client architecture and boots them into maintenance mode.
+- **`dnsmasq` (`network_mode: host`)** serves TFTP (`UDP/69`) and proxyDHCP (`UDP/67,4011` on Tanuki): `ipxe.efi`, `ipxe-arm64.efi` (`snponly.efi`), static `autoexec.ipxe` (chaining to `http://10.232.1.61:8080/boot.ipxe`), and the Pi 4 EDK2 UEFI firmware (`RPI_EFI.fd`, needed because the Pi 4 EEPROM only speaks TFTP and cannot run iPXE directly).
+- **Caddy static HTTP (`8080/TCP`)** serves Git-tracked `boot.ipxe` and `/talos/<version>/<arch>/{vmlinuz,initramfs.xz}`.
+- **`boot.ipxe`** is the only file that pins the image. It selects the kernel and initramfs for the client architecture and boots them into maintenance mode.
 
 ### Config Delivery
 
@@ -127,9 +134,9 @@ For each NUC, set the BIOS boot order to **internal NVMe first, network (UEFI IP
 ### Step 3: Stage the PXE Stack on `ps02sn`
 
 1. Confirm Synology's built-in TFTP service is **off** (it conflicts with `dnsmasq` on `UDP/69`).
-2. Place in `/volume1/docker/pxe/tftpboot/`: `ipxe.efi`, `ipxe-arm64.efi`, Pi 4 EDK2 UEFI firmware (`RPI_EFI.fd`), and `autoexec.ipxe`. *(Pi firmware and iPXE already staged under the earlier layout; move them.)*
-3. Download the Talos kernel and initramfs for both architectures from [Image Factory](https://factory.talos.dev) (NUC schematic for `amd64`; RPi schematic `070e27760c2adc547b8942693b3465d10f6b5b3333df5406fafd969ccc0c6d9f` for `arm64`) into `/volume1/docker/pxe/www/talos/<version>/<arch>/`. Use `pxe:sync` (see [Section 4](#4-upgrades-keeping-pxe-current)).
-4. Add `compose.yaml` (`dnsmasq` + static HTTP) and `autoexec.ipxe` to `hosts/ps02sn/pxe/` and commit. Komodo deploys it.
+2. Place in `/volume1/docker/pxe/tftpboot/`: `ipxe.efi`, `ipxe-arm64.efi`, Pi 4 EDK2 UEFI firmware (`start4.elf`, `fixup4.dat`, `RPI_EFI.fd`, `config.txt`), and a static `autoexec.ipxe` (`#!ipxe`, `dhcp`, `chain http://10.232.1.61:8080/boot.ipxe`). *(Migrate any already-staged files from `/volume1/docker/matchbox/tftpboot/`.)*
+3. Download the Talos kernel and initramfs for both architectures from [Image Factory](https://factory.talos.dev) (NUC schematic `f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9` for `amd64`; RPi schematic `070e27760c2adc547b8942693b3465d10f6b5b3333df5406fafd969ccc0c6d9f` for `arm64`) into `/volume1/docker/pxe/www/talos/<version>/<arch>/`. Use `pxe:sync` (see [Section 4](#4-upgrades-keeping-pxe-current)).
+4. Deploy `hosts/ps02sn/pxe/` (`compose.yaml`, `dnsmasq.conf`, `boot.ipxe`) via Komodo.
 
 ### Step 4: Configure Network Boot
 
@@ -178,13 +185,15 @@ flowchart LR
 
 Configure `clusters/cl02tl/` in `talos-config` (per [Talos Multi-Cluster Architecture](talos-multi-cluster.md)) with non-overlapping ranges so traffic can route cleanly between clusters:
 
-- **Dedicated VLAN:** `cl02tl` runs on its own routed UniFi network so network boot is scoped to it and inter-cluster traffic passes through UDM-Pro firewall rules.
+- **Dedicated VLANs (`tofu/unifi/`):** `cl02tl` runs on its own routed UniFi network so network boot is scoped to it and inter-cluster traffic passes through UDM-Pro firewall rules. `cl03tl` and a reserved `cl01tl` network (for a future subnet migration; `cl01tl` currently remains on Tanuki VLAN 3) are also provisioned in `tofu/unifi/`:
 
     | Network | VLAN | Subnet | Gateway | Dynamic DHCP | Network boot |
     | :--- | :--- | :--- | :--- | :--- | :--- |
-    | `cl02tl` | `4` | `10.236.0.0/24` | `10.236.0.1` | `.100–.200` | On: `10.232.1.61` |
+    | `cl02tl` | `4` | `10.236.0.0/24` | `10.236.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe-arm64.efi`) |
+    | `cl03tl` | `5` | `10.238.0.0/24` | `10.238.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe.efi`) |
+    | `cl01tl` *(reserved)* | `6` | `10.240.0.0/24` | `10.240.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe.efi`) |
 
-    The VLAN ID and subnet are proposals that do not overlap Kitsune (VLAN 2, `10.230.0.0/24`) or Tanuki (VLAN 3, `10.232.0.0/22`). Nodes use static or reserved addresses outside the dynamic range. BGP peering (FRR on the UDM-Pro) and, depending on the provider version, firewall rules are **not** covered by the `filipowm/unifi` provider and are added by hand.
+    These do not overlap Kitsune (VLAN 2, `10.230.0.0/24`) or Tanuki (VLAN 3, `10.232.0.0/22`). Nodes use static or reserved addresses outside the dynamic range. BGP peering (FRR on the UDM-Pro) and, depending on the provider version, firewall rules are **not** covered by the `filipowm/unifi` provider and are added by hand.
 - **API Endpoint**: `https://cl02tl-api.alexlebens.dev:6443` (DNS A records pointing to the 3 `cl02tl` control-plane IPs via `external-dns`).
 - **Non-overlapping identity**, chosen now so any later cluster never needs renumbering:
 
@@ -240,7 +249,7 @@ Installed nodes are upgraded **in place** with `talosctl upgrade` (A/B partition
     - Upgrade the remaining workers, then the **control planes one at a time**, waiting for `etcd` quorum and `node:health` between each.
     - On `cl01tl`, follow the [worker HA tiers](worker-node-ha.md) and run the workload health checks between nodes.
 3. **Kubernetes upgrade (if bumped)**: after all nodes are on the new Talos version, run `CLUSTER=<cluster> mise run cluster:upgrade-k8s` (dry-run), then `--apply`.
-4. **Update PXE**: run `mise run pxe:sync` to download the matching kernel and initramfs for both architectures and update the pin in `autoexec.ipxe`. Commit, and Komodo deploys it.
+4. **Update PXE**: run `mise run pxe:sync` to download the matching kernel and initramfs for both architectures and update the pin in `hosts/ps02sn/pxe/boot.ipxe`. Commit, and Komodo deploys it.
 5. **Rollback**: `talosctl rollback` on a node whose upgrade misbehaves.
 
 ```bash
@@ -258,7 +267,7 @@ curl -fL "https://factory.talos.dev/image/${SCHEMATIC}/${VERSION}/initramfs-${AR
 
 ### Keeping the PXE Image from Drifting
 
-- `mise run check` fails if the version pinned in `autoexec.ipxe` differs from `talos_version` in any `clusters/*/cluster.yaml` (per architecture schematic).
+- `mise run check` fails if the version pinned in `hosts/ps02sn/pxe/boot.ipxe` differs from `talos_version` in any `clusters/*/cluster.yaml` (per architecture schematic).
 - A Renovate custom manager updates `talos_version`, and the PXE pin is changed in the same pull request (or by `pxe:sync`) so they never diverge.
 - Keep the previous version directory until the next successful upgrade, so a recovery boot can fall back if the newest image misbehaves.
 
