@@ -135,8 +135,8 @@ For each NUC, set the BIOS boot order to **internal NVMe first, network (UEFI IP
 
 1. Confirm Synology's built-in TFTP service is **off** (it conflicts with `dnsmasq` on `UDP/69`).
 2. Place in `/volume1/docker/pxe/tftpboot/`: `ipxe.efi`, `ipxe-arm64.efi`, Pi 4 EDK2 UEFI firmware (`start4.elf`, `fixup4.dat`, `RPI_EFI.fd`, `config.txt`), and a static `autoexec.ipxe` (`#!ipxe`, `dhcp`, `chain http://10.232.1.61:8080/boot.ipxe`). *(Migrate any already-staged files from `/volume1/docker/matchbox/tftpboot/`.)*
-3. Download the Talos kernel and initramfs for both architectures from [Image Factory](https://factory.talos.dev) (NUC schematic `f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9` for `amd64`; RPi schematic `070e27760c2adc547b8942693b3465d10f6b5b3333df5406fafd969ccc0c6d9f` for `arm64`) into `/volume1/docker/pxe/www/talos/<version>/<arch>/`. Use `pxe:sync` (see [Section 4](#4-upgrades-keeping-pxe-current)).
-4. Deploy `hosts/ps02sn/pxe/` (`compose.yaml`, `dnsmasq.conf`, `boot.ipxe`) via Komodo.
+3. `hosts/ps02sn/pxe/schematics/{amd64,arm64}.yaml` define the NUC and RPi Image Factory schematics; the `pxe-sync` container automatically resolves their schematic IDs and downloads `vmlinuz` and `initramfs.xz` into `/volume1/docker/pxe/www/talos/<version>/<arch>/` on every deploy.
+4. Deploy `hosts/ps02sn/pxe/` (`compose.yaml`, `dnsmasq.conf`, `boot.ipxe`, `sync.sh`, `schematics/`) via Komodo.
 
 ### Step 4: Configure Network Boot
 
@@ -249,7 +249,7 @@ Installed nodes are upgraded **in place** with `talosctl upgrade` (A/B partition
     - Upgrade the remaining workers, then the **control planes one at a time**, waiting for `etcd` quorum and `node:health` between each.
     - On `cl01tl`, follow the [worker HA tiers](worker-node-ha.md) and run the workload health checks between nodes.
 3. **Kubernetes upgrade (if bumped)**: after all nodes are on the new Talos version, run `CLUSTER=<cluster> mise run cluster:upgrade-k8s` (dry-run), then `--apply`.
-4. **Update PXE**: run `mise run pxe:sync` to download the matching kernel and initramfs for both architectures and update the pin in `hosts/ps02sn/pxe/boot.ipxe`. Commit, and Komodo deploys it.
+4. **Update PXE**: Renovate opens a PR updating `talos_version` in `hosts/ps02sn/pxe/boot.ipxe`. Merge it after upgrading the clusters; Komodo redeploys `hosts/ps02sn/pxe/` and `pxe-sync` automatically resolves `schematics/{amd64,arm64}.yaml`, downloads the new `vmlinuz` and `initramfs.xz`, and keeps the previous version for rollback.
 5. **Rollback**: `talosctl rollback` on a node whose upgrade misbehaves.
 
 ```bash
@@ -267,9 +267,8 @@ curl -fL "https://factory.talos.dev/image/${SCHEMATIC}/${VERSION}/initramfs-${AR
 
 ### Keeping the PXE Image from Drifting
 
-- `mise run check` fails if the version pinned in `hosts/ps02sn/pxe/boot.ipxe` differs from `talos_version` in any `clusters/*/cluster.yaml` (per architecture schematic).
-- A Renovate custom manager updates `talos_version`, and the PXE pin is changed in the same pull request (or by `pxe:sync`) so they never diverge.
-- Keep the previous version directory until the next successful upgrade, so a recovery boot can fall back if the newest image misbehaves.
+- Renovate tracks `talos_version` in `hosts/ps02sn/pxe/boot.ipxe` (`automerge: false`), so PXE bumps stay in lockstep with `talos_version` in `talos-config/clusters/*/cluster.yaml`.
+- `pxe-sync` keeps the current version plus the single most recent previous version directory on `ps02sn`, so a recovery boot can fall back if the newest image misbehaves.
 
 > [!TIP]
 > This is also the path for [Medea OS](talos-medea-roadmap.md): a new image source and installer image in `cluster.yaml`, upgraded node by node with the same tasks (if Medea supports in-place upgrade from Talos).
