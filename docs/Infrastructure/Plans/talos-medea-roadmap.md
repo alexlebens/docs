@@ -37,7 +37,7 @@ The previous plan moved the homelab to new Fedora CoreOS clusters (`cl02fd` and 
 | :--- | :--- |
 | Out-of-band PXE stack on `ps02sn` | **Kept**, simplified: `dnsmasq` + Caddy static HTTP in `hosts/ps02sn/pxe/` replaces Matchbox (Talos needs no Ignition; nodes boot into maintenance mode and receive config manually via `talosctl apply-config --insecure`) |
 | Pi 4 EDK2 UEFI firmware + `ipxe-arm64.efi` + `autoexec.ipxe` | **Kept** (already staged on `ps02sn`) |
-| Per-cluster UniFi networks via `tofu/unifi/` (`cl02tl` VLAN 4, `cl03tl` VLAN 5, and `cl01tl` VLAN 6 reserved for future migration) | **Kept**, renamed `cl02tl` / `cl03tl` / `cl01tl` |
+| Per-cluster UniFi networks via `tofu/unifi/` (`cl01tl` VLAN 4, `cl02tl` VLAN 5, and `cl03tl` VLAN 6) | **Kept**, renamed `cl01tl` / `cl02tl` / `cl03tl` |
 | Multi-cluster network plan (unique pod CIDR, Cilium cluster id, BGP ASN, LB pool) | **Kept**, renamed `cl02tl` |
 | Hub-and-spoke ArgoCD | **Kept**; the hub stays on `cl01tl` (no `cl03` cluster) |
 | `cl03fd`, `cl04fd`, TopoLVM, Rook-Ceph relocation, staged app cutover | **Dropped** |

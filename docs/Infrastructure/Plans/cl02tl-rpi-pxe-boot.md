@@ -35,7 +35,7 @@ This plan defines:
 1. Deploy `hosts/ps02sn/pxe/` and apply `tofu/unifi/` (`cl02tl`, `cl03tl`, and reserved `cl01tl` VLANs).
 2. PXE-install the 2 new Intel NUCs into `cl01tl` on Tanuki (`v1.14.6`).
 3. Drain and remove the remaining 2 Raspberry Pis from `cl01tl`.
-4. Insert blank SD cards into all 5 Raspberry Pis, connect them to `cl02tl` (VLAN 4), and PXE-install `cl02tl`.
+4. Insert blank SD cards into all 5 Raspberry Pis, connect them to `cl02tl` (VLAN 5), and PXE-install `cl02tl`.
 
 ```mermaid
 flowchart TD
@@ -142,7 +142,7 @@ For each NUC, set the BIOS boot order to **internal NVMe first, network (UEFI IP
 
 | Network | How network boot is offered | Why |
 | :--- | :--- | :--- |
-| `cl02tl` (VLAN 4, dedicated) | UniFi DHCP **Option 66** (`10.232.1.61`) and **Option 67** (`arm64` bootfile) on that network | The network is dedicated, so its DHCP can safely hand out boot options. |
+| `cl02tl` (VLAN 5, dedicated) | UniFi DHCP **Option 66** (`10.232.1.61`) and **Option 67** (`arm64` bootfile) on that network | The network is dedicated, so its DHCP can safely hand out boot options. |
 | `cl01tl` (Tanuki, VLAN 3, shared) | `dnsmasq` in **proxyDHCP mode** on `ps02sn` (same L2 segment) | Does not touch the shared UDM-Pro DHCP, and answers only PXE clients. |
 
 - **Firewall:** allow `UDP/69` and `TCP/8080` from the `cl02tl` network to `ps02sn`, and permit `Established/Related` return traffic for TFTP high ports.
@@ -185,13 +185,13 @@ flowchart LR
 
 Configure `clusters/cl02tl/` in `talos-config` (per [Talos Multi-Cluster Architecture](talos-multi-cluster.md)) with non-overlapping ranges so traffic can route cleanly between clusters:
 
-- **Dedicated VLANs (`tofu/unifi/`):** `cl02tl` runs on its own routed UniFi network so network boot is scoped to it and inter-cluster traffic passes through UDM-Pro firewall rules. `cl03tl` and a reserved `cl01tl` network (for a future subnet migration; `cl01tl` currently remains on Tanuki VLAN 3) are also provisioned in `tofu/unifi/`:
+- **Dedicated VLANs (`tofu/unifi/`):** `cl02tl` runs on its own routed UniFi network so network boot is scoped to it and inter-cluster traffic passes through UDM-Pro firewall rules. `cl01tl` (VLAN 4, for migrating `cl01tl` off Tanuki) and `cl03tl` (VLAN 6) are also provisioned in `tofu/unifi/`:
 
     | Network | VLAN | Subnet | Gateway | Dynamic DHCP | Network boot |
     | :--- | :--- | :--- | :--- | :--- | :--- |
-    | `cl02tl` | `4` | `10.236.0.0/24` | `10.236.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe-arm64.efi`) |
-    | `cl03tl` | `5` | `10.238.0.0/24` | `10.238.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe.efi`) |
-    | `cl01tl` *(reserved)* | `6` | `10.240.0.0/24` | `10.240.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe.efi`) |
+    | `cl01tl` *(migration target)* | `4` | `10.236.0.0/24` | `10.236.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe.efi`) |
+    | `cl02tl` | `5` | `10.238.0.0/24` | `10.238.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe-arm64.efi`) |
+    | `cl03tl` | `6` | `10.240.0.0/24` | `10.240.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe.efi`) |
 
     These do not overlap Kitsune (VLAN 2, `10.230.0.0/24`) or Tanuki (VLAN 3, `10.232.0.0/22`). Nodes use static or reserved addresses outside the dynamic range. BGP peering (FRR on the UDM-Pro) and, depending on the provider version, firewall rules are **not** covered by the `filipowm/unifi` provider and are added by hand.
 - **API Endpoint**: `https://cl02tl-api.alexlebens.dev:6443` (DNS A records pointing to the 3 `cl02tl` control-plane IPs via `external-dns`).
