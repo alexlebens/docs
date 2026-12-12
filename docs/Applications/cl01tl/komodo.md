@@ -63,7 +63,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `2.3.4`
+- **Version:** `2.4.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/komodo)
 - **App Sources:**
     - [github.com/moghtech/komodo](https://github.com/moghtech/komodo)
