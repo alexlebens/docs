@@ -50,7 +50,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 - **ntfy Integration**: Built-in notifications controller dispatches real-time webhooks to [ntfy](./ntfy/) on the `argocd` topic.
 - **Triggers**: Subscribed to 8 application lifecycle events: `on-created`, `on-deleted`, `on-deployed`, `on-health-degraded`, `on-sync-failed`, `on-sync-running`, `on-sync-status-unknown`, and `on-sync-succeeded`.
 - **Deep Links**: Notification payloads include direct click URLs back to the affected application in the Argo CD UI.
-- **Prometheus Rules**: Emits Prometheus alert rules for critical failures (`ArgoAppMissing` if no apps report for 15m) and drift warning (`ArgoAppNotSynced` if un-synchronized for over 12h).
+- **Prometheus Rules**: Emits Prometheus alert rules for critical failures (`ArgoAppMissing` if no apps report for 15m), drift warning (`ArgoAppNotSynced` if un-synchronized for over 12h), and application condition warnings (`ArgoAppConditionWarning` if `RepeatedResourceWarning`, `OrphanedResourceWarning`, `SharedResourceWarning`, `SyncError`, or `InvalidSpecError` is active for over 15m).
 
 ### Observability & Health Checks
 
