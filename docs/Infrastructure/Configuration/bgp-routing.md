@@ -38,6 +38,9 @@ BGP peering is established between each Kubernetes worker node and the UniFi UDM
 | **Graceful Restart** | Enabled (`120s`)   | Preserves forwarding state during agent restarts     |
 | **Node Scope**       | BGP peer nodes     | Selected via `bgp-peer=true` label                   |
 
+> [!NOTE]
+> During the rolling migration of `cl01tl` from Tanuki (VLAN 3, `10.232.0.0/22`) to `cl01tl` (VLAN 4, `10.236.0.0/24`), Cilium runs with `routingMode: tunnel` and `autoDirectNodeRoutes: false`, and a second `CiliumBGPClusterConfig` (`cilium-bgp-vlan4`) peers `bgp-peer=true, bgp-vlan=4` nodes with `10.236.0.1` while Tanuki nodes continue peering with `10.232.0.1`.
+
 #### Participating Nodes
 
 All Intel NUC nodes with the `bgp-peer=true` label peer with the UDM-Pro:
