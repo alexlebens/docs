@@ -2,6 +2,52 @@
 
 <!-- version list -->
 
+## v1.88.0 (2026-12-13)
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`a1b6d7c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a1b6d7c9a5769ec3127eea7575a8cec400a6fad6))
+
+- Auto-sync documentation infrastructure
+  ([`1ddb390`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1ddb390df9d07ffd0f65d96fea78872ada879266))
+
+- **bgp**: Note dual-VLAN Cilium tunnel and BGP migration config
+  ([`4fa7e83`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4fa7e8384ced07ad2d67a94c39e76d32aa01bb65))
+
+- **cl01tl**: Document ArgoAppConditionWarning and remove psmdb-operator-crds source
+  ([`998e8b3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/998e8b36b555d3f44f89ad790a8d734ce976dc79))
+
+- **plans**: Add multi-cluster CI and cross-repo automation plan (INF-125)
+  ([`3ad0ca2`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3ad0ca2ad87d9d96ab46070566c0dc45280b3e52))
+
+- **plans**: Install-to-disk PXE for both clusters, drop Omni and Tuppr, add portability roadmap
+  ([`5b98797`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5b98797b7907b537ac3f47abe31b8410f97437b0))
+
+- **plans**: Sync self-syncing Talos PXE stack, UniFi VLANs, and rollout order
+  ([`f071102`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f07110252082b2f441ffe7151fe2da38dc55b22e))
+
+- **plans**: Sync Talos PXE stack, UniFi VLANs, and rollout order
+  ([`37b0dd3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/37b0dd3514f200bac6cd571de98f9ac1d4bf7165))
+
+- **pocket-id-client**: Document client.notes for operator v1.0.0
+  ([`ad258e0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ad258e0e484b3e4469ce3a1d5b5ea7ee480bb8b2))
+
+- **pocket-id-operator**: Sync version to v3.0.0
+  ([`ba05170`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ba05170f4a49a51c4dfdd8f5b629508df1bbe701))
+
+- **talos**: Update multi-cluster plan for composable patches
+  ([`6217f29`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6217f29e4083a59f3a04afa284b78a26408dfb41))
+
+- **talos**: Update multi-cluster plan for infrastructure monorepo
+  ([`1c32bb4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1c32bb4b44ad40923c69b4857e1261df4a8bc20c))
+
+### Features
+
+- Update docs
+  ([`fdc44fe`](http://gitea.alexlebens.dev/alexlebens/docs/commit/fdc44fee3e7a304d3f5c620e45e128f59313b1e1))
+
+
 ## v1.87.1 (2026-12-11)
 
 ### Chores
