@@ -16,6 +16,7 @@ icon: material/server-network
 ## Overview & Design Goals
 
 - **Related Plan:** [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md) (PXE boot, ArgoCD hub-spoke bootstrap, and workload migration for `cl02tl`)
+- **Related Plan:** [Multi-Cluster CI, GitOps & Cross-Repo Automation](multi-cluster-ci-gitops.md) (parameterizing Gitea CI, manifest rendering, docs sync, and OpenTofu across clusters)
 - **Related Plan:** [Talos Platform Roadmap & Medea OS](talos-medea-roadmap.md) (stay on Talos; Medea OS is the future path)
 
 The legacy `talos-config` repository is private because it tracks unencrypted Talos cluster secrets (`secrets.yaml`, inline tokens, and CAs) in Git history and manages only a single cluster (`cl01tl`).
