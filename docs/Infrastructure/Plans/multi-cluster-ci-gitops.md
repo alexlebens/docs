@@ -37,21 +37,22 @@ flowchart TD
 
 ---
 
-## Phase 1 — Multi-Cluster CI & GitOps Matrix (`infrastructure/`)
+## Phase 1 — Multi-Cluster CI & GitOps Matrix (`infrastructure/`) — Completed
 
-Implement before adding the first `clusters/cl02tl/helm/` chart:
+Implemented before adding the first `clusters/cl02tl/helm/` chart:
 
-| Component | Current `cl01tl` Assumption | Multi-Cluster Target |
+| Component | Previous `cl01tl` Assumption | Multi-Cluster Implementation |
 | :--- | :--- | :--- |
-| `.mise/tasks/gitea/detect-helm` | Filters `^clusters/${CLUSTER}/helm/` for a single cluster | Add `--all-clusters` (or parse `^clusters/([^/]+)/helm/([^/]+)/`) and emit `{cluster, chart}` JSON objects |
-| `.gitea/workflows/test-chart.yaml` | Triggers on `clusters/cl01tl/helm/**`, `env.CLUSTER: "cl01tl"`, and `hashFiles('clusters/cl01tl/api-versions.yaml')` | Trigger on `clusters/*/helm/**`; consume `{cluster, chart}` matrix objects; key `crd-schemas` and `chart-pass-state` caches by `${{ matrix.cluster }}`; pass spoke kube context/API versions |
-| `.mise/tasks/gitea/detect-manifests` | Filters `^clusters/${CLUSTER}/helm/` | Support multi-cluster detection or per-cluster invocation |
-| `.gitea/workflows/render-manifests.yaml` | Hardcodes `CLUSTER: "cl01tl"` and `cl01tl` Helm/CRD cache keys | Fan out over changed clusters (with optional `workflow_dispatch` `cluster` input), isolate caches per cluster, and write to `clusters/<cluster>/manifests/` |
-| `.gitea/workflows/sync-kargo-api-versions.yaml` & `.mise/tasks/kube/kargo-pending` | Triggers on `clusters/cl01tl/helm/**` with `CLUSTER: "cl01tl"` and `chore(cl01tl): ...` PR titles | Trigger on `clusters/*/helm/**`, loop over clusters containing `api-versions.yaml`, and format `chore(<cluster>): ...` commit/PR titles |
-| `.gitea/workflows/rebalance-backup-schedules.yaml` | `CLUSTER: "cl01tl"` | Keep `cl01tl`-only while stateful backups stay exclusively on `cl01tl`, or iterate across `clusters/*/helm` if another cluster runs VolSync/CNPG |
+| `.mise/tasks/gitea/detect-helm` | Filters `^clusters/${CLUSTER}/helm/` for a single cluster | Added `--all-clusters` flag parsing `^clusters/([^/]+)/helm/([^/]+)/`, keying pass-state by `<cluster>/<chart>`, and emitting `{cluster, chart}` JSON objects |
+| `.gitea/workflows/test-chart.yaml` | Triggers on `clusters/cl01tl/helm/**`, `env.CLUSTER: "cl01tl"`, and `hashFiles('clusters/cl01tl/api-versions.yaml')` | Triggers on `clusters/*/helm/**`, consumes `{cluster, chart}` matrix objects, keys `crd-schemas` by `${{ matrix.target.cluster }}` and `chart-pass-state-v2`, and loads per-cluster `KUBECONFIG_<CLUSTER>` secrets (with `KUBECONFIG` fallback for `cl01tl`) |
+| `.mise/tasks/gitea/detect-manifests` | Filters `^clusters/${CLUSTER}/helm/` | Added `--list-clusters` mode emitting `clusters-matrix` after Kargo bootstrap/delete filtering |
+| `.gitea/workflows/render-manifests.yaml` | Hardcodes `CLUSTER: "cl01tl"` and `cl01tl` Helm/CRD cache keys | Fans out sequentially (`max-parallel: 1`) over changed clusters with optional `workflow_dispatch` `cluster` input, isolates Helm/CRD caches per cluster, and writes to `clusters/<cluster>/manifests/` |
+| `.gitea/workflows/sync-kargo-api-versions.yaml` & `.mise/tasks/kube/*` | Triggers on `clusters/cl01tl/helm/**` with `CLUSTER: "cl01tl"` and bare `kubectl` | Triggers on `clusters/*/helm/**`, fans out across clusters with `api-versions.yaml`, uses `k8s_kubectl` in `kube:generate-schemas` / `kube:sync-kargo-api-versions` (and `--cluster` in `kube:kargo-pending`), and formats `chore(<cluster>): ...` PRs |
+| `.gitea/workflows/rebalance-backup-schedules.yaml` | `CLUSTER: "cl01tl"` | Kept `cl01tl`-scoped while stateful backups (VolSync/CNPG) stay exclusively on `cl01tl` |
+| `clusters/cl02tl/api-versions.yaml` | Empty 0-byte placeholder | Populated with baseline `v1.37.4` core Kubernetes `apiVersions` for offline Helm rendering until `cl02tl` is online |
 
 > [!NOTE]
-> Once `cl02tl` or `cl03tl` runs workloads that need `check:kubectl` server-side dry-runs in CI, ensure the Gitea runner has read-only kubeconfig contexts (or per-cluster `api-versions.yaml` snapshots) for spoke clusters.
+> CI workflows resolve per-cluster kubeconfigs from `KUBECONFIG_<CLUSTER>` secrets (`KUBECONFIG_CL01TL` falling back to `KUBECONFIG`, plus `KUBECONFIG_CL02TL` and `KUBECONFIG_CL03TL`). When a spoke cluster secret is unset, live CRD schema generation and `sync-kargo-api-versions` skip cleanly while offline chart rendering and `kubeconform` validation continue using the committed `clusters/<cluster>/api-versions.yaml`.
 
 ---
 
