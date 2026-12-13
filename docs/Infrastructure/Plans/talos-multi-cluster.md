@@ -75,17 +75,14 @@ infrastructure/
 │   └── tasks/
 │       ├── check/talos                 # talosctl validate (dummy secrets) + Trivy secret scan
 │       └── talos/                      # cluster, config, creds, and node lifecycle tasks
-├── talos/                              # Shared fleet & hardware assets (secret-free)
+├── talos/                              # Shared fleet & capability assets (secret-free)
 │   ├── schematics/                     # Declarative Image Factory YAML per profile
 │   └── patches/
-│       ├── common.yaml                 # Harbor mirrors, NTP, DNS, NUT, Tailscale, CNI/trim/hostname
-│       ├── common-nuc.yaml
-│       ├── common-rpi.yaml
-│       ├── controlplane.yaml           # Shared CP settings (OIDC, kube-proxy/CoreDNS off, aggregator routing)
-│       ├── controlplane-rpi.yaml
-│       ├── worker.yaml                 # Shared worker sysctls + SecurityProfileConfig
-│       ├── worker-nuc.yaml
-│       └── worker-rpi.yaml
+│       ├── common.yaml                 # Harbor mirrors, NTP, DNS, CNI/trim/hostname, sysctls, image GC
+│       ├── controlplane.yaml           # Shared CP settings (etcd, OIDC, kube-proxy/CoreDNS off, aggregator routing)
+│       ├── local-storage-node.yaml     # EPHEMERAL + XFS local-storage volume & node labels
+│       ├── rook-mon-node.yaml          # Rook-Ceph monitor node labels
+│       └── rook-osd-node.yaml          # Rook-Ceph OSD labels, csi-disk raw volume, rbd/nbd modules
 └── clusters/
     ├── cl01tl/
     │   ├── helm/
@@ -129,26 +126,25 @@ cluster:
   workload_checks: [ceph, cnpg, garage, openbao, pods]
 
 profiles:
-  rpi-controlplane:
+  nuc-controlplane:
     type: controlplane
-    schematic: 070e27760c2adc547b8942693b3465d10f6b5b3333df5406fafd969ccc0c6d9f
+    schematic: f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9
     patches:
       - common
       - "@cluster/common"
-      - common-rpi
       - controlplane
       - "@cluster/controlplane"
-      - controlplane-rpi
+      - rook-mon-node
+      - rook-osd-node
+      - local-storage-node
   nuc-worker:
     type: worker
     schematic: f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9
     patches:
       - common
       - "@cluster/common"
-      - common-nuc
-      - worker
-      - "@cluster/worker"
-      - worker-nuc
+      - rook-osd-node
+      - local-storage-node
 
 # Order matters for rolling operations: control planes first, then workers
 nodes:
