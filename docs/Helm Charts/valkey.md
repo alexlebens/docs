@@ -27,6 +27,7 @@ Rather than running an unmonitored single-instance cache without persistence, th
 
 - **Persistent Storage:** Configured for [Rook-Ceph](../Applications/cl01tl/rook-ceph.md) block storage (`ceph-block`) to preserve dataset state across restarts and node maintenance.
 - **High Availability Topology:** Deploys a primary node with 2 read replicas by default for failover resilience.
+- **Lightweight Health Probes:** Uses in-process `tcpSocket` probes on port `6379` by default to avoid `runc exec` container-fork overhead across high-density nodes.
 - **Embedded Metrics Exporter:** Runs `oliver006/redis_exporter` as a lightweight sidecar, exporting detailed engine metrics to Prometheus via `ServiceMonitor`.
 - **Preconfigured PrometheusRule Alerts:** Catches critical memory pressure, key evictions, node outages, and background RDB save failures before applications crash.
 
@@ -48,6 +49,14 @@ All chart options are organized under the `valkey` root namespace to mirror upst
 | `valkey.dataStorage.requestedSize`        | string  | `"1Gi"`              | Size of primary data disk.                          |
 | `valkey.replica.persistence.storageClass` | string  | `"ceph-block"`       | StorageClass for replica PVCs.                      |
 | `valkey.replica.persistence.size`         | string  | `"1Gi"`              | Size of replica data disks.                         |
+
+### Health Probes
+
+| Parameter                              | Type   | Default                       | Description                                                |
+| :------------------------------------- | :----- | :---------------------------- | :--------------------------------------------------------- |
+| `valkey.startupProbe.customProbe`      | object | `tcpSocket` on port `6379`    | Startup probe (`periodSeconds: 10`, `failureThreshold: 6`). |
+| `valkey.livenessProbe.customProbe`     | object | `tcpSocket` on port `6379`    | Liveness probe (`periodSeconds: 15`, `failureThreshold: 3`). |
+| `valkey.readinessProbe.customProbe`    | object | `tcpSocket` on port `6379`    | Readiness probe (`periodSeconds: 10`, `failureThreshold: 3`). |
 
 ### Metrics & Prometheus Operator
 
