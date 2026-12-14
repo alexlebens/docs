@@ -168,6 +168,9 @@ link = "https://www.linkedin.com/in/alexanderlebens/"
 [project.extra.analytics]
 provider = "custom"
 
+[project.extra.status]
+archived = "Archived — plan completed"
+
 # Read more: https://zensical.org/docs/setup/validation/#configuration
 [project.validation]
 unresolved_references = true

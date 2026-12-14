@@ -49,6 +49,7 @@ Every markdown page in `docs/docs/` follows a section-specific structure, frontm
 ## 3. Global Markdown & Zensical Conventions
 
 - **YAML Frontmatter**: Every page requires `title`, `description` (except bare index pages), and `icon` (using `simple/<brand>`, `material/<icon>`, or `lucide/<icon>`).
+- **Archived Plans**: For completed plans under `docs/Infrastructure/Plans/`, keep the original file path and set `status: archived` (with optional `completed: YYYY-MM-DD`) in YAML frontmatter to automatically render the sidebar archive badge and top-of-page archive banner.
 - **Centered Hero Header**: Standard content pages use `<h1 align="center"><Title></h1>` followed by a `<figure markdown="span">` block (with `{ width="300" loading=lazy .no-image-shadow }` and `<figcaption>`) and `</br>`.
 - **Light/Dark Logos**: When both light and dark variants exist in `docs/images/logos/`, include both with `#only-light` and `#only-dark` hash suffixes.
 - **Buttons**: Wrap action links in `<div align="center">` using `<a href="..." class="md-button md-button--grafana">Grafana Dashboard</a>`, `md-button--app`, or `md-button--primary`.

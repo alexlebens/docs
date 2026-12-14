@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if page and page.meta and page.meta.status == "archived" %}
+    <div class="plan-archive-banner" role="note" aria-label="Archived plan">
+      <div class="plan-archive-banner__header">
+        <span class="plan-archive-banner__badge">ARCHIVED</span>
+        <span class="plan-archive-banner__title">
+          Plan Completed{% if page.meta.completed %} &middot; {{ page.meta.completed }}{% endif %}
+        </span>
+      </div>
+      <p class="plan-archive-banner__body">
+        This plan has been fully implemented and is kept at its original URL for historical reference and link stability.
+      </p>
+    </div>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
