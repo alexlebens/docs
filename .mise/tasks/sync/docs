@@ -40,13 +40,31 @@ except ImportError:
     format_resources_markdown = None
 
 INFRA_DIR = Path(os.environ.get("INFRA_DIR", DOCS_DIR.parent / "infrastructure")).resolve()
-CLUSTER = os.environ.get("CLUSTER", "cl01tl")
-HELM_DIR = INFRA_DIR / "clusters" / CLUSTER / "helm"
-APPS_DOCS_DIR = DOCS_DIR / "docs" / "Applications" / CLUSTER
 MANIFESTS_DIR = Path(
     os.environ.get("MANIFESTS_DIR", DOCS_DIR.parent / "infrastructure-manifests")
 ).resolve()
-CLUSTERS_MANIFESTS = MANIFESTS_DIR / "clusters" / CLUSTER / "manifests"
+
+
+def discover_clusters(cluster_filter=None) -> list[str]:
+    if cluster_filter and cluster_filter != "all":
+        return [cluster_filter]
+
+    clusters_root = INFRA_DIR / "clusters"
+    if not clusters_root.is_dir():
+        return []
+
+    discovered = []
+    for cluster_dir in sorted(clusters_root.iterdir()):
+        if not cluster_dir.is_dir() or cluster_dir.name.startswith("."):
+            continue
+        helm_dir = cluster_dir / "helm"
+        has_charts = helm_dir.is_dir() and any(
+            d.is_dir() and not d.name.startswith(".") for d in helm_dir.iterdir()
+        )
+        apps_docs_dir = DOCS_DIR / "docs" / "Applications" / cluster_dir.name
+        if has_charts or apps_docs_dir.is_dir():
+            discovered.append(cluster_dir.name)
+    return discovered
 
 
 def is_internal_url(url: str) -> bool:
@@ -95,7 +113,7 @@ def parse_yaml(file_path):
             return {}
 
 
-def extract_info(app_name, app_dir):
+def extract_info(app_name, app_dir, cluster):
     chart_yaml = app_dir / "Chart.yaml"
     values_yaml = app_dir / "values.yaml"
 
@@ -107,7 +125,7 @@ def extract_info(app_name, app_dir):
     infra_repo = os.environ.get("INFRA_REPO", "infrastructure")
     branch = os.environ.get("INFRA_BRANCH", "main")
     chart_link = (
-        f"{gitea_url}/{owner}/{infra_repo}/src/branch/{branch}/clusters/{CLUSTER}/helm/{app_name}"
+        f"{gitea_url}/{owner}/{infra_repo}/src/branch/{branch}/clusters/{cluster}/helm/{app_name}"
     )
 
     info = {
@@ -146,230 +164,245 @@ def extract_info(app_name, app_dir):
     return info
 
 
-def archive_orphaned_docs():
-    if not HELM_DIR.exists() or not APPS_DOCS_DIR.exists():
+def archive_orphaned_docs(cluster, helm_dir, apps_docs_dir):
+    if not helm_dir.exists() or not apps_docs_dir.exists():
         return
 
-    active_apps = {d.name for d in HELM_DIR.iterdir() if d.is_dir() and not d.name.startswith(".")}
-    archive_dir = DOCS_DIR / "archive" / "Applications" / CLUSTER
+    active_apps = {d.name for d in helm_dir.iterdir() if d.is_dir() and not d.name.startswith(".")}
+    archive_dir = DOCS_DIR / "archive" / "Applications" / cluster
 
-    for md_file in APPS_DOCS_DIR.iterdir():
+    for md_file in apps_docs_dir.iterdir():
         if md_file.is_file() and md_file.suffix == ".md" and md_file.stem != "index":
             if md_file.stem not in active_apps:
                 archive_dir.mkdir(parents=True, exist_ok=True)
                 target_file = archive_dir / md_file.name
                 md_file.rename(target_file)
-                print(f"Archived orphaned doc: {md_file.name} to {archive_dir.name}/")
+                print(f"Archived orphaned doc: {cluster}/{md_file.name} to {archive_dir.name}/")
 
 
-def update_docs(target_apps=None):
-    if not HELM_DIR.exists():
-        print(f"Error: Helm directory {HELM_DIR} not found.")
+def update_docs(target_apps=None, cluster_filter=None):
+    clusters = discover_clusters(cluster_filter)
+    if not clusters:
+        print(f"Error: No clusters found under {INFRA_DIR / 'clusters'}.")
         return
 
-    for app_dir in sorted(HELM_DIR.iterdir()):
-        if not app_dir.is_dir() or app_dir.name.startswith("."):
+    prettier_targets = []
+    for cluster in clusters:
+        helm_dir = INFRA_DIR / "clusters" / cluster / "helm"
+        apps_docs_dir = DOCS_DIR / "docs" / "Applications" / cluster
+        clusters_manifests = MANIFESTS_DIR / "clusters" / cluster / "manifests"
+
+        if not helm_dir.exists():
+            print(f"Skipping {cluster}: Helm directory {helm_dir} not found.")
             continue
-        app_name = app_dir.name
-        if target_apps and app_name not in target_apps:
-            continue
 
-        info = extract_info(app_name, app_dir)
-
-        md_file = APPS_DOCS_DIR / f"{app_name}.md"
-
-        if not md_file.exists():
-            template_file = LIB_DIR / "_template.md"
-            if template_file.exists():
-                app_title = app_name.replace("-", " ").title()
-
-                app_icon = "material/application"
-                try:
-                    zensical_path = Path(zensical.__file__).parent
-                    icon_path = (
-                        zensical_path / "templates" / ".icons" / "simple" / f"{app_name}.svg"
-                    )
-                    if icon_path.exists():
-                        app_icon = f"simple/{app_name}"
-                except Exception:
-                    pass
-
-                content = template_file.read_text()
-                content = content.replace("{{APP_NAME_TITLE}}", app_title)
-                content = content.replace("{{APP_NAME}}", app_name)
-                content = content.replace("{{APP_ICON}}", app_icon)
-                md_file.write_text(content)
-                print(f"Created new doc {md_file.name} from template")
-            else:
+        updated_cluster_dir = False
+        for app_dir in sorted(helm_dir.iterdir()):
+            if not app_dir.is_dir() or app_dir.name.startswith("."):
+                continue
+            app_name = app_dir.name
+            if target_apps and (
+                app_name not in target_apps and f"{cluster}/{app_name}" not in target_apps
+            ):
                 continue
 
-        target_file = md_file
+            info = extract_info(app_name, app_dir, cluster)
 
-        print(f"Updating {target_file.name}...")
+            md_file = apps_docs_dir / f"{app_name}.md"
 
-        with open(target_file, "r") as f:
-            content = f.read()
+            if not md_file.exists():
+                template_file = LIB_DIR / "_template.md"
+                if template_file.exists():
+                    apps_docs_dir.mkdir(parents=True, exist_ok=True)
+                    app_title = app_name.replace("-", " ").title()
 
-        lines = []
-        lines.append("## Sources")
-        lines.append("")
-        lines.append(f"- **Version:** `{info['appVersion']}`")
-        lines.append(f"- **Chart Source:** [Link]({info['chart_link']})")
-
-        if info["sources"]:
-            lines.append("- **App Sources:**")
-            for s in info["sources"]:
-                visible_text = re.sub(r"^https?://", "", s)
-                lines.append(f"    - [{visible_text}]({s})")
-
-        homelab_dir = DOCS_DIR / "docs" / "Guides"
-        app_words = [w for w in app_name.lower().replace("-", " ").split() if w]
-
-        if homelab_dir.exists():
-            target_folder = None
-            folders = [
-                f for f in homelab_dir.iterdir() if f.is_dir() and not f.name.startswith(".")
-            ]
-            folders.sort(key=lambda x: len(x.name), reverse=True)
-            for folder in folders:
-                folder_words = [w for w in folder.name.lower().replace("-", " ").split() if w]
-
-                if not app_words or not folder_words:
-                    continue
-
-                min_len = min(len(app_words), len(folder_words))
-                if app_words[:min_len] == folder_words[:min_len]:
-                    target_folder = folder
-                    break
-
-            if target_folder:
-                homelab_docs = []
-                for md_guide in sorted(target_folder.rglob("*.md")):
-                    if md_guide.name == "index.md":
-                        continue
-
-                    title = md_guide.stem.replace("-", " ").title()
+                    app_icon = "material/application"
                     try:
-                        content_head = md_guide.read_text()[:1000]
-                        match = re.search(
-                            r"^title:\s*['\"]?(.+?)['\"]?$", content_head, re.MULTILINE
+                        zensical_path = Path(zensical.__file__).parent
+                        icon_path = (
+                            zensical_path / "templates" / ".icons" / "simple" / f"{app_name}.svg"
                         )
-                        if match:
-                            title = match.group(1).strip()
+                        if icon_path.exists():
+                            app_icon = f"simple/{app_name}"
                     except Exception:
                         pass
 
-                    rel_path_str = os.path.relpath(md_guide, APPS_DOCS_DIR)
-                    homelab_docs.append(f"- [{title}]({rel_path_str})")
-
-                if homelab_docs:
-                    guides_lines = ["## Guides", ""]
-                    guides_lines.extend(homelab_docs)
-                    guides_lines.append("")
-                    lines = guides_lines + lines
-
-        generated_block = "\n".join(lines)
-
-        content = re.sub(r"\n*## Guides.*?(?=\n#|\Z)", "", content, flags=re.DOTALL)
-
-        pattern = re.compile(r"## Sources.*?(?=\n#|\Z)", re.DOTALL)
-        replacement = generated_block
-
-        if pattern.search(content):
-            content = pattern.sub(replacement, content)
-        else:
-            content += f"\n\n{replacement}\n"
-
-        if extract_app_resources and format_resources_markdown and CLUSTERS_MANIFESTS.exists():
-            res_info = extract_app_resources(app_name, CLUSTERS_MANIFESTS)
-            if res_info:
-                res_block = format_resources_markdown(res_info)
-                if res_block:
-                    res_pattern = re.compile(
-                        r"\n*## Deployed Resources.*?(?=\n## Schedules & Backups|\n## Sources|\Z)",
-                        re.DOTALL,
-                    )
-                    if res_pattern.search(content):
-                        content = res_pattern.sub(f"\n\n{res_block}", content)
-                    elif "## Schedules & Backups" in content:
-                        content = content.replace(
-                            "## Schedules & Backups",
-                            f"{res_block}\n\n## Schedules & Backups",
-                            1,
-                        )
-                    elif "## Sources" in content:
-                        content = content.replace("## Sources", f"{res_block}\n\n## Sources", 1)
-                    else:
-                        content = content.rstrip() + f"\n\n{res_block}\n"
-
-        endpoints_html = []
-        seen_urls = set()
-        if info["endpoints"]:
-            for e in sorted(info["endpoints"]):
-                url = e if e.startswith("http") else f"https://{e}"
-                if url in seen_urls:
+                    content = template_file.read_text()
+                    content = content.replace("{{APP_NAME_TITLE}}", app_title)
+                    content = content.replace("{{APP_NAME}}", app_name)
+                    content = content.replace("{{APP_ICON}}", app_icon)
+                    md_file.write_text(content)
+                    print(f"Created new doc {cluster}/{md_file.name} from template")
+                else:
                     continue
-                seen_urls.add(url)
 
-                parsed_host = urllib.parse.urlparse(url).netloc or e
-                hostname = parsed_host.split(".")[0]
-                label = hostname.replace("-", " ").title()
+            target_file = md_file
 
-                endpoints_html.append(
-                    f'  <a href="{url}" class="md-button md-button--app">{label}</a>'
-                )
+            print(f"Updating {cluster}/{target_file.name}...")
 
-        endpoints_block = "\n".join(endpoints_html)
+            with open(target_file, "r") as f:
+                content = f.read()
 
-        strip_pattern = r'\n?\s*<a href="[^"]*" class="md-button md-button--(?:primary">Open App.*?|app">.*?)</a>'
-        content = re.sub(strip_pattern, "", content)
+            lines = []
+            lines.append("## Sources")
+            lines.append("")
+            lines.append(f"- **Version:** `{info['appVersion']}`")
+            lines.append(f"- **Chart Source:** [Link]({info['chart_link']})")
 
-        if endpoints_block:
-            if '<div align="center">' in content:
-                content = re.sub(
-                    r'(<div align="center">.*?)(</div>)',
-                    lambda m: f"{m.group(1).rstrip()}\n{endpoints_block}\n{m.group(2)}",
-                    content,
-                    count=1,
-                    flags=re.DOTALL,
-                )
-            elif "</figure>" in content:
-                div_block = f'<div align="center">\n{endpoints_block}\n</div>'
-                content = content.replace("</figure>", f"</figure>\n\n{div_block}", 1)
+            if info["sources"]:
+                lines.append("- **App Sources:**")
+                for s in info["sources"]:
+                    visible_text = re.sub(r"^https?://", "", s)
+                    lines.append(f"    - [{visible_text}]({s})")
+
+            homelab_dir = DOCS_DIR / "docs" / "Guides"
+            app_words = [w for w in app_name.lower().replace("-", " ").split() if w]
+
+            if homelab_dir.exists():
+                target_folder = None
+                folders = [
+                    f for f in homelab_dir.iterdir() if f.is_dir() and not f.name.startswith(".")
+                ]
+                folders.sort(key=lambda x: len(x.name), reverse=True)
+                for folder in folders:
+                    folder_words = [w for w in folder.name.lower().replace("-", " ").split() if w]
+
+                    if not app_words or not folder_words:
+                        continue
+
+                    min_len = min(len(app_words), len(folder_words))
+                    if app_words[:min_len] == folder_words[:min_len]:
+                        target_folder = folder
+                        break
+
+                if target_folder:
+                    homelab_docs = []
+                    for md_guide in sorted(target_folder.rglob("*.md")):
+                        if md_guide.name == "index.md":
+                            continue
+
+                        title = md_guide.stem.replace("-", " ").title()
+                        try:
+                            content_head = md_guide.read_text()[:1000]
+                            match = re.search(
+                                r"^title:\s*['\"]?(.+?)['\"]?$", content_head, re.MULTILINE
+                            )
+                            if match:
+                                title = match.group(1).strip()
+                        except Exception:
+                            pass
+
+                        rel_path_str = os.path.relpath(md_guide, apps_docs_dir)
+                        homelab_docs.append(f"- [{title}]({rel_path_str})")
+
+                    if homelab_docs:
+                        guides_lines = ["## Guides", ""]
+                        guides_lines.extend(homelab_docs)
+                        guides_lines.append("")
+                        lines = guides_lines + lines
+
+            generated_block = "\n".join(lines)
+
+            content = re.sub(r"\n*## Guides.*?(?=\n#|\Z)", "", content, flags=re.DOTALL)
+
+            pattern = re.compile(r"## Sources.*?(?=\n#|\Z)", re.DOTALL)
+            replacement = generated_block
+
+            if pattern.search(content):
+                content = pattern.sub(replacement, content)
             else:
-                content = re.sub(
-                    r"(<h1.*?>.*?</h1>)",
-                    lambda m: f'{m.group(1)}\n\n<div align="center">\n{endpoints_block}\n</div>',
-                    content,
-                    count=1,
-                    flags=re.DOTALL,
-                )
+                content += f"\n\n{replacement}\n"
 
-        content = re.sub(
-            r'(<a[^>]+class="md-button md-button--)primary("[^>]*>.*?Grafana.*?</a>)',
-            r"\g<1>grafana\g<2>",
-            content,
-            flags=re.IGNORECASE,
-        )
+            if extract_app_resources and format_resources_markdown and clusters_manifests.exists():
+                res_info = extract_app_resources(app_name, clusters_manifests, cluster=cluster)
+                if res_info:
+                    res_block = format_resources_markdown(res_info)
+                    if res_block:
+                        res_pattern = re.compile(
+                            r"\n*## Deployed Resources.*?(?=\n## Schedules & Backups|\n## Sources|\Z)",
+                            re.DOTALL,
+                        )
+                        if res_pattern.search(content):
+                            content = res_pattern.sub(f"\n\n{res_block}", content)
+                        elif "## Schedules & Backups" in content:
+                            content = content.replace(
+                                "## Schedules & Backups",
+                                f"{res_block}\n\n## Schedules & Backups",
+                                1,
+                            )
+                        elif "## Sources" in content:
+                            content = content.replace("## Sources", f"{res_block}\n\n## Sources", 1)
+                        else:
+                            content = content.rstrip() + f"\n\n{res_block}\n"
 
-        content = content.rstrip() + "\n"
-        with open(target_file, "w") as f:
-            f.write(content)
+            endpoints_html = []
+            seen_urls = set()
+            if info["endpoints"]:
+                for e in sorted(info["endpoints"]):
+                    url = e if e.startswith("http") else f"https://{e}"
+                    if url in seen_urls:
+                        continue
+                    seen_urls.add(url)
 
-    if not target_apps:
-        archive_orphaned_docs()
+                    parsed_host = urllib.parse.urlparse(url).netloc or e
+                    hostname = parsed_host.split(".")[0]
+                    label = hostname.replace("-", " ").title()
+
+                    endpoints_html.append(
+                        f'  <a href="{url}" class="md-button md-button--app">{label}</a>'
+                    )
+
+            endpoints_block = "\n".join(endpoints_html)
+
+            strip_pattern = r'\n?\s*<a href="[^"]*" class="md-button md-button--(?:primary">Open App.*?|app">.*?)</a>'
+            content = re.sub(strip_pattern, "", content)
+
+            if endpoints_block:
+                if '<div align="center">' in content:
+                    content = re.sub(
+                        r'(<div align="center">.*?)(</div>)',
+                        lambda m: f"{m.group(1).rstrip()}\n{endpoints_block}\n{m.group(2)}",
+                        content,
+                        count=1,
+                        flags=re.DOTALL,
+                    )
+                elif "</figure>" in content:
+                    div_block = f'<div align="center">\n{endpoints_block}\n</div>'
+                    content = content.replace("</figure>", f"</figure>\n\n{div_block}", 1)
+                else:
+                    content = re.sub(
+                        r"(<h1.*?>.*?</h1>)",
+                        lambda m: (
+                            f'{m.group(1)}\n\n<div align="center">\n{endpoints_block}\n</div>'
+                        ),
+                        content,
+                        count=1,
+                        flags=re.DOTALL,
+                    )
+
+            content = re.sub(
+                r'(<a[^>]+class="md-button md-button--)primary("[^>]*>.*?Grafana.*?</a>)',
+                r"\g<1>grafana\g<2>",
+                content,
+                flags=re.IGNORECASE,
+            )
+
+            content = content.rstrip() + "\n"
+            with open(target_file, "w") as f:
+                f.write(content)
+
+            if target_apps:
+                prettier_targets.append(str(target_file))
+            else:
+                updated_cluster_dir = True
+
+        if not target_apps:
+            archive_orphaned_docs(cluster, helm_dir, apps_docs_dir)
+            if updated_cluster_dir and apps_docs_dir.exists():
+                prettier_targets.append(str(apps_docs_dir))
 
     print("\nRunning prettier on updated files...")
     try:
-        if target_apps:
-            prettier_targets = [
-                str(APPS_DOCS_DIR / f"{a}.md")
-                for a in target_apps
-                if (APPS_DOCS_DIR / f"{a}.md").exists()
-            ]
-        else:
-            prettier_targets = [str(APPS_DOCS_DIR)]
-
         if prettier_targets:
             subprocess.run(["prettier", "--write", *prettier_targets], check=True)
     except Exception as e:
@@ -377,8 +410,26 @@ def update_docs(target_apps=None):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("-")]
-    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
-        print("Usage: mise run sync:docs [app-name...]")
+    raw_args = sys.argv[1:]
+    if "-h" in raw_args or "--help" in raw_args:
+        print("Usage: mise run sync:docs [--cluster <cluster>] [app-name...]")
         sys.exit(0)
-    update_docs(set(args) if args else None)
+
+    cluster_arg = os.environ.get("CLUSTER") or None
+    app_args = []
+    idx = 0
+    while idx < len(raw_args):
+        arg = raw_args[idx]
+        if arg == "--cluster" and idx + 1 < len(raw_args):
+            cluster_arg = raw_args[idx + 1]
+            idx += 2
+        elif arg.startswith("--cluster="):
+            cluster_arg = arg.split("=", 1)[1]
+            idx += 1
+        elif arg.startswith("-"):
+            idx += 1
+        else:
+            app_args.append(arg)
+            idx += 1
+
+    update_docs(set(app_args) if app_args else None, cluster_filter=cluster_arg)

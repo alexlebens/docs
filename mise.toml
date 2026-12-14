@@ -1,5 +1,5 @@
 [env]
-CLUSTER = "{{ env.CLUSTER | default(value='cl01tl') }}"
+CLUSTER = "{{ env.CLUSTER | default(value='') }}"
 DOCS_DIR = "{{ config_root }}"
 INFRA_DIR = "{{ env.INFRA_DIR | default(value=config_root ~ '/../infrastructure') }}"
 MANIFESTS_DIR = "{{ env.MANIFESTS_DIR | default(value=config_root ~ '/../infrastructure-manifests') }}"

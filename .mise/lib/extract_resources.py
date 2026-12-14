@@ -84,14 +84,47 @@ def format_cpu(cores):
     return f"{cores:.1f} cores" if cores % 1 != 0 else f"{int(cores)} cores"
 
 
-def extract_app_resources(app_name, manifests_dir=None):
-    if manifests_dir is None:
-        manifests_dir = CLUSTERS_MANIFESTS
-    app_dir = manifests_dir / app_name
-    if not app_dir.exists() or not app_dir.is_dir():
+def discover_cluster_manifests(manifests_dir=None, cluster=None) -> list[tuple[str, Path]]:
+    base = Path(manifests_dir) if manifests_dir is not None else MANIFESTS_DIR
+    if cluster and cluster != "all":
+        candidate = base / "clusters" / cluster / "manifests"
+        return [(cluster, candidate)] if candidate.is_dir() else []
+
+    clusters_root = base / "clusters"
+    if not clusters_root.is_dir():
+        return []
+
+    return [(p.parent.name, p) for p in sorted(clusters_root.glob("*/manifests")) if p.is_dir()]
+
+
+def extract_app_resources(app_name, manifests_dir=None, cluster=None):
+    resolved_cluster = cluster
+    app_dir = None
+
+    if manifests_dir is not None:
+        m_dir = Path(manifests_dir)
+        if (
+            resolved_cluster is None
+            and m_dir.name == "manifests"
+            and m_dir.parent.parent.name == "clusters"
+        ):
+            resolved_cluster = m_dir.parent.name
+        candidate = m_dir / app_name
+        if candidate.exists() and candidate.is_dir():
+            app_dir = candidate
+    else:
+        for c_name, c_dir in discover_cluster_manifests(cluster=cluster):
+            candidate = c_dir / app_name
+            if candidate.exists() and candidate.is_dir():
+                resolved_cluster = c_name
+                app_dir = candidate
+                break
+
+    if app_dir is None:
         return None
 
     info: dict[str, Any] = {
+        "cluster": resolved_cluster,
         "workloads": [],
         "total_cpu_req": 0.0,
         "total_mem_req": 0,
@@ -531,14 +564,25 @@ def format_resources_markdown(info):
 if __name__ == "__main__":
     import sys
 
-    test_apps = (
-        sys.argv[1:]
-        if len(sys.argv) > 1
-        else ["argocd", "qbittorrent", "paperless-ngx", "jellyfin"]
-    )
+    args = sys.argv[1:]
+    target_cluster = None
+    test_apps = []
+    i = 0
+    while i < len(args):
+        if args[i] == "--cluster" and i + 1 < len(args):
+            target_cluster = args[i + 1]
+            i += 2
+        else:
+            test_apps.append(args[i])
+            i += 1
+
+    if not test_apps:
+        test_apps = ["argocd", "qbittorrent", "paperless-ngx", "jellyfin"]
+
     for app in test_apps:
-        res = extract_app_resources(app)
+        res = extract_app_resources(app, cluster=target_cluster)
         if res:
-            print(f"=== {app} ===")
+            header = f"{res['cluster']}/{app}" if res.get("cluster") else app
+            print(f"=== {header} ===")
             print(format_resources_markdown(res))
             print()

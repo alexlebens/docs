@@ -60,9 +60,9 @@ Implemented before adding the first `clusters/cl02tl/helm/` chart:
 
 Implement when migrating or deploying the first workload to `cl02tl` or `cl03tl`:
 
-1. **`docs/` Resource Extraction & App Parity**:
-   - Update `docs/.mise/lib/extract_resources.py` (`CLUSTERS_MANIFESTS`) to scan `MANIFESTS_DIR / "clusters" / "*" / "manifests"` and tag extracted resources with their cluster.
-   - Update `docs/.mise/tasks/sync/docs` and `docs/.mise/tasks/check/docs` (currently defaulting `CLUSTER = os.environ.get("CLUSTER", "cl01tl")`) to iterate across all `infrastructure/clusters/*/helm/` directories and map pages under `docs/Applications/<cluster>/<app>.md`.
+1. **`docs/` Resource Extraction & App Parity (Completed):**
+   - Updated `docs/.mise/lib/extract_resources.py` (`discover_cluster_manifests`, `extract_app_resources`) to scan `MANIFESTS_DIR / "clusters" / "*" / "manifests"` and tag extracted resources with their `cluster`.
+   - Updated `docs/.mise/tasks/sync/docs`, `docs/.mise/tasks/check/docs`, and `docs/mise.toml` (removing the hardcoded `cl01tl` `CLUSTER` default) to iterate across all `infrastructure/clusters/*/helm/` directories (or filter via `--cluster <cluster>`) and map pages under `docs/Applications/<cluster>/<app>.md`.
 2. **`infrastructure/tofu/buckets/` S3 Discovery**:
    - Update `tofu/buckets/locals.tf` (`helm_dir`) to scan `fileset(..., "../../clusters/*/helm/*/values.yaml")` instead of only `clusters/cl01tl/helm` if `cl02tl`/`cl03tl` charts declare `s3-bucket:` blocks.
    - Broaden path triggers in `.gitea/workflows/tofu-buckets-plan.yaml` and `.gitea/workflows/tofu-buckets-apply.yaml` to match multi-cluster chart paths.
