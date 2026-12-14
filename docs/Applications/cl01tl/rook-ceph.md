@@ -24,7 +24,7 @@ icon: simple/ceph
 
 Rook Ceph turns distributed local NVMe/SSD storage drives across cl01tl Talos Linux worker nodes into a fault-tolerant, self-healing software-defined storage cluster. It provisions persistent storage for all stateful workloads in Kubernetes via Ceph Block Devices (`ceph-block` / RBD) and Ceph Filesystems (`ceph-filesystem` / CephFS).
 
-The cluster is managed declaratively by the Rook operator, which orchestrates Ceph MONs, MGRs, OSDs, and CSI driver plugins.
+The cluster is managed declaratively by the Rook operator (scheduled on control-plane nodes), which orchestrates Ceph MONs, MGRs, OSDs, and CSI driver plugins.
 
 ### Key Features
 
