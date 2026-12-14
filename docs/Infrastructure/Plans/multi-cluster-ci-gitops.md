@@ -2,6 +2,8 @@
 title: Multi-Cluster CI, GitOps & Cross-Repo Automation
 description: Implementation plan for parameterizing Gitea CI workflows, manifest rendering, docs automation, and OpenTofu bucket discovery across cl01tl, cl02tl, and cl03tl
 icon: material/source-branch
+status: archived
+completed: 2026-12-13
 ---
 
 <h1 align="center">Multi-Cluster CI, GitOps &amp; Cross-Repo Automation</h1>

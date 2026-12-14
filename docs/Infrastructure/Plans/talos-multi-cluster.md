@@ -2,6 +2,8 @@
 title: Talos Multi-Cluster Architecture
 description: Plan for consolidating Talos fleet management into the public infrastructure monorepo (talos/ + clusters/<cluster>/talos/) with SOPS encryption for cl01tl, cl02tl, and cl03tl
 icon: material/server-network
+status: archived
+completed: 2026-12-13
 ---
 
 <h1 align="center">Talos Multi-Cluster Architecture</h1>
@@ -115,45 +117,45 @@ Each cluster defines its metadata, pinned versions (with Renovate annotations), 
 ```yaml
 # clusters/cl01tl/talos/cluster.yaml
 cluster:
-  name: cl01tl
-  endpoint: https://cl01tl-api.alexlebens.dev:6443
-  # renovate: datasource=github-releases depName=siderolabs/talos
-  talos_version: v1.14.6
-  # renovate: datasource=github-releases depName=kubernetes/kubernetes
-  kubernetes_version: v1.37.2
-  talos_context: cl01tl
-  kube_context: admin@cl01tl
-  workload_checks: [ceph, cnpg, garage, openbao, pods]
+    name: cl01tl
+    endpoint: https://cl01tl-api.alexlebens.dev:6443
+    # renovate: datasource=github-releases depName=siderolabs/talos
+    talos_version: v1.14.6
+    # renovate: datasource=github-releases depName=kubernetes/kubernetes
+    kubernetes_version: v1.37.2
+    talos_context: cl01tl
+    kube_context: admin@cl01tl
+    workload_checks: [ceph, cnpg, garage, openbao, pods]
 
 profiles:
-  nuc-controlplane:
-    type: controlplane
-    schematic: f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9
-    patches:
-      - common
-      - "@cluster/common"
-      - controlplane
-      - "@cluster/controlplane"
-      - rook-mon-node
-      - rook-osd-node
-      - local-storage-node
-  nuc-worker:
-    type: worker
-    schematic: f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9
-    patches:
-      - common
-      - "@cluster/common"
-      - rook-osd-node
-      - local-storage-node
+    nuc-controlplane:
+        type: controlplane
+        schematic: f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9
+        patches:
+            - common
+            - '@cluster/common'
+            - controlplane
+            - '@cluster/controlplane'
+            - rook-mon-node
+            - rook-osd-node
+            - local-storage-node
+    nuc-worker:
+        type: worker
+        schematic: f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9
+        patches:
+            - common
+            - '@cluster/common'
+            - rook-osd-node
+            - local-storage-node
 
 # Order matters for rolling operations: control planes first, then workers
 nodes:
-  talos-n9e-1ca: { ip: 10.232.1.11, profile: rpi-controlplane }
-  talos-e85-fhl: { ip: 10.232.1.12, profile: rpi-controlplane }
-  talos-9dl-v0b: { ip: 10.232.1.13, profile: rpi-controlplane }
-  talos-cp0-5ig: { ip: 10.232.1.21, profile: nuc-worker }
-  talos-v3c-hef: { ip: 10.232.1.22, profile: nuc-worker }
-  talos-ix7-xku: { ip: 10.232.1.23, profile: nuc-worker }
+    talos-n9e-1ca: { ip: 10.232.1.11, profile: rpi-controlplane }
+    talos-e85-fhl: { ip: 10.232.1.12, profile: rpi-controlplane }
+    talos-9dl-v0b: { ip: 10.232.1.13, profile: rpi-controlplane }
+    talos-cp0-5ig: { ip: 10.232.1.21, profile: nuc-worker }
+    talos-v3c-hef: { ip: 10.232.1.22, profile: nuc-worker }
+    talos-ix7-xku: { ip: 10.232.1.23, profile: nuc-worker }
 ```
 
 - **Patch layering**: Prefixing cluster-local patches with `@cluster/` keeps shared patches DRY while preserving explicit patch order.
@@ -168,25 +170,25 @@ OpenBao runs inside `cl01tl`, so storing Talos bootstrap secrets in OpenBao crea
 
 1. **Host-only `age` key**: Generate `~/.config/sops/age/keys.txt` on the host (`age-keygen`) and back it up offline. Never commit it or mount it into the dev container.
 2. **Encrypted bundles & secret patches**:
-   - Store each cluster's Talos secrets in `clusters/<name>/talos/secrets.sops.yaml`.
-   - Any non-Talos secrets embedded in patches (e.g., Tailscale auth keys, NUT passwords, registry credentials) go into `*.sops.yaml` patches rather than plaintext YAML.
-   - `.sops.yaml` scopes encryption rules to `^(clusters/[^/]+/talos|talos)/.*\.sops\.ya?ml$`.
+    - Store each cluster's Talos secrets in `clusters/<name>/talos/secrets.sops.yaml`.
+    - Any non-Talos secrets embedded in patches (e.g., Tailscale auth keys, NUT passwords, registry credentials) go into `*.sops.yaml` patches rather than plaintext YAML.
+    - `.sops.yaml` scopes encryption rules to `^(clusters/[^/]+/talos|talos)/.*\.sops\.ya?ml$`.
 3. **Dummy-secret validation in CI & dev container**:
-   - `mise run check:talos` (and `.gitea/workflows/test-talos.yaml`) defaults to ephemeral `talosctl gen secrets` dummy bundles and skips `*.sops.yaml` patches, allowing `talosctl validate --mode metal --strict` to run in CI and inside the dev container without the `age` private key.
+    - `mise run check:talos` (and `.gitea/workflows/test-talos.yaml`) defaults to ephemeral `talosctl gen secrets` dummy bundles and skips `*.sops.yaml` patches, allowing `talosctl validate --mode metal --strict` to run in CI and inside the dev container without the `age` private key.
 4. **Formatting & leak guardrails**:
-   - `.prettierignore` excludes `**/*.sops.yaml` and `**/*.sops.yml` so Prettier never invalidates SOPS MACs.
-   - `.gitignore` blocks plaintext `secrets.yaml`, `generated/`, `talosconfig`, and `kubeconfig`.
-   - `mise run check:talos --step trivy` runs `trivy fs --scanners secret` on `talos/` and `clusters/*/talos/`.
+    - `.prettierignore` excludes `**/*.sops.yaml` and `**/*.sops.yml` so Prettier never invalidates SOPS MACs.
+    - `.gitignore` blocks plaintext `secrets.yaml`, `generated/`, `talosconfig`, and `kubeconfig`.
+    - `mise run check:talos --step trivy` runs `trivy fs --scanners secret` on `talos/` and `clusters/*/talos/`.
 
 ### Splitting Shared vs. Cluster-Specific Patches
 
 Three existing files in `talos-config/patches/` currently mix fleet-wide settings with `cl01tl` identity and networking:
 
-| File                        | Move to `clusters/cl01tl/talos/patches/`                                                                                                      | Keep in Shared `talos/patches/`                                                                                                                                      |
-| :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| File                        | Move to `clusters/cl01tl/talos/patches/`                                                                                                                                       | Keep in Shared `talos/patches/`                                                                                                                                                                     |
+| :-------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `patches/common.yaml`       | `machine.token`, `machine.certSANs`, `cluster.token`, `KubeNodeConfig` (`validSubnets`), `KubeClusterConfig`, `DiscoveryIdentityConfig`, `KubeNetworkConfig` (if CIDRs differ) | `KubeFlannelCNIConfig`, `HostnameConfig`, Harbor `RegistryMirrorConfig` & `RegistryTLSConfig`, `ResolverConfig`, `TimeSyncConfig`, `FilesystemTrimConfig`, NUT & Tailscale `ExtensionServiceConfig` |
-| `patches/controlplane.yaml` | CA configs (`KubeAPIServerCAConfig`, `KubeAggregatorCAConfig`, etc.) and `KubeAPIServerConfig.certExtraSANs`                                   | `KubeAPIServerConfig.extraArgs`, `KubeAuthenticationConfig` (unless OIDC audience differs), `KubeProxyConfig`, `KubeCoreDNSConfig`                                    |
-| `patches/worker.yaml`       | `machine.ca`                                                                                                                                  | `SysctlConfig`, `SecurityProfileConfig`                                                                                                                              |
+| `patches/controlplane.yaml` | CA configs (`KubeAPIServerCAConfig`, `KubeAggregatorCAConfig`, etc.) and `KubeAPIServerConfig.certExtraSANs`                                                                   | `KubeAPIServerConfig.extraArgs`, `KubeAuthenticationConfig` (unless OIDC audience differs), `KubeProxyConfig`, `KubeCoreDNSConfig`                                                                  |
+| `patches/worker.yaml`       | `machine.ca`                                                                                                                                                                   | `SysctlConfig`, `SecurityProfileConfig`                                                                                                                                                             |
 
 > [!TIP]
 > For **new** clusters (`cl02tl`, `cl03tl`), `talosctl gen config --with-secrets ...` automatically generates tokens, CAs, `KubeClusterConfig`, and `DiscoveryIdentityConfig`. New clusters typically only need SANs, `validSubnets`, and any custom pod/service CIDRs in their cluster patches.
@@ -214,13 +216,13 @@ Three existing files in `talos-config/patches/` currently mix fleet-wide setting
 
 ## 5. Task Script Updates
 
-| Task                                    | Legacy Single-Cluster Assumption                                   | Monorepo Multi-Cluster Update                                                                                                               |
-| :-------------------------------------- | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| `talos:creds:kubeconfig`                | Hardcodes `-n 10.232.1.11` inline in `mise.toml`                   | Look up the first control plane IP via `cluster.yaml` and merge under `KUBE_CONTEXT`                                                        |
-| `talos:creds:talosconfig`               | Points to `default-config/secrets.yaml` and writes `./talosconfig` | Decrypt `${TALOS_CLUSTER_DIR}/secrets.sops.yaml` and merge into `~/.talos/config` under `TALOS_CONTEXT`                                     |
-| `talos:cluster:workload-health`         | Unconditionally checks Ceph, CNPG, Garage, OpenBao, and pods       | Iterate over `.cluster.workload_checks[]` from `cluster.yaml` so `cl02tl`/`cl03tl` skip checks for operators they do not run                |
-| `talos:node:upgrade`                    | Always invokes `node:promote-primaries` on worker nodes            | Gate `node:promote-primaries` on `cnpg` being present in `workload_checks`                                                                  |
-| `check:talos` / `talos:config:validate` | Validates profiles from a single `nodes.yaml`                      | Validate the selected `--cluster` when set; when unset, loop over all `clusters/*/talos/` directories using dummy secrets + Trivy scan      |
+| Task                                    | Legacy Single-Cluster Assumption                                   | Monorepo Multi-Cluster Update                                                                                                          |
+| :-------------------------------------- | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| `talos:creds:kubeconfig`                | Hardcodes `-n 10.232.1.11` inline in `mise.toml`                   | Look up the first control plane IP via `cluster.yaml` and merge under `KUBE_CONTEXT`                                                   |
+| `talos:creds:talosconfig`               | Points to `default-config/secrets.yaml` and writes `./talosconfig` | Decrypt `${TALOS_CLUSTER_DIR}/secrets.sops.yaml` and merge into `~/.talos/config` under `TALOS_CONTEXT`                                |
+| `talos:cluster:workload-health`         | Unconditionally checks Ceph, CNPG, Garage, OpenBao, and pods       | Iterate over `.cluster.workload_checks[]` from `cluster.yaml` so `cl02tl`/`cl03tl` skip checks for operators they do not run           |
+| `talos:node:upgrade`                    | Always invokes `node:promote-primaries` on worker nodes            | Gate `node:promote-primaries` on `cnpg` being present in `workload_checks`                                                             |
+| `check:talos` / `talos:config:validate` | Validates profiles from a single `nodes.yaml`                      | Validate the selected `--cluster` when set; when unset, loop over all `clusters/*/talos/` directories using dummy secrets + Trivy scan |
 
 ---
 
