@@ -39,7 +39,7 @@ BGP peering is established between each Kubernetes worker node and the UniFi UDM
 | **Node Scope**       | BGP peer nodes     | Selected via `bgp-peer=true` label                   |
 
 > [!NOTE]
-> During the rolling migration of `cl01tl` from Tanuki (VLAN 3, `10.232.0.0/22`) to `cl01tl` (VLAN 4, `10.236.0.0/24`), Cilium runs with `routingMode: tunnel` and `autoDirectNodeRoutes: false`, and a second `CiliumBGPClusterConfig` (`cilium-bgp-vlan4`) peers `bgp-peer=true, bgp-vlan=4` nodes with `10.236.0.1` while Tanuki nodes continue peering with `10.232.0.1`.
+> `cl01tl` remains on `routingMode: native` and `autoDirectNodeRoutes: true` until the rolling migration from Tanuki (VLAN 3, `10.232.0.0/22`) to `cl01tl` (VLAN 4, `10.236.0.0/24`) begins (enabling `routingMode: tunnel` alongside WireGuard causes heavy kernel CPU overhead from double encapsulation). A second `CiliumBGPClusterConfig` (`cilium-bgp-vlan4`) is pre-staged to peer `bgp-peer=true, bgp-vlan=4` nodes with `10.236.0.1` while Tanuki nodes continue peering with `10.232.0.1`.
 
 #### Participating Nodes
 
