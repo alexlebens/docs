@@ -2,6 +2,48 @@
 
 <!-- version list -->
 
+## v1.89.0 (2026-12-14)
+
+### Chores
+
+- **deps**: Update dependency jactionlint to v2.7.2
+  ([`91b87a8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/91b87a87797e64faf32485db3d50e1c2b76be367))
+
+- **deps**: Update dependency uv to v0.13.15
+  ([`0bee1a9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0bee1a936271e95666eb2d9e621bfa7c51612270))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`795c68f`](http://gitea.alexlebens.dev/alexlebens/docs/commit/795c68f3b36d9009df5b53a40d882673a1905bc2))
+
+- Auto-sync documentation infrastructure
+  ([`267820d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/267820d239497ed8c333ed7d64af18334ff0f5ed))
+
+- **plans**: Mark multi-cluster CI phase 1 complete
+  ([`3c31aeb`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3c31aeba30d5b5f876ed74e59d5a6be494c243e9))
+
+- **plans**: Note multi-cluster backup schedule rebalancing
+  ([`62f0953`](http://gitea.alexlebens.dev/alexlebens/docs/commit/62f095358eecc81160da572d59f9db9eadebe0d5))
+
+- **plans**: Update tofu-buckets trigger description
+  ([`013a792`](http://gitea.alexlebens.dev/alexlebens/docs/commit/013a792636ddebf31d903cc2d199039693c52d27))
+
+- **valkey**: Document default tcpSocket health probes
+  ([`25ef98a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/25ef98a78c3bd62e8f0774100d44c2d211be619e))
+
+### Features
+
+- Archive plans
+  ([`46fd5b5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/46fd5b567f1ea07d8f7f1df5a25576d03951304d))
+
+- **docs**: Add frontmatter-driven archive banner and status badge for completed plans
+  ([`5e24297`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5e24297affed7ca34821acdeece9d160fe92aacc))
+
+- **docs**: Support multi-cluster resource extraction and app parity
+  ([`2f5e4a5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2f5e4a5e5c4eeb4989d27aea25175c27b96ea06b))
+
+
 ## v1.88.0 (2026-12-13)
 
 ### Documentation
