@@ -56,18 +56,18 @@ Implemented before adding the first `clusters/cl02tl/helm/` chart:
 
 ---
 
-## Phase 2 — Cross-Repo Docs, OpenTofu & Renovate
+## Phase 2 — Cross-Repo Docs, OpenTofu & Renovate — Completed
 
-Implement when migrating or deploying the first workload to `cl02tl` or `cl03tl`:
+Implemented ahead of migrating or deploying the first workload to `cl02tl` or `cl03tl`:
 
 1. **`docs/` Resource Extraction & App Parity (Completed):**
    - Updated `docs/.mise/lib/extract_resources.py` (`discover_cluster_manifests`, `extract_app_resources`) to scan `MANIFESTS_DIR / "clusters" / "*" / "manifests"` and tag extracted resources with their `cluster`.
    - Updated `docs/.mise/tasks/sync/docs`, `docs/.mise/tasks/check/docs`, and `docs/mise.toml` (removing the hardcoded `cl01tl` `CLUSTER` default) to iterate across all `infrastructure/clusters/*/helm/` directories (or filter via `--cluster <cluster>`) and map pages under `docs/Applications/<cluster>/<app>.md`.
-2. **`infrastructure/tofu/buckets/` S3 Discovery**:
-   - Update `tofu/buckets/locals.tf` (`helm_dir`) to scan `fileset(..., "../../clusters/*/helm/*/values.yaml")` instead of only `clusters/cl01tl/helm` if `cl02tl`/`cl03tl` charts declare `s3-bucket:` blocks.
-   - Broaden path triggers in `.gitea/workflows/tofu-buckets-plan.yaml` and `.gitea/workflows/tofu-buckets-apply.yaml` to match multi-cluster chart paths.
-3. **`infrastructure/renovate.json`**:
-   - Generalize `matchFileNames` for `clusters/cl01tl/helm/cloudnative-pg/values.yaml` to `clusters/*/helm/cloudnative-pg/values.yaml` if CNPG is ever deployed outside `cl01tl`.
+2. **`infrastructure/tofu/buckets/` S3 Discovery (Completed):**
+   - Updated `tofu/buckets/locals.tf` (`clusters_dir`) to scan `fileset(local.clusters_dir, "*/helm/*/values.yaml")` across all clusters instead of only `clusters/cl01tl/helm`.
+   - Broadened path triggers in `.gitea/workflows/tofu-buckets-plan.yaml` and `.gitea/workflows/tofu-buckets-apply.yaml` to match `clusters/*/helm/<app>/**` for S3-consuming charts across clusters.
+3. **`infrastructure/renovate.json` (Completed):**
+   - Generalized `matchFileNames` for `clusters/cl01tl/helm/cloudnative-pg/values.yaml` to `clusters/*/helm/cloudnative-pg/values.yaml`.
 
 ---
 
