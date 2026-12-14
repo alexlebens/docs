@@ -50,7 +50,7 @@ Implemented before adding the first `clusters/cl02tl/helm/` chart:
 | `.mise/tasks/gitea/detect-manifests` | Filters `^clusters/${CLUSTER}/helm/` | Added `--list-clusters` mode emitting `clusters-matrix` after Kargo bootstrap/delete filtering |
 | `.gitea/workflows/render-manifests.yaml` | Hardcodes `CLUSTER: "cl01tl"` and `cl01tl` Helm/CRD cache keys | Fans out sequentially (`max-parallel: 1`) over changed clusters with optional `workflow_dispatch` `cluster` input, isolates Helm/CRD caches per cluster, and writes to `clusters/<cluster>/manifests/` |
 | `.gitea/workflows/sync-kargo-api-versions.yaml` & `.mise/tasks/kube/*` | Triggers on `clusters/cl01tl/helm/**` with `CLUSTER: "cl01tl"` and bare `kubectl` | Triggers on `clusters/*/helm/**`, fans out across clusters with `api-versions.yaml`, uses `k8s_kubectl` in `kube:generate-schemas` / `kube:sync-kargo-api-versions` (and `--cluster` in `kube:kargo-pending`), and formats `chore(<cluster>): ...` PRs |
-| `.gitea/workflows/rebalance-backup-schedules.yaml` | `CLUSTER: "cl01tl"` | Kept `cl01tl`-scoped while stateful backups (VolSync/CNPG) stay exclusively on `cl01tl` |
+| `.gitea/workflows/rebalance-backup-schedules.yaml` | `CLUSTER: "cl01tl"` | Iterates across all `clusters/*/helm` directories (with optional `workflow_dispatch` `cluster` input) |
 | `clusters/cl02tl/api-versions.yaml` | Empty 0-byte placeholder | Populated with baseline `v1.37.4` core Kubernetes `apiVersions` for offline Helm rendering until `cl02tl` is online |
 
 > [!NOTE]
