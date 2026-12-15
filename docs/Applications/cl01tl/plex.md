@@ -26,7 +26,6 @@ Plex is a personal media streaming server deployed on the `cl01tl` cluster that 
 
 - **Media Streaming & Organization:** Centralizes movies, television, music, and home photos with metadata scrapers and client playback synchronization.
 - **Hardware Acceleration:** Configured with an Intel UHD GPU (`gpu.intel.com/i915: 1`) for hardware-accelerated transcoding.
-- **Node Anti-Affinity:** Soft anti-affinity configured against `llama-server` to balance compute and GPU load across cluster nodes.
 - **Hybrid Storage Layout:** Configuration and database state are stored on high-performance Ceph block storage (`200Gi` PVC), while bulk media libraries are mounted read-only via Synology NFS (`/mnt/store`). Transcodes are directed to an `emptyDir` scratch volume to minimize disk wear.
 - **Dual Network Access:** Direct client connections are served via a dedicated Cilium LoadBalancer IP (`10.234.0.33:32400`), while web access is routed through the Traefik Gateway HTTPRoute (`plex.alexlebens.dev`).
 - **Authentication:** Native authentication via Plex.tv cloud accounts and client token management.

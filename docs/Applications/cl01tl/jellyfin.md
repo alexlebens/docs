@@ -28,7 +28,7 @@ Planned migration to PostgreSQL when native support is upstreamed.
 ### Key Features
 
 - **Media Streaming & Organization:** Centralizes movies, television shows, and YouTube web video libraries with customizable metadata scrapers and artwork fetchers.
-- **Hardware Acceleration:** Utilizes an Intel UHD GPU (`intel/i915`) for hardware-accelerated transcoding, with active pod anti-affinity to avoid co-locating with [Plex](./plex.md).
+- **Hardware Acceleration:** Utilizes an Intel UHD GPU (`intel/i915`) for hardware-accelerated transcoding.
 - **In-Memory Transcoding:** Employs an 8Gi in-memory `emptyDir` scratch volume (`/cache/transcodes`) for high-throughput, low-latency video transcode segments while sparing NVMe disk write wear.
 - **Enhanced Search:** Integrated with Meilisearch backend running on dedicated Ceph block storage to provide lightning-fast full-text media search and typo tolerance.
 - **Ecosystem Integrations:** Connects with [TubeArchivist](./tubearchivist.md) for YouTube media imports, [Yamtrack](./yamtrack.md) for automated watch history tracking, [Streamystats](./streamystats.md) for detailed streaming analytics, and [Posterizarr](./posterizarr.md) for automated artwork and dynamic overlays.
