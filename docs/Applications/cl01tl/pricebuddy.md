@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.1.2`
+- **Version:** `v1.1.3`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pricebuddy)
 - **App Sources:**
     - [pricebuddy.jez.me](https://pricebuddy.jez.me)
