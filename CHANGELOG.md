@@ -2,6 +2,46 @@
 
 <!-- version list -->
 
+## v1.89.1 (2026-12-16)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`991511c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/991511cf218d16dac80f755f1c5c817f483b6448))
+
+- **deps**: Update dependency croniter to v8
+  ([`538e043`](http://gitea.alexlebens.dev/alexlebens/docs/commit/538e04367129cec7e8c62087272fbfe284076968))
+
+- **deps**: Update dependency prettier to v3.10.3
+  ([`5afb93c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5afb93ceac3568997565ae7adc4b4c32eb5c21d5))
+
+- **deps**: Update dependency pyyaml to v6.0.5
+  ([`7a8ef9d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7a8ef9da731a98ed980c6b7f2f4fcc716503b2d6))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`dff9182`](http://gitea.alexlebens.dev/alexlebens/docs/commit/dff9182cc05e3c8b0bf0329b0c76d3a3631ccf17))
+
+- Auto-sync documentation infrastructure
+  ([`6e95c63`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6e95c63420574d480319289c01fdbd21080b4682))
+
+- Auto-sync documentation infrastructure
+  ([`4896dd7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4896dd7b4dba0c177a1a848ef85301c7d2b3e435))
+
+- Auto-sync documentation infrastructure
+  ([`486df06`](http://gitea.alexlebens.dev/alexlebens/docs/commit/486df06284b353e8c983853bd0eb1b41b4b5e103))
+
+- **bgp-routing**: Clarify cilium stays on native routing until VLAN 4 migration
+  ([`8ce3143`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8ce31438904690bf4ce326880afa7fb2ed74e8cb))
+
+- **cl01tl**: Remove stale podAntiAffinity notes from jellyfin and plex
+  ([`1058a3d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1058a3d3196cca09885c405d4369120fd09384c2))
+
+- **rook-ceph**: Note control-plane scheduling for operator
+  ([`e8ac033`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e8ac033a2dbc0d476bbc9de5cd12a31e997fb17d))
+
+
 ## v1.89.0 (2026-12-14)
 
 ### Chores
