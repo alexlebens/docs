@@ -29,7 +29,7 @@ BGP peering is established between each Kubernetes worker node and the UniFi UDM
 | :------------------- | :----------------- | :--------------------------------------------------- |
 | **Local ASN**        | `64513`            | Autonomous System Number for Cilium worker nodes     |
 | **Peer ASN**         | `64512`            | Autonomous System Number for Ubiquiti UDM-Pro        |
-| **Peer Address**     | `10.232.0.1`       | Gateway IP of the UDM-Pro on the cluster subnet      |
+| **Peer Address**     | `10.236.0.1`       | Gateway IP of the UDM-Pro on the `cl01tl` VLAN 4 subnet |
 | **Transport Port**   | `179/TCP`          | Standard BGP peering port                            |
 | **Address Family**   | `ipv4` / `unicast` | IPv4 unicast routing table                           |
 | **Hold Time**        | `90s`              | Time before tearing down peering if keepalives cease |
@@ -39,15 +39,17 @@ BGP peering is established between each Kubernetes worker node and the UniFi UDM
 | **Node Scope**       | BGP peer nodes     | Selected via `bgp-peer=true` label                   |
 
 > [!NOTE]
-> `cl01tl` runs `routingMode: native` with `autoDirectNodeRoutes: true` and `directRoutingSkipUnreachable: true` during the rolling migration from Tanuki (VLAN 3, `10.232.0.0/22`) to `cl01tl` (VLAN 4, `10.236.0.0/24`) so same-subnet nodes use direct L2 routes (avoiding asymmetric routing through the UDM-Pro) while cross-subnet `PodCIDR` traffic falls back to the UDM-Pro BGP table (enabling `routingMode: tunnel` alongside WireGuard causes heavy kernel CPU overhead from double encapsulation). A second `CiliumBGPClusterConfig` (`cilium-bgp-vlan4`) peers `bgp-peer=true, bgp-vlan=4` nodes with `10.236.0.1` via FRR dynamic `bgp listen range 10.236.0.0/24` while Tanuki nodes continue peering with `10.232.0.1`.
+> `cl01tl` runs on VLAN 4 (`10.236.0.0/24`) with `routingMode: native`, `autoDirectNodeRoutes: true`, and `directRoutingSkipUnreachable: true`. All 5 NUC nodes carry `bgp-peer=true, bgp-vlan=4` and peer with `10.236.0.1` via FRR dynamic `bgp listen range 10.236.0.0/24`.
 
 #### Participating Nodes
 
-All Intel NUC nodes with the `bgp-peer=true` label peer with the UDM-Pro:
+All Intel NUC nodes with the `bgp-peer=true, bgp-vlan=4` labels peer with the UDM-Pro:
 
-- `talos-8k1-aii` (`10.232.1.15`)
-- `talos-cp0-5ig` (`10.232.1.21`)
-- `talos-v3c-hef` (`10.232.1.22`)
+- `talos-8k1-aii` (`10.236.0.11`)
+- `talos-wm8-yv6` (`10.236.0.12`)
+- `talos-epi-gqb` (`10.236.0.13`)
+- `talos-cp0-5ig` (`10.236.0.21`)
+- `talos-v3c-hef` (`10.236.0.22`)
 
 ---
 
@@ -75,25 +77,27 @@ When a service requests a LoadBalancer IP from this pool, Cilium assigns the add
 
 ```mermaid
 graph TD
-    Client["Client / Internet"] --> UDM["Ubiquiti UDM-Pro<br/>(10.232.0.1, AS 64512)"]
+    Client["Client / Internet"] --> UDM["Ubiquiti UDM-Pro<br/>(10.236.0.1, AS 64512)"]
 
     subgraph BGP_ECMP["Equal-Cost Multi-Path (ECMP)"]
-        UDM -. BGP Route .-> W1["NUC 1: talos-8k1-aii<br/>(10.232.1.15, AS 64513)"]
-        UDM -. BGP Route .-> W2["NUC 2: talos-cp0-5ig<br/>(10.232.1.21, AS 64513)"]
-        UDM -. BGP Route .-> W3["NUC 3: talos-v3c-hef<br/>(10.232.1.22, AS 64513)"]
+        UDM -. BGP Route .-> N1["talos-8k1-aii<br/>(10.236.0.11, AS 64513)"]
+        UDM -. BGP Route .-> N2["talos-wm8-yv6<br/>(10.236.0.12, AS 64513)"]
+        UDM -. BGP Route .-> N3["talos-epi-gqb<br/>(10.236.0.13, AS 64513)"]
+        UDM -. BGP Route .-> W1["talos-cp0-5ig<br/>(10.236.0.21, AS 64513)"]
+        UDM -. BGP Route .-> W2["talos-v3c-hef<br/>(10.236.0.22, AS 64513)"]
     end
 
-    W1 --> eBPF1["Cilium eBPF socketLB"]
-    W2 --> eBPF2["Cilium eBPF socketLB"]
-    W3 --> eBPF3["Cilium eBPF socketLB"]
+    N1 --> eBPF1["Cilium eBPF socketLB"]
+    N2 --> eBPF1
+    N3 --> eBPF1
+    W1 --> eBPF1
+    W2 --> eBPF1
 
     eBPF1 --> Pods["Application Pods<br/>(Native PodCIDR 10.244.0.0/16)"]
-    eBPF2 --> Pods
-    eBPF3 --> Pods
 ```
 
-1. **Route Learning:** The UDM-Pro receives three identical BGP path advertisements for each `/32` LoadBalancer IP, with next-hops `10.232.1.15`, `10.232.1.21`, and `10.232.1.22`.
-2. **ECMP Hashing:** The UDM-Pro programs a multi-path route into its hardware/kernel routing table, distributing traffic across all three NUC nodes using 5-tuple flow hashing.
+1. **Route Learning:** The UDM-Pro receives identical BGP path advertisements for each `/32` LoadBalancer IP from all 5 NUC nodes (`10.236.0.11`, `.12`, `.13`, `.21`, `.22`).
+2. **ECMP Hashing:** The UDM-Pro programs a multi-path route into its hardware/kernel routing table, distributing traffic across all 5 NUC nodes using 5-tuple flow hashing.
 3. **eBPF Packet Processing:** When a packet reaches any NUC node, Cilium's eBPF socket-level load balancing (`socketLB`) intercepts the packet and translates the destination directly to the backend Pod IP, avoiding kube-proxy iptables overhead and unnecessary node hops.
 
 ---
@@ -107,12 +111,9 @@ To establish peering with Cilium, BGP must be enabled and configured on the UniF
     - Toggle **BGP** to `Enabled`.
     - Set **Router ASN** to `64512`.
 
-2. **Add BGP Neighbors:**
-    - Add each NUC node as an active neighbor:
-        - **Neighbor IP:** `10.232.1.15` (talos-8k1-aii) | **Remote ASN:** `64513`
-        - **Neighbor IP:** `10.232.1.21` (talos-cp0-5ig) | **Remote ASN:** `64513`
-        - **Neighbor IP:** `10.232.1.22` (talos-v3c-hef) | **Remote ASN:** `64513`
-    - Enable **Multi-Path (ECMP)** in UniFi to ensure routes from all three peers are installed concurrently.
+2. **Add BGP Dynamic Neighbor Range:**
+    - Configure FRR on the UDM-Pro with `bgp listen range 10.236.0.0/24 peer-group K8S_WORKERS` (remote ASN `64513`), accepting peering automatically from all 5 `cl01tl` NUC nodes (`10.236.0.11`, `.12`, `.13`, `.21`, `.22`).
+    - Enable **Multi-Path (ECMP)** (`maximum-paths 8`) in UniFi to ensure routes from all peers are installed concurrently.
 
 3. **Verify Routes in UniFi:**
     - In the UniFi Network UI under **Routing Tables**, verify the advertised prefixes (`10.234.0.30/32` through `10.234.0.35/32` and worker PodCIDRs `10.244.0.0/16`) appear as dynamic BGP routes with multiple next-hops.
