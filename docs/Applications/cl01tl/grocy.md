@@ -54,7 +54,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v4.7.1-ls344`
+- **Version:** `v4.8.0-ls355`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/grocy)
 - **App Sources:**
     - [grocy.info](https://grocy.info)
