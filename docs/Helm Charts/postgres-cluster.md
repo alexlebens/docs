@@ -22,7 +22,7 @@ icon: simple/postgresql
 
 ## Overview
 
-The `postgres-cluster` chart (`v9.1.0`, targeting CloudNativePG `v1.30.2`) is a high-level wrapper chart designed to deploy production-ready, highly available PostgreSQL clusters using the [CloudNativePG (CNPG)](https://cloudnative-pg.io/) operator.
+The `postgres-cluster` chart (`v10.0.0`, targeting CloudNativePG `v1.31.0`) is a high-level wrapper chart designed to deploy production-ready, highly available PostgreSQL clusters using the [CloudNativePG (CNPG)](https://cloudnative-pg.io/) operator.
 
 Deploying a stateful database in Kubernetes requires addressing backups, continuous write-ahead log (WAL) archiving, automated failover, connection pooling, credential lifecycle management, and major version upgrades. This chart packages all of these concerns into a unified, GitOps-friendly interface:
 
@@ -130,10 +130,11 @@ When you increment `cluster.imageCatalogRef.major` (e.g. `19` → `20`) or updat
 | `cluster.primaryUpdateMethod`           | string  | `"switchover"`                 | Rolling update strategy: `"switchover"` or `"restart"`.                                                                         |
 | `cluster.primaryUpdateStrategy`         | string  | `"unsupervised"`               | Primary rollout mode: `"unsupervised"` or `"supervised"`.                                                                       |
 | `cluster.storage.size`                  | string  | `"10Gi"`                       | Data volume size for database files.                                                                                            |
-| `cluster.storage.storageClass`          | string  | `"local-path"`                 | StorageClass for data PVCs.                                                                                                     |
+| `cluster.storage.storageClass`          | string  | `"local-storage"`              | StorageClass for data PVCs.                                                                                                     |
 | `cluster.storage.resizeInUseVolumes`    | boolean | `null`                         | Override PVC online expansion behavior (`null` uses CNPG default `true`).                                                       |
 | `cluster.walStorage.enabled`            | boolean | `true`                         | Dedicated storage volume for Write-Ahead Logs (WAL).                                                                            |
 | `cluster.walStorage.size`               | string  | `"2Gi"`                        | Dedicated WAL volume size.                                                                                                      |
+| `cluster.walStorage.storageClass`       | string  | `"local-storage"`              | StorageClass for WAL PVCs.                                                                                                      |
 | `cluster.walStorage.resizeInUseVolumes` | boolean | `null`                         | Override WAL PVC online expansion behavior (`null` uses CNPG default `true`).                                                   |
 | `cluster.inheritedMetadata.labels`      | object  | `{}`                           | Labels inherited by all objects created by the CNPG `Cluster` (including pods).                                                 |
 | `cluster.inheritedMetadata.annotations` | object  | `{}`                           | Annotations inherited by all `Cluster` objects, merged over the automatic `match-regex.version-checker.io/postgres` annotation. |
@@ -252,11 +253,11 @@ postgres-cluster:
             name: postgresql-standard-trixie
             major: 19
         storage:
-            storageClass: local-path
+            storageClass: local-storage
             size: 20Gi
         walStorage:
             enabled: true
-            storageClass: local-path
+            storageClass: local-storage
             size: 5Gi
         resources:
             requests:

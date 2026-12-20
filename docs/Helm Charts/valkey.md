@@ -1,6 +1,6 @@
 ---
 title: valkey
-description: High-performance, open-source key-value datastore and cache with Ceph persistence and built-in alerts.
+description: High-performance, open-source key-value datastore and cache with TopoLVM local persistence and built-in alerts.
 icon: simple/redis
 ---
 
@@ -25,7 +25,7 @@ The `valkey` chart packages [Valkey](https://valkey.io)—the Linux Foundation's
 
 Rather than running an unmonitored single-instance cache without persistence, this chart wraps the upstream `valkey-helm` dependency with opinionated infrastructure configurations:
 
-- **Persistent Storage:** Configured for [Rook-Ceph](../Applications/cl01tl/rook-ceph.md) block storage (`ceph-block`) to preserve dataset state across restarts and node maintenance.
+- **Persistent Storage:** Configured for [TopoLVM](../Applications/cl01tl/topolvm.md) thin-provisioned local storage (`local-storage`) to preserve dataset state across restarts with low latency.
 - **High Availability Topology:** Deploys a primary node with 2 read replicas by default for failover resilience.
 - **Lightweight Health Probes:** Uses in-process `tcpSocket` probes on port `6379` by default to avoid `runc exec` container-fork overhead across high-density nodes.
 - **Embedded Metrics Exporter:** Runs `oliver006/redis_exporter` as a lightweight sidecar, exporting detailed engine metrics to Prometheus via `ServiceMonitor`.
@@ -39,16 +39,14 @@ All chart options are organized under the `valkey` root namespace to mirror upst
 
 ### Core & Storage
 
-| Parameter                                 | Type    | Default              | Description                                         |
-| :---------------------------------------- | :------ | :------------------- | :-------------------------------------------------- |
-| `valkey.image.repository`                 | string  | `"valkey/valkey"`    | Valkey container image repository.                  |
-| `valkey.image.tag`                        | string  | `"9.1.2@sha256:..."` | Pinned image version with digest SHA.               |
-| `valkey.replica.replicas`                 | integer | `2`                  | Number of read replicas. Set to `0` for standalone. |
-| `valkey.dataStorage.enabled`              | boolean | `false`              | Enable persistent storage on primary node.          |
-| `valkey.dataStorage.className`            | string  | `"ceph-block"`       | StorageClass for primary PVC.                       |
-| `valkey.dataStorage.requestedSize`        | string  | `"1Gi"`              | Size of primary data disk.                          |
-| `valkey.replica.persistence.storageClass` | string  | `"ceph-block"`       | StorageClass for replica PVCs.                      |
-| `valkey.replica.persistence.size`         | string  | `"1Gi"`              | Size of replica data disks.                         |
+| Parameter                        | Type    | Default              | Description                                         |
+| :------------------------------- | :------ | :------------------- | :-------------------------------------------------- |
+| `valkey.image.repository`        | string  | `"valkey/valkey"`    | Valkey container image repository.                  |
+| `valkey.image.tag`               | string  | `"9.2.2@sha256:..."` | Pinned image version with digest SHA.               |
+| `valkey.replica.replicas`        | integer | `2`                  | Number of read replicas. Set to `0` for standalone. |
+| `valkey.persistence.enabled`     | boolean | `true`               | Enable persistent storage for Valkey pods.          |
+| `valkey.persistence.storageClass`| string  | `"local-storage"`    | StorageClass for persistent data volumes.           |
+| `valkey.persistence.size`        | string  | `"1Gi"`              | Size of persistent data volumes.                    |
 
 ### Health Probes
 
