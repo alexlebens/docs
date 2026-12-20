@@ -2,6 +2,8 @@
 title: RPI Local Routing
 description: Routing settings on Raspberry Pi nodes
 icon: simple/raspberrypi
+status: archived
+completed: 2026-12-20
 ---
 
 <h1 align="center">RPI Local Routing</h1>
@@ -14,6 +16,9 @@ icon: simple/raspberrypi
 </br>
 
 ### Reason
+
+> [!NOTE]
+> **Archived:** This workaround is no longer needed now that `cl01tl` runs on its own dedicated VLAN 4 (`10.236.0.0/24`), separate from VLAN 3 (`10.232.0.0/22`). Traffic between `ps02sn`/`ps08rp`/`ps09rp` and `10.234.0.0/24` now routes symmetrically through the UDM-Pro without static host routes.
 
 Since the cluster is using BGP and the RaspberryPis are on its VLAN I need to create routes that allow them to persist the route with multi-path ECMP.
 

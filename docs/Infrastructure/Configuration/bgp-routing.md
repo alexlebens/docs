@@ -122,9 +122,9 @@ To establish peering with Cilium, BGP must be enabled and configured on the UniF
 
 ### Intra-VLAN Considerations
 
-Because the Kubernetes worker nodes and several bare-metal devices (such as Raspberry Pis) reside on the same L2 broadcast domain (`10.232.0.0/23`), traffic between those hosts and the LoadBalancer subnet (`10.234.0.0/24`) would normally route through the UDM-Pro default gateway, causing asymmetric return paths.
+Previously, when `cl01tl` worker nodes and standalone hosts (`ps02sn`, `ps08rp`, `ps09rp`) shared the same L2 broadcast domain (`10.232.0.0/22`), traffic between those hosts and the LoadBalancer subnet (`10.234.0.0/24`) caused asymmetric return paths.
 
-To resolve this, local LAN hosts that frequently communicate with cluster LoadBalancer IPs maintain explicit static ECMP routes. See [RPI Local Routing](rpi-local-routing.md) for how this is configured on standalone hosts.
+Now that `cl01tl` runs on its own dedicated VLAN 4 (`10.236.0.0/24`), traffic between VLAN 3 hosts and `10.234.0.0/24` routes symmetrically through the UDM-Pro and static ECMP host routes are no longer required. See the archived [RPI Local Routing](rpi-local-routing.md) page for historical reference.
 
 ---
 
