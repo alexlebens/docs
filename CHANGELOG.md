@@ -2,6 +2,46 @@
 
 <!-- version list -->
 
+## v1.89.2 (2026-12-20)
+
+### Chores
+
+- **deps**: Update dependency ruff to v0.17.8
+  ([`8ec5530`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8ec5530a232a20c74ea19dd2c543507683cc54ea))
+
+- **deps**: Update dependency uv to v0.13.16
+  ([`3abcff5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3abcff547b4e287d6b8d32b995d3dfc32d36f4c4))
+
+- **deps**: Update dependency uv to v0.13.17
+  ([`538cdfd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/538cdfdef12d308b980a680348c464a09d142181))
+
+- **deps**: Update zensical to v0.1.7
+  ([`1fb7d26`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1fb7d26b7bc74e8e156885aa2887d1d3b8e4fbec))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`c7fcb55`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c7fcb55b50483c21063d3567287f1431115985e9))
+
+- Auto-sync documentation infrastructure
+  ([`af3ca44`](http://gitea.alexlebens.dev/alexlebens/docs/commit/af3ca44b8e0b2fe68c5d955d01eb741e137eccf0))
+
+- Auto-sync documentation infrastructure
+  ([`02ac303`](http://gitea.alexlebens.dev/alexlebens/docs/commit/02ac303fb24c488f66a3801bfbcf62395f10a7a3))
+
+- Auto-sync documentation infrastructure
+  ([`41b10f9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/41b10f9c858a3ad95a6fdf70af092ceda74be0dc))
+
+- Auto-sync documentation infrastructure
+  ([`d81a760`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d81a760c0d5f02854b4c5b3ed8a1d889cd62f9b0))
+
+- Auto-sync documentation infrastructure
+  ([`0723b3a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0723b3aff487e2ba34e8aff2ebd8d3e63d8931ca))
+
+- **kube-prometheus-stack**: List temperatures dashboard
+  ([`6cb0915`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6cb09158d600de65713580d924e50346dbc69017))
+
+
 ## v1.89.1 (2026-12-16)
 
 ### Chores
