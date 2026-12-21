@@ -21,7 +21,7 @@ icon: material/server-network
 
 Provides low-latency, high-performance in-cluster S3 object storage (**Tier B (`b_cl01tl`)**) running as a dedicated, distributed 3-node cluster across Talos worker nodes in `cl01tl`.
 
-Backed by local NVMe solid-state storage via [Local Path Provisioner](./local-path-provisioner.md) with a replication factor of 3 and strict pod anti-affinity scheduling across cluster worker nodes. Managed declaratively by the [Garage Operator](./garage-operator.md).
+Backed by local NVMe solid-state storage via [TopoLVM](./topolvm.md) with a replication factor of 3 and strict pod anti-affinity scheduling across cluster worker nodes. Managed declaratively by the [Garage Operator](./garage-operator.md).
 
 Primarily used for latency-sensitive interactive web application data, user uploads, markdown assets, and immediate application objects provisioned through the [`s3-bucket`](../../Helm%20Charts/s3-bucket.md) chart (e.g. Reactive Resume, Memos, LibreChat, Web Assets).
 

@@ -16,7 +16,7 @@ icon: simple/kubernetes
 
 ## Notes
 
-TopoLVM provides dynamic, capacity-aware local block storage on Talos NVMe drives using LVM2 thin provisioning. It replaces [Local Path Provisioner](./local-path-provisioner.md) with true CSI semantics—including volume expansion, CSI snapshots, storage capacity tracking, and overprovisioning.
+TopoLVM provides dynamic, capacity-aware local block storage on Talos NVMe drives using LVM2 thin provisioning. It replaces Local Path Provisioner with true CSI semantics—including volume expansion, CSI snapshots, storage capacity tracking, and overprovisioning.
 
 Underlying `topolvm-vg` volume groups are provisioned declaratively via the `topolvm-node` Talos patch (`talos/patches/topolvm-node.yaml`), which allocates a raw partition (`r-topolvm-raw`) and loads the `dm_thin_pool` kernel module. On startup, the `lvmd` DaemonSet's `init-thin-pool` init container creates the `thin-pool` LV inside `topolvm-vg` if it does not already exist.
 

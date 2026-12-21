@@ -21,7 +21,7 @@ Intel NUC 10 Performance NUC10i7FNHN Barebone System. Used as a node in the Talo
 
 The SATA disk is used by [Rook](../../Applications/cl01tl/rook-ceph) for the storage cluster.
 
-The NVME is used by the OS, Ephemeral storage, and fast [Local Storage](../../Applications/cl01tl/local-path-provisioner.md).
+The NVME is used by the OS, Ephemeral storage, and fast [TopoLVM](../../Applications/cl01tl/topolvm.md).
 
 ### Installed Components
 
