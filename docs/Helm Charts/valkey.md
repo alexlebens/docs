@@ -47,6 +47,8 @@ All chart options are organized under the `valkey` root namespace to mirror upst
 | `valkey.persistence.enabled`     | boolean | `true`               | Enable persistent storage for Valkey pods.          |
 | `valkey.persistence.storageClass`| string  | `"local-storage"`    | StorageClass for persistent data volumes.           |
 | `valkey.persistence.size`        | string  | `"1Gi"`              | Size of persistent data volumes.                    |
+| `valkey.nodeSelector`            | object  | `control-plane: ""`  | Pins Valkey pods to control-plane nodes by default. |
+| `valkey.tolerations`             | list    | `PreferNoSchedule`   | Tolerates control-plane `PreferNoSchedule` taint.   |
 
 ### Health Probes
 

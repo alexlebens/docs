@@ -22,7 +22,7 @@ icon: simple/postgresql
 
 ## Overview
 
-The `postgres-cluster` chart (`v10.0.0`, targeting CloudNativePG `v1.31.0`) is a high-level wrapper chart designed to deploy production-ready, highly available PostgreSQL clusters using the [CloudNativePG (CNPG)](https://cloudnative-pg.io/) operator.
+The `postgres-cluster` chart (`v10.1.0`, targeting CloudNativePG `v1.31.0`) is a high-level wrapper chart designed to deploy production-ready, highly available PostgreSQL clusters using the [CloudNativePG (CNPG)](https://cloudnative-pg.io/) operator.
 
 Deploying a stateful database in Kubernetes requires addressing backups, continuous write-ahead log (WAL) archiving, automated failover, connection pooling, credential lifecycle management, and major version upgrades. This chart packages all of these concerns into a unified, GitOps-friendly interface:
 
@@ -148,7 +148,7 @@ When you increment `cluster.imageCatalogRef.major` (e.g. `19` → `20`) or updat
 | `cluster.seccompProfile`            | object  | `{"type": "RuntimeDefault"}`  | Seccomp profile applied at pod/container level (`RuntimeDefault` by default).                                     |
 | `cluster.podSecurityContext`        | object  | `{}`                          | Additional pod-level `SecurityContext` settings on PostgreSQL instances.                                          |
 | `cluster.securityContext`           | object  | `{}`                          | Additional container-level `SecurityContext` settings on PostgreSQL instances.                                    |
-| `cluster.affinity`                  | object  | `enablePodAntiAffinity: true` | Instance anti-affinity across nodes (`topologyKey: kubernetes.io/hostname`).                                      |
+| `cluster.affinity`                  | object  | `enablePodAntiAffinity: true` | Instance anti-affinity across nodes (`topologyKey: kubernetes.io/hostname`), pinned to control-plane nodes via `nodeSelector` and `PreferNoSchedule` `tolerations`. |
 | `cluster.topologySpreadConstraints` | list    | `[]`                          | Pod topology spread constraints for scheduling across zones/hosts.                                                |
 | `cluster.nodeMaintenanceWindow`     | object  | `{}`                          | Controlled node drain configuration (`inProgress`, `reusePVC`) during node OS upgrades.                           |
 | `cluster.startDelay`                | integer | `null`                        | Maximum startup wait in seconds (`null` uses CNPG default; accepts `0`).                                          |
