@@ -35,13 +35,13 @@ Primarily used for latency-sensitive interactive web application data, user uplo
 
 ### Storage & Replication Configuration
 
-| Setting                | Value                    | Description                                                 |
-| ---------------------- | ------------------------ | ----------------------------------------------------------- |
-| **Replication Factor** | `3`                      | Full 3-way data redundancy across nodes                     |
-| **Metadata Volume**    | `10Gi` (`local-storage`) | Fast local NVMe metadata store per node                     |
+| Setting                | Value                     | Description                                                 |
+| ---------------------- | ------------------------- | ----------------------------------------------------------- |
+| **Replication Factor** | `3`                       | Full 3-way data redundancy across nodes                     |
+| **Metadata Volume**    | `10Gi` (`local-storage`)  | Fast local NVMe metadata store per node                     |
 | **Data Volume**        | `150Gi` (`local-storage`) | Local NVMe object block store per node                      |
-| **Compression**        | `none`                   | Minimized CPU latency for high-throughput app I/O           |
-| **Pod Anti-Affinity**  | `kubernetes.io/hostname` | Guarantees pods schedule onto distinct physical Talos nodes |
+| **Compression**        | `none`                    | Minimized CPU latency for high-throughput app I/O           |
+| **Pod Anti-Affinity**  | `kubernetes.io/hostname`  | Guarantees pods schedule onto distinct physical Talos nodes |
 
 ### OpenBao Secrets Integration
 

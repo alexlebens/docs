@@ -33,10 +33,11 @@ Plugs are connected to the homelab UPS and desktop surge protector to monitor to
 
 ## Deployed Resources
 
-| Component              | Details                           |
-| ---------------------- | --------------------------------- |
-| **Compute (Requests)** | `4m` CPU / `60Mi` Memory          |
-| **Observability**      | ServiceMonitor, Grafana Dashboard |
+| Component              | Details                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `4m` CPU / `60Mi` Memory                                                              |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`sp-desktop.alexlebens.dev, sp-server.alexlebens.dev`) |
+| **Observability**      | ServiceMonitor, Grafana Dashboard                                                     |
 
 ## Schedules & Backups
 

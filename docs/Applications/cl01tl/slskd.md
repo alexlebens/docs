@@ -36,7 +36,7 @@ In the homelab, slskd is integrated downstream of [Lidarr](./lidarr.md) to locat
 | Component              | Details                                                                      |
 | ---------------------- | ---------------------------------------------------------------------------- |
 | **Compute (Requests)** | `257m` CPU / `570Mi` Memory                                                  |
-| **Storage Requested**  | 1Gi Total &mdash; `1Gi` (nfs-client)                                         |
+| **Storage Requested**  | 2Gi Total &mdash; `1Gi` (ceph-block), `1Gi` (nfs-client)                     |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`slskd.alexlebens.dev`), Gluetun VPN (Airvpn) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                           |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                               |

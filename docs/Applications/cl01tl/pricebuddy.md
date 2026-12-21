@@ -35,7 +35,7 @@ PriceBuddy tracks product prices and stock availability across online stores usi
 
 | Component              | Details                                                     |
 | ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `65m` CPU / `450Mi` Memory                                  |
+| **Compute (Requests)** | `25m` CPU / `450Mi` Memory                                  |
 | **Storage Requested**  | 10Gi Total &mdash; `5Gi` (ceph-block), `5Gi` (local-path)   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`pricebuddy.alexlebens.dev`) |
 | **Database / Cache**   | MariaDB                                                     |

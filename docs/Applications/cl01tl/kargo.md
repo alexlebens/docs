@@ -48,6 +48,15 @@ Declarative GitOps promotion engine on `cl01tl` that automates Helm manifest ren
 - **Prometheus Alerts**: `PrometheusRule/kargo` fires Alertmanager → [ntfy](./ntfy.md) alerts for `KargoPromotionStepFailed`, `KargoStageNotReady`, and `KargoControllerDown`.
 - **Probers**: Health endpoints (`/healthz`) are monitored internally (`http://kargo-api.kargo:80/healthz`) and externally (`https://kargo.alexlebens.dev/healthz`) via Blackbox probes.
 
+## Deployed Resources
+
+| Component              | Details                                                |
+| ---------------------- | ------------------------------------------------------ |
+| **Compute (Requests)** | `65m` CPU / `320Mi` Memory                             |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`kargo.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                   |
+| **Observability**      | Blackbox Probe, ServiceMonitor                         |
+
 ## Schedules & Backups
 
 _No automated backup schedules configured for this application._

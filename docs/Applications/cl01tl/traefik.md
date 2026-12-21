@@ -31,10 +31,11 @@ Traefik acts as the primary ingress controller and Gateway API implementation fo
 
 ## Deployed Resources
 
-| Component              | Details                                           |
-| ---------------------- | ------------------------------------------------- |
-| **Compute (Requests)** | `50m` CPU / `170Mi` Memory                        |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard |
+| Component              | Details                                                         |
+| ---------------------- | --------------------------------------------------------------- |
+| **Compute (Requests)** | `50m` CPU / `170Mi` Memory                                      |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`traefik-cl01tl.alexlebens.dev`) |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard               |
 
 ## Schedules & Backups
 
