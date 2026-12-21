@@ -69,7 +69,8 @@ Designed for modern web applications that natively implement OIDC authentication
 | `client.callbackUrls`      | list    | `[]`                    | List of allowed redirect URIs. Auto-generated in `oauth` mode; required in `oidc` mode.       |
 | `client.isPublic`          | boolean | `false`                 | Mark as a public client (PKCE without a client secret; omits `clientSecretRef` and `ExternalSecret`). |
 | `client.pkceEnabled`       | boolean | `true`                  | Enforce Proof Key for Code Exchange (PKCE).                                                   |
-| `client.skipConsent`       | boolean | `true`                  | Skip user consent approval prompt upon login.                                                 |
+| `client.skipConsent`              | boolean | `true`                  | Skip user consent approval prompt upon login.                                                       |
+| `client.requiresReauthentication` | boolean | `false`                 | Require users to re-authenticate with their passkey even with an active Pocket ID session.          |
 | `client.allowedUserGroups` | list    | `[{"name":"user",...}]` | Pocket ID groups authorized to access this client.                                            |
 
 ### Logo & Dashboard Branding

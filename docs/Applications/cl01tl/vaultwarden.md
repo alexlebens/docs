@@ -27,7 +27,7 @@ Vaultwarden is an alternative, lightweight Bitwarden-compatible password and sec
 ### Key Features
 
 - **Bitwarden Client Compatibility:** Integrates with official Bitwarden browser extensions, desktop applications, and mobile apps.
-- **Single Sign-On (SSO):** Authenticates via native OpenID Connect (OIDC) against Pocket ID with PKCE and email matching.
+- **Single Sign-On (SSO):** Authenticates via native OpenID Connect (OIDC) against Pocket ID with PKCE, email matching, Trusted Device Encryption (`SSO_TRUSTED_DEVICE_ENCRYPTION`), and forced passkey re-authentication (`requiresReauthentication`). Direct master-password break-glass logins disable 2FA remembering (`DISABLE_2FA_REMEMBER`).
 - **PostgreSQL Database Backend:** Persists vaults to CloudNativePG PostgreSQL 18 with automated daily S3 backups.
 - **Dual Ingress Connectivity:** Exposed through Traefik Gateway (`passwords.alexlebens.dev`) and Cloudflare Tunnels (`cloudflared`, 2 replicas with `minAvailable: 1` `PodDisruptionBudget`).
 - **High Availability:** Runs as a `Recreate` singleton on `ceph-block` RWO storage with `homelab.alexlebens.dev/ha-pre-evict: "true"`, `tolerationSeconds: 30`, tuned 2s readiness/startup probes, and a 3-instance CloudNativePG cluster (`switchoverDelay: 30`).
@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.37.5`
+- **Version:** `1.38.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/vaultwarden)
 - **App Sources:**
     - [github.com/dani-garcia/vaultwarden](https://github.com/dani-garcia/vaultwarden)
