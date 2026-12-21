@@ -1,7 +1,7 @@
 ---
 title: Garage Cluster B
 description: >-
-    In-cluster 3-node NVMe S3 object storage cluster running across Talos nodes in cl01tl.
+    In-cluster 5-node NVMe S3 object storage cluster running across Talos nodes in cl01tl.
 icon: material/server-network
 ---
 
@@ -9,7 +9,7 @@ icon: material/server-network
 
 <figure markdown="span">
   ![Garage](/images/logos/garage.webp){ width="300" loading=lazy .no-image-shadow }
-  <figcaption>In-cluster 3-node NVMe S3 object storage cluster running across Talos nodes in cl01tl.</figcaption>
+  <figcaption>In-cluster 5-node NVMe S3 object storage cluster running across Talos nodes in cl01tl.</figcaption>
 </figure>
 
 <div align="center">
@@ -19,7 +19,7 @@ icon: material/server-network
 
 ## Notes
 
-Provides low-latency, high-performance in-cluster S3 object storage (**Tier B (`b_cl01tl`)**) running as a dedicated, distributed 3-node cluster across Talos nodes in `cl01tl`.
+Provides low-latency, high-performance in-cluster S3 object storage (**Tier B (`b_cl01tl`)**) running as a dedicated, distributed 5-node cluster across Talos nodes in `cl01tl`.
 
 Backed by local NVMe solid-state storage via [TopoLVM](./topolvm.md) with a replication factor of 3 and strict pod anti-affinity scheduling across cluster worker nodes. Managed declaratively by the [Garage Operator](./garage-operator.md).
 

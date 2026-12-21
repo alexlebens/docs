@@ -13,7 +13,7 @@ icon: material/database-outline
 Object storage across the homelab infrastructure is unified into a standardized multi-tier architecture designed to isolate heavy I/O workloads from latency-sensitive application traffic. Each tier is named with a letter prefix and location/host identifier:
 
 1. **Tier A (`a_ps02sn` / `a`)**: Primary on-premise bulk S3 storage powered by native Garage v2 running directly on DSM (`ps02sn`). Backed by Synology SHR-1 disk pools.
-2. **Tier B (`b_cl01tl` / `b`)**: In-cluster Kubernetes 3-node Garage cluster running across Talos nodes in `cl01tl`. Backed by TopoLVM NVMe `local-storage` for ultra-low latency.
+2. **Tier B (`b_cl01tl` / `b`)**: In-cluster Kubernetes 5-node Garage cluster running across Talos nodes in `cl01tl`. Backed by TopoLVM NVMe `local-storage` for ultra-low latency.
 3. **Tier C (`c_ps10rp` / `c`)**: Secondary on-premise storage powered by Garage v2 on Raspberry Pi (`ps10rp`).
 4. **Tier D (`d_cs01bb` / `d`)**: Offsite Disaster Recovery cloud storage in Backblaze B2 (`cs01bb`, region `us-east-005`).
 
