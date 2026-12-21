@@ -23,10 +23,10 @@ Underlying `topolvm-vg` volume groups are provisioned declaratively via the `top
 ### Key Features
 
 - **LVM Thin Provisioning:** Uses device class `ssd` backed by `topolvm-vg/thin-pool` (`overprovision-ratio: 10.0`, `spare-gb: 10`).
-- **StorageClass `local-storage`:** XFS filesystem, `WaitForFirstConsumer` binding mode, `allowVolumeExpansion: true`, and `isDefaultClass: false` during migration.
+- **StorageClass `local-storage`:** XFS filesystem, `WaitForFirstConsumer` binding mode, `allowVolumeExpansion: true`, and `isDefaultClass: false` (Ceph `ceph-block` remains the cluster default StorageClass).
 - **Native Capacity Tracking:** Uses Kubernetes `CSIStorageCapacity` (`controller.storageCapacityTracking.enabled: true`) instead of a custom scheduler extender.
 - **CSI Snapshots Enabled:** Integrated with `snapshot-controller` (`snapshot.enabled: true`) for local volume snapshots and backup workflows.
-- **Node Selection:** `lvmd` and `topolvm-node` DaemonSets run exclusively on nodes labeled `topolvm-node=topolvm-node` (currently `talos-wm8-yv6` and `talos-epi-gqb`).
+- **Node Selection:** `lvmd` and `topolvm-node` DaemonSets run exclusively on nodes labeled `topolvm-node=topolvm-node` (all 5 `cl01tl` nodes: `talos-8k1-aii`, `talos-wm8-yv6`, `talos-epi-gqb`, `talos-cp0-5ig`, and `talos-v3c-hef`).
 
 ## Deployed Resources
 

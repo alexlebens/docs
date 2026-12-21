@@ -15,7 +15,7 @@ icon: lucide/hard-drive
 
 ## Notes
 
-Intel NUC 11 Pro `NUC11TNHv5` Barebone System. Used as a control plane and workload node in the Talos Kubernetes cluster (`10.232.1.15`, physically located on the right).
+Intel NUC 11 Pro `NUC11TNHv5` Barebone System. Used as a control plane and workload node in the Talos Kubernetes cluster (`10.236.0.11`, physically located on the right).
 
 [PiKVM](../Raspberry%20Pi/pikvm) is used for IP KVM access.
 

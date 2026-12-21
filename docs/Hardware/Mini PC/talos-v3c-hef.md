@@ -15,7 +15,7 @@ icon: lucide/hard-drive
 
 ## Notes
 
-Intel NUC 10 Performance NUC10i7FNHN Barebone System. Used as a node in the Talos Kubernetes cluster (`10.232.1.22`).
+Intel NUC 10 Performance NUC10i7FNHN Barebone System. Used as a node in the Talos Kubernetes cluster (`10.236.0.22`).
 
 [PiKVM](../Raspberry%20Pi/pikvm) is used for IP KVM access.
 
@@ -28,7 +28,7 @@ The NVME is used by the OS, Ephemeral storage, and fast [TopoLVM](../../Applicat
 | Component           | Model                                                              | Description                                       |
 | :------------------ | :----------------------------------------------------------------- | :------------------------------------------------ |
 | **Network Adapter** | [Sonnet Solo 10G](https://www.amazon.com/dp/B07N327RJ2)            | Thunderbolt 3 to SFP+ 10 Gigabit Ethernet Adapter |
-| **Memory**          | [Samsung 32GB DDR4](https://www.amazon.com/dp/B07N124XDS)          | Dual DIMMs for memory                             |
+| **Memory**          | [Samsung 64GB DDR4](https://www.amazon.com/dp/B07N124XDS)          | Dual DIMMs for memory                             |
 | **NVMe Storage**    | [Samsung 970 EVO 500GB](https://www.amazon.com/dp/B07BN4NJ2J?th=1) | M.2 NVMe SSD for fast storage                     |
 | **SATA Storage**    | [Samsung 870 EVO 2TB](https://www.amazon.com/dp/B08QB93S6R)        | 2.5 Inch SATA III SSD for bulk storage            |
 
