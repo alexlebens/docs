@@ -27,6 +27,7 @@ Underlying `topolvm-vg` volume groups are provisioned declaratively via the `top
 - **Native Capacity Tracking:** Uses Kubernetes `CSIStorageCapacity` (`controller.storageCapacityTracking.enabled: true`) instead of a custom scheduler extender.
 - **CSI Snapshots Enabled:** Integrated with `snapshot-controller` (`snapshot.enabled: true`) for local volume snapshots and backup workflows.
 - **Node Selection:** `lvmd` and `topolvm-node` DaemonSets run exclusively on nodes labeled `topolvm-node=topolvm-node` (all 5 `cl01tl` nodes: `talos-8k1-aii`, `talos-wm8-yv6`, `talos-epi-gqb`, `talos-cp0-5ig`, and `talos-v3c-hef`).
+- **Observability:** Prometheus PodMonitors are enabled for `topolvm-node`, `topolvm-lvmd`, and `topolvm-controller`, with a declarative `TopoLVM` Grafana dashboard provisioned in the `storage` folder (Cluster Overview and repeating per-node thin-pool Used/Free/Total, metadata %, overprovisioned available, and VG capacity sections).
 
 ## Deployed Resources
 
