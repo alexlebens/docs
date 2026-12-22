@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.37.5`
+- **Version:** `1.38.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/vaultwarden)
 - **App Sources:**
     - [github.com/dani-garcia/vaultwarden](https://github.com/dani-garcia/vaultwarden)

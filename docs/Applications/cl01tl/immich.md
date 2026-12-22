@@ -60,7 +60,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v4.0.0`
+- **Version:** `v4.0.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/immich)
 - **App Sources:**
     - [github.com/immich-app/immich](https://github.com/immich-app/immich)
