@@ -118,7 +118,7 @@ mise run test:watch
 | `mise run check:bash` | Lint Bash tasks and libraries with `shellcheck` |
 | `mise run check:python` | Lint and format-check Python tasks, libraries, and tests with `ruff` |
 | `mise run check:prettier` | Check formatting of repository files with `prettier --check .` |
-| `mise run check:workflows` | Validate Gitea Actions workflows with `jactionlint` |
+| `mise run check:workflows` | Validate Gitea Actions workflows with `arbitre` |
 | `mise run check:docker` | Validate, lint (`dclint`), and Trivy-scan a Docker Compose directory |
 | `mise run check:tofu` | Format-check, validate, and Trivy-scan OpenTofu configurations |
 | `mise run check:kubeconform` | Validate rendered Helm manifests using `kubeconform` |
