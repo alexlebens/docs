@@ -1,0 +1,125 @@
+---
+title: cl02tl Platform Rollout & ps08rp/ps09rp Subsumption
+description: Phased implementation plan for building out cl02tl platform services, cross-cluster secrets/observability, migrating ps08rp/ps09rp services, and subsuming both Raspberry Pis into cl02tl as workers
+icon: material/layers-triple
+---
+
+<h1 align="center">cl02tl Platform Rollout &amp; ps08rp/ps09rp Subsumption</h1>
+
+<figure markdown="span">
+  ![Kubernetes](/images/logos/kubernetes.webp){ width="250" loading=lazy .no-image-shadow }
+  <figcaption>Incremental roadmap from the live 3-node <code>cl02tl</code> control plane to full platform parity, cross-cluster observability/secrets, out-of-band service migration, and subsuming <code>ps08rp</code>/<code>ps09rp</code> as workers.</figcaption>
+</figure>
+
+</br>
+
+## Overview
+
+- **Related Plans:** [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md) · [Multi-Cluster CI, GitOps & Cross-Repo Automation](multi-cluster-ci-gitops.md)
+
+`cl02tl` is online with a 3-node Raspberry Pi 4 control plane managed by `cl01tl`'s ArgoCD hub. This plan breaks the remaining build-out into independent, bite-sized chunks so each phase can be completed and merged on its own.
+
+### Completed Day-0 Baseline
+
+| Component | State |
+| :--- | :--- |
+| **Control Plane Nodes** | `talos-ibk-qnk` (`10.238.0.11`, `e4:5f:01:5e:de:fc`), `talos-1kd-9rz` (`10.238.0.12`, `e4:5f:01:5e:a3:32`), `talos-ij2-07b` (`10.238.0.13`, `e4:5f:01:5e:df:ce`) |
+| **Versions** | Talos `v1.14.8` (`arm64`), Kubernetes `v1.37.4`, 3-member `etcd` quorum |
+| **DNS & Endpoint** | `https://cl02tl-api.alexlebens.dev:6443` (`external-dns` A records on `cl01tl` `cluster-service-records`) |
+| **Core Charts (`clusters/cl02tl/helm/`)** | `cilium` `1.20.6` (`cluster.id: 2`, `10.245.0.0/16`, BGP ASN `64514`, LB pool `10.237.0.30–.39`, `devices: end0 enabcm6e4ei0`), `coredns` `1.50.10` (`10.112.0.10`), `argocd-manager`, `talos` (`agent-readonly` RBAC) |
+| **Hub-Spoke GitOps** | `cluster-cl02tl` Secret synced from OpenBao `secret/cl01tl/argocd/clusters/cl02tl`; `cl02tl-cilium`, `cl02tl-coredns`, and `application-set-cl02tl` registered in `cl01tl` `stack` |
+| **Dev/CI Access** | `reader@cl02tl` (`os:reader`) in dev container `talosconfig`; `agent-readonly@cl02tl` kubeconfig & `KUBECONFIG_CL02TL` secret |
+
+> [!NOTE]
+> `render-manifests.yaml` is `workflow_dispatch`-only. After merging `clusters/cl02tl/helm/**` changes, run `render-manifests` manually in Gitea Actions with `cluster: cl02tl` (Kargo handles `cl01tl` automatically).
+
+```mermaid
+flowchart LR
+    P1["Phase 1<br/>Core Platform"] --> P2["Phase 2<br/>Secrets, Metrics &amp; Logs"]
+    P2 --> P3["Phase 3<br/>ps08rp/ps09rp Services<br/>&amp; Stateless Offload"]
+    P3 --> P4["Phase 4<br/>Subsume ps08rp &amp; ps09rp<br/>as cl02tl Workers"]
+```
+
+---
+
+## Phase 1 — Core Platform Services
+
+Work through these in order; each is a standalone Helm chart under `clusters/cl02tl/helm/` (with `common-helpers.kargo.enabled: false` until Kargo manages `cl02tl`):
+
+1. **UDM-Pro BGP Peering (manual on UDM-Pro):**
+   - Add FRR BGP neighbor config for `cl02tl` (`ASN 64514`, peers `10.238.0.11`–`.13`, router peer `ASN 64512`) so `10.237.0.30–10.237.0.39` LoadBalancer IPs route across VLANs.
+2. **`metrics-server`** (`kube-system`, add `cl02tl-metrics-server` to `cl01tl` `stack` and keep excluded from `application-set-cl02tl`):
+   - Enables `kubectl top`, HPAs, and resource dashboards.
+3. **`external-secrets`** (depends on Phase 2 OpenBao `auth/k8s-cl02tl` setup):
+   - Points `ClusterSecretStore/openbao` at `https://bao.alexlebens.dev` (requires UDM-Pro firewall allow VLAN 5 → VLAN 4 TCP `443`).
+4. **`cert-manager`**:
+   - Let's Encrypt DNS-01 `ClusterIssuer` using credentials synced from OpenBao via `external-secrets`.
+5. **Ingress (`traefik` + Gateway API CRDs)**:
+   - Bind `traefik-gateway` to `10.237.0.30` for `HTTPRoute`, `TLSOption`, and middleware parity with `cl01tl`.
+   - *(Note: `cilium.gatewayAPI.enabled` stays `false` on `cl02tl` due to Envoy upstream connection timeouts seen on `cl01tl`.)*
+6. **`external-dns`** *(optional, lightweight)*:
+   - Point at PowerDNS/UniFi with a distinct **`txtOwnerId: cl02tl`** so `cl01tl` and `cl02tl` never overwrite each other's records.
+7. **`reloader`**:
+   - Automatic pod rollouts on Secret/ConfigMap updates.
+
+---
+
+## Phase 2 — Cross-Cluster Secrets, Metrics & Logs
+
+Keep `cl02tl` SD-card writes minimal — **no local TSDB, Loki, or databases**.
+
+- **Secrets (`cl02tl` → `cl01tl` OpenBao):**
+  - Enable a dedicated Kubernetes auth mount (`auth/k8s-cl02tl`) in `cl01tl`'s OpenBao.
+  - Attach a scoped read-only policy for `secret/data/cl02tl/*` (plus any explicitly shared keys like ACME/DNS tokens).
+  - Deploy `external-secrets` on `cl02tl` using `ClusterSecretStore/openbao` over HTTPS (`https://bao.alexlebens.dev`).
+- **Metrics & Logs (agent-only):**
+  - Deploy **`alloy`** (+ `kube-state-metrics` and `node-exporter`) on `cl02tl`.
+  - `remote_write` metrics to `cl01tl` Prometheus/Thanos and push logs to `cl01tl` Loki over HTTPS, attaching `cluster="cl02tl"` labels.
+
+---
+
+## Phase 3 — `ps08rp` / `ps09rp` Service Migration & Stateless Offload
+
+Move non-hardware-bound services onto `cl02tl` before touching the physical `ps08rp`/`ps09rp` hosts:
+
+1. **`blackbox-exporter`**: Zero-state, immediate win for out-of-band probing of `cl01tl`.
+2. **`blocky` (DNS)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39` (`externalTrafficPolicy: Local` if client source IP logging is needed).
+3. **`chrony` (NTP)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39`.
+4. **Tier 1 Stateless Offload from `cl01tl`**: See the candidate list in [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md#5-candidate-workloads-to-offload-from-cl01tl) (`unpoller`, `synology-snmp`, `cloudflare-ddns`, `homepage`, `docs`, `blog`, `headlamp`, etc.).
+
+---
+
+## Phase 4 — Subsuming `ps08rp` & `ps09rp` as `cl02tl` Workers
+
+Both hosts are Raspberry Pi 4 (8 GB) nodes that can become `cl02tl`'s 2 workers (`rpi-worker` profile in `clusters/cl02tl/talos/cluster.yaml`, `10.238.0.21` and `10.238.0.22`).
+
+### Pre-Migration Blockers
+
+1. **Hardware-Bound Services:**
+   - **`ps08rp`** runs **`nut-server`** (USB connection to the Eaton UPS). Relocate USB + `nut-server` (e.g., to `ps10rp` or `ps02sn`) before wiping `ps08rp`.
+   - **`ps09rp`** runs **`mediamtx`**. Confirm whether it is still needed or relocate it; `ps09rp` is the easier Pi to subsume first.
+2. **DNS & NTP Bootstrap Loop:**
+   - Both `cl01tl` and `cl02tl` currently point Talos `ResolverConfig` (`10.232.1.51`/`.52`) and `TimeSyncConfig` (`ps08rp`/`ps09rp`) at these two Pis.
+   - Before retiring `.51`/`.52`, run **`blocky` as an HA pair across `cl01tl` + `cl02tl`** (or keep the UDM-Pro as fallback DNS) and configure a fallback NTP server (e.g., UDM-Pro or external pool) so neither cluster depends solely on itself to boot after a power outage.
+3. **DNS & Config Renames:**
+   - Update UniFi DHCP `dhcp_dns` (`infrastructure/tofu/unifi/locals.tf`), Talos `ResolverConfig` / `TimeSyncConfig` (`infrastructure/talos/patches/common.yaml`), `external-dns` host records, and monitoring/scrape targets when cutting over from `ps08rp`/`ps09rp` IPs.
+
+### Cutover Steps (One Pi at a Time)
+
+1. Update RPi 4 EEPROM (`BOOT_ORDER=0xf21`, `TFTP_PREFIX=0`) and record wired MAC.
+2. Move switch port to VLAN 5 (`cl02tl`), set static DHCP reservation (`10.238.0.21` / `.22`).
+3. Zero the first 16 MB of the SD card (`sudo dd if=/dev/zero of=/dev/rdiskN bs=1m count=16`) before inserting.
+4. PXE boot into Talos maintenance mode, apply `rpi-worker` config (`talosctl apply-config --insecure`).
+5. Verify node joins `cl02tl` as `Ready`, uncomment in `clusters/cl02tl/talos/cluster.yaml`, and add its `external-dns` A record.
+
+---
+
+## Day-0 Lessons Learned
+
+Recorded from the initial `cl02tl` control-plane bootstrap so worker onboarding goes smoothly:
+
+- **UniFi TFTP Option 66:** `filipowm/unifi` v1.1.0 manages `dhcpd_boot_server` / `dhcpd_boot_filename`, but not UniFi's separate **TFTP Server (Option 66)** field — set it manually to `10.232.1.61` on dedicated cluster VLANs.
+- **Factory-Formatted SD Cards (`wipe: false`):** Brand-new 64 GB SD cards ship with exFAT/FAT32 partitions. Zero the first 16 MB before PXE booting with `wipe: false`, or Talos will hang mid-install.
+- **Non-Deterministic MMC Naming:** RPi 4 can probe the SD card as `/dev/mmcblk0` or `/dev/mmcblk1`. `clusters/cl02tl/talos/patches/common.yaml` now uses `disk.transport == "mmc"`.
+- **NIC Naming (`end0` vs `enabcm6e4ei0`):** Some RPi 4 boards expose the Ethernet controller via Device Tree (`end0`) and others via ACPI (`enabcm6e4ei0`). `clusters/cl02tl/helm/cilium/values.yaml` lists `devices: end0 enabcm6e4ei0` so Cilium auto-selects per node.
+- **Wildcard DNS + `ndots:5`:** Having `alexlebens.dev` in node `/etc/resolv.conf` search domains causes Kubernetes pods to resolve `cl02tl-api.alexlebens.dev` as `cl02tl-api.alexlebens.dev.alexlebens.dev` (matching the `*.alexlebens.dev` wildcard). Ensure `searchDomains.disableDefault: true` is applied to `cl01tl` nodes.

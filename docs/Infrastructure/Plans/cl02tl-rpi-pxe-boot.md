@@ -17,6 +17,7 @@ icon: material/lan-connect
 
 - **Tracking:** [INF-121](https://kaneo.alexlebens.dev/homelab/task/INF-121/cl02tl-raspberry-pi-pxe-boot-stateless-workload-offload) (Kaneo)
 - **Prerequisite:** [Talos Multi-Cluster Architecture](talos-multi-cluster.md) (`talos-config` refactored for `clusters/cl02tl/`)
+- **Follow-Up Plan:** [cl02tl Platform Rollout & ps08rp/ps09rp Subsumption](cl02tl-platform-rollout.md) (post-bootstrap services, cross-cluster observability/secrets, and worker migration)
 - **Related Plan:** [Talos Platform Roadmap & Medea OS](talos-medea-roadmap.md) (stay on Talos; Medea OS is the future path)
 
 Once the two additional Intel NUCs join `cl01tl` (bringing `cl01tl` to a 5-NUC cluster: 3 NUC control planes + 2 dedicated NUC workers), the five retired Raspberry Pi 4 nodes will be repurposed into a dedicated ARM64 cluster (`cl02tl`: 3 control planes + 2 workers).
