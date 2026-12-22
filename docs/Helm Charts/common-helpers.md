@@ -29,7 +29,6 @@ The goal of `common-helpers` is to eliminate boilerplate and maintain consistenc
 3. **Secret Naming Conventions:** Standardizes secret names for OpenID Connect (OIDC) and OAuth2-Proxy credentials across microservices.
 4. **Asset & Monitoring Endpoints:** Centrally configures CDN URLs for application dashboard icons and in-cluster Blackbox Exporter `Probe` manifests.
 5. **Grafana Dashboard Provisioning (`1.3.0+`):** Centrally renders `GrafanaDashboard` CRs from local `dashboards/*.json` files or inline/remote sources (`url`, `grafanaCom`, `oci`, `configMapRef`, `json`, `jsonnet`) with folder validation and filename-keyed overrides.
-6. **Kargo Promotion Provisioning (`1.4.0+`):** Renders `Warehouse` and `Stage` CRs into the `cl01tl` Kargo project namespace (`enabled: true`, `autoPromote: true` by default) for automated Helm rendering and promotion.
 
 ---
 
@@ -207,7 +206,7 @@ name: my-app
 version: 1.0.0
 dependencies:
     - name: common-helpers
-      version: 1.4.0
+      version: 2.0.0
       repository: https://alexlebens.github.io/helm-charts/
       # Or OCI registry:
       # repository: oci://harbor.alexlebens.dev/helm-charts
@@ -244,7 +243,7 @@ spec:
 
 ## Testing
 
-The chart ships `helm-unittest` suites in `charts/common-helpers/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders `ci/probes-values.yaml`, `ci/grafana-dashboard-values.yaml`, and `ci/kargo-values.yaml`. Run everything with `mise run check-chart common-helpers` from `helm-charts/`.
+The chart ships `helm-unittest` suites in `charts/common-helpers/tests/` and a `values.schema.json` that validates value types and enumerations. CI also renders `ci/probes-values.yaml` and `ci/grafana-dashboard-values.yaml`. Run everything with `mise run check-chart common-helpers` from `helm-charts/`.
 
 ---
 
