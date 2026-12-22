@@ -18,6 +18,12 @@ icon: material/application
 
 Add any specific setup, maintenance, or usage notes here.
 
+## Schedules & Backups
+
+_No automated backup schedules configured for this application._
+
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+
 ## Sources
 
 - **Version:** `1.15.0`
