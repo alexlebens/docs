@@ -19,7 +19,7 @@ Reference for using [mise](https://mise.jdx.dev/) in the `infrastructure` reposi
 
 ## 1. Initial Setup
 
-Install the pinned toolchain (`argocd`, `helm`, `kubectl`, `kubeconform`, `opentofu`, `trivy`, `yq`, `jq`, `uv`, `bun`, `bats`, etc.):
+Install the pinned toolchain (`argocd`, `helm`, `kubectl`, `kubeconform`, `opentofu`, `trivy`, `yq`, `jq`, `uv`, `bats`, etc.):
 
 ```bash
 cd ~/projects/infrastructure
