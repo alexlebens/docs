@@ -2,6 +2,8 @@
 title: Cluster PXE Install & cl02tl Stateless Offload
 description: Architecture and implementation plan for PXE installing and recovering Talos nodes on cl01tl and cl02tl from ps02sn, building the 5-node Raspberry Pi cl02tl cluster, and offloading stateless workloads from cl01tl
 icon: material/lan-connect
+status: archived
+completed: 2026-12-21
 ---
 
 <h1 align="center">Cluster PXE Install &amp; cl02tl Stateless Offload</h1>
@@ -17,6 +19,7 @@ icon: material/lan-connect
 
 - **Tracking:** [INF-121](https://kaneo.alexlebens.dev/homelab/task/INF-121/cl02tl-raspberry-pi-pxe-boot-stateless-workload-offload) (Kaneo)
 - **Prerequisite:** [Talos Multi-Cluster Architecture](talos-multi-cluster.md) (`talos-config` refactored for `clusters/cl02tl/`)
+- **Configuration Doc:** [PXE Boot & Recovery (ps02sn)](../Configuration/pxe-boot.md) (operational runbook)
 - **Follow-Up Plan:** [cl02tl Platform Rollout & ps08rp/ps09rp Subsumption](cl02tl-platform-rollout.md) (post-bootstrap services, cross-cluster observability/secrets, and worker migration)
 - **Related Plan:** [Talos Platform Roadmap & Medea OS](talos-medea-roadmap.md) (stay on Talos; Medea OS is the future path)
 
@@ -53,12 +56,12 @@ flowchart TD
 
 Baseline measurements from existing `cl01tl` Raspberry Pi 4 nodes (`10.232.1.12`, 128 GB SD card):
 
-| Path                  | Used (`cl01tl` RPi) | Notes                                                  |
-| :-------------------- | :------------------ | :----------------------------------------------------- |
-| `/var/lib/containerd` | `3.7 GB`            | Container images (Cilium, Envoy, kube-apiserver, etc.) |
+| Path                  | Used (`cl01tl` RPi) | Notes                                                    |
+| :-------------------- | :------------------ | :------------------------------------------------------- |
+| `/var/lib/containerd` | `3.7 GB`            | Container images (Cilium, Envoy, kube-apiserver, etc.)   |
 | `/var/lib/etcd`       | `652 MB`            | Full `cl01tl` etcd DB (expected ~100–200 MB on `cl02tl`) |
-| `/var/lib/rook`       | `560 MB`            | Not present on `cl02tl` (no Rook-Ceph)                 |
-| `/var/log`            | `132 MB`            | Container and system logs                              |
+| `/var/lib/rook`       | `560 MB`            | Not present on `cl02tl` (no Rook-Ceph)                   |
+| `/var/log`            | `132 MB`            | Container and system logs                                |
 
 ### Install Layout
 
@@ -135,16 +138,16 @@ For each NUC, set the BIOS boot order to **internal NVMe first, network (UEFI IP
 ### Step 3: Stage the PXE Stack on `ps02sn`
 
 1. Confirm Synology's built-in TFTP service is **off** (it conflicts with `dnsmasq` on `UDP/69`).
-2. Place in `/volume1/docker/pxe/tftpboot/`: `ipxe.efi`, `ipxe-arm64.efi`, Pi 4 EDK2 UEFI firmware (`start4.elf`, `fixup4.dat`, `RPI_EFI.fd`, `config.txt`), and a static `autoexec.ipxe` (`#!ipxe`, `dhcp`, `chain http://10.232.1.61:8080/boot.ipxe`). *(Migrate any already-staged files from `/volume1/docker/matchbox/tftpboot/`.)*
+2. Place in `/volume1/docker/pxe/tftpboot/`: `ipxe.efi`, `ipxe-arm64.efi`, Pi 4 EDK2 UEFI firmware (`start4.elf`, `fixup4.dat`, `RPI_EFI.fd`, `config.txt`), and a static `autoexec.ipxe` (`#!ipxe`, `dhcp`, `chain http://10.232.1.61:8080/boot.ipxe`). _(Migrate any already-staged files from `/volume1/docker/matchbox/tftpboot/`.)_
 3. `hosts/ps02sn/pxe/schematics/{amd64,arm64}.yaml` define the NUC and RPi Image Factory schematics; the `pxe-sync` container automatically resolves their schematic IDs and downloads `vmlinuz` and `initramfs.xz` into `/volume1/docker/pxe/www/talos/<version>/<arch>/` on every deploy.
 4. Deploy `hosts/ps02sn/pxe/` (`compose.yaml`, `dnsmasq.conf`, `boot.ipxe`, `sync.sh`, `schematics/`) via Komodo.
 
 ### Step 4: Configure Network Boot
 
-| Network | How network boot is offered | Why |
-| :--- | :--- | :--- |
-| `cl02tl` (VLAN 5, dedicated) | UniFi DHCP **Option 66** (`10.232.1.61`) and **Option 67** (`arm64` bootfile) on that network | The network is dedicated, so its DHCP can safely hand out boot options. |
-| `cl01tl` (Tanuki, VLAN 3, shared) | `dnsmasq` in **proxyDHCP mode** on `ps02sn` (same L2 segment) | Does not touch the shared UDM-Pro DHCP, and answers only PXE clients. |
+| Network                           | How network boot is offered                                                                   | Why                                                                     |
+| :-------------------------------- | :-------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------- |
+| `cl02tl` (VLAN 5, dedicated)      | UniFi DHCP **Option 66** (`10.232.1.61`) and **Option 67** (`arm64` bootfile) on that network | The network is dedicated, so its DHCP can safely hand out boot options. |
+| `cl01tl` (Tanuki, VLAN 3, shared) | `dnsmasq` in **proxyDHCP mode** on `ps02sn` (same L2 segment)                                 | Does not touch the shared UDM-Pro DHCP, and answers only PXE clients.   |
 
 - **Firewall:** allow `UDP/69` and `TCP/8080` from the `cl02tl` network to `ps02sn`, and permit `Established/Related` return traffic for TFTP high ports.
 - Verify from each network:
@@ -188,23 +191,24 @@ Configure `clusters/cl02tl/` in `talos-config` (per [Talos Multi-Cluster Archite
 
 - **Dedicated VLANs (`tofu/unifi/`):** `cl02tl` runs on its own routed UniFi network so network boot is scoped to it and inter-cluster traffic passes through UDM-Pro firewall rules. `cl01tl` (VLAN 4, for migrating `cl01tl` off Tanuki) and `cl03tl` (VLAN 6) are also provisioned in `tofu/unifi/`:
 
-    | Network | VLAN | Subnet | Gateway | Dynamic DHCP | Network boot |
-    | :--- | :--- | :--- | :--- | :--- | :--- |
-    | `cl01tl` *(migration target)* | `4` | `10.236.0.0/24` | `10.236.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe.efi`) |
-    | `cl02tl` | `5` | `10.238.0.0/24` | `10.238.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe-arm64.efi`) |
-    | `cl03tl` | `6` | `10.240.0.0/24` | `10.240.0.1` | `.100–.200` | On: `10.232.1.61` (`ipxe.efi`) |
+    | Network                       | VLAN | Subnet          | Gateway      | Dynamic DHCP | Network boot                         |
+    | :---------------------------- | :--- | :-------------- | :----------- | :----------- | :----------------------------------- |
+    | `cl01tl` _(migration target)_ | `4`  | `10.236.0.0/24` | `10.236.0.1` | `.100–.200`  | On: `10.232.1.61` (`ipxe.efi`)       |
+    | `cl02tl`                      | `5`  | `10.238.0.0/24` | `10.238.0.1` | `.100–.200`  | On: `10.232.1.61` (`ipxe-arm64.efi`) |
+    | `cl03tl`                      | `6`  | `10.240.0.0/24` | `10.240.0.1` | `.100–.200`  | On: `10.232.1.61` (`ipxe.efi`)       |
 
     These do not overlap Kitsune (VLAN 2, `10.230.0.0/24`) or Tanuki (VLAN 3, `10.232.0.0/22`). Nodes use static or reserved addresses outside the dynamic range. BGP peering (FRR on the UDM-Pro) and, depending on the provider version, firewall rules are **not** covered by the `filipowm/unifi` provider and are added by hand.
+
 - **API Endpoint**: `https://cl02tl-api.alexlebens.dev:6443` (DNS A records pointing to the 3 `cl02tl` control-plane IPs via `external-dns`).
 - **Non-overlapping identity**, chosen now so any later cluster never needs renumbering:
 
-    | Setting | `cl01tl` | `cl02tl` |
-    | :--- | :--- | :--- |
-    | Pod CIDR | `10.244.0.0/16` | `10.245.0.0/16` (`/23` per node) |
-    | Service CIDR | existing | unique, TBD (e.g., `10.97.0.0/12`) |
-    | Cilium `cluster.name` / `cluster.id` | n/a | `cl02tl` / `2` |
-    | BGP local ASN (peer: UDM-Pro `64512`) | `64513` | `64514` |
-    | LoadBalancer IP pool | `10.234.0.30–10.234.0.39` | `10.237.0.0/24` (proposed) |
+    | Setting                               | `cl01tl`                  | `cl02tl`                           |
+    | :------------------------------------ | :------------------------ | :--------------------------------- |
+    | Pod CIDR                              | `10.244.0.0/16`           | `10.245.0.0/16` (`/23` per node)   |
+    | Service CIDR                          | existing                  | unique, TBD (e.g., `10.97.0.0/12`) |
+    | Cilium `cluster.name` / `cluster.id`  | n/a                       | `cl02tl` / `2`                     |
+    | BGP local ASN (peer: UDM-Pro `64512`) | `64513`                   | `64514`                            |
+    | LoadBalancer IP pool                  | `10.234.0.30–10.234.0.39` | `10.237.0.0/24` (proposed)         |
 
 ### Inter-Cluster Security Model
 
@@ -212,7 +216,7 @@ Configure `clusters/cl02tl/` in `talos-config` (per [Talos Multi-Cluster Archite
     - **OpenBao (`cl02tl` → `cl01tl`)**: Dedicated Kubernetes auth mount (`auth/k8s-cl02tl`) with a scoped policy permitting read-only access strictly to `kv/cl02tl/*` over HTTPS (`https://openbao.alexlebens.dev`).
     - **ArgoCD (`cl01tl` → `cl02tl`)**: TLS to `cl02tl-api.alexlebens.dev:6443` authenticated by a dedicated `argocd-manager` ServiceAccount token stored in OpenBao.
     - **Harbor, S3 & External DBs**: Enforce HTTPS / `sslmode=verify-full` with per-app credentials scoped to `cl02tl`.
-2. **UDM-Pro Inter-VLAN Allow-List** *(when using a dedicated `cl02tl` VLAN)*:
+2. **UDM-Pro Inter-VLAN Allow-List** _(when using a dedicated `cl02tl` VLAN)_:
     - Allow `cl01tl` → `cl02tl`: TCP `6443` (ArgoCD → `cl02tl` API) and Prometheus scrape ports if needed.
     - Allow `cl02tl` → `cl01tl`: TCP `443` (internal Gateway for OpenBao, Harbor, Garage S3, Blackbox probes) plus any explicitly exposed DB ports.
     - Default-deny all other inter-VLAN traffic between `cl01tl` and `cl02tl`.
@@ -282,12 +286,12 @@ curl -fL "https://factory.talos.dev/image/${SCHEMATIC}/${VERSION}/initramfs-${AR
 
 Audited from live `cl01tl` Deployments with **zero PVCs** (all ARM64-compatible, minimal disk writes):
 
-| Category                        | Workloads                                                                                                  | Benefit                                                     |
-| :------------------------------ | :--------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------- |
-| **Out-of-Band Monitoring**      | `blackbox`, `unpoller`, `synology-snmp`, `speedtest-exporter`, `s3-exporter`, `shelly-plug`, `version-checker` | Continues probing and monitoring `cl01tl` during outages    |
-| **Network, Relay & Ops**        | `cloudflare-ddns`, `postfix`, `headlamp`, `garage-a` *(UI for `ps02sn`)*                                   | Keeps DDNS, mail alerts, and K8s UI up during `cl01tl` maintenance |
-| **Static Sites & Dashboards**   | `homepage`, `docs`, `blog`, `web-assets`                                                                   | Pure static/stateless frontends                             |
-| **Stateless Web Utilities**     | `bentopdf`, `element-web`, `excalidraw`, `isponsorblocktv`, `omni-tools`, `whodb`                          | Frees pod slots on `cl01tl` with zero storage dependency    |
+| Category                      | Workloads                                                                                                      | Benefit                                                            |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
+| **Out-of-Band Monitoring**    | `blackbox`, `unpoller`, `synology-snmp`, `speedtest-exporter`, `s3-exporter`, `shelly-plug`, `version-checker` | Continues probing and monitoring `cl01tl` during outages           |
+| **Network, Relay & Ops**      | `cloudflare-ddns`, `postfix`, `headlamp`, `garage-a` _(UI for `ps02sn`)_                                       | Keeps DDNS, mail alerts, and K8s UI up during `cl01tl` maintenance |
+| **Static Sites & Dashboards** | `homepage`, `docs`, `blog`, `web-assets`                                                                       | Pure static/stateless frontends                                    |
+| **Stateless Web Utilities**   | `bentopdf`, `element-web`, `excalidraw`, `isponsorblocktv`, `omni-tools`, `whodb`                              | Frees pod slots on `cl01tl` with zero storage dependency           |
 
 ### Tier 2: Optional Stateless Frontends Backed by `cl01tl` DB / S3
 
