@@ -23,9 +23,9 @@ repos:
         entry: mise exec -- ruff format --force-exclude
         language: system
         files: ^\.mise/(lib/.*\.py|tasks/(sync/.*|check/docs))$
-      - id: jactionlint
-        name: jactionlint
-        entry: mise exec -- jactionlint --profile correctness
+      - id: arbitre
+        name: arbitre
+        entry: mise exec -- arbitre --profile correctness
         language: system
         files: ^\.gitea/workflows/.*\.ya?ml$
         args:

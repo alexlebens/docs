@@ -64,7 +64,7 @@ description = "Lint and format-check Python scripts and libraries with Ruff"
 run = ".mise/tasks/check/python"
 
 [tasks."check:workflows"]
-description = "Validate Gitea Actions workflow YAML files with jactionlint"
+description = "Validate Gitea Actions workflow YAML files with arbitre"
 run = ".mise/tasks/check/workflows"
 
 [tasks."check:all"]

@@ -16,7 +16,7 @@ Reference for using [mise](https://mise.jdx.dev/) in the `blog` repository, cove
 
 ## 1. Initial Setup
 
-Install the pinned toolchain (`bun`, `lychee`, `shellcheck`, `jactionlint`, `bats`, `trivy`) and Node/Bun dependencies:
+Install the pinned toolchain (`bun`, `lychee`, `shellcheck`, `arbitre`, `bats`, `trivy`) and Node/Bun dependencies:
 
 ```bash
 cd ~/projects/blog
@@ -97,6 +97,6 @@ mise run test
 | `mise run check:astro` | Typecheck Astro and TypeScript components (`bun run check`) |
 | `mise run build` | Build production site (`bun run build`) |
 | `mise run check:links` | Check built HTML in `dist/client/` with `lychee --offline` |
-| `mise run check:workflows` | Validate Gitea Actions workflows with `jactionlint` |
+| `mise run check:workflows` | Validate Gitea Actions workflows with `arbitre` |
 | `mise run check:trivy` | Scan repository filesystem with `trivy` |
 | `mise run test` | Run `bats .mise/tests/bash/` |

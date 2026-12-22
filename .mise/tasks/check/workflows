@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Validate Gitea Actions workflow YAML files with jactionlint"
+#MISE description="Validate Gitea Actions workflow YAML files with arbitre"
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd -P)"
@@ -11,7 +11,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help)
       echo "Usage: mise run check:workflows"
-      echo "Validates Gitea Actions workflows in .gitea/workflows/ using jactionlint."
+      echo "Validates Gitea Actions workflows in .gitea/workflows/ using arbitre."
       exit 0
       ;;
     *)
@@ -20,7 +20,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-log_step "Running jactionlint on workflows in .gitea/workflows/"
+log_step "Running arbitre on workflows in .gitea/workflows/"
 shopt -s nullglob
 workflows=("${REPO_ROOT}"/.gitea/workflows/*.yaml "${REPO_ROOT}"/.gitea/workflows/*.yml)
 shopt -u nullglob
@@ -30,11 +30,11 @@ if [ ${#workflows[@]} -eq 0 ]; then
   exit 0
 fi
 
-jactionlint \
+arbitre \
   --profile correctness \
   --config-file "${REPO_ROOT}/.github/actionlint.yaml" \
   --ignore 'undefined variable "gitea"' \
   "${workflows[@]}"
 
-log_success "All workflows passed jactionlint!"
+log_success "All workflows passed arbitre!"
 

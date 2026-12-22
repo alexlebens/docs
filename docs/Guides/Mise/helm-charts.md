@@ -16,7 +16,7 @@ Reference for using [mise](https://mise.jdx.dev/) in the `helm-charts` repositor
 
 ## 1. Initial Setup
 
-Install the pinned toolchain (`helm`, `chart-testing`, `helm-docs`, `kubeconform`, `trivy`, `bats`, `shellcheck`, `jactionlint`, etc.) and required Helm plugins (`cm-push`, `unittest`):
+Install the pinned toolchain (`helm`, `chart-testing`, `helm-docs`, `kubeconform`, `trivy`, `bats`, `shellcheck`, `arbitre`, etc.) and required Helm plugins (`cm-push`, `unittest`):
 
 ```bash
 cd ~/projects/helm-charts
@@ -81,7 +81,7 @@ mise run check:kubeconform
 # Scan rendered Helm chart manifests with Trivy
 mise run check:trivy
 
-# Validate Gitea Actions workflows with jactionlint
+# Validate Gitea Actions workflows with arbitre
 mise run check:workflows
 ```
 

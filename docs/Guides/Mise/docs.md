@@ -19,7 +19,7 @@ Reference for using [mise](https://mise.jdx.dev/) in the `docs` repository, cove
 
 ## 1. Initial Setup
 
-Install the pinned toolchain (`python`, `uv`, `lychee`, `ruff`, `shellcheck`, `jactionlint`, `bats`, `trivy`, `caddy`, `prettier`) and sync Python dependencies:
+Install the pinned toolchain (`python`, `uv`, `lychee`, `ruff`, `shellcheck`, `arbitre`, `bats`, `trivy`, `caddy`, `prettier`) and sync Python dependencies:
 
 ```bash
 cd ~/projects/docs
@@ -93,7 +93,7 @@ mise run check:links
 When modifying `.mise/` scripts, Python libraries, or Gitea Actions workflows, run the full check suite and Bats tests:
 
 ```bash
-# Run all checks (docs parity, ruff, jactionlint, build, lychee, trivy)
+# Run all checks (docs parity, ruff, arbitre, build, lychee, trivy)
 mise run check:all
 
 # Run Bats test suite for .mise tasks and libraries
@@ -108,6 +108,6 @@ mise run test
 | `mise run build` | Build static site with `uv run zensical build --strict` |
 | `mise run check:links` | Check built HTML in `site/` for broken links (`lychee --offline`) |
 | `mise run check:python` | Lint and format-check `.mise/` Python scripts with `ruff` |
-| `mise run check:workflows` | Validate `.gitea/workflows/` YAML files with `jactionlint` |
+| `mise run check:workflows` | Validate `.gitea/workflows/` YAML files with `arbitre` |
 | `mise run check:trivy` | Scan repository filesystem with `trivy` |
 | `mise run test` | Run `bats .mise/tests/bash/` |
