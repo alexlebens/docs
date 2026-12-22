@@ -2,6 +2,107 @@
 
 <!-- version list -->
 
+## v1.90.0 (2026-12-22)
+
+### Bug Fixes
+
+- **ci**: Migrate workflow linter references from jactionlint to arbitre
+  ([`8708fa0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8708fa07eaeba83c2d11e8bc9c21114bff885c2e))
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`514ba5d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/514ba5d7159b936c6f9dd5bc672acbf4b49dc032))
+
+- **deps**: Replace dependency jactionlint with arbitre
+  ([`92698a3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/92698a3aa3b0de2a734a32f0a1c8db31f7cf2846))
+
+- **deps**: Update dependency arbitre to v3.1.0
+  ([`de92b8a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/de92b8a4f3dea7386e52c61e2b5c0c317643bd88))
+
+- **deps**: Update dependency croniter to v8.0.1
+  ([`196d837`](http://gitea.alexlebens.dev/alexlebens/docs/commit/196d837cfe556366c337bebe78cb34a50df6bc7a))
+
+- **deps**: Update dependency uv to v0.14.0
+  ([`5716ff8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5716ff82b9b28ff5f7f19f17e7339c92b581237d))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`e0c20b5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e0c20b537bf2fdc26ab4eee36ff9b0bb72751a96))
+
+- Auto-sync documentation infrastructure
+  ([`3960bb5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3960bb5478593b3c5d659b25b86f65ad1ba02da1))
+
+- Auto-sync documentation infrastructure
+  ([`504a54b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/504a54b371859cc854b48177ffb588669f88e805))
+
+- Update vaultwarden and pocket-id-client
+  ([`80e6ffb`](http://gitea.alexlebens.dev/alexlebens/docs/commit/80e6ffb364d2e7c7df74210011056203ba18a7dc))
+
+- **cl01tl**: Add topolvm application page
+  ([`c0e73e7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c0e73e7ad4ee4ceecc3fad3ba7474acb54029673))
+
+- **cl01tl**: Archive rpi-local-routing after VLAN 4 migration
+  ([`3d25053`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3d25053b497c32d198a4d75f78e3378c03bdb77b))
+
+- **cl01tl**: Document directRoutingSkipUnreachable for dual-VLAN migration
+  ([`38a336b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/38a336b4bfeaf962dd95334a72db7c2d9a366429))
+
+- **cl01tl**: Remove local-path-provisioner and update TopoLVM links
+  ([`555af53`](http://gitea.alexlebens.dev/alexlebens/docs/commit/555af533626d82f4312aa1a08209f79e1fc74a61))
+
+- **cl01tl**: Update BGP migration note for autoDirectNodeRoutes
+  ([`437ac73`](http://gitea.alexlebens.dev/alexlebens/docs/commit/437ac73994f23961c642ceb23f8eec8a9f3889c5))
+
+- **cl01tl**: Update BGP routing docs for VLAN 4 migration
+  ([`6625f2b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6625f2be1f6839082f0bcd6dbd76f95788f265d9))
+
+- **cl01tl**: Update NUC hardware pages, TopoLVM, garage-b, and Gitea runners
+  ([`1eb6957`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1eb695775f3b0702a42aaf5b3440eb0c872325ec))
+
+- **common-helpers**: Update for 2.0.0 removal of kargo templates
+  ([`b8ac6bf`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b8ac6bfeee31144be80a7250169026a9d3b04c3a))
+
+- **config**: Add ps02sn PXE boot and recovery runbook
+  ([`6f48a6a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6f48a6aa3caba80424665f6fb36a804d5c7435fa))
+
+- **garage-b**: Update cluster size from 3-node to 5-node
+  ([`47f08d5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/47f08d50ddd7c5ffeec98e2eab005036ba7ab4ce))
+
+- **helm-charts**: Document control-plane pinning for valkey and postgres-cluster
+  ([`b6f34de`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b6f34de2d10975cee1629015b1e746442cff4bb6))
+
+- **helm-charts**: Update valkey and postgres-cluster storageClass defaults
+  ([`e0da5b7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e0da5b7be12a1f461ef20ea4472bd1760c50e419))
+
+- **infrastructure**: Remove bun from mise toolchain list
+  ([`ae979ef`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ae979effc8d05fa26a1849423ac3628a64934e91))
+
+- **infrastructure**: Update workflow linter references from jactionlint to arbitre
+  ([`0c2ba53`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0c2ba535dae90d3247134b33753d43fc5547856f))
+
+- **kargo**: Document multi-cluster sync-kargo-projects and cluster onboarding
+  ([`45d2ea8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/45d2ea8e6e5716ec61288fcd9b911947bec83a1d))
+
+- **plans**: Add cl02tl platform rollout and ps08rp/ps09rp subsumption plan
+  ([`c3a8bcc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c3a8bcc1f91bfc125e6134ec372546d1dc8c9c11))
+
+- **topolvm**: Document Prometheus monitoring and Grafana dashboard
+  ([`addde8e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/addde8ec27a51a365bcc6eb8c34a15038ce7edf1))
+
+### Features
+
+- Add folder
+  ([`d3d7ed9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d3d7ed9a41b99c01fe83be096e257d69262d5e15))
+
+- Sync docs
+  ([`b361955`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b361955edfd7947116277971e75fb90b69ac082c))
+
+- Sync docs
+  ([`a537159`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a53715931d325e214b138bc9731940172e490d1d))
+
+
 ## v1.89.2 (2026-12-20)
 
 ### Chores
