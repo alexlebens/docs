@@ -30,9 +30,9 @@ These metrics provide the primary telemetry source for core cluster autoscaling 
 
 ## Deployed Resources
 
-| Component              | Details                   |
-| ---------------------- | ------------------------- |
-| **Compute (Requests)** | `5m` CPU / `40Mi` Memory  |
+| Component              | Details                  |
+| ---------------------- | ------------------------ |
+| **Compute (Requests)** | `5m` CPU / `40Mi` Memory |
 
 ## Schedules & Backups
 
