@@ -57,8 +57,8 @@ Work through these in order; each is a standalone Helm chart under `clusters/cl0
 5. **Ingress (`traefik` + `gateway-api`)** ✅:
    - Both `cl02tl-gateway-api` and `cl02tl-traefik` are `Synced`/`Healthy`; `Gateway/traefik-gateway` is `Programmed: True` at `10.237.0.30`.
    - *(Note: `cilium.gatewayAPI.enabled` stays `false` on `cl02tl` due to Envoy upstream connection timeouts seen on `cl01tl`.)*
-6. **`external-dns`** *(optional, not yet deployed)*:
-   - Point at PowerDNS/UniFi with a distinct **`txtOwnerId: cl02tl`** so `cl01tl` and `cl02tl` never overwrite each other's records.
+6. **`external-dns`** *(deferred to Phase 3)*:
+   - Add alongside the `blocky`/PowerDNS migration from `ps08rp`/`ps09rp` so it points directly at the final PowerDNS endpoints with **`txtOwnerId: cl02tl`** (keeping `cl02tl`, `cl02tl-api`, `cl02tl-endpoint`, and `talos-*` owned by `cl01tl`).
 7. **`reloader`** ✅:
    - `Synced`/`Healthy` (`reloader` running).
 
@@ -82,7 +82,7 @@ Keep `cl02tl` SD-card writes minimal — **no local TSDB, Loki, or databases**.
 Move non-hardware-bound services onto `cl02tl` before touching the physical `ps08rp`/`ps09rp` hosts:
 
 1. **`blackbox-exporter`**: Zero-state, immediate win for out-of-band probing of `cl01tl`.
-2. **`blocky` (DNS)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39` (`externalTrafficPolicy: Local` if client source IP logging is needed).
+2. **`blocky` / PowerDNS (DNS)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39` (`externalTrafficPolicy: Local` if client source IP logging is needed), and deploy `external-dns` on `cl02tl` (`txtOwnerId: cl02tl`) alongside it.
 3. **`chrony` (NTP)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39`.
 4. **Tier 1 Stateless Offload from `cl01tl`**: See the candidate list in [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md#5-candidate-workloads-to-offload-from-cl01tl) (`unpoller`, `synology-snmp`, `cloudflare-ddns`, `homepage`, `docs`, `blog`, `headlamp`, etc.).
 
