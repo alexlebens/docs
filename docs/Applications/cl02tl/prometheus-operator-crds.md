@@ -30,7 +30,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v0.96.0`
+- **Version:** `Unknown`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/prometheus-operator-crds)
 - **App Sources:**
     - [github.com/prometheus-operator/prometheus-operator](https://github.com/prometheus-operator/prometheus-operator)

@@ -29,10 +29,10 @@ Alloy runs as a DaemonSet on `cl02tl` to forward logs and metrics over HTTPS to 
 
 ## Deployed Resources
 
-| Component              | Details                                               |
-| ---------------------- | ----------------------------------------------------- |
-| **Compute (Requests)** | `20m` CPU / `150Mi` Memory (limit `384Mi`) per node   |
-| **Workload**           | `DaemonSet` (`alloy`)                                 |
+| Component              | Details                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| **Compute (Requests)** | `20m` CPU / `150Mi` Memory (limit `384Mi`) per node         |
+| **Workload**           | `DaemonSet` (`alloy`)                                       |
 | **RBAC**               | `ClusterRole` / `ClusterRoleBinding` (`alloy-node-metrics`) |
 
 ## Schedules & Backups

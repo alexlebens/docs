@@ -25,10 +25,10 @@ icon: simple/kubernetes
 
 ## Deployed Resources
 
-| Component              | Details                                             |
-| ---------------------- | --------------------------------------------------- |
-| **Compute (Requests)** | `5m` CPU / `40Mi` Memory (limit `128Mi`)            |
-| **Workload**           | `Deployment` (`kube-state-metrics`, 1 replica)      |
+| Component              | Details                                        |
+| ---------------------- | ---------------------------------------------- |
+| **Compute (Requests)** | `5m` CPU / `40Mi` Memory (limit `128Mi`)       |
+| **Workload**           | `Deployment` (`kube-state-metrics`, 1 replica) |
 
 ## Schedules & Backups
 
