@@ -82,10 +82,29 @@ Keep `cl02tl` SD-card writes minimal — **no local TSDB, Loki, or databases**.
 
 Move non-hardware-bound services onto `cl02tl` before touching the physical `ps08rp`/`ps09rp` hosts:
 
+### First Group (Priority)
+
 1. **`blackbox-exporter`**: Zero-state, immediate win for out-of-band probing of `cl01tl`.
-2. **`blocky` / PowerDNS (DNS)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39` (`externalTrafficPolicy: Local` if client source IP logging is needed), and deploy `external-dns` on `cl02tl` (`txtOwnerId: cl02tl`) alongside it.
-3. **`chrony` (NTP)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39`.
-4. **Tier 1 Stateless Offload from `cl01tl`**: See the candidate list in [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md#5-candidate-workloads-to-offload-from-cl01tl) (`unpoller`, `synology-snmp`, `cloudflare-ddns`, `homepage`, `docs`, `blog`, `headlamp`, etc.).
+2. **`chrony` (NTP)**: Stateless; expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39` (keep a fallback NTP server such as UDM-Pro or external pool to avoid a bootstrap loop).
+3. **`blocky` / PowerDNS (DNS)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39` (`externalTrafficPolicy: Local` if client source IP logging is needed), and deploy `external-dns` on `cl02tl` (`txtOwnerId: cl02tl`) alongside it.
+4. **`headlamp`**: Stateless, lightweight out-of-band Kubernetes UI if `cl01tl` ingress is down.
+5. **`openbao` *(transit auto-unseal only)*:** Evaluate a tiny standalone transit-unseal OpenBao on `cl02tl` for `cl01tl` auto-unseal (near-zero SD writes; keep recovery keys/backups so a dead `cl02tl` cannot lock out `cl01tl`). **Avoid** spanning a single Raft cluster across `cl01tl` + `cl02tl`.
+
+### Optional / Lightweight Additions
+
+- **Add soon:** `cloudflare-ddns` (tiny, stateless), `kubelet-serving-cert-approver` (lets `metrics-server` and `alloy` drop `insecure_skip_verify: true`).
+- **Optional:** `version-checker` (tiny, nice once more workloads live on `cl02tl`).
+- **Defer / skip for now:** `tailscale-operator` (nodes already have the `tailscale` Talos extension), `descheduler` (revisit once `ps08rp`/`ps09rp` join as workers), `eraser` (low image churn on `cl02tl`).
+
+### Hardware-Bound / Second Group (Plan with Phase 4)
+
+- **`talos`**: Already deployed (`cl02tl-talos` `agent-readonly` RBAC).
+- **`nut-server`**: USB-attached to the Eaton UPS on `ps08rp` — relocate USB to `ps10rp`/`ps02sn` (preferred) or pin to a worker in Phase 4.
+- **`mediamtx`**: Confirm whether still needed; move to `cl02tl` if stateless/no hardware acceleration, otherwise relocate or retire.
+
+### Additional Tier 1 Offload Candidates
+
+See [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md#5-candidate-workloads-to-offload-from-cl01tl) (`unpoller`, `synology-snmp`, `homepage`, `docs`, `blog`, etc.).
 
 ---
 
