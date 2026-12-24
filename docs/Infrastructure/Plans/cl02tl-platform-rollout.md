@@ -31,7 +31,7 @@ icon: material/layers-triple
 | **Dev/CI Access** | `reader@cl02tl` (`os:reader`) in dev container `talosconfig`; `agent-readonly@cl02tl` kubeconfig & `KUBECONFIG_CL02TL` secret |
 
 > [!NOTE]
-> `render-manifests.yaml` is `workflow_dispatch`-only. After merging `clusters/cl02tl/helm/**` changes, run `render-manifests` manually in Gitea Actions with `cluster: cl02tl` (Kargo handles `cl01tl` automatically).
+> Kargo manages both `cl01tl` and `cl02tl` automatically (all `clusters/cl02tl/helm/**` charts have live `Stage`s in the `cl02tl` Kargo project). `render-manifests.yaml` is only needed manually if bypassing Kargo.
 
 ```mermaid
 flowchart LR
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Phase 1 — Core Platform Services
 
-Work through these in order; each is a standalone Helm chart under `clusters/cl02tl/helm/` (with `common-helpers.kargo.enabled: false` until Kargo manages `cl02tl`):
+Work through these in order; each is a standalone Helm chart under `clusters/cl02tl/helm/`:
 
 1. **UDM-Pro BGP Peering (manual on UDM-Pro):**
    - Add FRR BGP neighbor config for `cl02tl` (`ASN 64514`, peers `10.238.0.11`–`.13`, router peer `ASN 64512`) so `10.237.0.30–10.237.0.39` LoadBalancer IPs route across VLANs. *(Verify peering state from host with `kubectl --context=admin@cl02tl get ciliumbgpnodeconfigs`.)*
@@ -71,7 +71,7 @@ Keep `cl02tl` SD-card writes minimal — **no local TSDB, Loki, or databases**.
 - **Secrets (`cl02tl` → `cl01tl` OpenBao)** ✅:
   - Dedicated Kubernetes auth mount (`auth/k8s-cl02tl`) configured in `cl01tl`'s OpenBao with read-only policy for `secret/data/cl02tl/*` (and explicitly shared ACME/DNS keys).
   - `external-secrets` deployed on `cl02tl` with `ClusterSecretStore/openbao` (`Valid`) over HTTPS (`https://bao.alexlebens.dev`).
-- **Metrics & Logs (agent-only)** *(charts ready; render `cl02tl` manifests after merge)*:
+- **Metrics & Logs (agent-only)** ✅:
   - `clusters/cl02tl/helm/alloy` (DaemonSet using built-in `prometheus.exporter.unix`, cAdvisor via `alloy-node-metrics` RBAC, `kube-state-metrics` scrape, and `prometheus.operator.{servicemonitors,podmonitors,probes}` discovery) + `clusters/cl02tl/helm/kube-state-metrics` + `clusters/cl02tl/helm/prometheus-operator-crds`.
   - `remote_write` metrics with `cluster="cl02tl"` to `https://prometheus-write.alexlebens.dev/api/v1/receive` (`thanos-receive` in `cl01tl`'s `thanos` chart, preserving `cluster="cl02tl"` natively without Thanos Sidecar label collisions).
   - Push pod logs with `cluster="cl02tl"` to `https://loki.alexlebens.dev/loki/api/v1/push`.
