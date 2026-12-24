@@ -24,6 +24,7 @@ Alloy runs as a DaemonSet on `cl02tl` to forward logs and metrics over HTTPS to 
 - **Node Metrics (`prometheus.exporter.unix`):** Built-in exporter (`cpu`, `cpufreq`, `diskstats`, `filesystem`, `loadavg`, `meminfo`, `netdev`, `stat`, `time`, `uname`) scraped every `30s` with `job="node-exporter"` (no separate `node-exporter` DaemonSet required).
 - **cAdvisor / Kubelet Metrics:** Scrapes `/api/v1/nodes/<node>/proxy/metrics/cadvisor` via the Kubernetes API every `30s` using dedicated `alloy-node-metrics` RBAC (`nodes`, `nodes/metrics`, `nodes/proxy`).
 - **`kube-state-metrics`:** Discovers and scrapes `kube-state-metrics` in the `kube-state-metrics` namespace every `30s`.
+- **`ServiceMonitor` / `PodMonitor` / `Probe`:** Uses `prometheus.operator.servicemonitors`, `prometheus.operator.podmonitors`, and `prometheus.operator.probes` backed by [Prometheus Operator CRDs](prometheus-operator-crds.md) (no Prometheus Operator required on `cl02tl`).
 - **Prometheus Remote Write:** Pushes all metrics with `external_labels = { cluster = "cl02tl" }` to `https://prometheus-write.alexlebens.dev/api/v1/write` (`enableRemoteWriteReceiver: true` on `cl01tl` Prometheus).
 
 ## Deployed Resources

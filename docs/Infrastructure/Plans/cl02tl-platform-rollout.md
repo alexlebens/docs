@@ -72,7 +72,7 @@ Keep `cl02tl` SD-card writes minimal — **no local TSDB, Loki, or databases**.
   - Dedicated Kubernetes auth mount (`auth/k8s-cl02tl`) configured in `cl01tl`'s OpenBao with read-only policy for `secret/data/cl02tl/*` (and explicitly shared ACME/DNS keys).
   - `external-secrets` deployed on `cl02tl` with `ClusterSecretStore/openbao` (`Valid`) over HTTPS (`https://bao.alexlebens.dev`).
 - **Metrics & Logs (agent-only)** *(charts ready; render `cl02tl` manifests after merge)*:
-  - `clusters/cl02tl/helm/alloy` (DaemonSet using built-in `prometheus.exporter.unix`, cAdvisor via `alloy-node-metrics` RBAC, and `kube-state-metrics` scrape) + `clusters/cl02tl/helm/kube-state-metrics`.
+  - `clusters/cl02tl/helm/alloy` (DaemonSet using built-in `prometheus.exporter.unix`, cAdvisor via `alloy-node-metrics` RBAC, `kube-state-metrics` scrape, and `prometheus.operator.{servicemonitors,podmonitors,probes}` discovery) + `clusters/cl02tl/helm/kube-state-metrics` + `clusters/cl02tl/helm/prometheus-operator-crds`.
   - `remote_write` metrics with `cluster="cl02tl"` to `https://prometheus-write.alexlebens.dev/api/v1/write` (`enableRemoteWriteReceiver: true` and `prometheus-remote-write` `HTTPRoute` on `cl01tl` `kube-prometheus-stack`).
   - Push pod logs with `cluster="cl02tl"` to `https://loki.alexlebens.dev/loki/api/v1/push`.
 
