@@ -138,6 +138,12 @@ Set BIOS boot order to **internal NVMe first, UEFI IPv4 PXE second**.
    ```zsh
    talosctl version --context <cluster> -e <node-ip> -n <node-ip>
    ```
+   > [!WARNING]
+   > **RPi 4 EDK2/ACPI fallback check:** After a Pi 4 joins the cluster, verify its capacity shows **`4` CPUs** and **`~7.6 GiB` RAM** (for 8 GB boards):
+   > ```zsh
+   > kubectl --context=agent-readonly@cl02tl get nodes -o custom-columns=NAME:.metadata.name,CPU:.status.capacity.cpu,MEM:.status.capacity.memory
+   > ```
+   > Even with `BOOT_ORDER=0xf21`, if a Pi misses the SD probe on a warm reboot while `pxe-dnsmasq` is running, it can download `RPI_EFI.fd` and silently chain-boot Talos's EFI partition under ACPI (`1` CPU due to `psci: failed to boot CPU{1,2,3} (-22)`, `~2.8 GiB` RAM from EDK2's 3 GB limit, NIC `enabcm6e4ei0`, `acpi` present in `/sys/firmware`). Rebooting once (or temporarily stopping `pxe-dnsmasq` during the reboot) forces a clean native Device Tree boot.
 6. Remove temporary generated configs when finished:
    ```zsh
    mise run talos:config:clean

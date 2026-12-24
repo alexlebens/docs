@@ -47,20 +47,20 @@ flowchart LR
 Work through these in order; each is a standalone Helm chart under `clusters/cl02tl/helm/` (with `common-helpers.kargo.enabled: false` until Kargo manages `cl02tl`):
 
 1. **UDM-Pro BGP Peering (manual on UDM-Pro):**
-   - Add FRR BGP neighbor config for `cl02tl` (`ASN 64514`, peers `10.238.0.11`–`.13`, router peer `ASN 64512`) so `10.237.0.30–10.237.0.39` LoadBalancer IPs route across VLANs.
-2. **`metrics-server`** (`kube-system`, add `cl02tl-metrics-server` to `cl01tl` `stack` and keep excluded from `application-set-cl02tl`):
-   - Enables `kubectl top`, HPAs, and resource dashboards.
-3. **`external-secrets`** (depends on Phase 2 OpenBao `auth/k8s-cl02tl` setup):
-   - Points `ClusterSecretStore/openbao` at `https://bao.alexlebens.dev` (requires UDM-Pro firewall allow VLAN 5 → VLAN 4 TCP `443`).
-4. **`cert-manager`**:
-   - Let's Encrypt DNS-01 `ClusterIssuer` using credentials synced from OpenBao via `external-secrets`.
-5. **Ingress (`traefik` + Gateway API CRDs)**:
-   - Bind `traefik-gateway` to `10.237.0.30` for `HTTPRoute`, `TLSOption`, and middleware parity with `cl01tl`.
+   - Add FRR BGP neighbor config for `cl02tl` (`ASN 64514`, peers `10.238.0.11`–`.13`, router peer `ASN 64512`) so `10.237.0.30–10.237.0.39` LoadBalancer IPs route across VLANs. *(Verify peering state from host with `kubectl --context=admin@cl02tl get ciliumbgpnodeconfigs`.)*
+2. **`metrics-server`** ✅ (`kube-system`, `cl02tl-metrics-server` in `cl01tl` `stack`, excluded from `application-set-cl02tl`):
+   - `Synced`/`Healthy`; `kubectl top nodes` working.
+3. **`external-secrets`** ✅ (Phase 2 OpenBao `auth/k8s-cl02tl` setup complete):
+   - `Synced`/`Healthy`; `ClusterSecretStore/openbao` is `Valid` (`https://bao.alexlebens.dev`), and `cert-manager/cloudflare-api-token` is `SecretSynced`.
+4. **`cert-manager`** ✅:
+   - `Synced`/`Healthy`; `ClusterIssuer/letsencrypt-issuer` is `ACMEAccountRegistered`, and `traefik/websecure-dev-gateway-cert` is `Ready`.
+5. **Ingress (`traefik` + `gateway-api`)** ✅:
+   - Both `cl02tl-gateway-api` and `cl02tl-traefik` are `Synced`/`Healthy`; `Gateway/traefik-gateway` is `Programmed: True` at `10.237.0.30`.
    - *(Note: `cilium.gatewayAPI.enabled` stays `false` on `cl02tl` due to Envoy upstream connection timeouts seen on `cl01tl`.)*
-6. **`external-dns`** *(optional, lightweight)*:
+6. **`external-dns`** *(optional, not yet deployed)*:
    - Point at PowerDNS/UniFi with a distinct **`txtOwnerId: cl02tl`** so `cl01tl` and `cl02tl` never overwrite each other's records.
-7. **`reloader`**:
-   - Automatic pod rollouts on Secret/ConfigMap updates.
+7. **`reloader`** ✅:
+   - `Synced`/`Healthy` (`reloader` running).
 
 ---
 
@@ -68,10 +68,9 @@ Work through these in order; each is a standalone Helm chart under `clusters/cl0
 
 Keep `cl02tl` SD-card writes minimal — **no local TSDB, Loki, or databases**.
 
-- **Secrets (`cl02tl` → `cl01tl` OpenBao):**
-  - Enable a dedicated Kubernetes auth mount (`auth/k8s-cl02tl`) in `cl01tl`'s OpenBao.
-  - Attach a scoped read-only policy for `secret/data/cl02tl/*` (plus any explicitly shared keys like ACME/DNS tokens).
-  - Deploy `external-secrets` on `cl02tl` using `ClusterSecretStore/openbao` over HTTPS (`https://bao.alexlebens.dev`).
+- **Secrets (`cl02tl` → `cl01tl` OpenBao)** ✅:
+  - Dedicated Kubernetes auth mount (`auth/k8s-cl02tl`) configured in `cl01tl`'s OpenBao with read-only policy for `secret/data/cl02tl/*` (and explicitly shared ACME/DNS keys).
+  - `external-secrets` deployed on `cl02tl` with `ClusterSecretStore/openbao` (`Valid`) over HTTPS (`https://bao.alexlebens.dev`).
 - **Metrics & Logs (agent-only):**
   - Deploy **`alloy`** (+ `kube-state-metrics` and `node-exporter`) on `cl02tl`.
   - `remote_write` metrics to `cl01tl` Prometheus/Thanos and push logs to `cl01tl` Loki over HTTPS, attaching `cluster="cl02tl"` labels.
@@ -122,4 +121,5 @@ Recorded from the initial `cl02tl` control-plane bootstrap so worker onboarding 
 - **Factory-Formatted SD Cards (`wipe: false`):** Brand-new 64 GB SD cards ship with exFAT/FAT32 partitions. Zero the first 16 MB before PXE booting with `wipe: false`, or Talos will hang mid-install.
 - **Non-Deterministic MMC Naming:** RPi 4 can probe the SD card as `/dev/mmcblk0` or `/dev/mmcblk1`. `clusters/cl02tl/talos/patches/common.yaml` now uses `disk.transport == "mmc"`.
 - **NIC Naming (`end0` vs `enabcm6e4ei0`):** Some RPi 4 boards expose the Ethernet controller via Device Tree (`end0`) and others via ACPI (`enabcm6e4ei0`). `clusters/cl02tl/helm/cilium/values.yaml` lists `devices: end0 enabcm6e4ei0` so Cilium auto-selects per node.
+- **EDK2/ACPI Fallback (`1` CPU / `~2.8 GiB` RAM):** On initial install/reboot, `talos-ij2-07b` fell through from SD to PXE `RPI_EFI.fd` even with `BOOT_ORDER=0xf21` and up-to-date EEPROM. `pftf/RPi4` EDK2 then chain-booted Talos's EFI partition off the SD card under ACPI (`efi: EFI v2.7 by https://github.com/pftf/RPi4`, `systemUUID=00d03114-...`, NIC `enabcm6e4ei0`), which triggered `psci: failed to boot CPU{1,2,3} (-22)` (`1` CPU) and EDK2's default 3 GB RAM limit (`2917512Ki`). Rebooting with `pxe-dnsmasq` stopped forced a clean native Device Tree boot (`4` CPUs, `7990008Ki` RAM, no `acpi` in `/sys/firmware`, `systemUUID=30303031-...`). After onboarding or rebooting any RPi 4 node, verify `kubectl --context=agent-readonly@cl02tl get nodes -o custom-columns=NAME:.metadata.name,CPU:.status.capacity.cpu,MEM:.status.capacity.memory` shows `4` CPUs and `~7.6 GiB` RAM; keep `enabcm6e4ei0` in Cilium's `devices:` as a safety net so a node that ever falls back remains reachable.
 - **Wildcard DNS + `ndots:5`:** Having `alexlebens.dev` in node `/etc/resolv.conf` search domains causes Kubernetes pods to resolve `cl02tl-api.alexlebens.dev` as `cl02tl-api.alexlebens.dev.alexlebens.dev` (matching the `*.alexlebens.dev` wildcard). Ensure `searchDomains.disableDefault: true` is applied to `cl01tl` nodes.
