@@ -21,14 +21,14 @@ icon: material/layers-triple
 
 ### Completed Day-0 Baseline
 
-| Component | State |
-| :--- | :--- |
-| **Control Plane Nodes** | `talos-ibk-qnk` (`10.238.0.11`, `e4:5f:01:5e:de:fc`), `talos-1kd-9rz` (`10.238.0.12`, `e4:5f:01:5e:a3:32`), `talos-ij2-07b` (`10.238.0.13`, `e4:5f:01:5e:df:ce`) |
-| **Versions** | Talos `v1.14.8` (`arm64`), Kubernetes `v1.37.4`, 3-member `etcd` quorum |
-| **DNS & Endpoint** | `https://cl02tl-api.alexlebens.dev:6443` (`external-dns` A records on `cl01tl` `cluster-service-records`) |
+| Component                                 | State                                                                                                                                                                                                                  |
+| :---------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Control Plane Nodes**                   | `talos-ibk-qnk` (`10.238.0.11`, `e4:5f:01:5e:de:fc`), `talos-1kd-9rz` (`10.238.0.12`, `e4:5f:01:5e:a3:32`), `talos-ij2-07b` (`10.238.0.13`, `e4:5f:01:5e:df:ce`)                                                       |
+| **Versions**                              | Talos `v1.14.8` (`arm64`), Kubernetes `v1.37.4`, 3-member `etcd` quorum                                                                                                                                                |
+| **DNS & Endpoint**                        | `https://cl02tl-api.alexlebens.dev:6443` (`external-dns` A records on `cl01tl` `cluster-service-records`)                                                                                                              |
 | **Core Charts (`clusters/cl02tl/helm/`)** | `cilium` `1.20.6` (`cluster.id: 2`, `10.245.0.0/16`, BGP ASN `64514`, LB pool `10.237.0.30–.39`, `devices: end0 enabcm6e4ei0`), `coredns` `1.50.10` (`10.112.0.10`), `argocd-manager`, `talos` (`agent-readonly` RBAC) |
-| **Hub-Spoke GitOps** | `cluster-cl02tl` Secret synced from OpenBao `secret/cl01tl/argocd/clusters/cl02tl`; `cl02tl-cilium`, `cl02tl-coredns`, and `application-set-cl02tl` registered in `cl01tl` `stack` |
-| **Dev/CI Access** | `reader@cl02tl` (`os:reader`) in dev container `talosconfig`; `agent-readonly@cl02tl` kubeconfig & `KUBECONFIG_CL02TL` secret |
+| **Hub-Spoke GitOps**                      | `cluster-cl02tl` Secret synced from OpenBao `secret/cl01tl/argocd/clusters/cl02tl`; `cl02tl-cilium`, `cl02tl-coredns`, and `application-set-cl02tl` registered in `cl01tl` `stack`                                     |
+| **Dev/CI Access**                         | `reader@cl02tl` (`os:reader`) in dev container `talosconfig`; `agent-readonly@cl02tl` kubeconfig & `KUBECONFIG_CL02TL` secret                                                                                          |
 
 > [!NOTE]
 > Kargo manages both `cl01tl` and `cl02tl` automatically (all `clusters/cl02tl/helm/**` charts have live `Stage`s in the `cl02tl` Kargo project). `render-manifests.yaml` is only needed manually if bypassing Kargo.
@@ -46,21 +46,21 @@ flowchart LR
 
 Work through these in order; each is a standalone Helm chart under `clusters/cl02tl/helm/`:
 
-1. **UDM-Pro BGP Peering (manual on UDM-Pro):**
-   - Add FRR BGP neighbor config for `cl02tl` (`ASN 64514`, peers `10.238.0.11`–`.13`, router peer `ASN 64512`) so `10.237.0.30–10.237.0.39` LoadBalancer IPs route across VLANs. *(Verify peering state from host with `kubectl --context=admin@cl02tl get ciliumbgpnodeconfigs`.)*
+1. **UDM-Pro BGP Peering (manual on UDM-Pro):** ✅
+    - Add FRR BGP neighbor config for `cl02tl` (`ASN 64514`, peers `10.238.0.11`–`.13`, router peer `ASN 64512`) so `10.237.0.30–10.237.0.39` LoadBalancer IPs route across VLANs. _(Verify peering state from host with `kubectl --context=admin@cl02tl get ciliumbgpnodeconfigs`.)_
 2. **`metrics-server`** ✅ (`kube-system`, `cl02tl-metrics-server` in `cl01tl` `stack`, excluded from `application-set-cl02tl`):
-   - `Synced`/`Healthy`; `kubectl top nodes` working.
+    - `Synced`/`Healthy`; `kubectl top nodes` working.
 3. **`external-secrets`** ✅ (Phase 2 OpenBao `auth/k8s-cl02tl` setup complete):
-   - `Synced`/`Healthy`; `ClusterSecretStore/openbao` is `Valid` (`https://bao.alexlebens.dev`), and `cert-manager/cloudflare-api-token` is `SecretSynced`.
+    - `Synced`/`Healthy`; `ClusterSecretStore/openbao` is `Valid` (`https://bao.alexlebens.dev`), and `cert-manager/cloudflare-api-token` is `SecretSynced`.
 4. **`cert-manager`** ✅:
-   - `Synced`/`Healthy`; `ClusterIssuer/letsencrypt-issuer` is `ACMEAccountRegistered`, and `traefik/websecure-dev-gateway-cert` is `Ready`.
+    - `Synced`/`Healthy`; `ClusterIssuer/letsencrypt-issuer` is `ACMEAccountRegistered`, and `traefik/websecure-dev-gateway-cert` is `Ready`.
 5. **Ingress (`traefik` + `gateway-api`)** ✅:
-   - Both `cl02tl-gateway-api` and `cl02tl-traefik` are `Synced`/`Healthy`; `Gateway/traefik-gateway` is `Programmed: True` at `10.237.0.30`.
-   - *(Note: `cilium.gatewayAPI.enabled` stays `false` on `cl02tl` due to Envoy upstream connection timeouts seen on `cl01tl`.)*
-6. **`external-dns`** *(moved to Phase 3)*:
-   - Configured in Phase 3 alongside `blocky`/PowerDNS with **`txtOwnerId: cl02tl`** (keeping `cl02tl`, `cl02tl-api`, `cl02tl-endpoint`, and `talos-*` owned by `cl01tl`).
+    - Both `cl02tl-gateway-api` and `cl02tl-traefik` are `Synced`/`Healthy`; `Gateway/traefik-gateway` is `Programmed: True` at `10.237.0.30`.
+    - _(Note: `cilium.gatewayAPI.enabled` stays `false` on `cl02tl` due to Envoy upstream connection timeouts seen on `cl01tl`.)_
+6. **`external-dns`** ✅ _(deployed in Phase 3)_:
+    - Configured in Phase 3 alongside `blocky`/PowerDNS with **`txtOwnerId: cl02tl`** (keeping `cl02tl`, `cl02tl-api`, `cl02tl-endpoint`, and `talos-*` owned by `cl01tl`).
 7. **`reloader`** ✅:
-   - `Synced`/`Healthy` (`reloader` running).
+    - `Synced`/`Healthy` (`reloader` running).
 
 ---
 
@@ -69,12 +69,12 @@ Work through these in order; each is a standalone Helm chart under `clusters/cl0
 Keep `cl02tl` SD-card writes minimal — **no local TSDB, Loki, or databases**.
 
 - **Secrets (`cl02tl` → `cl01tl` OpenBao)** ✅:
-  - Dedicated Kubernetes auth mount (`auth/k8s-cl02tl`) configured in `cl01tl`'s OpenBao with read-only policy for `secret/data/cl02tl/*` (and explicitly shared ACME/DNS keys).
-  - `external-secrets` deployed on `cl02tl` with `ClusterSecretStore/openbao` (`Valid`) over HTTPS (`https://bao.alexlebens.dev`).
+    - Dedicated Kubernetes auth mount (`auth/k8s-cl02tl`) configured in `cl01tl`'s OpenBao with read-only policy for `secret/data/cl02tl/*` (and explicitly shared ACME/DNS keys).
+    - `external-secrets` deployed on `cl02tl` with `ClusterSecretStore/openbao` (`Valid`) over HTTPS (`https://bao.alexlebens.dev`).
 - **Metrics & Logs (agent-only)** ✅:
-  - `clusters/cl02tl/helm/alloy` (DaemonSet using built-in `prometheus.exporter.unix`, cAdvisor via `alloy-node-metrics` RBAC, `kube-state-metrics` scrape, and `prometheus.operator.{servicemonitors,podmonitors,probes}` discovery) + `clusters/cl02tl/helm/kube-state-metrics` + `clusters/cl02tl/helm/prometheus-operator-crds`.
-  - `remote_write` metrics with `cluster="cl02tl"` to `https://prometheus-write.alexlebens.dev/api/v1/receive` (`thanos-receive` in `cl01tl`'s `thanos` chart, preserving `cluster="cl02tl"` natively without Thanos Sidecar label collisions).
-  - Push pod logs with `cluster="cl02tl"` to `https://loki.alexlebens.dev/loki/api/v1/push`.
+    - `clusters/cl02tl/helm/alloy` (DaemonSet using built-in `prometheus.exporter.unix`, cAdvisor via `alloy-node-metrics` RBAC, `kube-state-metrics` scrape, and `prometheus.operator.{servicemonitors,podmonitors,probes}` discovery) + `clusters/cl02tl/helm/kube-state-metrics` + `clusters/cl02tl/helm/prometheus-operator-crds`.
+    - `remote_write` metrics with `cluster="cl02tl"` to `https://prometheus-write.alexlebens.dev/api/v1/receive` (`thanos-receive` in `cl01tl`'s `thanos` chart, preserving `cluster="cl02tl"` natively without Thanos Sidecar label collisions).
+    - Push pod logs with `cluster="cl02tl"` to `https://loki.alexlebens.dev/loki/api/v1/push`.
 
 ---
 
@@ -86,11 +86,11 @@ Move non-hardware-bound services onto `cl02tl` before touching the physical `ps0
 
 1. **`blackbox-exporter`**: Zero-state, immediate win for out-of-band probing of `cl01tl`.
 2. **`chrony` (NTP)** ✅: Stateless 2-replica `chronyd -x` NTP/NTS server (`123/udp`, `4460/tcp`, shared `ntskeys` from OpenBao `/cl02tl/chrony/ntskeys` with `ntsrotate 0`) exposed on BGP LoadBalancer IP `10.237.0.31` with `Certificate/chrony-tls` (`ntp.alexlebens.dev`, `ntp-cl02tl.alexlebens.dev`) via `cert-manager`. Runs non-root (`NET_BIND_SERVICE` only, no `CAP_SYS_TIME`). Talos `TimeSyncConfig` cutover + fallback NTP deferred to Phase 4.
-3. **`blocky` / PowerDNS (DNS) + `external-dns`** *(chart ready)*: `cl02tl` Blocky (2 replicas, `10.237.0.32`: `53`, `853`, `443`) + ephemeral in-RAM `gsqlite3` PowerDNS (`10.237.0.33`: `8081` API). `cl01tl` PowerDNS API exposed at `10.234.0.34:8081`. `cl02tl` `external-dns` (`txtOwnerId: cl02tl`) syncs `gateway-httproute` and `service` to `cl02tl`, `cl01tl`, `ps08rp`, `ps09rp`, and UniFi; `cl01tl` `external-dns` adds `external-dns-pdns-cl02tl` and removes the temporary `cl02tl.headlamp` / `ntp` / `ntp-cl02tl` `DNSEndpoint` entries.
+3. **`blocky` / PowerDNS (DNS) + `external-dns`** ✅: `cl02tl` Blocky (2 replicas, `10.237.0.32`: `53`, `853`, `443`) + ephemeral in-RAM `gsqlite3` PowerDNS (`10.237.0.33`: `8081` API). `cl01tl` PowerDNS API exposed at `10.234.0.34:8081`. `cl02tl` `external-dns` (`txtOwnerId: cl02tl`) syncs `gateway-httproute` and `service` to `cl02tl`, `cl01tl`, `ps08rp`, `ps09rp`, and UniFi; `cl01tl` `external-dns` adds `external-dns-pdns-cl02tl` and removes the temporary `cl02tl.headlamp` / `ntp` / `ntp-cl02tl` `DNSEndpoint` entries.
 4. **`headlamp`** ✅: Stateless, lightweight out-of-band Kubernetes UI if `cl01tl` ingress is down.
-   - Deployed standalone per cluster (`inCluster: true`) at `cl02tl.headlamp.alexlebens.dev` (`cl02tl`) and `headlamp.alexlebens.dev` + `cl01tl.headlamp.alexlebens.dev` (`cl01tl`). Both clusters expose `web-headlamp` / `websecure-headlamp` (`*.headlamp.alexlebens.dev`) listeners on `traefik-gateway` to provision `websecure-dev-headlamp-gateway-cert` via Cloudflare DNS-01.
-   - Generic `Kubernetes (cl02tl)` Pocket ID client (`62251E43-9B83-47FA-B069-A060B00CC382`) registered in `cl01tl`'s `pocket-id-operator`, backed by OpenBao `/cl02tl/pocket-id/oidc/kubernetes`, with a `headlamp-admin` ServiceAccount for break-glass token login. Temporary `DNSEndpoint` in `cl01tl`'s `external-dns` points `cl02tl.headlamp.alexlebens.dev` → `10.237.0.30` until `cl02tl` `external-dns` is deployed.
-5. **`openbao` *(transit auto-unseal + out-of-band secrets)*:** Evaluate a tiny standalone OpenBao on `cl02tl` for `cl01tl` transit auto-unseal and `cl02tl`'s own break-glass operational secrets (DNS/ACME, UniFi, Garage/S3 restore creds, `ntfy`). Near-zero SD writes. **Avoid** cross-cluster Raft and live KV mirroring (use scheduled Raft snapshots to S3 for DR), and keep `cl01tl`/`cl02tl` recovery/unseal keys off both clusters (password manager + offline backup); revoke standing root tokens after bootstrap.
+    - Deployed standalone per cluster (`inCluster: true`) at `cl02tl.headlamp.alexlebens.dev` (`cl02tl`) and `headlamp.alexlebens.dev` + `cl01tl.headlamp.alexlebens.dev` (`cl01tl`). Both clusters expose `web-headlamp` / `websecure-headlamp` (`*.headlamp.alexlebens.dev`) listeners on `traefik-gateway` to provision `websecure-dev-headlamp-gateway-cert` via Cloudflare DNS-01.
+    - Generic `Kubernetes (cl02tl)` Pocket ID client (`62251E43-9B83-47FA-B069-A060B00CC382`) registered in `cl01tl`'s `pocket-id-operator`, backed by OpenBao `/cl02tl/pocket-id/oidc/kubernetes`, with a `headlamp-admin` ServiceAccount for break-glass token login. Temporary `DNSEndpoint` in `cl01tl`'s `external-dns` points `cl02tl.headlamp.alexlebens.dev` → `10.237.0.30` until `cl02tl` `external-dns` is deployed.
+5. **`openbao` _(transit auto-unseal + out-of-band secrets)_:** Evaluate a tiny standalone OpenBao on `cl02tl` for `cl01tl` transit auto-unseal and `cl02tl`'s own break-glass operational secrets (DNS/ACME, UniFi, Garage/S3 restore creds, `ntfy`). Near-zero SD writes. **Avoid** cross-cluster Raft and live KV mirroring (use scheduled Raft snapshots to S3 for DR), and keep `cl01tl`/`cl02tl` recovery/unseal keys off both clusters (password manager + offline backup); revoke standing root tokens after bootstrap.
 
 ### Optional / Lightweight Additions
 
@@ -117,13 +117,13 @@ Both hosts are Raspberry Pi 4 (8 GB) nodes that can become `cl02tl`'s 2 workers 
 ### Pre-Migration Blockers
 
 1. **Hardware-Bound Services:**
-   - **`ps08rp`** runs **`nut-server`** (USB connection to the Eaton UPS). Relocate USB + `nut-server` (e.g., to `ps10rp` or `ps02sn`) before wiping `ps08rp`.
-   - **`ps09rp`** runs **`mediamtx`**. Confirm whether it is still needed or relocate it; `ps09rp` is the easier Pi to subsume first.
+    - **`ps08rp`** runs **`nut-server`** (USB connection to the Eaton UPS). Relocate USB + `nut-server` (e.g., to `ps10rp` or `ps02sn`) before wiping `ps08rp`.
+    - **`ps09rp`** runs **`mediamtx`**. Confirm whether it is still needed or relocate it; `ps09rp` is the easier Pi to subsume first.
 2. **DNS & NTP Bootstrap Loop:**
-   - Both `cl01tl` and `cl02tl` currently point Talos `ResolverConfig` (`10.232.1.51`/`.52`) and `TimeSyncConfig` (`ps08rp`/`ps09rp`) at these two Pis.
-   - Before retiring `.51`/`.52`, run **`blocky` as an HA pair across `cl01tl` + `cl02tl`** (or keep the UDM-Pro as fallback DNS) and configure a fallback NTP server (e.g., UDM-Pro or external pool) so neither cluster depends solely on itself to boot after a power outage.
+    - Both `cl01tl` and `cl02tl` currently point Talos `ResolverConfig` (`10.232.1.51`/`.52`) and `TimeSyncConfig` (`ps08rp`/`ps09rp`) at these two Pis.
+    - Before retiring `.51`/`.52`, run **`blocky` as an HA pair across `cl01tl` + `cl02tl`** (or keep the UDM-Pro as fallback DNS) and configure a fallback NTP server (e.g., UDM-Pro or external pool) so neither cluster depends solely on itself to boot after a power outage.
 3. **DNS & Config Renames:**
-   - Update UniFi DHCP `dhcp_dns` (`infrastructure/tofu/unifi/locals.tf`), Talos `ResolverConfig` / `TimeSyncConfig` (`infrastructure/talos/patches/common.yaml`), `external-dns` host records, and monitoring/scrape targets when cutting over from `ps08rp`/`ps09rp` IPs.
+    - Update UniFi DHCP `dhcp_dns` (`infrastructure/tofu/unifi/locals.tf`), Talos `ResolverConfig` / `TimeSyncConfig` (`infrastructure/talos/patches/common.yaml`), `external-dns` host records, and monitoring/scrape targets when cutting over from `ps08rp`/`ps09rp` IPs.
 
 ### Cutover Steps (One Pi at a Time)
 
