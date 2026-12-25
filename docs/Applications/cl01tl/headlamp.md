@@ -23,7 +23,7 @@ icon: material/remote-desktop
 
 Headlamp is an extensible Kubernetes web UI and dashboard providing full cluster visualization and administrative controls across workloads, namespaces, and custom resources. Also used via the desktop app with identical configuration.
 
-Logs in with OIDC configured on Talos. Role-based access uses a customized `platform-admin` ClusterRole granting full administrative control over cluster workloads, namespaces, and operators while preventing node deletion.
+Logs in with OIDC configured on Talos. Role-based access uses a customized `platform-admin` ClusterRole granting full administrative control over cluster workloads, namespaces, and operators while preventing node deletion. Accessible at both `headlamp.alexlebens.dev` and `cl01tl.headlamp.alexlebens.dev` (via the `*.headlamp.alexlebens.dev` Gateway listener on `traefik-gateway`).
 
 ### Key Features
 
@@ -39,7 +39,7 @@ Logs in with OIDC configured on Talos. Role-based access uses a customized `plat
 | Component              | Details                                                   |
 | ---------------------- | --------------------------------------------------------- |
 | **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`, `cl01tl.headlamp.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                      |
 | **Observability**      | Blackbox Probe                                            |
 
