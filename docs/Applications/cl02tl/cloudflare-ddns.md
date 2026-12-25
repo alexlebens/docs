@@ -16,13 +16,13 @@ icon: simple/cloudflare
 
 ## Notes
 
-Keeps the `ddns.alexlebens.dev` A record continuously in sync with the cluster's public residential IP address. This is essential for external services that need a stable hostname to reach the homelab directly, such as Unifi's VPN service and Let's Encrypt ACME DNS-01 challenge verification.
+Keeps the `ddns.alexlebens.dev` A record continuously in sync with the homelab's public residential IP address. Moved from `cl01tl` to `cl02tl` so dynamic DNS updates stay online during `cl01tl` maintenance. This is essential for external services that need a stable hostname to reach the homelab directly, such as Unifi's VPN service and Let's Encrypt ACME DNS-01 challenge verification.
 
 ### Key Features
 
 - **IPv4-Only Updates:** Only resolves and publishes an IPv4 address (`IP6_PROVIDER: none`), matching the homelab's single-stack public connectivity.
-- **Cloudflare API Integration:** Authenticates against the Cloudflare API using a scoped API token synced from [OpenBao](./openbao.md) via an `ExternalSecret`, updating the DNS A record for the `ddns.alexlebens.dev` domain.
-- **Shoutrrr Notifications:** On each IP change event, a push notification is sent via [Ntfy](./ntfy.md) using a Shoutrrr URL assembled dynamically from credentials stored in OpenBao.
+- **Cloudflare API Integration:** Authenticates against the Cloudflare API using a scoped API token synced from [OpenBao](../cl01tl/openbao.md) (`/cl02tl/cloudflare-ddns`) via an `ExternalSecret`, updating the DNS A record for `ddns.alexlebens.dev`.
+- **Shoutrrr Notifications:** On each IP change event, a push notification is sent via [Ntfy](../cl01tl/ntfy.md) over `https://ntfy.alexlebens.dev` using a Shoutrrr URL assembled dynamically from credentials stored in OpenBao (`/cl02tl/ntfy/users/cl02tl`, `/cl02tl/ntfy/topics`).
 - **Minimal Footprint:** Runs as a single non-root `Recreate` deployment with a read-only root filesystem and all capabilities dropped, consuming under `10Mi` of memory.
 
 ## Deployed Resources
@@ -40,7 +40,7 @@ Keeps the `ddns.alexlebens.dev` A record continuously in sync with the cluster's
 ## Sources
 
 - **Version:** `1.18.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/cloudflare-ddns)
+- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/cloudflare-ddns)
 - **App Sources:**
     - [github.com/favonia/cloudflare-ddns](https://github.com/favonia/cloudflare-ddns)
     - [hub.docker.com/r/favonia/cloudflare-ddns](https://hub.docker.com/r/favonia/cloudflare-ddns)
