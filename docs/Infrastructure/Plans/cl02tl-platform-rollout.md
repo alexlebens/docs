@@ -57,8 +57,8 @@ Work through these in order; each is a standalone Helm chart under `clusters/cl0
 5. **Ingress (`traefik` + `gateway-api`)** ✅:
    - Both `cl02tl-gateway-api` and `cl02tl-traefik` are `Synced`/`Healthy`; `Gateway/traefik-gateway` is `Programmed: True` at `10.237.0.30`.
    - *(Note: `cilium.gatewayAPI.enabled` stays `false` on `cl02tl` due to Envoy upstream connection timeouts seen on `cl01tl`.)*
-6. **`external-dns`** *(deferred to Phase 3)*:
-   - Add alongside the `blocky`/PowerDNS migration from `ps08rp`/`ps09rp` so it points directly at the final PowerDNS endpoints with **`txtOwnerId: cl02tl`** (keeping `cl02tl`, `cl02tl-api`, `cl02tl-endpoint`, and `talos-*` owned by `cl01tl`).
+6. **`external-dns`** *(moved to Phase 3)*:
+   - Configured in Phase 3 alongside `blocky`/PowerDNS with **`txtOwnerId: cl02tl`** (keeping `cl02tl`, `cl02tl-api`, `cl02tl-endpoint`, and `talos-*` owned by `cl01tl`).
 7. **`reloader`** ✅:
    - `Synced`/`Healthy` (`reloader` running).
 
@@ -85,8 +85,8 @@ Move non-hardware-bound services onto `cl02tl` before touching the physical `ps0
 ### First Group (Priority)
 
 1. **`blackbox-exporter`**: Zero-state, immediate win for out-of-band probing of `cl01tl`.
-2. **`chrony` (NTP)** *(chart ready)*: Stateless 2-replica `chronyd -x` NTP/NTS server (`123/udp`, `4460/tcp`, shared `ntskeys` from OpenBao `/cl02tl/chrony/ntskeys` with `ntsrotate 0`) exposed on BGP LoadBalancer IP `10.237.0.31` with `Certificate/chrony-tls` (`ntp.alexlebens.dev`, `ntp-cl02tl.alexlebens.dev`) via `cert-manager` and temporary `DNSEndpoint` records in `cl01tl` `external-dns`. Runs non-root (`NET_BIND_SERVICE` only, no `CAP_SYS_TIME`). Talos `TimeSyncConfig` cutover + fallback NTP deferred to Phase 4.
-3. **`blocky` / PowerDNS (DNS)**: Expose on a dedicated BGP LoadBalancer IP in `10.237.0.30–.39` (`externalTrafficPolicy: Local` if client source IP logging is needed), and deploy `external-dns` on `cl02tl` (`txtOwnerId: cl02tl`) alongside it.
+2. **`chrony` (NTP)** ✅: Stateless 2-replica `chronyd -x` NTP/NTS server (`123/udp`, `4460/tcp`, shared `ntskeys` from OpenBao `/cl02tl/chrony/ntskeys` with `ntsrotate 0`) exposed on BGP LoadBalancer IP `10.237.0.31` with `Certificate/chrony-tls` (`ntp.alexlebens.dev`, `ntp-cl02tl.alexlebens.dev`) via `cert-manager`. Runs non-root (`NET_BIND_SERVICE` only, no `CAP_SYS_TIME`). Talos `TimeSyncConfig` cutover + fallback NTP deferred to Phase 4.
+3. **`blocky` / PowerDNS (DNS) + `external-dns`** *(chart ready)*: `cl02tl` Blocky (2 replicas, `10.237.0.32`: `53`, `853`, `443`) + ephemeral in-RAM `gsqlite3` PowerDNS (`10.237.0.33`: `8081` API). `cl01tl` PowerDNS API exposed at `10.234.0.34:8081`. `cl02tl` `external-dns` (`txtOwnerId: cl02tl`) syncs `gateway-httproute` and `service` to `cl02tl`, `cl01tl`, `ps08rp`, `ps09rp`, and UniFi; `cl01tl` `external-dns` adds `external-dns-pdns-cl02tl` and removes the temporary `cl02tl.headlamp` / `ntp` / `ntp-cl02tl` `DNSEndpoint` entries.
 4. **`headlamp`** ✅: Stateless, lightweight out-of-band Kubernetes UI if `cl01tl` ingress is down.
    - Deployed standalone per cluster (`inCluster: true`) at `cl02tl.headlamp.alexlebens.dev` (`cl02tl`) and `headlamp.alexlebens.dev` + `cl01tl.headlamp.alexlebens.dev` (`cl01tl`). Both clusters expose `web-headlamp` / `websecure-headlamp` (`*.headlamp.alexlebens.dev`) listeners on `traefik-gateway` to provision `websecure-dev-headlamp-gateway-cert` via Cloudflare DNS-01.
    - Generic `Kubernetes (cl02tl)` Pocket ID client (`62251E43-9B83-47FA-B069-A060B00CC382`) registered in `cl01tl`'s `pocket-id-operator`, backed by OpenBao `/cl02tl/pocket-id/oidc/kubernetes`, with a `headlamp-admin` ServiceAccount for break-glass token login. Temporary `DNSEndpoint` in `cl01tl`'s `external-dns` points `cl02tl.headlamp.alexlebens.dev` → `10.237.0.30` until `cl02tl` `external-dns` is deployed.
