@@ -84,7 +84,7 @@ Move non-hardware-bound services onto `cl02tl` before touching the physical `ps0
 
 ### First Group (Priority)
 
-1. **`blackbox-exporter`**: Zero-state, immediate win for out-of-band probing of `cl01tl`.
+1. **`blackbox-exporter`** *(chart ready)*: Stateless 2-replica prober exposed on BGP LoadBalancer IP `10.237.0.34:9115` (`blackbox-cl02tl.alexlebens.dev`), syncing `blackbox.yaml` from OpenBao `/cl02tl/blackbox/config`. Cross-cluster prober registration in `cl01tl` deferred.
 2. **`chrony` (NTP)** ✅: Stateless 2-replica `chronyd -x` NTP/NTS server (`123/udp`, `4460/tcp`, shared `ntskeys` from OpenBao `/cl02tl/chrony/ntskeys` with `ntsrotate 0`) exposed on BGP LoadBalancer IP `10.237.0.31` with `Certificate/chrony-tls` (`ntp.alexlebens.dev`, `ntp-cl02tl.alexlebens.dev`) via `cert-manager`. Runs non-root (`NET_BIND_SERVICE` only, no `CAP_SYS_TIME`). Talos `TimeSyncConfig` cutover + fallback NTP deferred to Phase 4.
 3. **`blocky` / PowerDNS (DNS) + `external-dns`** ✅: `cl02tl` Blocky (2 replicas, `10.237.0.32`: `53`, `853`, `443`) + ephemeral in-RAM `gsqlite3` PowerDNS (`10.237.0.33`: `8081` API). `cl01tl` PowerDNS API exposed at `10.234.0.34:8081`. `cl02tl` `external-dns` (`txtOwnerId: cl02tl`) syncs `gateway-httproute` and `service` to `cl02tl`, `cl01tl`, `ps08rp`, `ps09rp`, and UniFi; `cl01tl` `external-dns` adds `external-dns-pdns-cl02tl` and removes the temporary `cl02tl.headlamp` / `ntp` / `ntp-cl02tl` `DNSEndpoint` entries.
 4. **`headlamp`** ✅: Stateless, lightweight out-of-band Kubernetes UI if `cl01tl` ingress is down.
