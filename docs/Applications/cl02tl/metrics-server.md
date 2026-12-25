@@ -24,7 +24,7 @@ These metrics provide the primary telemetry source for core cluster autoscaling 
 
 - **Core Autoscaling Telemetry:** Serves the `metrics.k8s.io` aggregation API pipeline powering HPA, VPA, and `kubectl top`.
 - **High-Availability & Scheduling Resilience:** Deployed with 2 replicas and strict Pod Anti-Affinity across node hostnames (`kubernetes.io/hostname`), protected by a `PodDisruptionBudget` (`minAvailable: 1`) to maintain API availability across the 3-node Raspberry Pi 4 control plane.
-- **Node-Status Port & Kubelet Resolution:** Configured to resolve kubelets via internal IP, external IP, or hostname (`--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname`) with a 15-second metric scrape resolution (`--metric-resolution=15s`) and `--kubelet-insecure-tls`.
+- **Node-Status Port & Kubelet Resolution:** Configured to resolve kubelets via internal IP, external IP, or hostname (`--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname`) with a 15-second metric scrape resolution (`--metric-resolution=15s`).
 - **Hardened Security Context:** Pods enforce a `RuntimeDefault` seccomp profile with temporary certificate storage isolated to `/tmp`.
 - **Hub-Spoke GitOps:** Managed as a standalone `cl02tl-metrics-server` ArgoCD `Application` in `cl01tl`'s `stack` chart (explicitly excluded from `application-set-cl02tl`), deployed into `kube-system`. `serviceMonitor.enabled` is currently `false` until cross-cluster observability is rolled out.
 

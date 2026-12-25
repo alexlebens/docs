@@ -96,7 +96,7 @@ Move non-hardware-bound services onto `cl02tl` before touching the physical `ps0
 
 - **Added:**
     - `cloudflare-ddns` ✅ _(moved from `cl01tl` to `cl02tl`; seed `/cl02tl/cloudflare-ddns`, `/cl02tl/ntfy/users/cl02tl`, and `/cl02tl/ntfy/topics` in OpenBao before syncing)_
-    - `kubelet-serving-cert-approver` ✅ _(deployed on `cl02tl`; verify CSR approval before dropping `--kubelet-insecure-tls` in `metrics-server` and `insecure_skip_verify: true` in `alloy`)_
+    - `kubelet-serving-cert-approver` ✅ _(deployed on `cl02tl`; `rotate-server-certificates: "true"` enabled in shared Talos `common.yaml`, serving CSRs approved on `cl01tl` and `cl02tl`, and `--kubelet-insecure-tls` / `insecure_skip_verify = true` removed from `metrics-server` and `alloy`)_
 - **Optional:** `version-checker` (tiny, nice once more workloads live on `cl02tl`).
 - **Defer / skip for now:** `tailscale-operator` (nodes already have the `tailscale` Talos extension), `descheduler` (revisit once `ps08rp`/`ps09rp` join as workers), `eraser` (low image churn on `cl02tl`).
 
