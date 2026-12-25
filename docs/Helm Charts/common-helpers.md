@@ -135,7 +135,21 @@ Returns the internal Kubernetes DNS name of the Blackbox Exporter service:
 { { include "custom.blackboxUrl" . } }
 ```
 
-### 5. Grafana Dashboard Provisioning (`1.3.0+`)
+### 5. External Blackbox Probes (`2.1.0+`)
+
+`probe.externalProbes` accepts both plain string host prefixes (used for both the `Probe` resource name and hostname) and `{ name, host }` objects when the DNS hostname differs from the logical prober name:
+
+```yaml
+probe:
+    clusterProbe: 'cl01tl'
+    externalProbes:
+        - name: 'cl02tl'
+          host: 'blackbox-cl02tl'
+        - 'ps08rp'
+        - 'ps09rp'
+```
+
+### 6. Grafana Dashboard Provisioning (`1.3.0+`)
 
 #### `custom.grafanaDashboards`
 
