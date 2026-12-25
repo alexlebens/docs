@@ -121,10 +121,10 @@ Both hosts are Raspberry Pi 4 (8 GB) nodes that can become `cl02tl`'s 2 workers 
     - **`ps09rp`** runs **`mediamtx`**. Confirm whether it is still needed or relocate it; `ps09rp` is the easier Pi to subsume first.
 2. **DNS & NTP Bootstrap Loop:**
     - Talos `ResolverConfig` (`10.234.0.32`, `10.237.0.32`, `192.168.1.1`) and `TimeSyncConfig` (`ntp.alexlebens.dev`, `time.cloudflare.com` with NTS) are wired up so neither cluster depends solely on itself or `ps08rp`/`ps09rp` to boot.
-    - Apply and verify live traffic before running the follow-up removal pass for `ps08rp`/`ps09rp` `blocky`, `chrony`, and `blackbox-exporter` stacks.
+    - `blackbox-exporter` has been removed from `hosts/ps08rp` and `hosts/ps09rp`; remaining cleanup before Phase 4 is `blocky` and `chrony`.
 3. **DNS & Config Renames:**
     - UniFi DHCP `dhcp_dns` (`infrastructure/tofu/unifi/locals.tf`), Talos `ResolverConfig` / `TimeSyncConfig` (`infrastructure/talos/patches/common.yaml`), and `dns-common-names` are live, and `ps08rp`/`ps09rp` have been removed from `common-helpers` (`3.1.0`), `blackbox`, `tailscale-operator`, `external-dns`, and `kube-prometheus-stack` `powerdns-http`.
-    - Follow-up cleanup remaining before Phase 4: remove `blocky`, `chrony`, and `blackbox-exporter` from `hosts/ps08rp` and `hosts/ps09rp`.
+    - Follow-up cleanup remaining before Phase 4: remove `blocky` and `chrony` from `hosts/ps08rp` and `hosts/ps09rp` (`blackbox-exporter` already removed).
 
 ### Cutover Steps (One Pi at a Time)
 

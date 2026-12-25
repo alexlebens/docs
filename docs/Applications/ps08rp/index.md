@@ -46,14 +46,6 @@ icon: simple/raspberrypi
 
     [:octicons-arrow-right-24: View Alloy Documentation](alloy.md)
 
-- :simple-prometheus:{ .lg .middle } **[Blackbox Exporter](blackbox-exporter.md)**
-
-    ***
-
-    Blackbox probing agent executing ICMP, HTTP, and TCP endpoint probes across the LAN.
-
-    [:octicons-arrow-right-24: View Blackbox Documentation](blackbox-exporter.md)
-
 - :simple-prometheus:{ .lg .middle } **[Node Exporter](node-exporter.md)**
 
     ***

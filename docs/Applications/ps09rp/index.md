@@ -46,14 +46,6 @@ icon: simple/raspberrypi
 
     [:octicons-arrow-right-24: View Alloy Documentation](alloy.md)
 
-- :simple-prometheus:{ .lg .middle } **[Blackbox Exporter](blackbox-exporter.md)**
-
-    ***
-
-    Network availability and probing agent monitoring local services and latency.
-
-    [:octicons-arrow-right-24: View Blackbox Documentation](blackbox-exporter.md)
-
 - :simple-prometheus:{ .lg .middle } **[Node Exporter](node-exporter.md)**
 
     ***
