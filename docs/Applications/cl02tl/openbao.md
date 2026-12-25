@@ -20,7 +20,7 @@ icon: simple/openbao
 
 ## Notes
 
-OpenBao runs as a standalone 3-node HA Raft cluster on `cl02tl` to provide out-of-band secrets management and serve as the future transit auto-unseal target for `cl01tl`'s [OpenBao](../cl01tl/openbao.md). Keeping it independent of `cl01tl` avoids cross-cluster Raft coupling and circular startup dependencies.
+OpenBao runs as a standalone 3-node HA Raft cluster on `cl02tl` to provide out-of-band secrets management and serve as the transit auto-unseal target (`transit/autounseal-cl01tl`) for `cl01tl`'s [OpenBao](../cl01tl/openbao.md). Keeping it independent of `cl01tl` avoids cross-cluster Raft coupling and circular startup dependencies.
 
 ### Key Features
 

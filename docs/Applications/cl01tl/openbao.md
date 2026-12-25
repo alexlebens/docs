@@ -26,7 +26,7 @@ OpenBao operates as the foundational secret management and encryption-as-a-servi
 ### Key Features
 
 - **High Availability & Raft Storage:** Deployed as a 3-node HA cluster utilizing Integrated Raft storage backed by high-performance Ceph block storage (`ceph-block`), with internal TLS 1.3 (`openbao-tls` issued by an internal `cert-manager` CA) and `tls_auto_reload` securing API and Raft peer traffic.
-- **Automated Shamir Unsealing:** Auto-unsealed across nodes via three independent `vault-unseal` deployments managing Shamir shards (threshold 3 of 5), spread 1-per-worker via `podAntiAffinity` (`app.kubernetes.io/component: unseal`) with `tolerationSeconds: 30`.
+- **Transit Auto-Unseal:** Auto-unseals via `cl02tl`'s [OpenBao](../cl02tl/openbao.md) (`https://cl02tl.bao.alexlebens.dev`, `transit/autounseal-cl01tl`) using an orphan periodic token stored in the static `openbao-transit-token` `Secret`, with Shamir recovery keys (threshold 3 of 5) stored offline outside both clusters.
 - **Cluster-Wide Secret Delivery:** Exposes a KV v2 secrets engine (`secret/`) consumed by workloads via the External Secrets Operator (`ClusterSecretStore: openbao`) and Secrets Store CSI Driver.
 - **Multi-Tier Scheduled Backups:** Daily automated snapshot agent (`0 4 * * *`) pushing snapshots to Garage S3 Tier A (`s3://openbao-backups`), with secondary offsite S3 replications to Raspberry Pi (Tier C) and Backblaze B2 (Tier D).
 - **Authentication Engines:** Integrated with Pocket ID via native OIDC SSO for web UI access, alongside Kubernetes ServiceAccount authentication for automated workload secret injection.
@@ -70,13 +70,10 @@ Workloads across the cluster access secrets through two primary integration path
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao)
 - **App Sources:**
     - [github.com/openbao/openbao](https://github.com/openbao/openbao)
-    - [github.com/lrstanley/vault-unseal](https://github.com/lrstanley/vault-unseal)
     - [quay.io/repository/openbao/openbao?tab=tags](https://quay.io/repository/openbao/openbao?tab=tags)
     - [quay.io/repository/openbao/openbao-csi-provider?tab=tags](https://quay.io/repository/openbao/openbao-csi-provider?tab=tags)
     - [github.com/openbao/openbao-snapshot-agent/pkgs/container/openbao-snapshot-agent](https://github.com/openbao/openbao-snapshot-agent/pkgs/container/openbao-snapshot-agent)
-    - [github.com/lrstanley/vault-unseal/pkgs/container/vault-unseal](https://github.com/lrstanley/vault-unseal/pkgs/container/vault-unseal)
     - [github.com/openbao/openbao-helm/tree/main/charts/openbao](https://github.com/openbao/openbao-helm/tree/main/charts/openbao)
-    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
