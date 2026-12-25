@@ -20,10 +20,8 @@ ExternalDNS watches `gateway-httproute` and `service` resources on `cl02tl` and 
 
 ### Sync Targets
 
-- **`external-dns-pdns-cluster`**: Local `cl02tl` PowerDNS (`http://powerdns.blocky.svc.cluster.local:8081`).
+- **`external-dns-pdns-cl02tl`**: Local `cl02tl` PowerDNS (`http://powerdns.blocky.svc.cluster.local:8081`).
 - **`external-dns-pdns-cl01tl`**: `cl01tl` PowerDNS API LoadBalancer (`http://10.234.0.34:8081`).
-- **`external-dns-pdns-ps08rp`**: `ps08rp` PowerDNS (`http://10.232.1.51:8081`).
-- **`external-dns-pdns-ps09rp`**: `ps09rp` PowerDNS (`http://10.232.1.52:8081`).
 - **`external-dns-unifi`**: UDM-Pro UniFi DNS webhook (`https://192.168.1.1`).
 
 ## Deployed Resources

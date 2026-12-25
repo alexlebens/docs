@@ -152,10 +152,6 @@ probe:
           host: 'blackbox-cl01tl'
         - name: 'cl02tl'
           host: 'blackbox-cl02tl'
-        - name: 'ps08rp'
-          host: 'ps08rp'
-        - name: 'ps09rp'
-          host: 'ps09rp'
     internal: ''
     external: ''
 ```

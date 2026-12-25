@@ -24,11 +24,10 @@ ExternalDNS automatically synchronizes exposed Kubernetes Services, Gateway API 
 
 ### Key Features
 
-- **Multi-Provider High-Availability Sync:** Runs four parallel synchronizers to maintain authoritative DNS records across the homelab infrastructure:
+- **Multi-Provider High-Availability Sync:** Runs parallel synchronizers to maintain authoritative DNS records across the homelab infrastructure:
     - **UniFi Webhook (`external-dns-unifi`):** Syncs hostnames directly to the UniFi Gateway (`https://192.168.1.1`) via the `external-dns-unifi-webhook` sidecar.
-    - **In-Cluster PowerDNS (`external-dns-pdns-cluster`):** Pushes records to the internal PowerDNS instance backing [Blocky](./blocky.md) (`http://powerdns.blocky:8081`).
-    - **Secondary Pi PowerDNS (`external-dns-pdns-ps08rp`):** Pushes records to the auxiliary DNS resolver on Raspberry Pi `ps08rp` (`10.232.1.51`).
-    - **Tertiary Pi PowerDNS (`external-dns-pdns-ps09rp`):** Pushes records to the auxiliary DNS resolver on Raspberry Pi `ps09rp` (`10.232.1.52`).
+    - **In-Cluster PowerDNS (`external-dns-pdns-cl01tl`):** Pushes records to the internal PowerDNS instance backing [Blocky](./blocky.md) (`http://powerdns.blocky:8081`).
+    - **`cl02tl` PowerDNS (`external-dns-pdns-cl02tl`):** Pushes records to the `cl02tl` PowerDNS API LoadBalancer (`http://10.237.0.33:8081`).
 - **Discovery Sources:** Listens for DNS endpoint definitions from `crd`, `gateway-httproute`, `service`, `traefik-proxy`, and static `DNSEndpoint` templates.
 - **TXT Ownership & Registry:** Uses `txtPrefix: k8s.` and `txtOwnerId: default` with `policy: sync` to safely manage DNS lifecycle and ensure stale endpoints are cleaned up automatically without overwriting manual DNS entries.
 - **Domain Filtering:** Restricted to managing records within the `alexlebens.dev` domain zone.

@@ -35,7 +35,6 @@ To ensure probes are not impacted by a single vantage point, probing targets are
 
 - **Local Cluster Nodes:** In-cluster probing via the local Blackbox service (also exposed on BGP LoadBalancer `10.234.0.36:9115` / `blackbox-cl01tl.alexlebens.dev` for cross-cluster probing from `cl02tl`).
 - **`cl02tl` Cluster Prober:** Out-of-band probing via `blackbox-cl02tl.alexlebens.dev:9115`.
-- **Physical Raspberry Pis:** On-premises probers hosted on `ps08rp` and `ps09rp` (`:9115`).
 - **Remote Site Node:** Remote probing routed to [ps10rp](../../Hardware/Raspberry%20Pi/ps10rp.md) over Tailscale MagicDNS (`blackbox-exporter-ps10rp.boreal-beaufort.ts.net:9115`).
 
 ### Probed Target Categories
