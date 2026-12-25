@@ -97,12 +97,17 @@ Move non-hardware-bound services onto `cl02tl` before touching the physical `ps0
 - **Added:**
     - `cloudflare-ddns` ✅ _(moved from `cl01tl` to `cl02tl`; seed `/cl02tl/cloudflare-ddns`, `/cl02tl/ntfy/users/cl02tl`, and `/cl02tl/ntfy/topics` in OpenBao before syncing)_
     - `kubelet-serving-cert-approver` ✅ _(deployed on `cl02tl`; `rotate-server-certificates: "true"` enabled in shared Talos `common.yaml`, serving CSRs approved on `cl01tl` and `cl02tl`, and `--kubelet-insecure-tls` / `insecure_skip_verify = true` removed from `metrics-server` and `alloy`)_
-- **Optional:** `version-checker` (tiny, nice once more workloads live on `cl02tl`).
-- **Defer / skip for now:** `tailscale-operator` (nodes already have the `tailscale` Talos extension), `descheduler` (revisit once `ps08rp`/`ps09rp` join as workers), `eraser` (low image churn on `cl02tl`).
+- **Planned (One Step per Git Commit):**
+    1. **`version-checker`** (`clusters/cl02tl/helm/version-checker`): Deploy `version-checker` on `cl02tl` with `ServiceAccount` + read-only `ClusterRole` (`pods`), Docker Hub & GHCR `ExternalSecret`s from OpenBao, and `ServiceMonitor` scraped by `cl02tl` `alloy` (remote-written with `cluster="cl02tl"`). Verify `cl01tl`'s `version-checker` `PrometheusRule`s and Grafana dashboard preserve the `cluster` label.
+    2. **`tailscale-operator` + `blocky` Tailscale endpoint** (`clusters/cl02tl/helm/tailscale-operator` + `clusters/cl02tl/helm/blocky`): Deploy a minimal `tailscale-operator` (`hostname: tailscale-operator-cl02tl`, `operator-oauth` `ExternalSecret` from OpenBao, `ProxyClass/default`, no subnet-router `Connector` or `DNSConfig`), and annotate `cl02tl` `blocky-dns-external` (`tailscale.com/expose: "true"`, `tailscale.com/hostname: blocky-cl02tl`) to expose `cl02tl` Blocky as a secondary DNS endpoint on the tailnet.
+    3. **`talos` `etcd` defrag & snapshot jobs** (`clusters/cl02tl/helm/talos`): Extend the existing `cl02tl` `talos` chart with:
+        - **`etcd-defrag`**: Staggered weekly `talosctl etcd defrag` CronJobs across `talos-ibk-qnk`, `talos-1kd-9rz`, and `talos-ij2-07b` (offset from `cl01tl`'s Sunday schedule), mounting `talosconfig` via `ExternalSecret` from OpenBao (`/cl02tl/talos/talosconfig`, since `cl02tl` uses ESO rather than CSI).
+        - **`etcd-backup` (snapshots)**: Daily `talos-backup` + `s3-prune` CronJobs (`S3_PREFIX: "cl02tl/etcd"`, `CLUSTER_NAME: "cl02tl"`) targeting the S3 backup tiers (`a-ps02sn`, `c-ps10rp`, `d-cs01bb`) with `talos-backup-secrets` ServiceAccount (`kubernetesTalosAPIAccess` enabled on `cl02tl` control-plane nodes) and `ExternalSecret`s for S3 credentials, age encryption key, and `ntfy`.
+- **Defer / skip for now:** `descheduler` (revisit once `ps08rp`/`ps09rp` join as workers), `eraser` (low image churn on `cl02tl`).
 
 ### Hardware-Bound / Second Group (Plan with Phase 4)
 
-- **`talos`**: Already deployed (`cl02tl-talos` `agent-readonly` RBAC).
+- **`talos`**: `agent-readonly` RBAC already deployed (`cl02tl-talos`); `etcd` defrag and snapshot CronJobs tracked in Step 3 above.
 - **`nut-server`**: USB-attached to the Eaton UPS on `ps08rp` — relocate USB to `ps10rp`/`ps02sn` (preferred) or pin to a worker in Phase 4.
 - **`mediamtx`**: Confirm whether still needed; move to `cl02tl` if stateless/no hardware acceleration, otherwise relocate or retire.
 
