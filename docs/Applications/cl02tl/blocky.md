@@ -2,14 +2,13 @@
 title: Blocky
 description: >-
     Blocky is a DNS proxy and ad-blocker for the local network written in Go, paired with PowerDNS on cl02tl.
-icon: simple/adguard
+icon: simple/adblock
 ---
 
 <h1 align="center">Blocky</h1>
 
 <figure markdown="span">
-  ![Blocky](/images/logos/blocky.webp#only-light){ width="300" loading=lazy .no-image-shadow }
-  ![Blocky](/images/logos/blocky-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
+  ![Blocky](/images/logos/blocky.webp){ width="300" loading=lazy .no-image-shadow }
   <figcaption>HA DNS proxy and ad-blocker paired with ephemeral in-RAM PowerDNS on <code>cl02tl</code>.</figcaption>
 </figure>
 
