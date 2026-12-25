@@ -38,6 +38,7 @@ Library values are inherited via Helm's `global` dictionary, allowing values set
 
 ```yaml
 global:
+    cluster: 'cl01tl'
     domain: '.alexlebens.dev'
     tailscaleDomain: '.boreal-beaufort.ts.net'
     iconUrl: 'https://cdn.jsdelivr.net/gh/selfhst/icons/webp/'
@@ -45,6 +46,8 @@ global:
 ```
 
 | Key                      | Type   | Default                                             | Purpose                                                                  |
+| :----------------------- | :----- | :-------------------------------------------------- | :----------------------------------------------------------------------- |
+| `global.cluster`         | string | `"cl01tl"`                                          | Active cluster name; the matching entry in `probe.probers` is internal.  |
 | :----------------------- | :----- | :-------------------------------------------------- | :----------------------------------------------------------------------- |
 | `global.domain`          | string | `".alexlebens.dev"`                                 | Default public base domain suffix.                                       |
 | `global.tailscaleDomain` | string | `".boreal-beaufort.ts.net"`                         | Base domain suffix for internal MagicDNS / Tailscale nodes.              |
@@ -135,18 +138,26 @@ Returns the internal Kubernetes DNS name of the Blackbox Exporter service:
 { { include "custom.blackboxUrl" . } }
 ```
 
-### 5. External Blackbox Probes (`2.1.0+`)
+### 5. Unified Blackbox Probes (`3.0.0+`)
 
-`probe.externalProbes` accepts both plain string host prefixes (used for both the `Probe` resource name and hostname) and `{ name, host }` objects when the DNS hostname differs from the logical prober name:
+`probe.probers` defines all probers in a single list of `{ name, host }` objects (with an optional `type: "internal" | "external"` override). The entry whose `name` matches `global.cluster` is automatically treated as internal (targeting `probe.internal` via `global.blackboxUrl`), while every other entry is treated as external (targeting `probe.external` via `<host><global.domain>:9115`, or `host` verbatim when it contains `:`):
 
 ```yaml
+global:
+    cluster: 'cl02tl' # flips cl02tl to internal and cl01tl to external
+
 probe:
-    clusterProbe: 'cl01tl'
-    externalProbes:
+    probers:
+        - name: 'cl01tl'
+          host: 'blackbox-cl01tl'
         - name: 'cl02tl'
           host: 'blackbox-cl02tl'
-        - 'ps08rp'
-        - 'ps09rp'
+        - name: 'ps08rp'
+          host: 'ps08rp'
+        - name: 'ps09rp'
+          host: 'ps09rp'
+    internal: ''
+    external: ''
 ```
 
 ### 6. Grafana Dashboard Provisioning (`1.3.0+`)
