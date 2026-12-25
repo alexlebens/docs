@@ -45,16 +45,16 @@ Karakeep (formerly Hoarder) is a self-hostable bookmark-everything app designed 
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule      |
-| ------------------------- | ------------- |
-| S3 Backups (Backblaze B2) | `0 2 * * 5`   |
-| S3 Backups (Raspberry Pi) | `30 2 * * 5`  |
-| S3 Backups (Synology NAS) | `20 3 * * *`  |
-| VolSync Backups           | `15 9 * * *`  |
-| VolSync Backups           | `45 10 * * 0` |
-| VolSync Backups           | `45 9 * * 0`  |
+| Job Type | Schedule |
+|---|---|
+| S3 Backups (Backblaze B2) | `0 2 * * 5` |
+| S3 Backups (Raspberry Pi) | `30 2 * * 5` |
+| S3 Backups (Synology NAS) | `20 3 * * *` |
+| VolSync Backups | `15 9 * * *` |
+| VolSync Backups | `45 10 * * 0` |
+| VolSync Backups | `45 9 * * 0` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

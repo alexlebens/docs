@@ -43,13 +43,13 @@ The gateway manages traffic between external frontier models (Google Gemini) and
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
+| Job Type | Schedule |
+|---|---|
 | VolSync Backups | `30 10 * * 1` |
-| VolSync Backups | `30 9 * * 1`  |
-| VolSync Backups | `35 7 * * *`  |
+| VolSync Backups | `30 9 * * 1` |
+| VolSync Backups | `35 7 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

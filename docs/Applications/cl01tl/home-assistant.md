@@ -46,13 +46,13 @@ Currently deployed as an active standby workload with configuration seeded and r
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
+| Job Type | Schedule |
+|---|---|
 | VolSync Backups | `40 10 * * 2` |
-| VolSync Backups | `40 9 * * 2`  |
-| VolSync Backups | `50 8 * * *`  |
+| VolSync Backups | `40 9 * * 2` |
+| VolSync Backups | `50 8 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

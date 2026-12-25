@@ -42,13 +42,13 @@ Job Ops streamlines job hunting by aggregating listings, scoring job fit with AI
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
-| VolSync Backups | `10 9 * * *`  |
+| Job Type | Schedule |
+|---|---|
+| VolSync Backups | `10 9 * * *` |
 | VolSync Backups | `40 10 * * 6` |
-| VolSync Backups | `40 9 * * 6`  |
+| VolSync Backups | `40 9 * * 6` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

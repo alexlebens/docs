@@ -47,14 +47,14 @@ The platform stores application documents and metadata within a dedicated [Cloud
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule       |
-| ------------------------- | -------------- |
-| Postgres Backups          | `0 20 7 * * *` |
-| S3 Backups (Backblaze B2) | `10 2 * * 0`   |
-| S3 Bucket Backups         | `40 2 * * 0`   |
-| S3 Bucket Backups         | `50 3 * * *`   |
+| Job Type | Schedule |
+|---|---|
+| Postgres Backups | `0 20 7 * * *` |
+| S3 Backups (Backblaze B2) | `10 2 * * 0` |
+| S3 Bucket Backups | `40 2 * * 0` |
+| S3 Bucket Backups | `50 3 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

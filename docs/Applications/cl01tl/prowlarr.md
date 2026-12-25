@@ -43,13 +43,13 @@ Prowlarr serves as the centralized indexer management proxy for the homelab's me
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
+| Job Type | Schedule |
+|---|---|
 | VolSync Backups | `45 10 * * *` |
 | VolSync Backups | `55 10 * * 4` |
-| VolSync Backups | `55 9 * * 4`  |
+| VolSync Backups | `55 9 * * 4` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

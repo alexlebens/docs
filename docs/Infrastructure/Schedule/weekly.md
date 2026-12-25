@@ -6,7 +6,7 @@ icon: material/calendar-today
 
 <h1 align="center">Weekly Jobs</h1>
 
-_Automated maintenance and backup tasks scheduled on specific days of the week._
+*Automated maintenance and backup tasks scheduled on specific days of the week.*
 
 === "Sunday"
 

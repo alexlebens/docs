@@ -39,9 +39,9 @@ Runs directly as `chronyd -d -x -f /etc/chrony/chrony.conf` so host node clocks 
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+*No automated backup schedules configured for this application.*
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

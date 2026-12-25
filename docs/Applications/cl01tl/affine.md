@@ -46,14 +46,14 @@ I've migrated to this from Capactiies to store long term notes and planning docs
 
 ## Schedules & Backups
 
-| Job Type          | Schedule      |
-| ----------------- | ------------- |
-| Postgres Backups  | `0 0 5 * * *` |
-| S3 Bucket Backups | `0 2 * * 0`   |
-| S3 Bucket Backups | `0 3 * * *`   |
-| S3 Bucket Backups | `30 2 * * 0`  |
+| Job Type | Schedule |
+|---|---|
+| Postgres Backups | `0 0 5 * * *` |
+| S3 Bucket Backups | `0 2 * * 0` |
+| S3 Bucket Backups | `0 3 * * *` |
+| S3 Bucket Backups | `30 2 * * 0` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

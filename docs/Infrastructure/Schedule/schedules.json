@@ -378,6 +378,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2025-01-05T04:15:00Z",
+    "app": "openbao",
+    "function": "Openbao Tasks",
+    "cron": "15 4 * * *"
+  },
+  {
     "timestamp": "2025-01-05T04:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -2134,6 +2140,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2025-01-06T04:15:00Z",
+    "app": "openbao",
+    "function": "Openbao Tasks",
+    "cron": "15 4 * * *"
   },
   {
     "timestamp": "2025-01-06T04:20:00Z",
@@ -3894,6 +3906,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2025-01-07T04:15:00Z",
+    "app": "openbao",
+    "function": "Openbao Tasks",
+    "cron": "15 4 * * *"
+  },
+  {
     "timestamp": "2025-01-07T04:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -5652,6 +5670,12 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2025-01-08T04:15:00Z",
+    "app": "openbao",
+    "function": "Openbao Tasks",
+    "cron": "15 4 * * *"
+  },
+  {
     "timestamp": "2025-01-08T04:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -6798,6 +6822,12 @@
     "cron": "0 4 * * *"
   },
   {
+    "timestamp": "2025-01-09T04:15:00Z",
+    "app": "openbao",
+    "function": "Openbao Tasks",
+    "cron": "15 4 * * *"
+  },
+  {
     "timestamp": "2025-01-09T05:00:00Z",
     "app": "affine",
     "function": "Postgres Backups",
@@ -7692,6 +7722,12 @@
     "cron": "0 4 * * *"
   },
   {
+    "timestamp": "2025-01-10T04:15:00Z",
+    "app": "openbao",
+    "function": "Openbao Tasks",
+    "cron": "15 4 * * *"
+  },
+  {
     "timestamp": "2025-01-10T05:00:00Z",
     "app": "affine",
     "function": "Postgres Backups",
@@ -8578,6 +8614,12 @@
     "app": "talos",
     "function": "S3 Bucket Backups",
     "cron": "0 4 * * *"
+  },
+  {
+    "timestamp": "2025-01-11T04:15:00Z",
+    "app": "openbao",
+    "function": "Openbao Tasks",
+    "cron": "15 4 * * *"
   },
   {
     "timestamp": "2025-01-11T05:00:00Z",

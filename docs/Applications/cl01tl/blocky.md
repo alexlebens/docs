@@ -45,11 +45,11 @@ Serves standard DNS (port 53 UDP/TCP), DNS-over-TLS (port 853), and DNS-over-HTT
 
 ## Schedules & Backups
 
-| Job Type         | Schedule      |
-| ---------------- | ------------- |
+| Job Type | Schedule |
+|---|---|
 | Postgres Backups | `0 5 5 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

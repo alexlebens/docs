@@ -42,13 +42,13 @@ Bazarr manages and automates subtitle downloads for media indexed across the hom
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
+| Job Type | Schedule |
+|---|---|
 | VolSync Backups | `35 10 * * 0` |
-| VolSync Backups | `35 9 * * 0`  |
-| VolSync Backups | `5 8 * * *`   |
+| VolSync Backups | `35 9 * * 0` |
+| VolSync Backups | `5 8 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

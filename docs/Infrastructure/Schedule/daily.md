@@ -6,7 +6,7 @@ icon: material/calendar-today
 
 <h1 align="center">Daily Jobs</h1>
 
-_Summary of all automated tasks and backups scheduled to run daily across the cluster._
+*Summary of all automated tasks and backups scheduled to run daily across the cluster.*
 
 === "Time Window"
 
@@ -37,6 +37,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:55 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Synology NAS) | `55 3 * * *` |
     | 04:00 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
+    | 04:15 | [openbao](../../Applications/cl02tl/openbao.md) | Openbao Tasks | `15 4 * * *` |
     | 05:00 | [affine](../../Applications/cl01tl/affine.md) | Postgres Backups | `0 0 5 * * *` |
     | 05:05 | [blocky](../../Applications/cl01tl/blocky.md) | Postgres Backups | `0 5 5 * * *` |
     | 05:10 | [dawarich](../../Applications/cl01tl/dawarich.md) | Postgres Backups | `0 10 5 * * *` |
@@ -287,6 +288,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 03:55 | [web-assets](../../Applications/cl01tl/web-assets.md) | S3 Backups (Synology NAS) | `55 3 * * *` |
     | 04:00 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
+    | 04:15 | [openbao](../../Applications/cl02tl/openbao.md) | Openbao Tasks | `15 4 * * *` |
     | 06:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 12:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 18:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |

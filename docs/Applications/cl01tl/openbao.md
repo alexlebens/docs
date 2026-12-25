@@ -51,13 +51,13 @@ Workloads across the cluster access secrets through two primary integration path
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule     |
-| ------------------------- | ------------ |
-| Openbao Tasks             | `0 4 * * *`  |
-| S3 Backups (Backblaze B2) | `5 2 * * 3`  |
+| Job Type | Schedule |
+|---|---|
+| Openbao Tasks | `0 4 * * *` |
+| S3 Backups (Backblaze B2) | `5 2 * * 3` |
 | S3 Backups (Raspberry Pi) | `35 2 * * 3` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Guides
 
