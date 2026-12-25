@@ -28,12 +28,12 @@ ExternalDNS watches `gateway-httproute` and `service` resources on `cl02tl` and 
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `25m` CPU / `410Mi` Memory (5 instances)                                          |
-| **Sources**            | `gateway-httproute`, `service`                                                    |
-| **Ownership**          | `txtOwnerId: cl02tl`, `txtPrefix: k8s.`                                           |
-| **Secrets**            | `/cl02tl/powerdns/key`, `/cl02tl/unifi/key`                                       |
+| Component              | Details                                     |
+| ---------------------- | ------------------------------------------- |
+| **Compute (Requests)** | `25m` CPU / `410Mi` Memory (5 instances)    |
+| **Sources**            | `gateway-httproute`, `service`              |
+| **Ownership**          | `txtOwnerId: cl02tl`, `txtPrefix: k8s.`     |
+| **Secrets**            | `/cl02tl/powerdns/key`, `/cl02tl/unifi/key` |
 
 ## Schedules & Backups
 
@@ -47,6 +47,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/external-dns)
 - **App Sources:**
     - [github.com/kubernetes-sigs/external-dns](https://github.com/kubernetes-sigs/external-dns)
+    - [explore.ggcr.dev/?repo=registry.k8s.io%2Fexternal-dns%2Fexternal-dns](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fexternal-dns%2Fexternal-dns)
     - [github.com/kashalls/external-dns-unifi-webhook](https://github.com/kashalls/external-dns-unifi-webhook)
     - [github.com/kubernetes-sigs/external-dns/tree/master/charts/external-dns](https://github.com/kubernetes-sigs/external-dns/tree/master/charts/external-dns)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)

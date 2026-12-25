@@ -14,7 +14,7 @@ icon: material/remote-desktop
 </figure>
 
 <div align="center">
-  <a href="https://cl02tl.headlamp.alexlebens.dev" class="md-button md-button--app">Headlamp (cl02tl)</a>
+  <a href="https://cl02tl.headlamp.alexlebens.dev" class="md-button md-button--app">Cl02Tl</a>
 </div>
 
 </br>
@@ -37,11 +37,11 @@ Authenticates via OIDC through `cl01tl`'s [Pocket ID](../cl01tl/pocket-id-operat
 
 ## Deployed Resources
 
-| Component              | Details                                                               |
-| ---------------------- | --------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                            |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`cl02tl.headlamp.alexlebens.dev`)      |
-| **Authentication**     | Pocket ID (OIDC SSO, `cl02tl` client) + break-glass `headlamp-admin`  |
+| Component              | Details                                                              |
+| ---------------------- | -------------------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                           |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`cl02tl.headlamp.alexlebens.dev`)     |
+| **Authentication**     | Pocket ID (OIDC SSO, `cl02tl` client) + break-glass `headlamp-admin` |
 
 ## Schedules & Backups
 

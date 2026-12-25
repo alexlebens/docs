@@ -30,12 +30,12 @@ Runs directly as `chronyd -d -x -f /etc/chrony/chrony.conf` so host node clocks 
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `40Mi` Memory (2 replicas × `5m` / `20Mi`)                            |
-| **Connectivity**       | BGP LoadBalancer `10.237.0.31` (`123/udp` NTP, `4460/tcp` NTS-KE)                 |
-| **TLS Certificate**    | `Certificate/chrony-tls` (`ntp.alexlebens.dev`, `ntp-cl02tl.alexlebens.dev`)      |
-| **Secrets**            | `ExternalSecret/chrony-nts-keys` (`/cl02tl/chrony/ntskeys`)                       |
+| Component              | Details                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `40Mi` Memory (2 replicas × `5m` / `20Mi`)                       |
+| **Connectivity**       | BGP LoadBalancer `10.237.0.31` (`123/udp` NTP, `4460/tcp` NTS-KE)            |
+| **TLS Certificate**    | `Certificate/chrony-tls` (`ntp.alexlebens.dev`, `ntp-cl02tl.alexlebens.dev`) |
+| **Secrets**            | `ExternalSecret/chrony-nts-keys` (`/cl02tl/chrony/ntskeys`)                  |
 
 ## Schedules & Backups
 

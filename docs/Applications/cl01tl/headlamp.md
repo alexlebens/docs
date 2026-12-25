@@ -14,6 +14,7 @@ icon: material/remote-desktop
 </figure>
 
 <div align="center">
+  <a href="https://cl01tl.headlamp.alexlebens.dev" class="md-button md-button--app">Cl01Tl</a>
   <a href="https://headlamp.alexlebens.dev" class="md-button md-button--app">Headlamp</a>
 </div>
 
@@ -36,12 +37,12 @@ Logs in with OIDC configured on Talos. Role-based access uses a customized `plat
 
 ## Deployed Resources
 
-| Component              | Details                                                   |
-| ---------------------- | --------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                |
+| Component              | Details                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                                                  |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`, `cl01tl.headlamp.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO)                                      |
-| **Observability**      | Blackbox Probe                                            |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                        |
+| **Observability**      | Blackbox Probe                                                                              |
 
 ## Schedules & Backups
 

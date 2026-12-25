@@ -27,11 +27,11 @@ The [Prometheus Blackbox Exporter](https://github.com/prometheus/blackbox_export
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `60Mi` Memory (2 replicas × `5m` / `30Mi`)                            |
-| **Connectivity**       | BGP LoadBalancer `10.237.0.34:9115` (`blackbox-cl02tl.alexlebens.dev`)            |
-| **Secrets**            | `ExternalSecret/blackbox-exporter-config` (`/cl02tl/blackbox/config`)             |
+| Component              | Details                                                                |
+| ---------------------- | ---------------------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `60Mi` Memory (2 replicas × `5m` / `30Mi`)                 |
+| **Connectivity**       | BGP LoadBalancer `10.237.0.34:9115` (`blackbox-cl02tl.alexlebens.dev`) |
+| **Secrets**            | `ExternalSecret/blackbox-exporter-config` (`/cl02tl/blackbox/config`)  |
 
 ## Schedules & Backups
 

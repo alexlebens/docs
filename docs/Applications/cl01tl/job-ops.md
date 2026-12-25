@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v0.14.0`
+- **Version:** `v0.15.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/job-ops)
 - **App Sources:**
     - [github.com/DaKheera47/job-ops](https://github.com/DaKheera47/job-ops)

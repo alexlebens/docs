@@ -28,12 +28,12 @@ Blocky provides recursive, ad-blocking DNS resolution on `cl02tl` via BGP LoadBa
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `45m` CPU / `392Mi` Memory (2× Blocky + PowerDNS + initContainer)                 |
+| Component              | Details                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `45m` CPU / `392Mi` Memory (2× Blocky + PowerDNS + initContainer)                    |
 | **Connectivity**       | Blocky LB `10.237.0.32` (`53`, `853`, `443`); PowerDNS API LB `10.237.0.33` (`8081`) |
-| **TLS Certificate**    | `Certificate/blocky-tls` (`blocky-cl02tl.alexlebens.dev`)                         |
-| **Secrets**            | `ExternalSecret/powerdns-api-key` (`/cl02tl/powerdns/key`)                        |
+| **TLS Certificate**    | `Certificate/blocky-tls` (`blocky-cl02tl.alexlebens.dev`)                            |
+| **Secrets**            | `ExternalSecret/powerdns-api-key` (`/cl02tl/powerdns/key`)                           |
 
 ## Schedules & Backups
 
@@ -48,5 +48,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **App Sources:**
     - [github.com/0xERR0R/blocky](https://github.com/0xERR0R/blocky)
     - [github.com/PowerDNS/pdns](https://github.com/PowerDNS/pdns)
+    - [github.com/0xERR0R/blocky/pkgs/container/blocky](https://github.com/0xERR0R/blocky/pkgs/container/blocky)
+    - [hub.docker.com/r/powerdns/pdns-auth-51](https://hub.docker.com/r/powerdns/pdns-auth-51)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
