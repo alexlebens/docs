@@ -35,15 +35,15 @@ n8n Sandbox provides a hardened, isolated runtime service allowing n8n's AI Assi
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type          | Schedule    |
+| ----------------- | ----------- |
 | N8n-sandbox Tasks | `0 0 * * 0` |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `1.19.0`
+- **Version:** `1.20.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/n8n-sandbox)
 - **App Sources:**
     - [github.com/n8n-io/n8n-sandbox-service](https://github.com/n8n-io/n8n-sandbox-service)

@@ -43,17 +43,17 @@ This collects music from multiple streaming and sharing services and organizes i
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type        | Schedule      |
+| --------------- | ------------- |
 | VolSync Backups | `50 10 * * 1` |
-| VolSync Backups | `50 9 * * 1` |
-| VolSync Backups | `55 9 * * *` |
+| VolSync Backups | `50 9 * * 1`  |
+| VolSync Backups | `55 9 * * *`  |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `4.7.3`
+- **Version:** `4.8.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/music-grabber)
 - **App Sources:**
     - [gitlab.com/g33kphr33k/musicgrabber](https://gitlab.com/g33kphr33k/musicgrabber)

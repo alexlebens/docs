@@ -55,24 +55,24 @@ Dawarich serves as the homelab's self-hosted location history and geospatial tra
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
 | Postgres Backups | `0 10 5 * * *` |
-| VolSync Backups | `10 8 * * *` |
-| VolSync Backups | `15 8 * * *` |
-| VolSync Backups | `20 8 * * *` |
-| VolSync Backups | `35 10 * * 1` |
-| VolSync Backups | `35 10 * * 2` |
-| VolSync Backups | `35 10 * * 3` |
-| VolSync Backups | `35 9 * * 1` |
-| VolSync Backups | `35 9 * * 2` |
-| VolSync Backups | `35 9 * * 3` |
+| VolSync Backups  | `10 8 * * *`   |
+| VolSync Backups  | `15 8 * * *`   |
+| VolSync Backups  | `20 8 * * *`   |
+| VolSync Backups  | `35 10 * * 1`  |
+| VolSync Backups  | `35 10 * * 2`  |
+| VolSync Backups  | `35 10 * * 3`  |
+| VolSync Backups  | `35 9 * * 1`   |
+| VolSync Backups  | `35 9 * * 2`   |
+| VolSync Backups  | `35 9 * * 3`   |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `1.26.1`
+- **Version:** `1.26.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/dawarich)
 - **App Sources:**
     - [github.com/Freika/dawarich](https://github.com/Freika/dawarich)

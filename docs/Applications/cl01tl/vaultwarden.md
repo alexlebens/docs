@@ -45,14 +45,14 @@ Vaultwarden is an alternative, lightweight Bitwarden-compatible password and sec
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
 | Postgres Backups | `0 0 8 * * *` |
-| VolSync Backups | `10 10 * * 5` |
-| VolSync Backups | `10 11 * * 5` |
-| VolSync Backups | `35 12 * * *` |
+| VolSync Backups  | `10 10 * * 5` |
+| VolSync Backups  | `10 11 * * 5` |
+| VolSync Backups  | `35 12 * * *` |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

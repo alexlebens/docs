@@ -33,21 +33,26 @@ OpenBao runs as a standalone 3-node HA Raft cluster on `cl02tl` to provide out-o
 
 ## Deployed Resources
 
-| Component              | Details                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `165m` CPU / `346Mi` Memory (3× server pods + snapshot agent; `fix-permissions` init)     |
-| **Storage Requested**  | `3Gi` Total &mdash; 3× `1Gi` static local PVs (`openbao-local`, `/var/openbao`)           |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`cl02tl.bao.alexlebens.dev`, `BackendTLSPolicy` TLS 1.3)   |
-| **Authentication**     | Pocket ID (OIDC SSO, `openbao-cl02tl` client) + break-glass token                         |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                            |
+| Component              | Details                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `165m` CPU / `346Mi` Memory (3× server pods + snapshot agent; `fix-permissions` init)   |
+| **Storage Requested**  | `3Gi` Total &mdash; 3× `1Gi` static local PVs (`openbao-local`, `/var/openbao`)         |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`cl02tl.bao.alexlebens.dev`, `BackendTLSPolicy` TLS 1.3) |
+| **Authentication**     | Pocket ID (OIDC SSO, `openbao-cl02tl` client) + break-glass token                       |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                          |
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type      | Schedule     |
+| ------------- | ------------ |
 | Openbao Tasks | `15 4 * * *` |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+
+## Guides
+
+- [OpenBao SSH Certificate Authority](../../Guides/OpenBao/bao-ssh-ca.md)
+- [Using Secret Store CSI with OpenBao](../../Guides/OpenBao/secret-store-csi.md)
 
 ## Sources
 

@@ -40,13 +40,13 @@ WhoDB is a lightweight next-generation database explorer supporting PostgreSQL, 
 
 ## Schedules & Backups
 
-*No automated backup schedules configured for this application.*
+_No automated backup schedules configured for this application._
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `0.144.0`
+- **Version:** `0.145.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/whodb)
 - **App Sources:**
     - [github.com/clidey/whodb](https://github.com/clidey/whodb)

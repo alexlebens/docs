@@ -44,13 +44,13 @@ OpenArchiver is an open-source, self-hosted platform for continuously archiving,
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
-| Postgres Backups | `0 35 6 * * *` |
-| S3 Backups (Backblaze B2) | `5 2 * * 2` |
-| S3 Backups (Raspberry Pi) | `35 2 * * 2` |
+| Job Type                  | Schedule       |
+| ------------------------- | -------------- |
+| Postgres Backups          | `0 35 6 * * *` |
+| S3 Backups (Backblaze B2) | `5 2 * * 2`    |
+| S3 Backups (Raspberry Pi) | `35 2 * * 2`   |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

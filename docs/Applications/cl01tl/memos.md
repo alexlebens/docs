@@ -46,14 +46,14 @@ Memos is a minimalist, open-source memo hub designed for quick capture, personal
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
-| Postgres Backups | `0 10 6 * * *` |
-| S3 Backups (Backblaze B2) | `5 2 * * 0` |
-| S3 Backups (Raspberry Pi) | `35 2 * * 0` |
-| S3 Backups (Synology NAS) | `30 3 * * *` |
+| Job Type                  | Schedule       |
+| ------------------------- | -------------- |
+| Postgres Backups          | `0 10 6 * * *` |
+| S3 Backups (Backblaze B2) | `5 2 * * 0`    |
+| S3 Backups (Raspberry Pi) | `35 2 * * 0`   |
+| S3 Backups (Synology NAS) | `30 3 * * *`   |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

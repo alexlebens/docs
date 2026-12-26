@@ -59,18 +59,18 @@ Community extensions are automatically downloaded, extracted, and pinned directl
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
 | Postgres Backups | `0 20 5 * * *` |
-| VolSync Backups | `30 8 * * *` |
-| VolSync Backups | `35 10 * * 5` |
-| VolSync Backups | `35 9 * * 5` |
+| VolSync Backups  | `30 8 * * *`   |
+| VolSync Backups  | `35 10 * * 5`  |
+| VolSync Backups  | `35 9 * * 5`   |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `1.31.0`
+- **Version:** `1.31.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/freshrss)
 - **App Sources:**
     - [github.com/FreshRSS/FreshRSS](https://github.com/FreshRSS/FreshRSS)

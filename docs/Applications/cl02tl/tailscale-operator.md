@@ -33,17 +33,17 @@ A minimal Tailscale Kubernetes Operator (`tailscale-operator-cl02tl`) runs on `c
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `5m` CPU / `50Mi` Memory (operator); `2m` CPU / `30Mi` Memory per proxy           |
-| **Secrets**            | `ExternalSecret/operator-oauth` (`/cl02tl/tailscale/credentials/k8s-operator`)    |
-| **Observability**      | `ServiceMonitor` (via `ProxyClass/default`)                                       |
+| Component              | Details                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `5m` CPU / `50Mi` Memory (operator); `2m` CPU / `30Mi` Memory per proxy        |
+| **Secrets**            | `ExternalSecret/operator-oauth` (`/cl02tl/tailscale/credentials/k8s-operator`) |
+| **Observability**      | `ServiceMonitor` (via `ProxyClass/default`)                                    |
 
 ## Schedules & Backups
 
-*No automated backup schedules configured for this application.*
+_No automated backup schedules configured for this application._
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

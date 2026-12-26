@@ -29,18 +29,18 @@ Blocky provides recursive, ad-blocking DNS resolution on `cl02tl` via BGP LoadBa
 
 ## Deployed Resources
 
-| Component              | Details                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------ |
-| **Compute (Requests)** | `45m` CPU / `392Mi` Memory (2× Blocky + PowerDNS + initContainer)                    |
+| Component              | Details                                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `45m` CPU / `392Mi` Memory (2× Blocky + PowerDNS + initContainer)                                               |
 | **Connectivity**       | Blocky LB `10.237.0.32` (`53`, `853`, `443`); Tailscale `blocky-cl02tl`; PowerDNS API LB `10.237.0.33` (`8081`) |
-| **TLS Certificate**    | `Certificate/blocky-tls` (`blocky-cl02tl.alexlebens.dev`)                            |
-| **Secrets**            | `ExternalSecret/powerdns-api-key` (`/cl02tl/powerdns/key`)                           |
+| **TLS Certificate**    | `Certificate/blocky-tls` (`blocky-cl02tl.alexlebens.dev`)                                                       |
+| **Secrets**            | `ExternalSecret/powerdns-api-key` (`/cl02tl/powerdns/key`)                                                      |
 
 ## Schedules & Backups
 
-*No automated backup schedules configured for this application.*
+_No automated backup schedules configured for this application._
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
