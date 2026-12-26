@@ -23,7 +23,7 @@ Synology SNMP runs the Prometheus `snmp_exporter` and scrapes the Synology NAS (
 - **Per-Disk Metrics:** Temperature, status, health status, remaining life, bad sectors, retries, and SMART attributes keyed by `diskID`.
 - **Per-Volume Metrics:** RAID/volume status, total size, and free size keyed by `raidName`, plus volume and storage IO.
 - **System Metrics:** System temperature, fan status, CPU, and memory utilization.
-- **Dashboard:** The `Synology` Grafana dashboard (folder `hardware`) is provisioned from the chart.
+- **Dashboard:** The `Synology` Grafana dashboard (folder `hardware`) is provisioned from the chart and also includes a **Folder Usage** section backed by `ps02sn`'s `node-exporter` textfile collector ([Node Exporter](../ps02sn/node-exporter.md)).
 
 ### Credentials
 
