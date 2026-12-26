@@ -20,6 +20,7 @@ icon: material/calendar-today
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
+    | 02:30 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `30 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
@@ -30,6 +31,7 @@ icon: material/calendar-today
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
     | 03:30 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Synology NAS) | `30 3 * * *` |
+    | 03:30 | [talos](../../Applications/cl02tl/talos.md) | S3 Bucket Backups | `30 3 * * *` |
     | 03:35 | [ntfy](../../Applications/cl01tl/ntfy.md) | S3 Backups (Synology NAS) | `35 3 * * *` |
     | 03:40 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `40 3 * * *` |
     | 03:45 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Synology NAS) | `45 3 * * *` |
@@ -38,6 +40,7 @@ icon: material/calendar-today
     | 04:00 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
     | 04:15 | [openbao](../../Applications/cl02tl/openbao.md) | Openbao Tasks | `15 4 * * *` |
+    | 04:30 | [talos](../../Applications/cl02tl/talos.md) | S3 Bucket Backups | `30 4 * * *` |
     | 05:00 | [affine](../../Applications/cl01tl/affine.md) | Postgres Backups | `0 0 5 * * *` |
     | 05:05 | [blocky](../../Applications/cl01tl/blocky.md) | Postgres Backups | `0 5 5 * * *` |
     | 05:10 | [dawarich](../../Applications/cl01tl/dawarich.md) | Postgres Backups | `0 10 5 * * *` |
@@ -271,6 +274,7 @@ icon: material/calendar-today
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
+    | 02:30 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `30 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
@@ -281,6 +285,7 @@ icon: material/calendar-today
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
     | 03:30 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Synology NAS) | `30 3 * * *` |
+    | 03:30 | [talos](../../Applications/cl02tl/talos.md) | S3 Bucket Backups | `30 3 * * *` |
     | 03:35 | [ntfy](../../Applications/cl01tl/ntfy.md) | S3 Backups (Synology NAS) | `35 3 * * *` |
     | 03:40 | [outline](../../Applications/cl01tl/outline.md) | S3 Bucket Backups | `40 3 * * *` |
     | 03:45 | [pocket-id-operator](../../Applications/cl01tl/pocket-id-operator.md) | S3 Backups (Synology NAS) | `45 3 * * *` |
@@ -289,6 +294,7 @@ icon: material/calendar-today
     | 04:00 | [openbao](../../Applications/cl01tl/openbao.md) | Openbao Tasks | `0 4 * * *` |
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
     | 04:15 | [openbao](../../Applications/cl02tl/openbao.md) | Openbao Tasks | `15 4 * * *` |
+    | 04:30 | [talos](../../Applications/cl02tl/talos.md) | S3 Bucket Backups | `30 4 * * *` |
     | 06:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 12:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 18:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |

@@ -25,8 +25,11 @@ icon: material/calendar-today
     | 00:50 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 01:00 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 01:10 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
+    | 01:10 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `10 1 * * 0` |
     | 01:20 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
+    | 01:20 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `20 1 * * 0` |
     | 01:30 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
+    | 01:30 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `30 1 * * 0` |
     | 01:40 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 01:50 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 02:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 2 * * 0` |

@@ -120,16 +120,34 @@
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2025-01-05T01:10:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "10 1 * * 0"
+  },
+  {
     "timestamp": "2025-01-05T01:20:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
   },
   {
+    "timestamp": "2025-01-05T01:20:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "20 1 * * 0"
+  },
+  {
     "timestamp": "2025-01-05T01:30:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2025-01-05T01:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 1 * * 0"
   },
   {
     "timestamp": "2025-01-05T01:40:00Z",
@@ -196,6 +214,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2025-01-05T02:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 2 * * *"
   },
   {
     "timestamp": "2025-01-05T02:35:00Z",
@@ -306,6 +330,12 @@
     "cron": "30 3 * * *"
   },
   {
+    "timestamp": "2025-01-05T03:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 3 * * *"
+  },
+  {
     "timestamp": "2025-01-05T03:35:00Z",
     "app": "ntfy",
     "function": "S3 Backups (Synology NAS)",
@@ -394,6 +424,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2025-01-05T04:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 4 * * *"
   },
   {
     "timestamp": "2025-01-05T04:40:00Z",
@@ -1968,6 +2004,12 @@
     "cron": "30 2 * * 1"
   },
   {
+    "timestamp": "2025-01-06T02:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 2 * * *"
+  },
+  {
     "timestamp": "2025-01-06T02:35:00Z",
     "app": "ntfy",
     "function": "S3 Backups (Raspberry Pi)",
@@ -2076,6 +2118,12 @@
     "cron": "30 3 * * *"
   },
   {
+    "timestamp": "2025-01-06T03:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 3 * * *"
+  },
+  {
     "timestamp": "2025-01-06T03:35:00Z",
     "app": "ntfy",
     "function": "S3 Backups (Synology NAS)",
@@ -2158,6 +2206,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2025-01-06T04:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 4 * * *"
   },
   {
     "timestamp": "2025-01-06T04:40:00Z",
@@ -3738,6 +3792,12 @@
     "cron": "30 2 * * 2"
   },
   {
+    "timestamp": "2025-01-07T02:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 2 * * *"
+  },
+  {
     "timestamp": "2025-01-07T02:35:00Z",
     "app": "open-archiver",
     "function": "S3 Backups (Raspberry Pi)",
@@ -3840,6 +3900,12 @@
     "cron": "30 3 * * *"
   },
   {
+    "timestamp": "2025-01-07T03:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 3 * * *"
+  },
+  {
     "timestamp": "2025-01-07T03:35:00Z",
     "app": "ntfy",
     "function": "S3 Backups (Synology NAS)",
@@ -3922,6 +3988,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2025-01-07T04:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 4 * * *"
   },
   {
     "timestamp": "2025-01-07T04:40:00Z",
@@ -5502,6 +5574,12 @@
     "cron": "30 2 * * 3"
   },
   {
+    "timestamp": "2025-01-08T02:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 2 * * *"
+  },
+  {
     "timestamp": "2025-01-08T02:35:00Z",
     "app": "openbao",
     "function": "S3 Backups (Raspberry Pi)",
@@ -5604,6 +5682,12 @@
     "cron": "30 3 * * *"
   },
   {
+    "timestamp": "2025-01-08T03:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 3 * * *"
+  },
+  {
     "timestamp": "2025-01-08T03:35:00Z",
     "app": "ntfy",
     "function": "S3 Backups (Synology NAS)",
@@ -5686,6 +5770,12 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
+  },
+  {
+    "timestamp": "2025-01-08T04:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 4 * * *"
   },
   {
     "timestamp": "2025-01-08T04:40:00Z",
@@ -6714,6 +6804,12 @@
     "cron": "30 2 * * 4"
   },
   {
+    "timestamp": "2025-01-09T02:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 2 * * *"
+  },
+  {
     "timestamp": "2025-01-09T02:35:00Z",
     "app": "outline",
     "function": "S3 Bucket Backups",
@@ -6780,6 +6876,12 @@
     "cron": "30 3 * * *"
   },
   {
+    "timestamp": "2025-01-09T03:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 3 * * *"
+  },
+  {
     "timestamp": "2025-01-09T03:35:00Z",
     "app": "ntfy",
     "function": "S3 Backups (Synology NAS)",
@@ -6826,6 +6928,12 @@
     "app": "openbao",
     "function": "Openbao Tasks",
     "cron": "15 4 * * *"
+  },
+  {
+    "timestamp": "2025-01-09T04:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 4 * * *"
   },
   {
     "timestamp": "2025-01-09T05:00:00Z",
@@ -7614,6 +7722,12 @@
     "cron": "30 2 * * 5"
   },
   {
+    "timestamp": "2025-01-10T02:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 2 * * *"
+  },
+  {
     "timestamp": "2025-01-10T02:35:00Z",
     "app": "pocket-id-operator",
     "function": "S3 Backups (Raspberry Pi)",
@@ -7680,6 +7794,12 @@
     "cron": "30 3 * * *"
   },
   {
+    "timestamp": "2025-01-10T03:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 3 * * *"
+  },
+  {
     "timestamp": "2025-01-10T03:35:00Z",
     "app": "ntfy",
     "function": "S3 Backups (Synology NAS)",
@@ -7726,6 +7846,12 @@
     "app": "openbao",
     "function": "Openbao Tasks",
     "cron": "15 4 * * *"
+  },
+  {
+    "timestamp": "2025-01-10T04:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 4 * * *"
   },
   {
     "timestamp": "2025-01-10T05:00:00Z",
@@ -8508,6 +8634,12 @@
     "cron": "30 2 * * 6"
   },
   {
+    "timestamp": "2025-01-11T02:30:00Z",
+    "app": "talos",
+    "function": "Talos Tasks",
+    "cron": "30 2 * * *"
+  },
+  {
     "timestamp": "2025-01-11T02:35:00Z",
     "app": "psmdb-operator",
     "function": "S3 Backups (Raspberry Pi)",
@@ -8574,6 +8706,12 @@
     "cron": "30 3 * * *"
   },
   {
+    "timestamp": "2025-01-11T03:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 3 * * *"
+  },
+  {
     "timestamp": "2025-01-11T03:35:00Z",
     "app": "ntfy",
     "function": "S3 Backups (Synology NAS)",
@@ -8620,6 +8758,12 @@
     "app": "openbao",
     "function": "Openbao Tasks",
     "cron": "15 4 * * *"
+  },
+  {
+    "timestamp": "2025-01-11T04:30:00Z",
+    "app": "talos",
+    "function": "S3 Bucket Backups",
+    "cron": "30 4 * * *"
   },
   {
     "timestamp": "2025-01-11T05:00:00Z",
