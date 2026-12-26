@@ -51,6 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Guides
 
+- [OpenBao CLI Multi-Cluster Authentication](../../Guides/OpenBao/bao-cli-auth.md)
 - [OpenBao SSH Certificate Authority](../../Guides/OpenBao/bao-ssh-ca.md)
 - [Using Secret Store CSI with OpenBao](../../Guides/OpenBao/secret-store-csi.md)
 

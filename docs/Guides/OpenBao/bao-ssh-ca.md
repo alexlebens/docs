@@ -108,6 +108,9 @@ Host ps08rp
 
 Sign the client cert, on your computer, with the OpenBao CA.
 
+> [!TIP]
+> For automated, non-browser renewal across both `cl01tl` and `cl02tl` with Keychain AppRole credentials and failover, see [OpenBao CLI Multi-Cluster Authentication](./bao-cli-auth.md) (`boar` and `bao-login`).
+
 ```bash
 bao write -field=signed_key ssh-client-signer/sign/<role> public_key=@$HOME/.ssh/id_ecdsa_521_host.pub > ~/.ssh/id_ecdsa_521_host-cert.pub
 ```
