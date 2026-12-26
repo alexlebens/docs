@@ -31,8 +31,8 @@ sequenceDiagram
     N->>N: Disk empty, falls through to network
     N->>DHCP: DHCP discover (PXE)
     DHCP-->>N: next-server 10.232.1.61 + arch bootfile
-    N->>TFTP: ipxe.efi (amd64) or RPI_EFI.fd + ipxe-arm64.efi (arm64)
-    N->>HTTP: boot.ipxe -> /talos/<version>/<arch>/{vmlinuz,initramfs.xz}
+    N->>TFTP: ipxe.efi (amd64) or RPi 4 firmware + Talos kernel/initramfs (arm64)
+    N->>HTTP: boot.ipxe -> /talos/<version>/amd64/{vmlinuz,initramfs.xz} (amd64 only)
     N->>N: Talos boots into RAM (maintenance mode)
     Op->>N: talosctl apply-config --insecure
     N->>N: Installs to local disk & reboots from disk
@@ -48,20 +48,15 @@ Deployed from `infrastructure/hosts/ps02sn/pxe/compose.yaml`:
 | :--- | :--- | :--- |
 | **`pxe-dnsmasq`** | TFTP server + proxyDHCP (Tanuki VLAN 3 only) | `network_mode: host` (`UDP/69`, `UDP/67,4011`); `/volume1/docker/pxe/tftpboot` (ro) |
 | **`pxe-http`** | Caddy static HTTP serving `boot.ipxe`, `vmlinuz`, and `initramfs.xz` | `TCP/8080`; `/volume1/docker/pxe/www/talos` (ro) |
-| **`pxe-sync`** | Resolves Image Factory schematics (`schematics/{amd64,arm64}.yaml`) and downloads `vmlinuz` + `initramfs.xz` for the version pinned in `boot.ipxe` | `/volume1/docker/pxe/www/talos` (rw, UID `100:100`) |
+| **`pxe-sync`** | Resolves Image Factory schematics (`schematics/{amd64,arm64}.yaml`), downloads `vmlinuz` + `initramfs.xz` for the version pinned in `boot.ipxe`, and syncs native RPi 4 TFTP boot files (`start4.elf`, `fixup4.dat`, `bcm2711-rpi-4-b.dtb`, `config.txt`, `cmdline.txt`, `talos/{vmlinuz,initramfs.xz}`) | `/volume1/docker/pxe/www/talos`, `/volume1/docker/pxe/tftpboot` (rw, UID `100:100`) |
 
 ### Prerequisites on `ps02sn`
 
 1. Disable Synology's built-in TFTP service (**Control Panel → File Services → TFTP**) so `pxe-dnsmasq` can bind `UDP/69`.
-2. Ensure `/volume1/docker/pxe/www/talos` is writable by UID `100:100` (`curl_user` inside `curlimages/curl`).
+2. Ensure `/volume1/docker/pxe/www/talos` and `/volume1/docker/pxe/tftpboot` are writable by UID `100:100` (`curl_user` inside `curlimages/curl`).
 3. Stage these files in `/volume1/docker/pxe/tftpboot/`:
    - **`amd64` (`cl01tl` / `cl03tl` NUCs):** `ipxe.efi`
-   - **`arm64` (`cl02tl` RPi 4):** Pi 4 EDK2 UEFI firmware (`start4.elf`, `fixup4.dat`, `RPI_EFI.fd`, `config.txt` from `pftf/RPi4`), `ipxe-arm64.efi` (`snponly.efi`), and `autoexec.ipxe`:
-     ```ipxe
-     #!ipxe
-     dhcp
-     chain http://10.232.1.61:8080/boot.ipxe
-     ```
+   - **`arm64` (`cl02tl` RPi 4):** Managed automatically by `pxe-sync` — downloads `start4.elf`, `fixup4.dat`, and `bcm2711-rpi-4-b.dtb` from `raspberrypi/firmware`, copies `rpi/config.txt` and `rpi/cmdline.txt`, mirrors `talos/{vmlinuz,initramfs.xz}` from `/talos/<version>/arm64/`, and removes legacy `RPI_EFI.fd` (EDK2) so Talos boots in native Device Tree mode and installs **GRUB**.
 
 ---
 
@@ -71,7 +66,7 @@ Deployed from `infrastructure/hosts/ps02sn/pxe/compose.yaml`:
 | :--- | :--- | :--- | :--- | :--- |
 | `Tanuki` *(shared, legacy `cl01tl`)* | `3` | `10.232.0.0/22` | `dnsmasq` **proxyDHCP** on `ps02sn` | `ipxe.efi` |
 | `cl01tl` *(migration target)* | `4` | `10.236.0.0/24` | UniFi DHCP Option 66/67 (`10.232.1.61`) | `ipxe.efi` |
-| `cl02tl` | `5` | `10.238.0.0/24` | UniFi DHCP Option 66/67 (`10.232.1.61`) | `ipxe-arm64.efi` |
+| `cl02tl` | `5` | `10.238.0.0/24` | UniFi DHCP Option 66 (`10.232.1.61`) | _(none — native RPi 4 TFTP boot)_ |
 | `cl03tl` | `6` | `10.240.0.0/24` | UniFi DHCP Option 66/67 (`10.232.1.61`) | `ipxe.efi` |
 
 > [!WARNING]
@@ -80,7 +75,7 @@ Deployed from `infrastructure/hosts/ps02sn/pxe/compose.yaml`:
 - **UDM-Pro Firewall:** Allow each cluster VLAN → `ps02sn` (`10.232.1.61`) on `UDP/69` (TFTP) and `TCP/8080` (HTTP), plus `Established/Related` return traffic.
 - **Quick verification from any VLAN:**
   ```zsh
-  tftp 10.232.1.61 -c get ipxe-arm64.efi
+  tftp 10.232.1.61 -c get config.txt
   curl -fsSI "http://10.232.1.61:8080/talos/<version>/arm64/vmlinuz"
   ```
 
@@ -138,12 +133,11 @@ Set BIOS boot order to **internal NVMe first, UEFI IPv4 PXE second**.
    ```zsh
    talosctl version --context <cluster> -e <node-ip> -n <node-ip>
    ```
-   > [!WARNING]
-   > **RPi 4 EDK2/ACPI fallback check:** After a Pi 4 joins the cluster, verify its capacity shows **`4` CPUs** and **`~7.6 GiB` RAM** (for 8 GB boards):
+   > [!NOTE]
+   > **Why native Device Tree TFTP boot (no EDK2 / `RPI_EFI.fd`):** Talos's `ModeInstall` calls `NewAuto()`, which installs `sd-boot` whenever `/sys/firmware/efi` is present and **GRUB** otherwise. `pftf/RPi4` EDK2 (`RPI_EFI.fd`) caused Day-0 installs to use `sd-boot`, which breaks `talosctl upgrade` once the Pi boots natively under U-Boot (read-only `efivarfs`) and could also trigger the `1`-CPU / `~2.8 GiB`-RAM ACPI fallback. With native RPi 4 TFTP boot, `/sys/firmware/efi` is absent so Talos installs GRUB and boots with all `4` CPUs and `~7.6 GiB` RAM. Always verify capacity after joining:
    > ```zsh
    > kubectl --context=agent-readonly@cl02tl get nodes -o custom-columns=NAME:.metadata.name,CPU:.status.capacity.cpu,MEM:.status.capacity.memory
    > ```
-   > Even with `BOOT_ORDER=0xf21`, if a Pi misses the SD probe on a warm reboot while `pxe-dnsmasq` is running, it can download `RPI_EFI.fd` and silently chain-boot Talos's EFI partition under ACPI (`1` CPU due to `psci: failed to boot CPU{1,2,3} (-22)`, `~2.8 GiB` RAM from EDK2's 3 GB limit, NIC `enabcm6e4ei0`, `acpi` present in `/sys/firmware`). Rebooting once (or temporarily stopping `pxe-dnsmasq` during the reboot) forces a clean native Device Tree boot.
 6. Remove temporary generated configs when finished:
    ```zsh
    mise run talos:config:clean
