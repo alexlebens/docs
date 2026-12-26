@@ -24,7 +24,7 @@ icon: material/camera-iris
 
 ### Key Features
 
-- **Web & Worker Architecture:** Runs the FrankenPHP Octane web server (`main`, port `8000`) alongside a dedicated Laravel queue worker (`worker`, draining `high,default,low` queues via Valkey) under `www-data` (`33:33`) and `readOnlyRootFilesystem: true`.
+- **Web & Worker Architecture:** Runs the FrankenPHP Octane web server (`main`, port `8000`) alongside a dedicated Laravel queue worker (`worker`, running 2 concurrent worker processes capped at `1000m` CPU to drain `high,default,low` queues via Valkey) under `www-data` (`33:33`) and `readOnlyRootFilesystem: true`.
 - **PostgreSQL & Valkey Persistence:** Stores album and photo metadata in a standalone CloudNativePG PostgreSQL 18 cluster (`DB_CONNECTION=pgsql`) with scheduled backups, routes cache/sessions/queues through a dedicated `valkey` instance, and persists `APP_KEY`, logs, and symlinked upload metadata on a `100Gi` `ceph-block` PVC.
 - **Native Pocket ID OIDC:** Configured declaratively via `POCKETID_*` environment variables (`POCKETID_BASE_URL`, `POCKETID_CLIENT_ID`, `POCKETID_CLIENT_SECRET`, `POCKETID_USE_PKCE=true`) paired with `pocket-id-client` (`https://pictures.alexlebens.dev/auth/pocketid/redirect`).
 - **SMTP Mail Relay:** Sends account and notification emails through the cluster internal Postfix relay (`postfix.postfix.svc.cluster.local:587`).
@@ -32,7 +32,7 @@ icon: material/camera-iris
 ### Storage & Automation Architecture
 
 - **PVC Storage:** Generated thumbnails, size variants, and web-clipped uploads are stored on the `100Gi` `ceph-block` PVC (`/app/public/uploads`) without VolSync replication, as derivatives are recreatable from the Synology NFS shares while album/photo metadata is backed up in PostgreSQL.
-- **Read-Only Synology NFS Symlink Sync:** Mounts `/volume1/Storage/Pictures/Artists`, `/volume1/Storage/Pictures/Museums`, and `/volume1/Share/Pictures` read-only at `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures` so `php artisan lychee:sync ... --import_via_symlink=1` imports each subfolder (excluding `@eaDir`) as a top-level Lychee album and serves originals directly from NFS without copying them. A `sync` sidecar runs on a configurable schedule (`SYNC_DAY=daily`, `SYNC_TIME=04:00` `America/Chicago`) to import new folders and files across `/mnt/Artists/*`, `/mnt/Museums/*`, and `/mnt/Pictures/*`.
+- **Read-Only Synology NFS Symlink Sync:** Mounts `/volume1/Storage/Pictures/Artists`, `/volume1/Storage/Pictures/Museums`, and `/volume1/Share/Pictures` read-only at `/mnt/Artists`, `/mnt/Museums`, and `/mnt/Pictures` so `php artisan lychee:sync ... --import_via_symlink=1` imports each subfolder (excluding `@eaDir`) as a top-level Lychee album and serves originals directly from NFS without copying them. A `sync` sidecar runs on a configurable schedule (`SYNC_DAY=daily`, `SYNC_TIME=04:00` `America/Chicago`) to import new folders and files across `/mnt/Artists/*`, `/mnt/Museums/*`, and `/mnt/Pictures/*`. Before each run, it checks the Valkey queue (`high`, `default`, `low`) and skips syncing if jobs are still pending, preventing duplicate re-enqueueing.
 - **Web Capture Automation (`send-to-webhook` + `n8n`):** Browser right-click image captures are routed through [n8n](./n8n.md) to Lychee's `POST /api/v2/Photo::fromUrl` API endpoint.
 
 ## Deployed Resources
