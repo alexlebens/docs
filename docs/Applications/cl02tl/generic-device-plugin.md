@@ -22,7 +22,7 @@ icon: material/usb-port
 
 - **USB Device Matching (`devic.es/eaton-ups`):** Uses native USB discovery (`vendor: "0463"`, `product: "ffff"`) to expose the Eaton 5PX 1500RT G2 UPS bus node (`/dev/bus/usb/<bus>/<dev>`) to non-privileged `nut-server` pods.
 - **ALSA Capture Matching (`devic.es/capture`):** Explicitly pairs `/dev/snd/controlC{0..3}` with `/dev/snd/pcmC{0..3}D0c` at native paths so ALSA `plughw:CARD=A28,DEV=0` works inside `mediamtx` while ignoring playback-only HDMI devices.
-- **Privileged Namespace Constraints:** Runs in a `privileged` Pod Security Standard namespace with `hostPath` mounts for `/var/lib/kubelet/device-plugins` and read-only `/dev`, and runs as UID `0` solely to create kubelet device-plugin Unix sockets. Root filesystem is read-only with `allowPrivilegeEscalation: false`, `RuntimeDefault` seccomp, and all Linux capabilities dropped.
+- **Privileged Namespace Constraints:** Runs in a `privileged` Pod Security Standard namespace with `hostPath` mounts for `/var/lib/kubelet/device-plugins` and `/dev`, and runs as UID `0` solely to create kubelet device-plugin Unix sockets. Root filesystem is read-only with `allowPrivilegeEscalation: false`, `RuntimeDefault` seccomp, and all Linux capabilities dropped.
 - **Observability:** Exposes Prometheus metrics and health checks on `:8080` (`/metrics`, `/health`), scraped every `1m` by a `ServiceMonitor` picked up by `cl02tl` [Alloy](./alloy.md) and remote-written to Thanos with `cluster="cl02tl"`.
 
 ## Deployed Resources
