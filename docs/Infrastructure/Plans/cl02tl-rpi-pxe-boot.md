@@ -258,7 +258,7 @@ Installed nodes are upgraded **in place** with `talosctl upgrade` (A/B partition
 5. **Rollback**: `talosctl rollback` on a node whose upgrade misbehaves.
 
 ```bash
-SCHEMATIC="070e27760c2adc547b8942693b3465d10f6b5b3333df5406fafd969ccc0c6d9f"  # arm64 RPi; use the NUC schematic for amd64
+SCHEMATIC="8dfdcc6b6e1d7bfa56413d35779f7ecf9dcd607bc3b1bf321022f2a3981a7889"  # arm64 RPi (includes usb-audio-drivers); use the NUC schematic for amd64
 VERSION="v1.15.0"
 ARCH="arm64"
 ASSET_DIR="/volume1/docker/pxe/www/talos/${VERSION}/${ARCH}"

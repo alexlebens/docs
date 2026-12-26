@@ -109,7 +109,7 @@ Move non-hardware-bound services onto `cl02tl` before touching the physical `ps0
 
 - **`talos`**: `agent-readonly` RBAC and `etcd` defrag/snapshot CronJobs deployed (`cl02tl-talos`).
 - **`nut-server`**: USB-attached to the Eaton UPS (`0463:ffff`) on `ps08rp` — moving to `cl02tl` via `generic-device-plugin` in Phase 4.
-- **`mediamtx`**: USB mic (`A28`, ALSA `/dev/snd`) on `ps09rp` — `CONFIG_SOUND=m` and `CONFIG_SND_USB_AUDIO=m` are verified in Talos `v1.14.8` (`arm64`), moving to `cl02tl` via `generic-device-plugin` in Phase 4.
+- **`mediamtx`**: USB mic (`A28`, ALSA `/dev/snd`) on `ps09rp` — stock Talos `v1.14.8` (`6.18.67-talos`) does not ship `/lib/modules/6.18.67-talos/kernel/sound`, so `siderolabs/usb-audio-drivers` is added to the ARM64 RPi schematic (`8dfdcc6b6e1d7bfa56413d35779f7ecf9dcd607bc3b1bf321022f2a3981a7889`) with `snd-usb-audio` in `machine.kernel.modules`; moving to `cl02tl` via `generic-device-plugin` in Phase 4.
 
 ### Additional Tier 1 Offload Candidates
 
@@ -125,7 +125,7 @@ Both hosts are Raspberry Pi 4 (8 GB) nodes that can become `cl02tl`'s 2 workers 
 
 1. **Hardware-Bound Services:**
     - **`ps08rp`** runs **`nut-server`** (USB connection to the Eaton UPS `0463:ffff`). Migrate to `cl02tl` with `generic-device-plugin` before wiping `ps08rp`.
-    - **`ps09rp`** runs **`mediamtx`** (USB mic `A28`, ALSA `/dev/snd`). `CONFIG_SOUND=m` and `CONFIG_SND_USB_AUDIO=m` are verified present in Talos `v1.14.8` (`arm64`); migrate to `cl02tl` with `generic-device-plugin` before wiping `ps09rp`.
+    - **`ps09rp`** runs **`mediamtx`** (USB mic `A28`, ALSA `/dev/snd`). Stock Talos `v1.14.8` (`6.18.67-talos`) omits `/lib/modules/6.18.67-talos/kernel/sound`, so the `siderolabs/usb-audio-drivers` Image Factory extension (`8dfdcc6b6e1d7bfa56413d35779f7ecf9dcd607bc3b1bf321022f2a3981a7889`) and `snd-usb-audio` module config are required; migrate to `cl02tl` with `generic-device-plugin` before wiping `ps09rp`.
 2. **DNS & NTP Bootstrap Loop:**
     - Talos `ResolverConfig` (`10.234.0.32`, `10.237.0.32`, `192.168.1.1`) and `TimeSyncConfig` (`ntp.alexlebens.dev`, `time.cloudflare.com` with NTS) are wired up so neither cluster depends solely on itself or `ps08rp`/`ps09rp` to boot.
     - `blackbox-exporter` has been removed from `hosts/ps08rp` and `hosts/ps09rp`; `blocky` and `chrony` are waiting on 24h DHCP lease rollover verification before removal.
@@ -134,8 +134,8 @@ Both hosts are Raspberry Pi 4 (8 GB) nodes that can become `cl02tl`'s 2 workers 
 
 ### Planned Steps (One Step per Git Commit)
 
-1. **Remove retired `blocky` & `chrony` from `hosts/ps08rp` & `hosts/ps09rp`**: Delete `hosts/ps08rp/{blocky,chrony}` and `hosts/ps09rp/{blocky,chrony}` after verifying 24h DHCP/NTP rollover, and archive their host docs.
-2. **Add USB device support on `cl02tl` (`generic-device-plugin` + `snd-usb-audio`)**: Add `snd-usb-audio` to `machine.kernel.modules` in `clusters/cl02tl/talos/patches/common.yaml`, and deploy `clusters/cl02tl/helm/generic-device-plugin` to expose USB HID (`/dev/bus/usb`) and ALSA (`/dev/snd`) devices to non-privileged pods. _(Revisit Kubernetes DRA `resource.k8s.io/v1` once USB DRA drivers mature.)_
+1. **Remove retired `blocky` & `chrony` from `hosts/ps08rp` & `hosts/ps09rp`**: `blocky` and `chrony` are stopped on `ps08rp` and `ps09rp` and soaking before removal; delete `hosts/ps08rp/{blocky,chrony}` and `hosts/ps09rp/{blocky,chrony}` once verified, and archive their host docs.
+2. **Add USB hardware support on `cl02tl` (`siderolabs/usb-audio-drivers`, `node-feature-discovery`, `generic-device-plugin`)**: ✅ Updated `hosts/ps02sn/pxe/schematics/arm64.yaml` (`8dfdcc6b6e1d7bfa56413d35779f7ecf9dcd607bc3b1bf321022f2a3981a7889` with `siderolabs/usb-audio-drivers`) and added `snd-usb-audio` in `clusters/cl02tl/talos/patches/common.yaml`, deployed `clusters/cl02tl/helm/node-feature-discovery` (ARM64 USB class `01`/`03` + `eaton-ups` / `usb-audio` custom rules), and deployed `clusters/cl02tl/helm/generic-device-plugin` (`devic.es/eaton-ups` for `0463:ffff`, `devic.es/capture` for `/dev/snd/controlC{0..3}` + `pcmC{0..3}D0c`). _(Upgrade `cl02tl` nodes to the new schematic, apply machine config, and revisit Kubernetes DRA `resource.k8s.io/v1` once USB DRA drivers mature.)_
 3. **Migrate `nut-server` to `cl02tl` (`10.237.0.35`)**: Deploy `clusters/cl02tl/helm/nut-server` (`nut-upsd` + `nut-exporter` `ServiceMonitor`, `tailscale.com/expose: "true"`, `generic-device-plugin` USB device claim), repoint `infrastructure/talos/patches/nut.sops.yaml` and external NUT clients to `nut.alexlebens.dev:3493`, move the Eaton UPS (`0463:ffff`) USB cable to a `cl02tl` node, and swap `cl01tl` scrapes/probes.
 4. **Migrate `mediamtx` to `cl02tl` (`10.237.0.36`)**: Deploy `clusters/cl02tl/helm/mediamtx` (`generic-device-plugin` `/dev/snd` claim), repoint `cl01tl` `frigate` (`rtsp://mediamtx.alexlebens.dev:8554/mic`), move the USB mic (`A28`) to a `cl02tl` node, and swap `cl01tl` blackbox probes.
 5. **Subsume `ps09rp` → `ps08rp` as `cl02tl` workers & remove host leftovers**: PXE-install each Pi into `cl02tl` (`10.238.0.21` / `.22`), add worker A records, and remove `hosts/ps08rp`, `hosts/ps09rp`, and their remaining scrapes (`kube-prometheus-stack`), probes (`blackbox`), and static `DNSEndpoint`s (`external-dns`).

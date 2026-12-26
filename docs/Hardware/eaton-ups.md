@@ -79,7 +79,7 @@ Orderly shutdown is critical to avoid data corruption: workloads and distributed
 
 ### Talos Kubernetes Nodes (`cl01tl`)
 
-- **System Extension**: `siderolabs/nut-client` and `siderolabs/tailscale` included in the Talos Image Factory schematics (`070e27760c2adc547b8942693b3465d10f6b5b3333df5406fafd969ccc0c6d9f` for ARM64 RPis, `f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9` for AMD64 NUCs).
+- **System Extension**: `siderolabs/nut-client` and `siderolabs/tailscale` included in the Talos Image Factory schematics (`8dfdcc6b6e1d7bfa56413d35779f7ecf9dcd607bc3b1bf321022f2a3981a7889` for ARM64 RPis — also includes `siderolabs/usb-audio-drivers`, `f4349dcbef28747e322c54118ff80d982d4046ae1874c052918714d2dbbd2ae9` for AMD64 NUCs).
 - **Machine Config**: Configured via `talos-config/patches/common.yaml`:
     ```yaml
     apiVersion: v1alpha1
