@@ -107,9 +107,9 @@ Move non-hardware-bound services onto `cl02tl` before touching the physical `ps0
 
 ### Hardware-Bound / Second Group (Plan with Phase 4)
 
-- **`talos`**: `agent-readonly` RBAC already deployed (`cl02tl-talos`); `etcd` defrag and snapshot CronJobs tracked in Step 3 above.
-- **`nut-server`**: USB-attached to the Eaton UPS on `ps08rp` — relocate USB to `ps10rp`/`ps02sn` (preferred) or pin to a worker in Phase 4.
-- **`mediamtx`**: Confirm whether still needed; move to `cl02tl` if stateless/no hardware acceleration, otherwise relocate or retire.
+- **`talos`**: `agent-readonly` RBAC and `etcd` defrag/snapshot CronJobs deployed (`cl02tl-talos`).
+- **`nut-server`**: USB-attached to the Eaton UPS (`0463:ffff`) on `ps08rp` — moving to `cl02tl` via `generic-device-plugin` in Phase 4.
+- **`mediamtx`**: USB mic (`A28`, ALSA `/dev/snd`) on `ps09rp` — `CONFIG_SOUND=m` and `CONFIG_SND_USB_AUDIO=m` are verified in Talos `v1.14.8` (`arm64`), moving to `cl02tl` via `generic-device-plugin` in Phase 4.
 
 ### Additional Tier 1 Offload Candidates
 
@@ -124,14 +124,21 @@ Both hosts are Raspberry Pi 4 (8 GB) nodes that can become `cl02tl`'s 2 workers 
 ### Pre-Migration Blockers
 
 1. **Hardware-Bound Services:**
-    - **`ps08rp`** runs **`nut-server`** (USB connection to the Eaton UPS). Relocate USB + `nut-server` (e.g., to `ps10rp` or `ps02sn`) before wiping `ps08rp`.
-    - **`ps09rp`** runs **`mediamtx`**. Confirm whether it is still needed or relocate it; `ps09rp` is the easier Pi to subsume first.
+    - **`ps08rp`** runs **`nut-server`** (USB connection to the Eaton UPS `0463:ffff`). Migrate to `cl02tl` with `generic-device-plugin` before wiping `ps08rp`.
+    - **`ps09rp`** runs **`mediamtx`** (USB mic `A28`, ALSA `/dev/snd`). `CONFIG_SOUND=m` and `CONFIG_SND_USB_AUDIO=m` are verified present in Talos `v1.14.8` (`arm64`); migrate to `cl02tl` with `generic-device-plugin` before wiping `ps09rp`.
 2. **DNS & NTP Bootstrap Loop:**
     - Talos `ResolverConfig` (`10.234.0.32`, `10.237.0.32`, `192.168.1.1`) and `TimeSyncConfig` (`ntp.alexlebens.dev`, `time.cloudflare.com` with NTS) are wired up so neither cluster depends solely on itself or `ps08rp`/`ps09rp` to boot.
     - `blackbox-exporter` has been removed from `hosts/ps08rp` and `hosts/ps09rp`; `blocky` and `chrony` are waiting on 24h DHCP lease rollover verification before removal.
 3. **DNS & Config Renames:**
-    - UniFi DHCP `dhcp_dns` (`infrastructure/tofu/unifi/locals.tf`), UniFi global NTP (`unifi_setting_ntp`), Talos `ResolverConfig` / `TimeSyncConfig` (`infrastructure/talos/patches/common.yaml`), and `dns-common-names` are live, and `ps08rp`/`ps09rp` have been removed from `common-helpers` (`3.1.0`), `blackbox`, `tailscale-operator`, `external-dns`, and `kube-prometheus-stack` `powerdns-http`.
-    - Follow-up cleanup remaining before Phase 4: remove `blocky` and `chrony` from `hosts/ps08rp` and `hosts/ps09rp` after 24h DHCP lease rollover verification (`blackbox-exporter` already removed), and roll out `common-helpers` `3.1.0` across `cl01tl`/`cl02tl` charts to clear the remaining default `ps08rp`/`ps09rp` probes.
+    - UniFi DHCP `dhcp_dns` (`infrastructure/tofu/unifi/locals.tf`), UniFi global NTP (`unifi_setting_ntp`), Talos `ResolverConfig` / `TimeSyncConfig` (`infrastructure/talos/patches/common.yaml`), and `dns-common-names` are live, and `ps08rp`/`ps09rp` have been removed from `common-helpers` (`3.1.0`, rolled out across 100% of `cl01tl`/`cl02tl` charts), `blackbox`, `tailscale-operator`, `external-dns`, and `kube-prometheus-stack` `powerdns-http`.
+
+### Planned Steps (One Step per Git Commit)
+
+1. **Remove retired `blocky` & `chrony` from `hosts/ps08rp` & `hosts/ps09rp`**: Delete `hosts/ps08rp/{blocky,chrony}` and `hosts/ps09rp/{blocky,chrony}` after verifying 24h DHCP/NTP rollover, and archive their host docs.
+2. **Add USB device support on `cl02tl` (`generic-device-plugin` + `snd-usb-audio`)**: Add `snd-usb-audio` to `machine.kernel.modules` in `clusters/cl02tl/talos/patches/common.yaml`, and deploy `clusters/cl02tl/helm/generic-device-plugin` to expose USB HID (`/dev/bus/usb`) and ALSA (`/dev/snd`) devices to non-privileged pods. _(Revisit Kubernetes DRA `resource.k8s.io/v1` once USB DRA drivers mature.)_
+3. **Migrate `nut-server` to `cl02tl` (`10.237.0.35`)**: Deploy `clusters/cl02tl/helm/nut-server` (`nut-upsd` + `nut-exporter` `ServiceMonitor`, `tailscale.com/expose: "true"`, `generic-device-plugin` USB device claim), repoint `infrastructure/talos/patches/nut.sops.yaml` and external NUT clients to `nut.alexlebens.dev:3493`, move the Eaton UPS (`0463:ffff`) USB cable to a `cl02tl` node, and swap `cl01tl` scrapes/probes.
+4. **Migrate `mediamtx` to `cl02tl` (`10.237.0.36`)**: Deploy `clusters/cl02tl/helm/mediamtx` (`generic-device-plugin` `/dev/snd` claim), repoint `cl01tl` `frigate` (`rtsp://mediamtx.alexlebens.dev:8554/mic`), move the USB mic (`A28`) to a `cl02tl` node, and swap `cl01tl` blackbox probes.
+5. **Subsume `ps09rp` → `ps08rp` as `cl02tl` workers & remove host leftovers**: PXE-install each Pi into `cl02tl` (`10.238.0.21` / `.22`), add worker A records, and remove `hosts/ps08rp`, `hosts/ps09rp`, and their remaining scrapes (`kube-prometheus-stack`), probes (`blackbox`), and static `DNSEndpoint`s (`external-dns`).
 
 ### Cutover Steps (One Pi at a Time)
 
