@@ -2,6 +2,150 @@
 
 <!-- version list -->
 
+## v1.90.1 (2026-12-26)
+
+### Bug Fixes
+
+- **docs**: Remove missing blocky dark logo on cl02tl
+  ([`f44683e`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f44683e2889120535c83c9e78366db4467432b59))
+
+### Chores
+
+- **deps**: Update zensical to v0.1.8
+  ([`b37170b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b37170b568c470c74a8da14086cb993f04d2fd55))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`b0e1ed3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b0e1ed3ea843a517256f54237a00c55f667e2726))
+
+- Auto-sync documentation infrastructure
+  ([`d67dfc6`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d67dfc65415fb844fa86e8a22ff344a3d75abcb6))
+
+- Auto-sync documentation infrastructure
+  ([`b0a3c9a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b0a3c9aa0e33b36a1e3bb85541f1a7c32b7015b4))
+
+- Auto-sync documentation infrastructure
+  ([`ecd4aa6`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ecd4aa6cc1eeaf027ea2c5c997218f9bdf8850a0))
+
+- Remove ps08rp/ps09rp references for migrated services
+  ([`5376dd1`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5376dd1f51799cdad777f9337c3ad10edd6a7c6e))
+
+- **cl01tl**: Add gateway-api application page
+  ([`52eb9f6`](http://gitea.alexlebens.dev/alexlebens/docs/commit/52eb9f62ab7fae5b6a66d0498ec0381c12f68484))
+
+- **cl02tl**: Add blackbox exporter docs
+  ([`61f37a1`](http://gitea.alexlebens.dev/alexlebens/docs/commit/61f37a1f53b2d46b05bbdf3719026ac90686d13a))
+
+- **cl02tl**: Add blocky/external-dns docs and mark chrony complete
+  ([`afb4128`](http://gitea.alexlebens.dev/alexlebens/docs/commit/afb4128e440fcacd15d89a95564575414aad499d))
+
+- **cl02tl**: Add cert-manager application page
+  ([`ef47a47`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ef47a475b29dfaf53c86eb3cf76b04072ea0e84a))
+
+- **cl02tl**: Add chrony docs and mark headlamp complete
+  ([`54732f1`](http://gitea.alexlebens.dev/alexlebens/docs/commit/54732f16df37f567e11940d1f25de895cf87261f))
+
+- **cl02tl**: Add gateway-api application page
+  ([`4034ceb`](http://gitea.alexlebens.dev/alexlebens/docs/commit/4034ceb0d45604481051cc747e257496a058635a))
+
+- **cl02tl**: Add metrics-server application page
+  ([`08e6990`](http://gitea.alexlebens.dev/alexlebens/docs/commit/08e699051f3327568d6e14f8582fdaa853eab176))
+
+- **cl02tl**: Add OpenBao app page and update platform rollout plan
+  ([`c10c05b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c10c05b7a30e799d263edfa4edb28d76ec95ce52))
+
+- **cl02tl**: Add reloader and external-secrets pages
+  ([`7424b32`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7424b324dafe5bb3f42df518399ac4a54efe23e7))
+
+- **cl02tl**: Add reloader application page
+  ([`fc5952d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/fc5952def47e5c8bb685a14b30b8e84fb8cd2b60))
+
+- **cl02tl**: Add tailscale-operator doc, update blocky and rollout plan
+  ([`6a7180c`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6a7180c2fae5356b4943df4857d9249e674862d4))
+
+- **cl02tl**: Add traefik application page
+  ([`d09544d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d09544d6637085410770727a4fd368e444d7ba4a))
+
+- **cl02tl**: Add version-checker application doc and update rollout plan
+  ([`1bcf356`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1bcf3568c2f46d92b1c0e339f22caa90c3443245))
+
+- **cl02tl**: Clarify OpenBao transit auto-unseal and DR boundaries
+  ([`3250253`](http://gitea.alexlebens.dev/alexlebens/docs/commit/325025396950feefa29fc59171d8b2f0f024da7d))
+
+- **cl02tl**: Document alloy, kube-state-metrics, and Phase 1/2 rollout status
+  ([`88e67d7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/88e67d773981bda000a39a9305d2feec3a9d5f0b))
+
+- **cl02tl**: Document alloy, kube-state-metrics, prometheus-operator-crds, and rollout status
+  ([`1f87577`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1f87577f47c1f9c05a5d76a19777eb152dcd7876))
+
+- **cl02tl**: Document Pocket ID OIDC auth for OpenBao
+  ([`58b0c17`](http://gitea.alexlebens.dev/alexlebens/docs/commit/58b0c1743e18037c7c5647094a87625beccd3850))
+
+- **cl02tl**: Document standalone headlamp deployment
+  ([`b02b067`](http://gitea.alexlebens.dev/alexlebens/docs/commit/b02b0672228eb54d19062fc58da4547869d3d467))
+
+- **cl02tl**: Document talos etcd jobs and sync schedules
+  ([`6cc10fd`](http://gitea.alexlebens.dev/alexlebens/docs/commit/6cc10fdf5279f1db654066ac00b3a16bca6f9b41))
+
+- **cl02tl**: Mark blocky and external-dns complete
+  ([`0e7fdc8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/0e7fdc8af7eca48a066c9259543429f5f0684e95))
+
+- **cl02tl**: Move cloudflare-ddns and add kubelet-serving-cert-approver
+  ([`83a4f88`](http://gitea.alexlebens.dev/alexlebens/docs/commit/83a4f8846c2546f42928694d6a27156a6f9c0578))
+
+- **cl02tl**: Note Kargo manages cl02tl and mark Phase 2 complete
+  ([`9c1b09b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9c1b09bd9335ffd31079dcafedf62fefb7c45482))
+
+- **cl02tl**: Note verified kubelet TLS and removal of insecure flags
+  ([`e117f2b`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e117f2b42646b3d17419645556443a03fa43f054))
+
+- **cl02tl**: Organize Phase 3 app rollout plan and mark Phase 2 complete
+  ([`d89746d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d89746d9d482d226b496455f661160a94add5394))
+
+- **cl02tl**: Update Phase 1 status and document RPi 4 EDK2/ACPI fallback
+  ([`e70966a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e70966a04da425ee1d95463d5e845f899769ca0b))
+
+- **cl02tl**: Update Phase 1 status, defer external-dns, and document RPi 4 EDK2/ACPI fallback
+  ([`1380364`](http://gitea.alexlebens.dev/alexlebens/docs/commit/13803642e7f6156f1d3ebd32f61efb7ecdc52742))
+
+- **cl02tl**: Update phase 3 cutover and common-helpers probe docs
+  ([`284bff2`](http://gitea.alexlebens.dev/alexlebens/docs/commit/284bff285fb48e4da691ed4d7c90f8fc8b843132))
+
+- **cl02tl**: Update phase 3 cutover and common-helpers probe docs
+  ([`e5b627d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e5b627de315f1b5a22cf5414527bef584a5252ee))
+
+- **cl02tl**: Update remote_write docs for thanos-receive
+  ([`fa7da45`](http://gitea.alexlebens.dev/alexlebens/docs/commit/fa7da45e05f2a213477636bc0a02694fc6e25424))
+
+- **cl02tl**: Update rollout plan with current phase 3 status
+  ([`f4762e9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f4762e9aeafb3adf578ca5c314a61bdd1c70778c))
+
+- **helm-charts**: Add gateway-api chart documentation
+  ([`c995dd5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c995dd5e9dc262b54583cbc346c644031be46931))
+
+- **kargo**: Document delete step in promotion pipeline
+  ([`2073963`](http://gitea.alexlebens.dev/alexlebens/docs/commit/2073963fd919a2f4c047de45baa890471ec3db56))
+
+- **openbao**: Document cl01tl transit auto-unseal via cl02tl
+  ([`1efaec7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/1efaec76134aabd40fb747726efa193a3fa195c0))
+
+- **plans**: Add talos and kubernetes credential lifecycle plan
+  ([`c551ef5`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c551ef550b68b5f2316594c343f62d914cef549d))
+
+- **plans**: Add version-checker, tailscale-operator/blocky, and talos etcd jobs to cl02tl rollout
+  ([`e7082cf`](http://gitea.alexlebens.dev/alexlebens/docs/commit/e7082cf27739398724dc04e13017c6343929cefc))
+
+- **plans**: Detail phase 4 usb migration and generic-device-plugin steps
+  ([`ec5d4d7`](http://gitea.alexlebens.dev/alexlebens/docs/commit/ec5d4d7c1b7a50349a1fc8a7888e1a89fcf83d7e))
+
+- **ps08rp,ps09rp**: Remove blackbox-exporter pages
+  ([`96ec771`](http://gitea.alexlebens.dev/alexlebens/docs/commit/96ec771fac18942493bb42fb483eb2ce192cb7a9))
+
+- **tailscale**: Document cl02tl operator, blocky exposure, and HA routes
+  ([`caf9912`](http://gitea.alexlebens.dev/alexlebens/docs/commit/caf99122a9ce5127151589c36d779a2ab6190a9a))
+
+
 ## v1.90.0 (2026-12-22)
 
 ### Bug Fixes
