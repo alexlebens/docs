@@ -60,7 +60,7 @@ systemctl enable custom-nfs-tune.service
 
 ### 3. Kubernetes Client `mountOptions`
 
-Match the server ceiling on high-throughput NFS `PersistentVolume` manifests (such as `tdarr-nfs-storage` in [Tdarr](../../Applications/cl01tl/tdarr.md)):
+All 24 `cl01tl` NFS `PersistentVolume` files (38 PVs total) use identical `mountOptions` to match the server ceiling and avoid Linux NFS superblock-sharing option mismatches when multiple pods share a node:
 
 ```yaml
 mountOptions:
