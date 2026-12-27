@@ -44,9 +44,9 @@ Directory sizes on `ps02sn` are collected via the textfile collector without add
     - Immediate subfolders of `/volume1/Share` and `/volume1/Storage` (collected in a single `du -d 1` pass per parent)
 - **Low-I/O Execution**: Runs `du -B 1 --exclude='#snapshot'` under `ionice -c 3 nice -n 19` (idle I/O priority, falling back to `nice -n 19` if `ionice` is unavailable) with a lock directory to prevent overlapping runs and atomic file writes.
 - **Schedule (DSM Task Scheduler)**: Daily at `01:00` (off-peak) as user `root`, running:
-  ```bash
-  /volume1/docker/infrastructure/hosts/ps02sn/node-exporter/collect-folder-sizes.sh
-  ```
+    ```bash
+    /volume1/docker/infrastructure/hosts/ps02sn/node-exporter/collect-folder-sizes.sh
+    ```
 - **Exposed Metrics**:
     - `node_directory_size_bytes{path, name, parent, depth}`
     - `node_directory_size_scan_duration_seconds{target}`
