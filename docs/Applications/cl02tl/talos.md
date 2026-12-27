@@ -20,12 +20,12 @@ icon: simple/talos
 
 ## Notes
 
-Automated tooling and scheduled tasks for maintaining the underlying immutable Talos Linux host OS across `cl02tl` control plane nodes (`talos-cm7-qxj`, `talos-1kd-9rz`, `talos-ij2-07b`).
+Automated tooling and scheduled tasks for maintaining the underlying immutable Talos Linux host OS across `cl02tl` control plane nodes (`talos-cm7-qxj`, `talos-vn5-68c`, `talos-ij2-07b`).
 
 ### Key Features
 
 - **Automated etcd Backups:** Runs daily `talos-backup` CronJobs (`S3_PREFIX: cl02tl/etcd`, `CLUSTER_NAME: cl02tl`) staggered from `cl01tl` (`02:30`, `03:30`, `04:30` `America/Chicago`), encrypting snapshots with age (`AGE_X25519_PUBLIC_KEY`) and storing them in the existing `talos-backups` buckets on Tiers A (`ps02sn`), C (`ps10rp`), and D (`cs01bb`). Each job pairs with an `s3-prune` container (`28d` retention on A/C, `14d` on D) that notifies [Ntfy](../cl01tl/ntfy.md) over `https://ntfy.alexlebens.dev`.
-- **Automated Defragmentation:** Executes staggered weekly `talosctl etcd defrag` CronJobs on Sundays (`01:10`, `01:20`, `01:30` `America/Chicago`) across `talos-cm7-qxj`, `talos-1kd-9rz`, and `talos-ij2-07b` using `talosconfig` synced from [OpenBao](../cl01tl/openbao.md) (`/cl02tl/talos/talosconfig`) via External Secrets Operator.
+- **Automated Defragmentation:** Executes staggered weekly `talosctl etcd defrag` CronJobs on Sundays (`01:10`, `01:20`, `01:30` `America/Chicago`) across `talos-cm7-qxj`, `talos-vn5-68c`, and `talos-ij2-07b` using `talosconfig` synced from [OpenBao](../cl01tl/openbao.md) (`/cl02tl/talos/talosconfig`) via External Secrets Operator.
 - **OpenBao Secrets:** Reuses the existing `talos-backups` S3 credentials and config directly from `/s3/{a,c,d}/keys/talos-backups` and `/s3/{a,c,d}/config`, while reading the age public key from `/cl02tl/talos/etcd-backup` and `talosconfig` from `/cl02tl/talos/talosconfig`.
 - **Read-Only Agent RBAC:** Provisions the `agent-readonly` `ServiceAccount` and `ClusterRole` for sandboxed diagnostics (`get`/`list`/`watch` across workloads and CRDs without access to `secrets` or `pods/exec`).
 
