@@ -16,7 +16,7 @@ icon: material/multimedia
 
 ## Notes
 
-`mediamtx` runs `bluenviron/mediamtx` (`1.23.0-ffmpeg`) on `cl02tl` to replace the standalone Compose service on [`ps09rp`](../ps09rp/mediamtx.md). It stays `Pending` until a `cl02tl` node has a USB audio capture device attached, at which point Kubernetes schedules it automatically.
+`mediamtx` runs `bluenviron/mediamtx` (`1.23.0-ffmpeg`) on `cl02tl` to replace the retired standalone Compose service on `ps09rp`. It schedules automatically on whichever `cl02tl` node has a USB audio capture device attached.
 
 ### Key Features
 
@@ -36,9 +36,9 @@ icon: material/multimedia
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+*No automated backup schedules configured for this application.*
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

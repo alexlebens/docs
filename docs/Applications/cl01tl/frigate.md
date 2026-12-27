@@ -47,13 +47,13 @@ Frigate serves as the homelab's real-time Network Video Recorder (NVR), handling
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
+| Job Type | Schedule |
+|---|---|
 | VolSync Backups | `35 10 * * 6` |
-| VolSync Backups | `35 8 * * *`  |
-| VolSync Backups | `35 9 * * 6`  |
+| VolSync Backups | `35 8 * * *` |
+| VolSync Backups | `35 9 * * 6` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

@@ -57,20 +57,20 @@ Audiobookshelf serves as the homelab's central platform for listening to audiobo
 
 ## Schedules & Backups
 
-| Job Type             | Schedule      |
-| -------------------- | ------------- |
-| Audiobookshelf Tasks | `0 0 1 * *`   |
-| VolSync Backups      | `30 10 * * 2` |
-| VolSync Backups      | `30 10 * * 3` |
-| VolSync Backups      | `30 10 * * 4` |
-| VolSync Backups      | `30 9 * * 2`  |
-| VolSync Backups      | `30 9 * * 3`  |
-| VolSync Backups      | `30 9 * * 4`  |
-| VolSync Backups      | `40 7 * * *`  |
-| VolSync Backups      | `45 7 * * *`  |
-| VolSync Backups      | `50 7 * * *`  |
+| Job Type | Schedule |
+|---|---|
+| Audiobookshelf Tasks | `0 0 1 * *` |
+| VolSync Backups | `30 10 * * 2` |
+| VolSync Backups | `30 10 * * 3` |
+| VolSync Backups | `30 10 * * 4` |
+| VolSync Backups | `30 9 * * 2` |
+| VolSync Backups | `30 9 * * 3` |
+| VolSync Backups | `30 9 * * 4` |
+| VolSync Backups | `40 7 * * *` |
+| VolSync Backups | `45 7 * * *` |
+| VolSync Backups | `50 7 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

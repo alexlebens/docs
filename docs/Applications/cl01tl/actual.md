@@ -44,13 +44,13 @@ I'm using [SimpleFIN](https://beta-bridge.simplefin.org/) to setup bank sync. Wh
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
+| Job Type | Schedule |
+|---|---|
 | VolSync Backups | `30 10 * * 0` |
-| VolSync Backups | `30 7 * * *`  |
-| VolSync Backups | `30 9 * * 0`  |
+| VolSync Backups | `30 7 * * *` |
+| VolSync Backups | `30 9 * * 0` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

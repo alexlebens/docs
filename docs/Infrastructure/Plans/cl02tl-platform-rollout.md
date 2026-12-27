@@ -2,6 +2,8 @@
 title: cl02tl Platform Rollout & ps08rp/ps09rp Subsumption
 description: Phased implementation plan for building out cl02tl platform services, cross-cluster secrets/observability, migrating ps08rp/ps09rp services, and subsuming both Raspberry Pis into cl02tl as workers
 icon: material/layers-triple
+status: archived
+completed: 2026-12-27
 ---
 
 <h1 align="center">cl02tl Platform Rollout &amp; ps08rp/ps09rp Subsumption</h1>
@@ -135,11 +137,11 @@ Both hosts are Raspberry Pi 4 (8 GB) nodes that can become `cl02tl`'s 2 workers 
 
 ### Planned Steps (One Step per Git Commit)
 
-1. **Remove retired `blocky` & `chrony` from `hosts/ps08rp` & `hosts/ps09rp`**: `blocky` and `chrony` are stopped on `ps08rp` and `ps09rp` and soaking before removal; delete `hosts/ps08rp/{blocky,chrony}` and `hosts/ps09rp/{blocky,chrony}` once verified, and archive their host docs.
+1. **Remove retired `blocky` & `chrony` from `hosts/ps08rp` & `hosts/ps09rp`**: ✅ Removed with the full `hosts/ps08rp` and `hosts/ps09rp` directories in step 5.
 2. **Add USB hardware support on `cl02tl` (`siderolabs/usb-audio-drivers`, `node-feature-discovery`, `generic-device-plugin`)**: ✅ Updated `hosts/ps02sn/pxe/schematics/arm64.yaml` (`8dfdcc6b6e1d7bfa56413d35779f7ecf9dcd607bc3b1bf321022f2a3981a7889` with `siderolabs/usb-audio-drivers`) and added `snd-usb-audio` in `clusters/cl02tl/talos/patches/common.yaml`, deployed `clusters/cl02tl/helm/node-feature-discovery` (ARM64 USB class `01`/`03` + `eaton-ups` / `usb-audio` custom rules), and deployed `clusters/cl02tl/helm/generic-device-plugin` (`devic.es/eaton-ups` for `0463:ffff`, `devic.es/capture` for `/dev/snd/controlC{0..3}` + `pcmC{0..3}D0c`). _(Upgrade `cl02tl` nodes to the new schematic, apply machine config, and revisit Kubernetes DRA `resource.k8s.io/v1` once USB DRA drivers mature.)_
 3. **Migrate `nut-server` to `cl02tl` (`10.237.0.35`)**: ✅ Live on `talos-3tr-xue` (`2/2 Running`). Deployed `clusters/cl02tl/helm/nut-server` (`nut-upsd` + `nut-exporter` `ServiceMonitor` relabeled to `job="nut-exporter"`, `ExternalSecret/nut-server-users` from OpenBao `/cl02tl/nut-server/users` including `API_PASSWORD`, `/run` `emptyDir`, `tailscale.com/expose: "true"` as `nut-cl02tl`, `Recreate` strategy, NFD `eaton.feature.node.kubernetes.io/ups: "true"` selector + `devic.es/eaton-ups` claim). Synology DSM (`ps02sn`), Talos `nut.sops.yaml`, and `cl01tl` `blackbox` (`cl02tl-nut-server`) are cut over, and `cl01tl`'s `nut-exporter-http` `ScrapeConfig` is removed.
 4. **Migrate `mediamtx` to `cl02tl` (`10.237.0.36`)**: ✅ Live on `talos-itp-e01` (`1/1 Running`). Deployed `clusters/cl02tl/helm/mediamtx` (FFmpeg + RNNoise pipeline, `MTX_METRICS=yes` `ServiceMonitor`, `Recreate` strategy, NFD `usb.feature.node.kubernetes.io/audio: "true"` selector + `devic.es/capture` claim). `cl01tl` `frigate` (`rtsp://mediamtx.alexlebens.dev:8554/mic`) and `blackbox` (`cl02tl-mediamtx`) are cut over.
-5. **Subsume `ps09rp` → `ps08rp` as `cl02tl` workers & remove host leftovers**: _Workers joined, DNS/probes/scrapes cleaned up._ `talos-itp-e01` (`10.238.0.21`) and `talos-3tr-xue` (`10.238.0.22`) are live in `cl02tl` (`4` CPUs, `~7.6 GiB` RAM each), added to `clusters/cl02tl/talos/cluster.yaml`, and added to `external-dns` (`cl02tl-endpoint` + individual A records). Old `ps08rp`/`ps09rp` scrapes (`kube-prometheus-stack`), probes (`blackbox`), and static `DNSEndpoint`s (`external-dns`) are removed. Remaining: delete `hosts/ps08rp`, `hosts/ps09rp`, and archive their host docs.
+5. **Subsume `ps09rp` → `ps08rp` as `cl02tl` workers & remove host leftovers**: ✅ `talos-itp-e01` (`10.238.0.21`) and `talos-3tr-xue` (`10.238.0.22`) are live in `cl02tl` (`4` CPUs, `~7.6 GiB` RAM each), added to `clusters/cl02tl/talos/cluster.yaml`, and added to `external-dns` (`cl02tl-endpoint` + individual A records). Old `ps08rp`/`ps09rp` scrapes (`kube-prometheus-stack`), probes (`blackbox`), static `DNSEndpoint`s (`external-dns`), `hosts/ps08rp/`, `hosts/ps09rp/`, Komodo Periphery workflow jobs, `README.md` entries, and `docs/Applications/{ps08rp,ps09rp}` pages are all removed.
 
 ### Cutover Steps (One Pi at a Time)
 

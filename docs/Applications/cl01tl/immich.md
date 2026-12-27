@@ -49,14 +49,14 @@ Photos are stored internally on high-speed Ceph block storage, though a full cop
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
+| Job Type | Schedule |
+|---|---|
 | Postgres Backups | `0 40 5 * * *` |
-| VolSync Backups  | `0 9 * * *`    |
-| VolSync Backups  | `40 10 * * 4`  |
-| VolSync Backups  | `40 9 * * 4`   |
+| VolSync Backups | `0 9 * * *` |
+| VolSync Backups | `40 10 * * 4` |
+| VolSync Backups | `40 9 * * 4` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

@@ -40,9 +40,9 @@ Element Web provides the primary browser-based client interface for decentralize
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+*No automated backup schedules configured for this application.*
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

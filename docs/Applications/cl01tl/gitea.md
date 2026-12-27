@@ -87,16 +87,16 @@ Disaster recovery for Gitea is uniquely complex due to its tri-state distributed
 
 ## Schedules & Backups
 
-| Job Type          | Schedule      |
-| ----------------- | ------------- |
-| Gitea Tasks       | `0 */6 * * *` |
-| Gitea Tasks       | `0 3 * * *`   |
-| Postgres Backups  | `0 0 0 * * *` |
-| S3 Bucket Backups | `0 0 * * *`   |
-| S3 Bucket Backups | `0 0 * * 0`   |
-| VolSync Backups   | `0 0 * * *`   |
+| Job Type | Schedule |
+|---|---|
+| Gitea Tasks | `0 */6 * * *` |
+| Gitea Tasks | `0 3 * * *` |
+| Postgres Backups | `0 0 0 * * *` |
+| S3 Bucket Backups | `0 0 * * *` |
+| S3 Bucket Backups | `0 0 * * 0` |
+| VolSync Backups | `0 0 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

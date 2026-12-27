@@ -48,13 +48,13 @@ The deployment consists of two distinct controllers:
 
 ## Schedules & Backups
 
-| Job Type        | Schedule      |
-| --------------- | ------------- |
-| VolSync Backups | `0 10 * * 6`  |
-| VolSync Backups | `0 11 * * 6`  |
+| Job Type | Schedule |
+|---|---|
+| VolSync Backups | `0 10 * * 6` |
+| VolSync Backups | `0 11 * * 6` |
 | VolSync Backups | `30 11 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

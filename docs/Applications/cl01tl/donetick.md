@@ -47,14 +47,14 @@ Donetick is an open-source task and chore manager designed for collaborative tra
 
 ## Schedules & Backups
 
-| Job Type          | Schedule       |
-| ----------------- | -------------- |
-| Postgres Backups  | `0 15 5 * * *` |
-| S3 Bucket Backups | `0 2 * * 2`    |
-| S3 Bucket Backups | `30 2 * * 2`   |
-| S3 Bucket Backups | `5 3 * * *`    |
+| Job Type | Schedule |
+|---|---|
+| Postgres Backups | `0 15 5 * * *` |
+| S3 Bucket Backups | `0 2 * * 2` |
+| S3 Bucket Backups | `30 2 * * 2` |
+| S3 Bucket Backups | `5 3 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

@@ -44,14 +44,14 @@ Kaneo is an open-source project management and issue tracking solution designed 
 
 ## Schedules & Backups
 
-| Job Type                  | Schedule       |
-| ------------------------- | -------------- |
-| Postgres Backups          | `0 45 5 * * *` |
-| S3 Backups (Backblaze B2) | `0 2 * * 4`    |
-| S3 Backups (Raspberry Pi) | `30 2 * * 4`   |
-| S3 Backups (Synology NAS) | `15 3 * * *`   |
+| Job Type | Schedule |
+|---|---|
+| Postgres Backups | `0 45 5 * * *` |
+| S3 Backups (Backblaze B2) | `0 2 * * 4` |
+| S3 Backups (Raspberry Pi) | `30 2 * * 4` |
+| S3 Backups (Synology NAS) | `15 3 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

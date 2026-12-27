@@ -29,9 +29,9 @@ Node Exporter exposes hardware and OS metrics from the `ps10rp` PiBox node for i
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+*No automated backup schedules configured for this application.*
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

@@ -6,7 +6,7 @@ icon: material/calendar-today
 
 <h1 align="center">Daily Jobs</h1>
 
-_Summary of all automated tasks and backups scheduled to run daily across the cluster._
+*Summary of all automated tasks and backups scheduled to run daily across the cluster.*
 
 === "Time Window"
 

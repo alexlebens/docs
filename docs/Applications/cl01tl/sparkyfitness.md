@@ -46,14 +46,14 @@ I don't actively rely on it as my primary daily tracker over Google Health, but 
 
 ## Schedules & Backups
 
-| Job Type         | Schedule       |
-| ---------------- | -------------- |
+| Job Type | Schedule |
+|---|---|
 | Postgres Backups | `0 45 7 * * *` |
-| VolSync Backups  | `0 12 * * *`   |
-| VolSync Backups  | `5 10 * * 5`   |
-| VolSync Backups  | `5 11 * * 5`   |
+| VolSync Backups | `0 12 * * *` |
+| VolSync Backups | `5 10 * * 5` |
+| VolSync Backups | `5 11 * * 5` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

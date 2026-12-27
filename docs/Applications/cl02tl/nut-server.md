@@ -16,7 +16,7 @@ icon: material/transit-connection-variant
 
 ## Notes
 
-`nut-server` runs `instantlinux/nut-upsd` alongside `ghcr.io/druggeri/nut_exporter` on `cl02tl` to replace the standalone Compose stack on [`ps08rp`](../ps08rp/nut-server.md). It stays `Pending` until a `cl02tl` node presents the Eaton UPS USB device (`0463:ffff`), at which point Kubernetes schedules it automatically.
+`nut-server` runs `instantlinux/nut-upsd` alongside `ghcr.io/druggeri/nut_exporter` on `cl02tl` to replace the retired standalone Compose stack on `ps08rp`. It schedules automatically on whichever `cl02tl` node presents the Eaton UPS USB device (`0463:ffff`).
 
 For architectural details and the staged shutdown sequence, refer to the [Eaton UPS Hardware Guide](../../Hardware/eaton-ups.md).
 
@@ -39,9 +39,9 @@ For architectural details and the staged shutdown sequence, refer to the [Eaton 
 
 ## Schedules & Backups
 
-_No automated backup schedules configured for this application._
+*No automated backup schedules configured for this application.*
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

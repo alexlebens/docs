@@ -1,6 +1,6 @@
 ---
 title: ps09rp
-description: RaspberryPi 4 used as a single node for DNS
+description: Raspberry Pi 4 (8GB) subsumed into cl02tl as worker node talos-itp-e01 (10.238.0.21)
 icon: simple/raspberrypi
 ---
 
@@ -15,13 +15,11 @@ icon: simple/raspberrypi
 
 ## Notes
 
-Raspberry Pi 4 Model B (8GB) used as a single node for DNS using [Blocky](../../Applications/cl01tl/blocky).
+Raspberry Pi 4 Model B (8GB), formerly standalone host `ps09rp` (`10.232.1.52`), now running Talos Linux as `cl02tl` worker node **`talos-itp-e01`** (`10.238.0.21`).
 
-Powered using the POE Hat and the [POE switch](../Ubiquity/switch-24-poe.md).
+Powered using the PoE HAT and the [PoE switch](../Ubiquity/switch-24-poe.md).
 
-This is useful in case the cluster starts to have issues. Though I often think about making the [Gateway](../Ubiquity/dream-machine-pro) the fallback DNS and adding these to the cluster. I think in the future when I replace cluster RPIs with mini PCs I will create a second cluster with all the RaspberryPis.
-
-There is also an option of making this a single node "cluster", but that might add too much overhead.
+Directly connected to the USB microphone (`A28`, ALSA `/dev/snd`), automatically scheduling [`mediamtx`](../../Applications/cl02tl/mediamtx.md) via Node Feature Discovery, `siderolabs/usb-audio-drivers`, and Generic Device Plugin.
 
 ## Vendor Information
 

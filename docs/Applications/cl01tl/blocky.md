@@ -22,7 +22,7 @@ icon: simple/adblock
 
 Very fast and declarative DNS proxy and ad-blocker written in Go with caching and upstream DoT. Queries for `alexlebens.dev` forward to an authoritative PowerDNS instance backed by PostgreSQL, automatically synchronized by [ExternalDNS](./external-dns.md) for dynamic, hands-off local name resolution.
 
-Deployments run in-cluster (`cl01tl`), on Raspberry Pis ([ps08rp](../ps08rp/blocky.md), [ps09rp](../ps09rp/blocky.md)), and on the [PiBox ([ps10rp](../ps10rp/blocky.md))](../../Hardware/Raspberry%20Pi/ps10rp.md). In-cluster workloads and Tailscale clients route to the cluster endpoint, internal LAN clients use the Raspberry Pis, and the home edge network resolves via the PiBox.
+Deployments run in-cluster (`cl01tl` and [`cl02tl`](../cl02tl/blocky.md)) and on the [PiBox ([ps10rp](../ps10rp/blocky.md))](../../Hardware/Raspberry%20Pi/ps10rp.md). In-cluster workloads, LAN clients, and Tailscale clients resolve through `cl01tl` and `cl02tl`, and the remote home edge network resolves via the PiBox.
 
 Serves standard DNS (port 53 UDP/TCP), DNS-over-TLS (port 853), and DNS-over-HTTPS (port 443) using automated Let's Encrypt TLS certificates. Upstream queries use DNS-over-TLS to Cloudflare with aggressive ad and tracking blocking.
 
@@ -45,11 +45,11 @@ Serves standard DNS (port 53 UDP/TCP), DNS-over-TLS (port 853), and DNS-over-HTT
 
 ## Schedules & Backups
 
-| Job Type         | Schedule      |
-| ---------------- | ------------- |
+| Job Type | Schedule |
+|---|---|
 | Postgres Backups | `0 5 5 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Sources
 

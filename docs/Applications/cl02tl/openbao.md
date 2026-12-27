@@ -43,11 +43,11 @@ OpenBao runs as a standalone 3-node HA Raft cluster on `cl02tl` to provide out-o
 
 ## Schedules & Backups
 
-| Job Type      | Schedule     |
-| ------------- | ------------ |
+| Job Type | Schedule |
+|---|---|
 | Openbao Tasks | `15 4 * * *` |
 
-_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
+*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
 
 ## Guides
 
