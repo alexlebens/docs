@@ -56,7 +56,7 @@ Deployed from `infrastructure/hosts/ps02sn/pxe/compose.yaml`:
 2. Ensure `/volume1/docker/pxe/www/talos` and `/volume1/docker/pxe/tftpboot` are writable by UID `100:100`.
 3. Stage these files in `/volume1/docker/pxe/tftpboot/`:
    - **`amd64` (`cl01tl` / `cl03tl` NUCs):** `ipxe.efi`
-   - **`arm64` (`cl02tl` RPi 4):** Stage `u-boot.bin` from `ghcr.io/siderolabs/sbc-raspberrypi:v0.3.1` (`/artifacts/arm64/u-boot/rpi_generic/u-boot.bin`). Everything else (`start4.elf`, `fixup4.dat`, `bcm2711-rpi-4-b.dtb`, `config.txt`, `pxelinux.cfg/default`, decompressed `talos/Image`, and `talos/initramfs.xz`) is managed automatically by `pxe-sync` (`sync.py`), which also removes legacy `RPI_EFI.fd`, `cmdline.txt`, and `talos/vmlinuz`.
+   - **`arm64` (`cl02tl` RPi 4):** Fully managed automatically by `pxe-sync` (`sync.py`) — downloads and patches Debian `u-boot-rpi` (`2025.01-3+deb13u1`, `rpi_4/u-boot.bin`) with raised load addresses (`pxefile_addr_r=0x05500000`, `fdt_addr_r=0x05600000`, `ramdisk_addr_r=0x05700000`), fetches `start4.elf`, `fixup4.dat`, and `bcm2711-rpi-4-b.dtb` from `raspberrypi/firmware/stable`, writes `config.txt` and `pxelinux.cfg/default`, decompresses `talos/Image` (`ARMd`) from EFI `zboot` `kernel-arm64`, mirrors `talos/initramfs.xz`, and removes legacy `RPI_EFI.fd`, `ipxe-arm64.efi`, `cmdline.txt`, and `talos/vmlinuz`. _(Siderolabs's `sbc-raspberrypi` U-Boot disables PXE via `CONFIG_BOOTMETH_DISTRO_PXE=n`, and Debian `2025.01`'s default `0x02700000` `ramdisk_addr_r` is overwritten by Talos's 72.2 MiB uncompressed `Image`.)_
 
 ---
 
@@ -70,7 +70,7 @@ Deployed from `infrastructure/hosts/ps02sn/pxe/compose.yaml`:
 | `cl03tl` | `6` | `10.240.0.0/24` | UniFi DHCP Option 66/67 (`10.232.1.61`) | `ipxe.efi` |
 
 > [!WARNING]
-> **UniFi Option 66 (TFTP Server):** The `filipowm/unifi` OpenTofu provider (`infrastructure/tofu/unifi/`) sets `dhcpd_boot_server` and `dhcpd_boot_filename`, but does **not** expose UniFi's separate **TFTP Server** field. Set **TFTP Server = `10.232.1.61`** manually in the UniFi UI on each dedicated cluster VLAN (`cl02tl`, `cl03tl`, etc.).
+> **UniFi Option 66 (TFTP Server) & manual DHCP options:** The `filipowm/unifi` OpenTofu provider (`infrastructure/tofu/unifi/`) sets `dhcpd_boot_server` and `dhcpd_boot_filename`, but does **not** expose UniFi's separate **TFTP Server** field. Set **TFTP Server = `10.232.1.61`** manually in the UniFi UI on each dedicated cluster VLAN (`cl02tl`, `cl03tl`, etc.), and re-verify both **TFTP Server** and **NTP** options after any `tofu/unifi` update to that network (UniFi can clear unmanaged options on apply).
 
 - **UDM-Pro Firewall:** Allow each cluster VLAN → `ps02sn` (`10.232.1.61`) on `UDP/69` (TFTP) and `TCP/8080` (HTTP), plus `Established/Related` return traffic.
 - **Quick verification from any VLAN:**
