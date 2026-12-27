@@ -40,7 +40,7 @@ Directory sizes on `ps02sn` are collected via the textfile collector without add
 
 - **Script**: `infrastructure/hosts/ps02sn/node-exporter/collect-folder-sizes.sh`
 - **Tracked Directories**:
-    - Top-level: `/volume1/Data`, `/volume1/docker`, `/volume1/Garage`, `/volume1/Share`, `/volume1/Storage`, `/volume1/TimeMachine`
+    - Top-level: `/volume1/Data`, `/volume1/docker`, `/volume1/Share`, `/volume1/Storage`, `/volume1/TimeMachine` (`/volume1/Garage` is excluded since Garage exports its own storage metrics natively)
     - Immediate subfolders of `/volume1/Share` and `/volume1/Storage` (collected in a single `du -d 1` pass per parent)
 - **Low-I/O Execution**: Runs `du -B 1 --exclude='#snapshot'` under `ionice -c 3 nice -n 19` (idle I/O priority, falling back to `nice -n 19` if `ionice` is unavailable) with a lock directory to prevent overlapping runs and atomic file writes.
 - **Schedule (DSM Task Scheduler)**: Daily at `01:00` (off-peak) as user `root`, running:
