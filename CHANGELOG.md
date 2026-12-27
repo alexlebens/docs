@@ -2,6 +2,88 @@
 
 <!-- version list -->
 
+## v1.90.2 (2026-12-27)
+
+### Bug Fixes
+
+- **release**: Trigger patch releases on docs commits
+  ([`c97cce8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c97cce8ae4106bbacc47c71f6857e4bf4cfa198d))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`d187996`](http://gitea.alexlebens.dev/alexlebens/docs/commit/d18799629ea00b6c258cc5e14b7c1de0be4a7859))
+
+- Auto-sync documentation infrastructure
+  ([`92fc2c9`](http://gitea.alexlebens.dev/alexlebens/docs/commit/92fc2c94193718b2e8c7f2333e0825f93d0074cb))
+
+- Auto-sync documentation infrastructure
+  ([`f8c9d10`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f8c9d104d1fdef50434dd6150dd9c1f9887bf6a6))
+
+- Auto-sync documentation infrastructure
+  ([`cf6cdca`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cf6cdcacbeaf210106945bcbcccb4765b53ddf00))
+
+- **blackbox**: Document cross-cluster cl01tl/cl02tl probing topology
+  ([`392cfe0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/392cfe00d4104a617f7ebbb480a657d9fee2f2a6))
+
+- **cl02tl**: Add nut-server and mediamtx app docs and update rollout plan
+  ([`025886a`](http://gitea.alexlebens.dev/alexlebens/docs/commit/025886a6ca15b79735e2ef0e3e559b1d5d1cebfc))
+
+- **cl02tl**: Mark nut-server and mediamtx migrations complete in rollout plan
+  ([`f7819dc`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f7819dc93af1c353d276fe866273d2826085f452))
+
+- **cl02tl**: Promote rollout lessons learned and add USB passthrough guide
+  ([`5365cc8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/5365cc8402855598dc0bf28427df95db1bc8f89e))
+
+- **cl02tl**: Record talos-itp-e01 and talos-3tr-xue workers in rollout plan
+  ([`8ead4a4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8ead4a4aad20a9c6cf17b9b4d7821f4c67309d63))
+
+- **cl02tl**: Reference consolidated pxe schematics path
+  ([`8cd4b54`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8cd4b54a66f962cb6fcb960abb35940ea30b1180))
+
+- **cl02tl**: Remove ps08rp/ps09rp app docs, update hardware docs, archive rollout plan
+  ([`44ad873`](http://gitea.alexlebens.dev/alexlebens/docs/commit/44ad87397b78e9c08dedb710bd1dfeaf1d956d2e))
+
+- **cl02tl**: Rename talos-1kd-9rz to talos-vn5-68c
+  ([`c21b927`](http://gitea.alexlebens.dev/alexlebens/docs/commit/c21b9278a1d9a8d3c1de353ad7d1de417dae8b16))
+
+- **cl02tl**: Rename talos-ibk-qnk to talos-cm7-qxj
+  ([`184e53d`](http://gitea.alexlebens.dev/alexlebens/docs/commit/184e53dba35efc74c6093ccb7237a3506c80893d))
+
+- **cl02tl**: Rename talos-ij2-07b to talos-lwc-dyj
+  ([`cb25814`](http://gitea.alexlebens.dev/alexlebens/docs/commit/cb25814f272f39a5ed72d40d0af20f3a01343b2f))
+
+- **cl02tl**: Update generic-device-plugin /dev mount description
+  ([`01706c4`](http://gitea.alexlebens.dev/alexlebens/docs/commit/01706c4eceb515bb3de956b0925ed640a96edbaf))
+
+- **lychee**: Document concurrent workers and sync queue guard
+  ([`8cea524`](http://gitea.alexlebens.dev/alexlebens/docs/commit/8cea5247555336ad4545a41d55cdf0ac419b6cf1))
+
+- **openbao**: Add multi-cluster CLI auth and boar SSH signing guide
+  ([`f5fec22`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f5fec2222f9af2e2365bdfb90c5344bf00997db7))
+
+- **ps02sn**: Document NFS 1MiB max_block_size tuning and update hardware specs
+  ([`3bf79c0`](http://gitea.alexlebens.dev/alexlebens/docs/commit/3bf79c0851c24b7de401dcd0e0f3037b7eeaf614))
+
+- **ps02sn**: Document node-exporter folder size metrics and dashboard panels
+  ([`84135f3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/84135f31621c626578baec777c7af2a0d32d616a))
+
+- **ps02sn**: Note /volume1/Garage exclusion from folder size metrics
+  ([`9df0546`](http://gitea.alexlebens.dev/alexlebens/docs/commit/9df0546848c5ecb8e84dc95aa121d9071f0cef53))
+
+- **ps02sn**: Note uniform NFS mountOptions across all 24 cl01tl charts
+  ([`f0862d3`](http://gitea.alexlebens.dev/alexlebens/docs/commit/f0862d340bcc015a82b2cc67e78dc4cb427df932))
+
+- **pxe**: Document native RPi 4 TFTP boot and GRUB requirement
+  ([`59276f8`](http://gitea.alexlebens.dev/alexlebens/docs/commit/59276f8f98a888d9ada4573d968101c13bb25066))
+
+- **pxe**: Document U-Boot + booti RPi 4 PXE boot flow
+  ([`a2e2e42`](http://gitea.alexlebens.dev/alexlebens/docs/commit/a2e2e427939d3157705a125289a8c7ee7b1a95d4))
+
+- **pxe,openbao**: Document U-Boot automation, UniFi DHCP quirk, and DAC_OVERRIDE
+  ([`7886230`](http://gitea.alexlebens.dev/alexlebens/docs/commit/7886230a255d107adfb61f2dda37f12776060115))
+
+
 ## v1.90.1 (2026-12-26)
 
 ### Bug Fixes
