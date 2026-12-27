@@ -21,15 +21,15 @@ icon: material/server-network-outline
 
 Bought on Amazon on Mar 2, 2021, [here's the order link](https://www.amazon.com/dp/B07BVBSKRV).
 
-Primary backing storage device. All 12 bays are filled with 8TB and 12TB HDDs. A few have needed replacement. Currently pool is 95TB and usage is around 70TB.
+Primary backing storage device. All 12 bays are filled with 8TB and 12TB HDDs. A few have needed replacement. Currently `/volume1` is 88T usable and usage is around 72T.
 
-Set to SHR-1, which I am disappointed with. I wish it was SHR-2 which has 2 parity drives. This is effectively RAID5.
+Configured as RAID6 (SHR-2), providing 2 parity drives.
 
 I do not really use any of the extra features of the NAS. Its primary purpose is to provide NFS endpoints as well as Time Machine backups.
 
 The synology-bond.alexlebens.dev address is a bond of 2 10GBe ports to provide theoretically 20GBe and redundant access and should be used for any storage access.
 
-For headless Docker Compose management, non-root socket persistence, and CI/CD deployment configuration, see the [Synology Docker & GitOps Setup Guide](../Infrastructure/Configuration/synology-docker.md).
+For headless Docker Compose management, non-root socket persistence, and CI/CD deployment configuration, see the [Synology Docker & GitOps Setup Guide](../Infrastructure/Configuration/synology-docker.md). For raising `nfsd`'s block size ceiling to 1 MiB, see [Synology NFS Block Size Tuning](../Infrastructure/Configuration/synology-nfs-tuning.md).
 
 ### Replacement
 
@@ -49,7 +49,7 @@ I've mostly considered building a whitebox running either TrueNAS or a stable Li
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CPU                        | Intel Atom C3538 quad-core 2.1GHz                                                                                                                                          |
 | Hardware encryption engine | Yes (AES-NI)                                                                                                                                                               |
-| Memory                     | 4 GB DDR4 Non-ECC UDIMM (expandable up to 64 GB with 16 GB ECC UDIMM x 4)                                                                                                  |
+| Memory                     | 32 GB DDR4 installed (4 GB stock, expandable up to 64 GB with 16 GB ECC UDIMM x 4)                                                                                         |
 | Compatible drive type      | 12 x 3.5" or 2.5" SATA SSD/HDD (drives not included)                                                                                                                       |
 | Hot swappable drive        | Yes                                                                                                                                                                        |
 | External port              | • 2 x USB 3.0 port<br>• 1 x Expansion port                                                                                                                                 |

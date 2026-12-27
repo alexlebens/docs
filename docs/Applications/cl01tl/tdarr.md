@@ -29,6 +29,7 @@ Tdarr is a distributed transcoding automation system and media health checker de
 - **Media Library Health Checks:** Analyzes video and audio files for corruption, bad frames, or unreadable streams.
 - **Authentication & SSO:** Native integration with Pocket ID (OIDC SSO).
 - **Observability:** Telemetry scraped by Prometheus via `tdarr-exporter` and visual dashboards in Grafana.
+- **Storage & NFS Tuning:** Uses CephFS (`/tcache`) for transcode scratch and mounts `/volume1/Storage` over NFSv4.1 with `rsize=1048576`, `wsize=1048576`, and `noatime` paired with [Synology NFS Block Size Tuning](../../Infrastructure/Configuration/synology-nfs-tuning.md).
 
 ## Deployed Resources
 
