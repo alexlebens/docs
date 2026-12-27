@@ -43,13 +43,13 @@ Media requests submitted through Seerr are automatically routed to [Radarr](./ra
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type        | Schedule      |
+| --------------- | ------------- |
 | VolSync Backups | `35 11 * * *` |
-| VolSync Backups | `5 10 * * 0` |
-| VolSync Backups | `5 11 * * 0` |
+| VolSync Backups | `5 10 * * 0`  |
+| VolSync Backups | `5 11 * * 0`  |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

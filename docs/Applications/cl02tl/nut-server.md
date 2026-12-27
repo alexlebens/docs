@@ -30,18 +30,18 @@ For architectural details and the staged shutdown sequence, refer to the [Eaton 
 
 ## Deployed Resources
 
-| Component              | Details                                               |
-| ---------------------- | ----------------------------------------------------- |
+| Component              | Details                                              |
+| ---------------------- | ---------------------------------------------------- |
 | **Compute (Requests)** | `15m` CPU / `52Mi` Memory / `1` `devic.es/eaton-ups` |
-| **Network**            | LoadBalancer `10.237.0.35:3493/tcp`, Tailscale        |
-| **Secrets**            | ExternalSecret (`nut-server-users`)                   |
-| **Observability**      | ServiceMonitor (`job="nut-exporter"`)                 |
+| **Network**            | LoadBalancer `10.237.0.35:3493/tcp`, Tailscale       |
+| **Secrets**            | ExternalSecret (`nut-server-users`)                  |
+| **Observability**      | ServiceMonitor (`job="nut-exporter"`)                |
 
 ## Schedules & Backups
 
-*No automated backup schedules configured for this application.*
+_No automated backup schedules configured for this application._
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

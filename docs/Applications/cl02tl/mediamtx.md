@@ -28,17 +28,17 @@ icon: material/multimedia
 
 ## Deployed Resources
 
-| Component              | Details                                             |
-| ---------------------- | --------------------------------------------------- |
+| Component              | Details                                              |
+| ---------------------- | ---------------------------------------------------- |
 | **Compute (Requests)** | `100m` CPU / `128Mi` Memory / `1` `devic.es/capture` |
-| **Network**            | LoadBalancer `10.237.0.36:8554` (TCP/UDP)           |
-| **Observability**      | ServiceMonitor (`:9998`)                            |
+| **Network**            | LoadBalancer `10.237.0.36:8554` (TCP/UDP)            |
+| **Observability**      | ServiceMonitor (`:9998`)                             |
 
 ## Schedules & Backups
 
-*No automated backup schedules configured for this application.*
+_No automated backup schedules configured for this application._
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

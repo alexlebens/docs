@@ -31,16 +31,16 @@ Automated tooling and scheduled tasks for maintaining the underlying immutable T
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type          | Schedule     |
+| ----------------- | ------------ |
 | S3 Bucket Backups | `30 3 * * *` |
 | S3 Bucket Backups | `30 4 * * *` |
-| Talos Tasks | `10 1 * * 0` |
-| Talos Tasks | `20 1 * * 0` |
-| Talos Tasks | `30 1 * * 0` |
-| Talos Tasks | `30 2 * * *` |
+| Talos Tasks       | `10 1 * * 0` |
+| Talos Tasks       | `20 1 * * 0` |
+| Talos Tasks       | `30 1 * * 0` |
+| Talos Tasks       | `30 2 * * *` |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Guides
 

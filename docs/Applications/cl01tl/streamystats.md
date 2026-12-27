@@ -43,15 +43,15 @@ It connects to [Jellyfin](./jellyfin.md) via its REST API to collect playback ac
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
 | Postgres Backups | `0 50 7 * * *` |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `v2.23.1`
+- **Version:** `v2.23.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/streamystats)
 - **App Sources:**
     - [github.com/fredrikburmester/streamystats](https://github.com/fredrikburmester/streamystats)

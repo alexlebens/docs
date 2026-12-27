@@ -45,13 +45,13 @@ Mealie is a self-hosted recipe manager and meal planner designed to simplify gro
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
 | Postgres Backups | `0 5 6 * * *` |
-| VolSync Backups | `50 10 * * 0` |
-| VolSync Backups | `50 9 * * *` |
+| VolSync Backups  | `50 10 * * 0` |
+| VolSync Backups  | `50 9 * * *`  |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

@@ -46,18 +46,18 @@ Pocket ID Operator is a Kubernetes operator deployed on the `cl01tl` cluster tha
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
-| Postgres Backups | `0 55 6 * * *` |
-| S3 Backups (Backblaze B2) | `5 2 * * 5` |
-| S3 Backups (Raspberry Pi) | `35 2 * * 5` |
-| S3 Backups (Synology NAS) | `45 3 * * *` |
+| Job Type                  | Schedule       |
+| ------------------------- | -------------- |
+| Postgres Backups          | `0 55 6 * * *` |
+| S3 Backups (Backblaze B2) | `5 2 * * 5`    |
+| S3 Backups (Raspberry Pi) | `35 2 * * 5`   |
+| S3 Backups (Synology NAS) | `45 3 * * *`   |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `v3.4.0`
+- **Version:** `v3.5.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pocket-id-operator)
 - **App Sources:**
     - [github.com/pocket-id/pocket-id](https://github.com/pocket-id/pocket-id)

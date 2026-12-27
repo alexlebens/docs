@@ -49,18 +49,18 @@ Within the media processing stack, this standard HD/1080p Radarr instance coordi
 
 ## Schedules & Backups
 
-| Job Type | Schedule |
-|---|---|
+| Job Type         | Schedule      |
+| ---------------- | ------------- |
 | Postgres Backups | `0 0 7 * * *` |
-| VolSync Backups | `0 10 * * 1` |
-| VolSync Backups | `0 11 * * 1` |
-| VolSync Backups | `5 11 * * *` |
+| VolSync Backups  | `0 10 * * 1`  |
+| VolSync Backups  | `0 11 * * 1`  |
+| VolSync Backups  | `5 11 * * *`  |
 
-*View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages.*
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 
-- **Version:** `7.1.2.11103-ls332`
+- **Version:** `7.1.2.11103-ls333`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/radarr)
 - **App Sources:**
     - [github.com/Radarr/Radarr](https://github.com/Radarr/Radarr)
