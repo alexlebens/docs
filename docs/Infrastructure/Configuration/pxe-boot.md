@@ -31,7 +31,7 @@ sequenceDiagram
     N->>N: Disk empty, falls through to network
     N->>DHCP: DHCP discover (PXE)
     DHCP-->>N: next-server 10.232.1.61 + arch bootfile
-    N->>TFTP: ipxe.efi (amd64) or RPi 4 firmware + Talos kernel/initramfs (arm64)
+    N->>TFTP: ipxe.efi (amd64) or u-boot.bin + pxelinux.cfg/default + Talos Image/initramfs (arm64)
     N->>HTTP: boot.ipxe -> /talos/<version>/amd64/{vmlinuz,initramfs.xz} (amd64 only)
     N->>N: Talos boots into RAM (maintenance mode)
     Op->>N: talosctl apply-config --insecure
@@ -48,15 +48,15 @@ Deployed from `infrastructure/hosts/ps02sn/pxe/compose.yaml`:
 | :--- | :--- | :--- |
 | **`pxe-dnsmasq`** | TFTP server + proxyDHCP (Tanuki VLAN 3 only) | `network_mode: host` (`UDP/69`, `UDP/67,4011`); `/volume1/docker/pxe/tftpboot` (ro) |
 | **`pxe-http`** | Caddy static HTTP serving `boot.ipxe`, `vmlinuz`, and `initramfs.xz` | `TCP/8080`; `/volume1/docker/pxe/www/talos` (ro) |
-| **`pxe-sync`** | Resolves Image Factory schematics (`schematics/{amd64,arm64}.yaml`), downloads `vmlinuz` + `initramfs.xz` for the version pinned in `boot.ipxe`, and syncs native RPi 4 TFTP boot files (`start4.elf`, `fixup4.dat`, `bcm2711-rpi-4-b.dtb`, `config.txt`, `cmdline.txt`, `talos/{vmlinuz,initramfs.xz}`) | `/volume1/docker/pxe/www/talos`, `/volume1/docker/pxe/tftpboot` (rw, UID `100:100`) |
+| **`pxe-sync`** | Resolves Image Factory schematics (`schematics/{amd64,arm64}.yaml`), downloads `vmlinuz` + `initramfs.xz` for the version pinned in `boot.ipxe`, and syncs RPi 4 U-Boot TFTP assets (`start4.elf`, `fixup4.dat`, `bcm2711-rpi-4-b.dtb`, `config.txt`, `pxelinux.cfg/default`, uncompressed `talos/Image`, `talos/initramfs.xz`) | `/volume1/docker/pxe/www/talos`, `/volume1/docker/pxe/tftpboot` (rw, UID `100:100`) |
 
 ### Prerequisites on `ps02sn`
 
 1. Disable Synology's built-in TFTP service (**Control Panel → File Services → TFTP**) so `pxe-dnsmasq` can bind `UDP/69`.
-2. Ensure `/volume1/docker/pxe/www/talos` and `/volume1/docker/pxe/tftpboot` are writable by UID `100:100` (`curl_user` inside `curlimages/curl`).
+2. Ensure `/volume1/docker/pxe/www/talos` and `/volume1/docker/pxe/tftpboot` are writable by UID `100:100`.
 3. Stage these files in `/volume1/docker/pxe/tftpboot/`:
    - **`amd64` (`cl01tl` / `cl03tl` NUCs):** `ipxe.efi`
-   - **`arm64` (`cl02tl` RPi 4):** Managed automatically by `pxe-sync` — downloads `start4.elf`, `fixup4.dat`, and `bcm2711-rpi-4-b.dtb` from `raspberrypi/firmware`, copies `rpi/config.txt` and `rpi/cmdline.txt`, mirrors `talos/{vmlinuz,initramfs.xz}` from `/talos/<version>/arm64/`, and removes legacy `RPI_EFI.fd` (EDK2) so Talos boots in native Device Tree mode and installs **GRUB**.
+   - **`arm64` (`cl02tl` RPi 4):** Stage `u-boot.bin` from `ghcr.io/siderolabs/sbc-raspberrypi:v0.3.1` (`/artifacts/arm64/u-boot/rpi_generic/u-boot.bin`). Everything else (`start4.elf`, `fixup4.dat`, `bcm2711-rpi-4-b.dtb`, `config.txt`, `pxelinux.cfg/default`, decompressed `talos/Image`, and `talos/initramfs.xz`) is managed automatically by `pxe-sync` (`sync.py`), which also removes legacy `RPI_EFI.fd`, `cmdline.txt`, and `talos/vmlinuz`.
 
 ---
 
@@ -134,7 +134,11 @@ Set BIOS boot order to **internal NVMe first, UEFI IPv4 PXE second**.
    talosctl version --context <cluster> -e <node-ip> -n <node-ip>
    ```
    > [!NOTE]
-   > **Why native Device Tree TFTP boot (no EDK2 / `RPI_EFI.fd`):** Talos's `ModeInstall` calls `NewAuto()`, which installs `sd-boot` whenever `/sys/firmware/efi` is present and **GRUB** otherwise. `pftf/RPi4` EDK2 (`RPI_EFI.fd`) caused Day-0 installs to use `sd-boot`, which breaks `talosctl upgrade` once the Pi boots natively under U-Boot (read-only `efivarfs`) and could also trigger the `1`-CPU / `~2.8 GiB`-RAM ACPI fallback. With native RPi 4 TFTP boot, `/sys/firmware/efi` is absent so Talos installs GRUB and boots with all `4` CPUs and `~7.6 GiB` RAM. Always verify capacity after joining:
+   > **Why U-Boot + `booti` TFTP boot (no EDK2 / `RPI_EFI.fd` and no direct `start4.elf` kernel load):**
+   > - `pftf/RPi4` EDK2 (`RPI_EFI.fd`) boots in UEFI mode, so Talos `NewAuto()` installs `sd-boot` instead of **GRUB** — breaking `talosctl upgrade` under U-Boot (read-only `efivarfs`) and risking the `1`-CPU / `~2.8 GiB`-RAM ACPI fallback.
+   > - Direct `start4.elf` TFTP cannot download Talos's `141 MB` `initramfs.xz` due to its 16-bit TFTP block counter limit (~91.7 MiB max).
+   > - Loading `u-boot.bin` (~600 KB) over `start4.elf` TFTP and booting the decompressed `talos/Image` + `talos/initramfs.xz` via `pxelinux.cfg/default` (`booti`) bypasses the 91.7 MiB cap while staying in pure non-UEFI Device Tree mode so Talos installs **GRUB** with all `4` CPUs and `~7.6 GiB` RAM.
+   > Always verify capacity after joining:
    > ```zsh
    > kubectl --context=agent-readonly@cl02tl get nodes -o custom-columns=NAME:.metadata.name,CPU:.status.capacity.cpu,MEM:.status.capacity.memory
    > ```
