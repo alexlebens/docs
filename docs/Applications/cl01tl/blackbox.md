@@ -33,8 +33,8 @@ The deployment runs two dedicated Blackbox Exporter instances (each deployed wit
 
 To ensure probes are not impacted by a single vantage point, probing targets are evaluated across distributed nodes:
 
-- **Local Cluster Nodes:** In-cluster probing via the local Blackbox service (also exposed on BGP LoadBalancer `10.234.0.36:9115` / `blackbox-cl01tl.alexlebens.dev` for cross-cluster probing from `cl02tl`).
-- **`cl02tl` Cluster Prober:** Out-of-band probing via `blackbox-cl02tl.alexlebens.dev:9115`.
+- **Local Cluster Nodes (`cl01tl`):** In-cluster probing via `blackbox.blackbox.svc.cluster.local:9115` (also exposed on BGP LoadBalancer `10.234.0.36:9115` / `blackbox-cl01tl.alexlebens.dev` for cross-cluster probing from `cl02tl`). Monitors `cl02tl` services cross-cluster alongside `cl02tl`'s own prober.
+- **`cl02tl` Cluster Prober:** Out-of-band probing via `blackbox-cl02tl.alexlebens.dev:9115`. Monitors `cl01tl` nodes/APIs, `cl02tl` services, `ps02sn`, and IoT devices.
 - **Remote Site Node:** Remote probing routed to [ps10rp](../../Hardware/Raspberry%20Pi/ps10rp.md) over Tailscale MagicDNS (`blackbox-exporter-ps10rp.boreal-beaufort.ts.net:9115`).
 
 ### Probed Target Categories
