@@ -155,6 +155,9 @@ Both hosts are Raspberry Pi 4 (8 GB) nodes that can become `cl02tl`'s 2 workers 
 
 ## Day-0 Lessons Learned
 
+> [!NOTE]
+> Permanent homes for these lessons learned: [PXE Boot & Recovery (ps02sn)](../Configuration/pxe-boot.md), [USB Device Passthrough (cl02tl)](../Configuration/usb-device-passthrough.md), and [Talos (`cl01tl`)](../../Applications/cl01tl/talos.md).
+
 Recorded from the initial `cl02tl` control-plane bootstrap so worker onboarding goes smoothly:
 
 - **UniFi TFTP Option 66:** `filipowm/unifi` v1.1.0 manages `dhcpd_boot_server` / `dhcpd_boot_filename`, but not UniFi's separate **TFTP Server (Option 66)** field — set it manually to `10.232.1.61` on dedicated cluster VLANs.

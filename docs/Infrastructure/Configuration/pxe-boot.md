@@ -19,7 +19,7 @@ All Talos Linux nodes **boot from local disk first** and persist state on disk (
 
 - **Out-of-band host:** Runs in Docker Compose on `ps02sn` (`10.232.1.61`) via [Komodo Periphery](synology-docker.md) from `infrastructure/hosts/ps02sn/pxe/`.
 - **No secrets on `ps02sn`:** Nodes PXE-boot Talos into RAM **maintenance mode**; machine configs containing cluster CAs and tokens are pushed manually from the host via `talosctl apply-config --insecure`.
-- **Related Plans:** [cl02tl Raspberry Pi PXE Boot (Archived)](../Plans/cl02tl-rpi-pxe-boot.md) · [cl02tl Platform Rollout](../Plans/cl02tl-platform-rollout.md)
+- **Related Plans:** [cl02tl Raspberry Pi PXE Boot (Archived)](../Plans/cl02tl-rpi-pxe-boot.md) · [cl02tl Platform Rollout (Archived)](../Plans/cl02tl-platform-rollout.md) · [USB Device Passthrough (cl02tl)](usb-device-passthrough.md)
 
 ```mermaid
 sequenceDiagram
@@ -124,6 +124,8 @@ Set BIOS boot order to **internal NVMe first, UEFI IPv4 PXE second**.
    talosctl version -e <node-ip> -n <node-ip> --insecure
    talosctl get disks -e <node-ip> -n <node-ip> --insecure
    ```
+   > [!TIP]
+   > Confirm `mmcblk0` or `mmcblk1` (`TRANSPORT: mmc`) appears before applying config. If only `loop0`–`loop5` appear, the microSD card is not seated — `apply-config` will hang waiting for `disk.transport == "mmc"`.
 4. Generate and apply the machine config from `/Users/alexlebens/projects/infrastructure`:
    ```zsh
    TALOS_CLUSTER=<cluster> mise run talos:config:gen <node>
@@ -133,6 +135,8 @@ Set BIOS boot order to **internal NVMe first, UEFI IPv4 PXE second**.
    ```zsh
    talosctl version --context <cluster> -e <node-ip> -n <node-ip>
    ```
+   > [!NOTE]
+   > **Expected install behavior on `:50000`:** Right after `apply-config --insecure`, `machined` shuts down the maintenance-mode `apid` while downloading and writing the schematic image to disk, so `:50000` returns `connection refused` (TCP RST) for ~2–4 minutes until reboot. If power-cycling afterwards returns `x509: certificate signed by unknown authority`, the install did not complete and the node fell back to PXE maintenance mode — re-check `talosctl get disks --insecure`.
    > [!NOTE]
    > **Why U-Boot + `booti` TFTP boot (no EDK2 / `RPI_EFI.fd` and no direct `start4.elf` kernel load):**
    > - `pftf/RPi4` EDK2 (`RPI_EFI.fd`) boots in UEFI mode, so Talos `NewAuto()` installs `sd-boot` instead of **GRUB** — breaking `talosctl upgrade` under U-Boot (read-only `efivarfs`) and risking the `1`-CPU / `~2.8 GiB`-RAM ACPI fallback.

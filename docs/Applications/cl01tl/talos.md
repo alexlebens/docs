@@ -22,6 +22,9 @@ icon: simple/talos
 
 Automated tooling and scheduled tasks for maintaining the underlying immutable Talos Linux host OS across control plane and worker nodes.
 
+> [!NOTE]
+> **Wildcard DNS + `ndots:5`:** Node `/etc/resolv.conf` search domains containing `alexlebens.dev` cause Kubernetes pods to resolve cross-cluster names like `cl02tl-api.alexlebens.dev` as `cl02tl-api.alexlebens.dev.alexlebens.dev` (matching the `*.alexlebens.dev` wildcard). Keep `searchDomains.disableDefault: true` set on Talos nodes.
+
 ### Key Features
 
 - **Automated etcd Backups:** Generates regular snapshots of the etcd database and syncs them across multi-tier S3 storage buckets for disaster recovery.
