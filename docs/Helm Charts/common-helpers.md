@@ -140,7 +140,7 @@ Returns the internal Kubernetes DNS name of the Blackbox Exporter service:
 
 ### 5. Unified Blackbox Probes (`3.0.0+`)
 
-`probe.probers` defines all probers in a single list of `{ name, host }` objects (with an optional `type: "internal" | "external"` override). The entry whose `name` matches `global.cluster` is automatically treated as internal (targeting `probe.internal` via `global.blackboxUrl`), while every other entry is treated as external (targeting `probe.external` via `<host><global.domain>:9115`, or `host` verbatim when it contains `:`):
+`probe.probers` defines all probers in a single list of `{ name, host }` objects (with an optional `type: "internal" | "external"` override). The entry whose `name` matches `global.cluster` is automatically treated as internal (targeting `probe.internal` via `global.blackboxUrl`), while every other entry is treated as external (targeting `probe.external` via `<host><global.domain>:9115`, or `host` verbatim when it contains `:`). Starting in `3.2.0`, `probe.internalModule` and `probe.externalModule` override the Blackbox module (defaulting to `http_2xx`) and update the generated `Probe` name suffix accordingly:
 
 ```yaml
 global:
@@ -154,6 +154,8 @@ probe:
           host: 'blackbox-cl02tl'
     internal: ''
     external: ''
+    internalModule: 'http_2xx'
+    externalModule: 'http_2xx'
 ```
 
 ### 6. Grafana Dashboard Provisioning (`1.3.0+`)

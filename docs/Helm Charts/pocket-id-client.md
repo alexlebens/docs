@@ -34,7 +34,7 @@ Instead of manually clicking through a web UI to register redirect URIs, generat
 
 ## Operating Modes
 
-The chart supports two deployment architectures controlled by the `mode` setting:
+The chart supports three deployment architectures controlled by the `mode` setting:
 
 ### 1. `oauth` Mode (Default - OAuth2-Proxy Pattern)
 
@@ -52,6 +52,15 @@ Designed for modern web applications that natively implement OIDC authentication
 - Generates standard Kubernetes secrets containing `clientID` and `clientSecret` keys for application consumption.
 - Supports additional custom secret data entries (`externalSecret.extraData`).
 
+### 3. `m2m` Mode (Machine-to-Machine / `client_credentials` Pattern)
+
+Designed for non-interactive services such as monitoring probers (e.g., Blackbox Exporter), CI jobs, or automation workflows that fetch short-lived OAuth2 tokens via `grant_type=client_credentials`.
+
+- Omits interactive-only fields (`launchUrl`, `callbackUrls`, `allowedUserGroups`, and default `logo` unless explicitly configured).
+- Forces `pkceEnabled: false` (confidential client).
+- Grants scoped API access via `client.apiAccess` (targeting a `PocketIDAPI` CR or Pocket ID's built-in API).
+- Reuses the `oidc`-style `ExternalSecret` layout (`clientId` and `clientSecret` in `<release>-oidc-secret`).
+
 ---
 
 ## Configuration Reference
@@ -60,7 +69,7 @@ Designed for modern web applications that natively implement OIDC authentication
 
 | Parameter                  | Type    | Default                 | Description                                                                                   |
 | :------------------------- | :------ | :---------------------- | :-------------------------------------------------------------------------------------------- |
-| `mode`                     | string  | `"oauth"`               | Architecture pattern: `"oauth"` or `"oidc"`.                                                  |
+| `mode`                     | string  | `"oauth"`               | Architecture pattern: `"oauth"`, `"oidc"`, or `"m2m"`.                                        |
 | `client.displayName`       | string  | `""`                    | User-friendly title displayed in Pocket ID dashboard. Defaults to Title Case of release name. |
 | `client.notes`             | string  | `""`                    | Notes shown on the client in Pocket ID (`spec.notes` in `pocket-id-operator` v1.0.0+).       |
 | `client.description`       | string  | `""`                    | Deprecated alias for `client.notes` (kept as fallback for existing values).                   |
@@ -71,7 +80,8 @@ Designed for modern web applications that natively implement OIDC authentication
 | `client.pkceEnabled`       | boolean | `true`                  | Enforce Proof Key for Code Exchange (PKCE).                                                   |
 | `client.skipConsent`              | boolean | `true`                  | Skip user consent approval prompt upon login.                                                       |
 | `client.requiresReauthentication` | boolean | `false`                 | Require users to re-authenticate with their passkey even with an active Pocket ID session.          |
-| `client.allowedUserGroups` | list    | `[{"name":"user",...}]` | Pocket ID groups authorized to access this client.                                            |
+| `client.allowedUserGroups` | list    | `[{"name":"user",...}]` | Pocket ID groups authorized to access this client (omitted in `m2m` mode).                    |
+| `client.apiAccess`         | list    | `[]`                    | API access grants (`client_credentials` or delegated access on a `PocketIDAPI` or built-in API). |
 
 ### Logo & Dashboard Branding
 

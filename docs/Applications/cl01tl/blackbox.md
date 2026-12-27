@@ -50,7 +50,8 @@ Probes are declared as Prometheus Operator `Probe` CRDs organized by functional 
 
 ### Secret Management & Alerting
 
-- **Configuration:** Module definitions (`blackbox.yaml`) are retrieved dynamically from OpenBao via External Secrets Operator (`/cl01tl/blackbox/config`).
+- **Configuration:** Module definitions (`blackbox.yaml`) are rendered declaratively by the `ExternalSecret/blackbox-exporter-config` v2 template in the Helm chart, injecting only Pocket ID OAuth2 client credentials (`clientId`, `clientSecret`) from OpenBao (`/cl01tl/pocket-id/oidc/blackbox`).
+- **OAuth2 Probing (`http_2xx_oauth2`):** Registers a confidential `PocketIDOIDCClient` (`blackbox`) granted `client_credentials` access to the `oauth2-proxy` `PocketIDAPI` (`https://oauth2-proxy.alexlebens.dev`), allowing Blackbox Exporter to retrieve short-lived JWTs from Pocket ID when probing `oauth2-proxy`-protected services configured with `OAUTH2_PROXY_SKIP_JWT_BEARER_TOKENS=true`.
 - **Automated Alerts (`PrometheusRule`):**
     - **`EndpointDown`:** Triggers with `critical` severity if an endpoint probe fails for more than 30 seconds (`probe_success == 0`).
     - **`EndpointHighLatency`:** Triggers with `warning` severity if response latency exceeds 5 seconds for more than 2 minutes.

@@ -21,7 +21,7 @@ The [Prometheus Blackbox Exporter](https://github.com/prometheus/blackbox_export
 ### Key Features
 
 - **External BGP Exposure:** Exposed on BGP LoadBalancer IP `10.237.0.34:9115` (`blackbox-cl02tl.alexlebens.dev`) for cross-cluster probing.
-- **OpenBao-Managed Config:** Syncs `blackbox.yaml` from OpenBao (`/cl02tl/blackbox/config`) via [External Secrets](./external-secrets.md), with `reloader.stakater.com/auto: "true"` for automatic reload on config updates.
+- **Declarative Config with OpenBao Credentials:** Renders `blackbox.yaml` declaratively via `ExternalSecret/blackbox-exporter-config` (v2 template), pulling Pocket ID OAuth2 `client_credentials` (`clientId`, `clientSecret`) from OpenBao (`/cl01tl/pocket-id/oidc/blackbox`) for the `http_2xx_oauth2` module, with `reloader.stakater.com/auto: "true"` for automatic reload on config updates.
 - **Hardened Deployment:** Runs non-root (`1000:1000`) with `RuntimeDefault` seccomp profile and zero local state.
 - **Observability:** Exposes self-metrics via `ServiceMonitor`, scraped by `alloy` and shipped to `cl01tl`.
 
