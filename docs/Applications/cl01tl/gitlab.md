@@ -30,10 +30,16 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
   cluster (`3` Valkey + `3` Sentinels + `2` HAProxy) connected via `gitlab-valkey-haproxy.gitlab:6379`.
 - **Object Storage:** Artifacts, LFS, uploads, packages, external diffs, Terraform state, CI secure files, dependency
   proxy, backups, and temp uploads use distinct prefixes inside the `gitlab-assets` bucket on [`garage-b`](./garage-b.md),
-  with scheduled Tier A and Tier C backups excluding `tmp/**`.
+  with scheduled Tier A, Tier C, and Tier D backups excluding `tmp/**`.
 - **Connectivity & Exposure:** Internal access via Traefik Gateway `HTTPRoute` (`gitlab.alexlebens.dev`), private
   remote access via Tailscale Ingress (`gitlab-cl01tl`), public web access via `cloudflared` + Anubis PoW proxy
-  (backed by Valkey DB 1), and Git over SSH via Cilium LoadBalancer at `ssh.gitlab.alexlebens.dev` (`10.234.0.37`).
+  (backed by Valkey DB 1), and Git over SSH via Cilium LoadBalancer + Tailscale (`tailscale.com/expose: "true"`) at
+  `ssh.gitlab.alexlebens.dev` (`10.234.0.37`).
+- **Backups:** `toolbox.backups.cron` runs `backup-utility` daily at `0 0 * * *` (using a `10Gi` `local-storage`
+  generic ephemeral volume) with `--skip` for S3 object prefixes, bundling PostgreSQL and Gitaly into
+  `gitlab-assets/backups`. The `s3-bucket.backups` jobs replicate both the live object prefixes and `backups/` to
+  Tier A (`ps02sn`, `15 0 * * *`), Tier C (`ps10rp`, `15 0 * * 0`), and Tier D (Backblaze B2, `20 0 * * 0`), excluding
+  `tmp/**`.
 - **Outbound Email:** Configured to relay through the internal Postfix service (`postfix.postfix.svc.cluster.local:25`).
 - **Authentication:** Single sign-on through Pocket ID (OIDC, `openid_connect` omniauth provider).
 - **Secrets:** The root password (`/cl01tl/gitlab/config`), `gitlab-rails-secret` (`secrets.yml` at
@@ -42,7 +48,6 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 
 ### Open Items
 
-- `backup-utility` (Toolbox CronJob) is disabled until initial bootstrap and restore testing are complete.
 - GitLab Runner and the Gitea importer are covered in later migration phases.
 
 ## Deployed Resources
