@@ -27,8 +27,10 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 - **Memory-Lean High Availability:** `webservice`, `sidekiq`, and `gitlab-shell` run 2 replicas each with hard
   `podAntiAffinity` and PodDisruptionBudgets. A single Gitaly (no Praefect) stores repositories on a `ceph-block`
   volume, using the `ha-pre-evict` label and 30s `tolerationSeconds` for fast reschedule.
-- **Dedicated Database & Cache:** CloudNativePG PostgreSQL cluster (3 instances, `switchoverDelay: 30`) and an HA Valkey
-  cluster (`3` Valkey + `3` Sentinels + `2` HAProxy) connected via `gitlab-valkey-haproxy.gitlab:6379`.
+- **Dedicated Database & Cache:** CloudNativePG PostgreSQL cluster (3 instances, `switchoverDelay: 30`, explicitly
+  image-pinned to PostgreSQL 19 `ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie` instead of tracking
+  `ClusterImageCatalog` so major upgrades stay manually coordinated with `gitlab-toolbox-ce`'s bundled `pg_dump`) and an
+  HA Valkey cluster (`3` Valkey + `3` Sentinels + `2` HAProxy) connected via `gitlab-valkey-haproxy.gitlab:6379`.
 - **Object Storage:** Artifacts, LFS, uploads, packages, external diffs, Terraform state, CI secure files, dependency
   proxy, backups, and temp uploads use distinct prefixes inside the `gitlab-assets` bucket on [`garage-b`](./garage-b.md),
   with scheduled Tier A, Tier C, and Tier D backups excluding `tmp/**`.
@@ -37,11 +39,11 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
   (backed by Valkey DB 1), and Git over SSH via Cilium LoadBalancer + Tailscale (`tailscale.com/expose: "true"`) at
   `ssh.gitlab.alexlebens.dev` (`10.234.0.37`).
 - **Backups:** `toolbox.backups.cron` runs `backup-utility` daily at `0 0 * * *` (using a `10Gi` `local-storage`
-  generic ephemeral volume) with `--skip` for S3 object prefixes, bundling PostgreSQL and Gitaly into
-  `gitlab-assets/backups`, and prunes old tarballs to retain the latest 14 backups (scoped to
-  `backups/*_gitlab_backup.tar` so live object-storage prefixes are untouched). The `s3-bucket.backups` jobs mirror
-  both the live object prefixes and `backups/` to Tier A (`ps02sn`, `15 0 * * *`), Tier C (`ps10rp`, `15 0 * * 0`),
-  and Tier D (Backblaze B2, `20 0 * * 0`), excluding `tmp/**`.
+  generic ephemeral volume) with `--skip` for `db` (while `gitlab-toolbox-ce` ships `pg_dump` 18 against PostgreSQL 19;
+  CloudNativePG handles PostgreSQL backups) and S3 object prefixes, bundling Gitaly into `gitlab-assets/backups`, and
+  prunes old tarballs to retain the latest 14 backups (scoped to `backups/*_gitlab_backup.tar` so live object-storage
+  prefixes are untouched). The `s3-bucket.backups` jobs mirror both the live object prefixes and `backups/` to Tier A
+  (`ps02sn`, `15 0 * * *`), Tier C (`ps10rp`, `15 0 * * 0`), and Tier D (Backblaze B2, `20 0 * * 0`), excluding `tmp/**`.
 - **Outbound Email:** Configured to relay through the internal Postfix service (`postfix.postfix.svc.cluster.local:25`).
 - **Authentication:** Single sign-on through Pocket ID (OIDC, `openid_connect` omniauth provider).
 - **Secrets:** The root password (`/cl01tl/gitlab/config`), `gitlab-rails-secret` (`secrets.yml` at
@@ -51,6 +53,7 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 ### Open Items
 
 - GitLab Runner and the Gitea importer are covered in later migration phases.
+- Re-enable `db` in `toolbox.backups.cron` once `gitlab-toolbox-ce` ships `pg_dump` 19.
 
 ## Deployed Resources
 
