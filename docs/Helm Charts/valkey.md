@@ -27,6 +27,7 @@ Rather than running an unmonitored single-instance cache without persistence, th
 
 - **Persistent Storage:** Configured for [TopoLVM](../Applications/cl01tl/topolvm.md) thin-provisioned local storage (`local-storage`) to preserve dataset state across restarts with low latency.
 - **High Availability Topology:** Deploys a primary node with 2 read replicas by default for failover resilience.
+- **Sentinel HA Preset:** `ha.enabled` renders the Sentinel password `ExternalSecret` and `Password` generator, and the chart ships Sentinel and HAProxy defaults (quorum, PDBs, topology spread, resources) that apply once `valkey.sentinel.enabled` and `valkey.haproxy.enabled` are set.
 - **Lightweight Health Probes:** Uses in-process `tcpSocket` probes on port `6379` by default to avoid `runc exec` container-fork overhead across high-density nodes.
 - **Embedded Metrics Exporter:** Runs `oliver006/redis_exporter` as a lightweight sidecar, exporting detailed engine metrics to Prometheus via `ServiceMonitor`.
 - **Preconfigured PrometheusRule Alerts:** Catches critical memory pressure, key evictions, node outages, and background RDB save failures before applications crash.
@@ -66,6 +67,17 @@ All chart options are organized under the `valkey` root namespace to mirror upst
 | `valkey.metrics.serviceMonitor.enabled` | boolean | `true`  | Create a Prometheus Operator `ServiceMonitor`.  |
 | `valkey.metrics.prometheusRule.enabled` | boolean | `true`  | Deploy preconfigured alerting rules.            |
 
+### Sentinel High Availability
+
+| Parameter                         | Type    | Default | Description                                                                                       |
+| :-------------------------------- | :------ | :------ | :------------------------------------------------------------------------------------------------ |
+| `ha.enabled`                      | boolean | `false` | Render `<release>-valkey-sentinel` (`ExternalSecret`) and `<release>-valkey-sentinel-password` (`Password`). |
+| `valkey.sentinel.enabled`         | boolean | `false` | Deploy the Sentinel StatefulSet (defaults: 3 replicas, `quorum: 2`, `maxUnavailable: 1` PDB, spread by hostname). |
+| `valkey.haproxy.enabled`          | boolean | `false` | Deploy HAProxy (defaults: 2 replicas, PDB, spread by hostname) at `<release>-valkey-haproxy:6379`. |
+| `valkey.replica.replicas`         | integer | `2`     | Set to `3` for a Valkey master plus two replicas.                                                 |
+
+Helm cannot set subchart values from templates, so the switches above are set explicitly. Spread selectors match on component labels only, so use one HA release per namespace.
+
 ### Included Prometheus Alerts
 
 The chart ships with 4 tuned alerting rules:
@@ -78,6 +90,24 @@ The chart ships with 4 tuned alerting rules:
 ---
 
 ## Examples
+
+### Sentinel HA (Valkey + Sentinel + HAProxy)
+
+```yaml
+# values.yaml
+valkey:
+  ha:
+    enabled: true
+  valkey:
+    replica:
+      replicas: 3
+    sentinel:
+      enabled: true
+    haproxy:
+      enabled: true
+```
+
+Applications connect through `<release>-valkey-haproxy:6379`.
 
 ### 1. Persistent High-Availability Cache (Default Homelab Setup)
 
