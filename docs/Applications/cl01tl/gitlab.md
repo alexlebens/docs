@@ -37,9 +37,10 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
   `ssh.gitlab.alexlebens.dev` (`10.234.0.37`).
 - **Backups:** `toolbox.backups.cron` runs `backup-utility` daily at `0 0 * * *` (using a `10Gi` `local-storage`
   generic ephemeral volume) with `--skip` for S3 object prefixes, bundling PostgreSQL and Gitaly into
-  `gitlab-assets/backups`. The `s3-bucket.backups` jobs replicate both the live object prefixes and `backups/` to
-  Tier A (`ps02sn`, `15 0 * * *`), Tier C (`ps10rp`, `15 0 * * 0`), and Tier D (Backblaze B2, `20 0 * * 0`), excluding
-  `tmp/**`.
+  `gitlab-assets/backups`, and prunes old tarballs to retain the latest 14 backups (scoped to
+  `backups/*_gitlab_backup.tar` so live object-storage prefixes are untouched). The `s3-bucket.backups` jobs mirror
+  both the live object prefixes and `backups/` to Tier A (`ps02sn`, `15 0 * * *`), Tier C (`ps10rp`, `15 0 * * 0`),
+  and Tier D (Backblaze B2, `20 0 * * 0`), excluding `tmp/**`.
 - **Outbound Email:** Configured to relay through the internal Postfix service (`postfix.postfix.svc.cluster.local:25`).
 - **Authentication:** Single sign-on through Pocket ID (OIDC, `openid_connect` omniauth provider).
 - **Secrets:** The root password (`/cl01tl/gitlab/config`), `gitlab-rails-secret` (`secrets.yml` at
