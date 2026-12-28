@@ -18,6 +18,12 @@ icon: material/application
 
 Add any specific setup, maintenance, or usage notes here.
 
+## Deployed Resources
+
+| Component              | Details                    |
+| ---------------------- | -------------------------- |
+| **Compute (Requests)** | `100m` CPU / `10Mi` Memory |
+
 ## Schedules & Backups
 
 _No automated backup schedules configured for this application._

@@ -39,7 +39,7 @@ The platform stores application documents and metadata within a dedicated [Cloud
 | Component              | Details                                                 |
 | ---------------------- | ------------------------------------------------------- |
 | **Compute (Requests)** | `41m` CPU / `427Mi` Memory                              |
-| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (local-path)                  |
+| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (local-storage)               |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`resume.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                |
 | **Authentication**     | Pocket ID (OIDC SSO)                                    |
@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v6.1.3`
+- **Version:** `v6.1.4`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
 - **App Sources:**
     - [github.com/reactive-resume/reactive-resume](https://github.com/reactive-resume/reactive-resume)

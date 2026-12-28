@@ -36,7 +36,7 @@ Kaneo is an open-source project management and issue tracking solution designed 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
 | **Compute (Requests)** | `56m` CPU / `407Mi` Memory                             |
-| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (local-path)                 |
+| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (local-storage)              |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`kaneo.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache               |
 | **Authentication**     | Pocket ID (OIDC SSO)                                   |

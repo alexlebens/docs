@@ -39,7 +39,7 @@ Navidrome is an open-source, lightweight web-based music server and audio stream
 | ---------------------- | ---------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `106m` CPU / `1.1Gi` Memory                                                        |
 | **GPU / Acceleration** | intel/i915: 1                                                                      |
-| **Storage Requested**  | 26Gi Total &mdash; `10Gi` (ceph-block), `13Gi` (local-path), `3Gi` (nfs-client)    |
+| **Storage Requested**  | 26Gi Total &mdash; `10Gi` (ceph-block), `13Gi` (local-storage), `3Gi` (nfs-client) |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`feishin.alexlebens.dev, navidrome.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                           |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                  |

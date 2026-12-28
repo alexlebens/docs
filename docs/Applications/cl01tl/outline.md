@@ -34,7 +34,7 @@ A fast, collaborative team knowledge base and wiki built using React and Node.js
 | Component              | Details                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `61m` CPU / `467Mi` Memory                                                                  |
-| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (local-path)                                                      |
+| **Storage Requested**  | 13Gi Total &mdash; `13Gi` (local-storage)                                                   |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`outline.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                    |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                        |

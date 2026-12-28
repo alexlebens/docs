@@ -38,7 +38,7 @@ Matrix Synapse provides a federated, decentralized real-time communication serve
 | Component              | Details                                                                                                    |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `98m` CPU / `679Mi` Memory                                                                                 |
-| **Storage Requested**  | 25.5Gi Total &mdash; `11.5Gi` (ceph-block), `14Gi` (local-path)                                            |
+| **Storage Requested**  | 25.5Gi Total &mdash; `11.5Gi` (ceph-block), `14Gi` (local-storage)                                         |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`alexlebens.dev, matrix.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                                                   |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                                       |

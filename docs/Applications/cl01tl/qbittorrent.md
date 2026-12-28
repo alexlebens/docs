@@ -46,7 +46,7 @@ The deployment operates three distinct controllers working in concert:
 | Component              | Details                                                                                                                    |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `876m` CPU / `2.8Gi` Memory                                                                                                |
-| **Storage Requested**  | 5Gi Total &mdash; `2Gi` (ceph-block), `1Gi` (ceph-filesystem), `2Gi` (nfs-client)                                          |
+| **Storage Requested**  | 14Gi Total &mdash; `2Gi` (ceph-block), `10Gi` (ceph-filesystem), `2Gi` (nfs-client)                                        |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`qbittorrent.alexlebens.dev, qbm.alexlebens.dev, qui.alexlebens.dev`), Gluetun VPN (Airvpn) |
 | **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                                                         |
 | **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                                                          |

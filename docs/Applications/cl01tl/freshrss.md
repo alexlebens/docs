@@ -51,7 +51,7 @@ Community extensions are automatically downloaded, extracted, and pinned directl
 | Component              | Details                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `70m` CPU / `320Mi` Memory                                                              |
-| **Storage Requested**  | 18Gi Total &mdash; `6Gi` (ceph-block), `12Gi` (local-path)                              |
+| **Storage Requested**  | 18Gi Total &mdash; `6Gi` (ceph-block), `12Gi` (local-storage)                           |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`rss.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                              |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                    |

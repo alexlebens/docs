@@ -37,14 +37,14 @@ icon: material/camera-iris
 
 ## Deployed Resources
 
-| Component              | Details                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `121m` CPU / `527Mi` Memory                                                       |
-| **Storage Requested**  | 116Gi Total &mdash; `100Gi` (ceph-block), `13Gi` (local-path), `3Gi` (nfs-client) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`pictures.alexlebens.dev`)                         |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                          |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                              |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                    |
+| Component              | Details                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| **Compute (Requests)** | `121m` CPU / `527Mi` Memory                                                          |
+| **Storage Requested**  | 116Gi Total &mdash; `100Gi` (ceph-block), `13Gi` (local-storage), `3Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`pictures.alexlebens.dev`)                            |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                                             |
+| **Authentication**     | Pocket ID (OIDC SSO)                                                                 |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                       |
 
 ## Schedules & Backups
 

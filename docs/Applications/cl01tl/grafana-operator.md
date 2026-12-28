@@ -54,7 +54,7 @@ The deployment is split between the operator controller and the managed Grafana 
 | Component              | Details                                                  |
 | ---------------------- | -------------------------------------------------------- |
 | **Compute (Requests)** | `132m` CPU / `799Mi` Memory                              |
-| **Storage Requested**  | 14Gi Total &mdash; `14Gi` (local-path)                   |
+| **Storage Requested**  | 14Gi Total &mdash; `14Gi` (local-storage)                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`grafana.alexlebens.dev`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                 |
 | **Authentication**     | Pocket ID (OIDC SSO)                                     |

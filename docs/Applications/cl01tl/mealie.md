@@ -34,14 +34,14 @@ Mealie is a self-hosted recipe manager and meal planner designed to simplify gro
 
 ## Deployed Resources
 
-| Component              | Details                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `20m` CPU / `398Mi` Memory                                  |
-| **Storage Requested**  | 22Gi Total &mdash; `10Gi` (ceph-block), `12Gi` (local-path) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`mealie.alexlebens.dev`)     |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                  |
-| **Authentication**     | Pocket ID (OIDC SSO)                                        |
-| **Observability**      | Blackbox Probe, ServiceMonitor                              |
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `20m` CPU / `398Mi` Memory                                     |
+| **Storage Requested**  | 22Gi Total &mdash; `10Gi` (ceph-block), `12Gi` (local-storage) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`mealie.alexlebens.dev`)        |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                     |
+| **Authentication**     | Pocket ID (OIDC SSO)                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                 |
 
 ## Schedules & Backups
 

@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `5.3.0`
+- **Version:** `5.3.1`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/trek)
 - **App Sources:**
     - [github.com/liketrek/TREK](https://github.com/liketrek/TREK)

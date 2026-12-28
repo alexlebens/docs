@@ -31,12 +31,10 @@ Underlying `topolvm-vg` volume groups are provisioned declaratively via the `top
 
 ## Deployed Resources
 
-| Component               | Details                                               |
-| ----------------------- | ----------------------------------------------------- |
-| **Namespace**           | `topolvm` (`privileged`, `topolvm.io/webhook=ignore`) |
-| **StorageClass**        | `local-storage` (`xfs`, `WaitForFirstConsumer`)       |
-| **Controller Replicas** | `2` (with `CSIStorageCapacity` tracking)              |
-| **Compute (Requests)**  | `10m` CPU / `32Mi`–`64Mi` Memory per container        |
+| Component              | Details                           |
+| ---------------------- | --------------------------------- |
+| **Compute (Requests)** | `99m` CPU / `512Mi` Memory        |
+| **Observability**      | ServiceMonitor, Grafana Dashboard |
 
 ## Schedules & Backups
 

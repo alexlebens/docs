@@ -44,14 +44,14 @@ Dawarich serves as the homelab's self-hosted location history and geospatial tra
 
 ## Deployed Resources
 
-| Component              | Details                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `91m` CPU / `1.4Gi` Memory                                  |
-| **Storage Requested**  | 24Gi Total &mdash; `11Gi` (ceph-block), `13Gi` (local-path) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`dawarich.alexlebens.dev`)   |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                    |
-| **Authentication**     | Pocket ID (OIDC SSO)                                        |
-| **Observability**      | Blackbox Probe, ServiceMonitor                              |
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `91m` CPU / `1.4Gi` Memory                                     |
+| **Storage Requested**  | 24Gi Total &mdash; `11Gi` (ceph-block), `13Gi` (local-storage) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`dawarich.alexlebens.dev`)      |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
+| **Authentication**     | Pocket ID (OIDC SSO)                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                 |
 
 ## Schedules & Backups
 
@@ -72,7 +72,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.26.4`
+- **Version:** `1.26.5`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/dawarich)
 - **App Sources:**
     - [github.com/Freika/dawarich](https://github.com/Freika/dawarich)

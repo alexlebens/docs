@@ -48,14 +48,14 @@ Harbor projects (visibility, storage quota, vulnerability scanning, SBOM generat
 
 ## Deployed Resources
 
-| Component              | Details                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| **Compute (Requests)** | `256m` CPU / `1.2Gi` Memory                                 |
-| **Storage Requested**  | 23Gi Total &mdash; `10Gi` (ceph-block), `13Gi` (local-path) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`harbor.alexlebens.dev`)     |
-| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                    |
-| **Authentication**     | Pocket ID (OIDC SSO)                                        |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard           |
+| Component              | Details                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| **Compute (Requests)** | `256m` CPU / `1.2Gi` Memory                                    |
+| **Storage Requested**  | 23Gi Total &mdash; `10Gi` (ceph-block), `13Gi` (local-storage) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`harbor.alexlebens.dev`)        |
+| **Database / Cache**   | CloudNativePG (PostgreSQL), Valkey Cache                       |
+| **Authentication**     | Pocket ID (OIDC SSO)                                           |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard              |
 
 ## Schedules & Backups
 

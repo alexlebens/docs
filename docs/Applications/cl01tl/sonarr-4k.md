@@ -38,14 +38,14 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 
 ## Deployed Resources
 
-| Component              | Details                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `37m` CPU / `370Mi` Memory                                                      |
-| **Storage Requested**  | 33Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`sonarr-4k.alexlebens.dev`)                      |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                              |
-| **Observability**      | Blackbox Probe, ServiceMonitor                                                  |
+| Component              | Details                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `37m` CPU / `370Mi` Memory                                                         |
+| **Storage Requested**  | 33Gi Total &mdash; `20Gi` (ceph-block), `12Gi` (local-storage), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`sonarr-4k.alexlebens.dev`)                         |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                         |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                 |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                                     |
 
 ## Schedules & Backups
 

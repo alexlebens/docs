@@ -35,14 +35,14 @@ Within the homelab media stack, Lidarr integrates with [qBittorrent](./qbittorre
 
 ## Deployed Resources
 
-| Component              | Details                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `52m` CPU / `1.0Gi` Memory                                                      |
-| **Storage Requested**  | 23Gi Total &mdash; `10Gi` (ceph-block), `12Gi` (local-path), `1Gi` (nfs-client) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`lidarr.alexlebens.dev`)                         |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                      |
-| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                              |
-| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                               |
+| Component              | Details                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| **Compute (Requests)** | `52m` CPU / `1.0Gi` Memory                                                         |
+| **Storage Requested**  | 23Gi Total &mdash; `10Gi` (ceph-block), `12Gi` (local-storage), `1Gi` (nfs-client) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`lidarr.alexlebens.dev`)                            |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                                         |
+| **Authentication**     | Pocket ID (OIDC SSO), OAuth2 Proxy                                                 |
+| **Observability**      | Blackbox Probe, ServiceMonitor, Grafana Dashboard                                  |
 
 ## Schedules & Backups
 

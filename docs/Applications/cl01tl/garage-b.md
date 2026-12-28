@@ -56,7 +56,6 @@ Primarily used for latency-sensitive interactive web application data, user uplo
 | Component              | Details                                                                                              |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `105m` CPU / `120Mi` Memory                                                                          |
-| **Storage Requested**  | 160Gi Total &mdash; `160Gi` (local-path)                                                             |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`*.b.s3.alexlebens.dev, b-ui.s3.alexlebens.dev, b.s3.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                                 |
 | **Observability**      | Blackbox Probe, ServiceMonitor                                                                       |

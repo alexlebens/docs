@@ -37,12 +37,12 @@ Logs in with OIDC configured on Talos. Role-based access uses a customized `plat
 
 ## Deployed Resources
 
-| Component              | Details                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------- |
-| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                                                  |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`, `cl01tl.headlamp.alexlebens.dev`) |
-| **Authentication**     | Pocket ID (OIDC SSO)                                                                        |
-| **Observability**      | Blackbox Probe                                                                              |
+| Component              | Details                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| **Compute (Requests)** | `10m` CPU / `100Mi` Memory                                |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`headlamp.alexlebens.dev`) |
+| **Authentication**     | Pocket ID (OIDC SSO)                                      |
+| **Observability**      | Blackbox Probe                                            |
 
 ## Schedules & Backups
 

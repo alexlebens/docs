@@ -62,7 +62,7 @@ Kargo `Project`, `ProjectConfig`, `PromotionTask`, `Warehouse`, and `Stage` reso
 
 | Component              | Details                                                |
 | ---------------------- | ------------------------------------------------------ |
-| **Compute (Requests)** | `65m` CPU / `320Mi` Memory                             |
+| **Compute (Requests)** | `290m` CPU / `320Mi` Memory                            |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`kargo.alexlebens.dev`) |
 | **Authentication**     | Pocket ID (OIDC SSO)                                   |
 | **Observability**      | Blackbox Probe, ServiceMonitor                         |

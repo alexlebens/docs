@@ -38,7 +38,7 @@ Pocket ID Operator is a Kubernetes operator deployed on the `cl01tl` cluster tha
 | Component              | Details                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------- |
 | **Compute (Requests)** | `75m` CPU / `404Mi` Memory                                                               |
-| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (local-path)                                                   |
+| **Storage Requested**  | 12Gi Total &mdash; `12Gi` (local-storage)                                                |
 | **Connectivity**       | HTTPRoute via traefik-gateway (`auth.alexlebens.dev`), Cloudflare Tunnel (`cloudflared`) |
 | **Database / Cache**   | CloudNativePG (PostgreSQL)                                                               |
 | **Authentication**     | Pocket ID (OIDC SSO)                                                                     |

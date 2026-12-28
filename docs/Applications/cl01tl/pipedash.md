@@ -32,13 +32,13 @@ Pipedash is a self-hosted unified CI/CD pipeline dashboard built in Rust that ag
 
 ## Deployed Resources
 
-| Component              | Details                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| **Compute (Requests)** | `84m` CPU / `190Mi` Memory                                 |
-| **Storage Requested**  | 14Gi Total &mdash; `2Gi` (ceph-block), `12Gi` (local-path) |
-| **Connectivity**       | HTTPRoute via traefik-gateway (`pipedash.alexlebens.dev`)  |
-| **Database / Cache**   | CloudNativePG (PostgreSQL)                                 |
-| **Observability**      | Blackbox Probe, ServiceMonitor                             |
+| Component              | Details                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| **Compute (Requests)** | `84m` CPU / `190Mi` Memory                                    |
+| **Storage Requested**  | 14Gi Total &mdash; `2Gi` (ceph-block), `12Gi` (local-storage) |
+| **Connectivity**       | HTTPRoute via traefik-gateway (`pipedash.alexlebens.dev`)     |
+| **Database / Cache**   | CloudNativePG (PostgreSQL)                                    |
+| **Observability**      | Blackbox Probe, ServiceMonitor                                |
 
 ## Schedules & Backups
 
