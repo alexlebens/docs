@@ -40,24 +40,24 @@ All chart options are organized under the `valkey` root namespace to mirror upst
 
 ### Core & Storage
 
-| Parameter                        | Type    | Default              | Description                                         |
-| :------------------------------- | :------ | :------------------- | :-------------------------------------------------- |
-| `valkey.image.repository`        | string  | `"valkey/valkey"`    | Valkey container image repository.                  |
-| `valkey.image.tag`               | string  | `"9.2.2@sha256:..."` | Pinned image version with digest SHA.               |
-| `valkey.replica.replicas`        | integer | `2`                  | Number of read replicas. Set to `0` for standalone. |
-| `valkey.persistence.enabled`     | boolean | `true`               | Enable persistent storage for Valkey pods.          |
-| `valkey.persistence.storageClass`| string  | `"local-storage"`    | StorageClass for persistent data volumes.           |
-| `valkey.persistence.size`        | string  | `"1Gi"`              | Size of persistent data volumes.                    |
-| `valkey.nodeSelector`            | object  | `control-plane: ""`  | Pins Valkey pods to control-plane nodes by default. |
-| `valkey.tolerations`             | list    | `PreferNoSchedule`   | Tolerates control-plane `PreferNoSchedule` taint.   |
+| Parameter                         | Type    | Default              | Description                                         |
+| :-------------------------------- | :------ | :------------------- | :-------------------------------------------------- |
+| `valkey.image.repository`         | string  | `"valkey/valkey"`    | Valkey container image repository.                  |
+| `valkey.image.tag`                | string  | `"9.2.2@sha256:..."` | Pinned image version with digest SHA.               |
+| `valkey.replica.replicas`         | integer | `2`                  | Number of read replicas. Set to `0` for standalone. |
+| `valkey.persistence.enabled`      | boolean | `true`               | Enable persistent storage for Valkey pods.          |
+| `valkey.persistence.storageClass` | string  | `"local-storage"`    | StorageClass for persistent data volumes.           |
+| `valkey.persistence.size`         | string  | `"1Gi"`              | Size of persistent data volumes.                    |
+| `valkey.nodeSelector`             | object  | `control-plane: ""`  | Pins Valkey pods to control-plane nodes by default. |
+| `valkey.tolerations`              | list    | `PreferNoSchedule`   | Tolerates control-plane `PreferNoSchedule` taint.   |
 
 ### Health Probes
 
-| Parameter                              | Type   | Default                       | Description                                                |
-| :------------------------------------- | :----- | :---------------------------- | :--------------------------------------------------------- |
-| `valkey.startupProbe.customProbe`      | object | `tcpSocket` on port `6379`    | Startup probe (`periodSeconds: 10`, `failureThreshold: 6`). |
-| `valkey.livenessProbe.customProbe`     | object | `tcpSocket` on port `6379`    | Liveness probe (`periodSeconds: 15`, `failureThreshold: 3`). |
-| `valkey.readinessProbe.customProbe`    | object | `tcpSocket` on port `6379`    | Readiness probe (`periodSeconds: 10`, `failureThreshold: 3`). |
+| Parameter                           | Type   | Default                    | Description                                                   |
+| :---------------------------------- | :----- | :------------------------- | :------------------------------------------------------------ |
+| `valkey.startupProbe.customProbe`   | object | `tcpSocket` on port `6379` | Startup probe (`periodSeconds: 10`, `failureThreshold: 6`).   |
+| `valkey.livenessProbe.customProbe`  | object | `tcpSocket` on port `6379` | Liveness probe (`periodSeconds: 15`, `failureThreshold: 3`).  |
+| `valkey.readinessProbe.customProbe` | object | `tcpSocket` on port `6379` | Readiness probe (`periodSeconds: 10`, `failureThreshold: 3`). |
 
 ### Metrics & Prometheus Operator
 
@@ -69,12 +69,12 @@ All chart options are organized under the `valkey` root namespace to mirror upst
 
 ### Sentinel High Availability
 
-| Parameter                         | Type    | Default | Description                                                                                       |
-| :-------------------------------- | :------ | :------ | :------------------------------------------------------------------------------------------------ |
-| `ha.enabled`                      | boolean | `false` | Render `<release>-valkey-sentinel` (`ExternalSecret`) and `<release>-valkey-sentinel-password` (`Password`). |
-| `valkey.sentinel.enabled`         | boolean | `false` | Deploy the Sentinel StatefulSet (defaults: 3 replicas, `quorum: 2`, `maxUnavailable: 1` PDB, spread by hostname). |
-| `valkey.haproxy.enabled`          | boolean | `false` | Deploy HAProxy (defaults: 2 replicas, PDB, spread by hostname) at `<release>-valkey-haproxy:6379`. |
-| `valkey.replica.replicas`         | integer | `2`     | Set to `3` for a Valkey master plus two replicas.                                                 |
+| Parameter                 | Type    | Default | Description                                                                                                       |
+| :------------------------ | :------ | :------ | :---------------------------------------------------------------------------------------------------------------- |
+| `ha.enabled`              | boolean | `false` | Render `<release>-valkey-sentinel` (`ExternalSecret`) and `<release>-valkey-sentinel-password` (`Password`).      |
+| `valkey.sentinel.enabled` | boolean | `false` | Deploy the Sentinel StatefulSet (defaults: 3 replicas, `quorum: 2`, `maxUnavailable: 1` PDB, spread by hostname). |
+| `valkey.haproxy.enabled`  | boolean | `false` | Deploy HAProxy (defaults: 2 replicas, PDB, spread by hostname) at `<release>-valkey-haproxy:6379`.                |
+| `valkey.replica.replicas` | integer | `2`     | Set to `3` for a Valkey master plus two replicas.                                                                 |
 
 Helm cannot set subchart values from templates, so the switches above are set explicitly. Spread selectors match on component labels only, so use one HA release per namespace.
 
@@ -96,15 +96,15 @@ The chart ships with 4 tuned alerting rules:
 ```yaml
 # values.yaml
 valkey:
-  ha:
-    enabled: true
-  valkey:
-    replica:
-      replicas: 3
-    sentinel:
-      enabled: true
-    haproxy:
-      enabled: true
+    ha:
+        enabled: true
+    valkey:
+        replica:
+            replicas: 3
+        sentinel:
+            enabled: true
+        haproxy:
+            enabled: true
 ```
 
 Applications connect through `<release>-valkey-haproxy:6379`.

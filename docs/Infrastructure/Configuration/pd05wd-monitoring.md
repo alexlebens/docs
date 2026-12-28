@@ -18,6 +18,7 @@ icon: simple/grafana
 `pd05wd` is a dedicated Windows workstation equipped with an NVIDIA GPU for compute workloads (such as llama-server and Stable Diffusion WebUI Forge) alongside development environments in WSL 2.
 
 Monitoring a Windows workstation running WSL 2 poses a specific architectural challenge:
+
 - **The WSL 2 Virtualization Barrier:** WSL 2 runs inside a lightweight Hyper-V utility VM. Standard Linux tools (`lm-sensors`, `/proc/cpuinfo`, `sysfs`, `node_exporter`) inside WSL 2 cannot access physical motherboard sensor chips (LPC/Super I/O, ACPI thermal zones, or CPU MSRs).
 - **Resource Efficiency:** The monitoring stack must maintain an imperceptible memory and CPU footprint (< 80 MB total RAM, ~0% idle CPU) while providing real-time CPU package thermals, GPU core/hotspot temperatures, fan RPMs, Windows OS metrics, and Windows Event Logs.
 
@@ -34,7 +35,7 @@ flowchart TD
         LHM["LibreHardwareMonitor\n(Kernel Driver / WMI Provider)\nCPU & GPU DTS, Fans"]
         WE["windows_exporter (:9182)\n(OS Counters + WMI Bridge)\n~20 MB RAM"]
         Alloy["Grafana Alloy (:12345)\n(Windows Event Log Source)\n~40 MB RAM"]
-        
+
         LHM -->|WMI Sensors| WE
     end
 
@@ -54,11 +55,11 @@ flowchart TD
 
 ## Component Stack
 
-| Component | Responsibility | Memory Footprint | Collection Mechanism |
-|---|---|---|---|
-| **`windows_exporter`** | OS metrics (CPU %, RAM, Disks, Network, System) | ~15–25 MB RAM | Windows Performance Counters & WMI |
-| **`LibreHardwareMonitor`** | Physical CPU package/core temps, GPU die/hotspot temps, fan RPMs | ~20–30 MB RAM | Low-level ring-0 kernel driver exposing WMI |
-| **`Grafana Alloy`** | Windows Event Log collection & log shipping | ~35–50 MB RAM | Native Windows Event Log API (`loki.source.windowsevent`) |
+| Component                  | Responsibility                                                   | Memory Footprint | Collection Mechanism                                      |
+| -------------------------- | ---------------------------------------------------------------- | ---------------- | --------------------------------------------------------- |
+| **`windows_exporter`**     | OS metrics (CPU %, RAM, Disks, Network, System)                  | ~15–25 MB RAM    | Windows Performance Counters & WMI                        |
+| **`LibreHardwareMonitor`** | Physical CPU package/core temps, GPU die/hotspot temps, fan RPMs | ~20–30 MB RAM    | Low-level ring-0 kernel driver exposing WMI               |
+| **`Grafana Alloy`**        | Windows Event Log collection & log shipping                      | ~35–50 MB RAM    | Native Windows Event Log API (`loki.source.windowsevent`) |
 
 ---
 
@@ -72,9 +73,9 @@ Windows does not expose granular per-core or GPU hotspot thermals through standa
 2. Extract the archive to `C:\Program Files\LibreHardwareMonitor\`.
 3. Open `LibreHardwareMonitor.exe` as Administrator.
 4. Under the **Options** menu, enable:
-   - **Run on Windows Startup**
-   - **Start Minimized** / **Minimize to System Tray**
-   - **WMI** &rarr; **WMI Provider Enabled**
+    - **Run on Windows Startup**
+    - **Start Minimized** / **Minimize to System Tray**
+    - **WMI** &rarr; **WMI Provider Enabled**
 
 When the WMI provider is active, sensor readings are published under the `root\LibreHardwareMonitor` namespace, which `windows_exporter` queries directly.
 
@@ -93,6 +94,7 @@ msiexec /i https://github.com/prometheus-community/windows_exporter/releases/lat
 ```
 
 Verify the endpoint is serving metrics:
+
 ```powershell
 curl http://127.0.0.1:9182/metrics
 ```
@@ -104,12 +106,15 @@ curl http://127.0.0.1:9182/metrics
 Grafana Alloy runs as a native Windows background service to ingest and ship Windows Event Logs (System, Application, Security) directly to Loki.
 
 #### A. Install Alloy
+
 In PowerShell as Administrator:
+
 ```powershell
 winget install Grafana.Alloy
 ```
 
 #### B. Configure `config.alloy`
+
 Save the following configuration to `C:\Program Files\Grafana\Alloy\config.alloy`:
 
 ```alloy
@@ -149,6 +154,7 @@ loki.write "cluster_loki" {
 ```
 
 #### C. Restart the Service
+
 ```powershell
 Restart-Service alloy
 Get-Service alloy
@@ -185,6 +191,7 @@ spec:
 ### Grafana Dashboard
 
 A dedicated Windows host dashboard (`windows.json`) is packaged with `kube-prometheus-stack` under the `hardware` category, providing:
+
 - Overall host status, uptime, CPU%, RAM%, and primary GPU temperature gauges.
 - GPU telemetry & thermals: GPU core temperatures, throttle warning limits, main fan RPM, dedicated/total VRAM usage, and power draw (% TDP).
 - CPU utilization breakdown (idle, user mode, privileged/kernel mode, DPC/interrupts).
@@ -196,15 +203,15 @@ A dedicated Windows host dashboard (`windows.json`) is packaged with `kube-prome
 
 ## Key Telemetry Metrics
 
-| Metric | Description | Source |
-|---|---|---|
-| `windows_gpu_temperature_celsius` | GPU main core temperature sensor reading | `windows_exporter` (gpu collector) |
-| `windows_gpu_temperature_warning_celsius` | GPU thermal throttle threshold temperature | `windows_exporter` (gpu collector) |
-| `windows_gpu_fan_speed_rpm` | GPU main cooling fan RPM | `windows_exporter` (gpu collector) |
-| `windows_gpu_adapter_memory_dedicated_bytes` | Dedicated GPU VRAM allocation | `windows_exporter` (gpu collector) |
-| `windows_gpu_power_usage_ratio` | Current GPU power draw ratio of TDP | `windows_exporter` (gpu collector) |
-| `windows_cpu_time_seconds_total` | CPU core utilization breakdown (idle, user, privileged, dpc) | `windows_exporter` (cpu collector) |
-| `windows_memory_available_bytes` | Available system physical RAM | `windows_exporter` (memory collector) |
-| `windows_logical_disk_free_bytes` | Logical disk partition free storage | `windows_exporter` (logical_disk collector) |
-| `windows_net_bytes_received_total` / `sent_total` | Network interface ingress and egress throughput | `windows_exporter` (net collector) |
-| `{host="pd05wd", job="windows-eventlog"}` | Critical, Error, and Warning Windows event logs | Grafana Alloy &rarr; Loki |
+| Metric                                            | Description                                                  | Source                                      |
+| ------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------- |
+| `windows_gpu_temperature_celsius`                 | GPU main core temperature sensor reading                     | `windows_exporter` (gpu collector)          |
+| `windows_gpu_temperature_warning_celsius`         | GPU thermal throttle threshold temperature                   | `windows_exporter` (gpu collector)          |
+| `windows_gpu_fan_speed_rpm`                       | GPU main cooling fan RPM                                     | `windows_exporter` (gpu collector)          |
+| `windows_gpu_adapter_memory_dedicated_bytes`      | Dedicated GPU VRAM allocation                                | `windows_exporter` (gpu collector)          |
+| `windows_gpu_power_usage_ratio`                   | Current GPU power draw ratio of TDP                          | `windows_exporter` (gpu collector)          |
+| `windows_cpu_time_seconds_total`                  | CPU core utilization breakdown (idle, user, privileged, dpc) | `windows_exporter` (cpu collector)          |
+| `windows_memory_available_bytes`                  | Available system physical RAM                                | `windows_exporter` (memory collector)       |
+| `windows_logical_disk_free_bytes`                 | Logical disk partition free storage                          | `windows_exporter` (logical_disk collector) |
+| `windows_net_bytes_received_total` / `sent_total` | Network interface ingress and egress throughput              | `windows_exporter` (net collector)          |
+| `{host="pd05wd", job="windows-eventlog"}`         | Critical, Error, and Warning Windows event logs              | Grafana Alloy &rarr; Loki                   |

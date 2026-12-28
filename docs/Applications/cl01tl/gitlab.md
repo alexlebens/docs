@@ -28,16 +28,21 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
   volume, using the `ha-pre-evict` label and 30s `tolerationSeconds` for fast reschedule.
 - **Dedicated Database & Cache:** CloudNativePG PostgreSQL cluster (3 instances, `switchoverDelay: 30`) and an HA Valkey
   cluster (`3` Valkey + `3` Sentinels + `2` HAProxy) connected via `gitlab-valkey-haproxy.gitlab:6379`.
-- **Object Storage:** Artifacts, LFS, uploads, packages, and Terraform state are stored in the `gitlab-assets` bucket on
-  [`garage-b`](./garage-b.md).
+- **Object Storage:** Artifacts, LFS, uploads, packages, external diffs, Terraform state, CI secure files, dependency
+  proxy, backups, and temp uploads use distinct prefixes inside the `gitlab-assets` bucket on [`garage-b`](./garage-b.md),
+  with scheduled Tier A and Tier C backups excluding `tmp/**`.
+- **Connectivity & Exposure:** Internal access via Traefik Gateway `HTTPRoute` (`gitlab.alexlebens.dev`), private
+  remote access via Tailscale Ingress (`gitlab-cl01tl`), public web access via `cloudflared` + Anubis PoW proxy
+  (backed by Valkey DB 1), and Git over SSH via Cilium LoadBalancer at `ssh.gitlab.alexlebens.dev` (`10.234.0.37`).
+- **Outbound Email:** Configured to relay through the internal Postfix service (`postfix.postfix.svc.cluster.local:25`).
 - **Authentication:** Single sign-on through Pocket ID (OIDC, `openid_connect` omniauth provider).
-- **Secrets:** The root password and the `gitlab-rails-secret` (`secrets.yml`) are synced from OpenBao
-  (`/cl01tl/gitlab/config` and `/cl01tl/gitlab/rails`). The Rails secret must be preserved to restore any backup.
+- **Secrets:** The root password (`/cl01tl/gitlab/config`), `gitlab-rails-secret` (`secrets.yml` at
+  `/cl01tl/gitlab/rails`), and Anubis signing key (`/cl01tl/gitlab/anubis`, `ED25519_PRIVATE_KEY_HEX`) are synced from
+  OpenBao. The Rails secret must be preserved to restore any backup.
 
 ### Open Items
 
-- Git over SSH (`gitlab-shell`) is not yet exposed outside the cluster.
-- `backup-utility` (Toolbox CronJob) is disabled until a dedicated backups bucket is available.
+- `backup-utility` (Toolbox CronJob) is disabled until initial bootstrap and restore testing are complete.
 - GitLab Runner and the Gitea importer are covered in later migration phases.
 
 ## Deployed Resources
@@ -50,7 +55,9 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/gitlab)
 - **App Sources:**
     - [gitlab.com/gitlab-org/charts/gitlab](https://gitlab.com/gitlab-org/charts/gitlab)
+    - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
+    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)

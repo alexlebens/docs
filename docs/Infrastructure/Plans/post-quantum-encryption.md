@@ -17,7 +17,7 @@ icon: material/shield-lock-outline
 
 - **Tracking:** [INF-120](https://kaneo.alexlebens.dev/homelab/task/INF-120/post-quantum-encryption-transition) (Kaneo)
 
-Transitioning to post-quantum cryptography (PQC) prioritizes protecting **key exchange** today against *harvest-now, decrypt-later* attacks using NIST-standardized hybrid algorithms (`X25519MLKEM768` / `mlkem768x25519-sha256`). Symmetric encryption at rest and in transit (AES-256-GCM, ChaCha20-Poly1305) is already considered quantum-resistant, and authentication signatures (TLS certificates, SSH/Git signing keys) are not vulnerable to offline retroactive decryption.
+Transitioning to post-quantum cryptography (PQC) prioritizes protecting **key exchange** today against _harvest-now, decrypt-later_ attacks using NIST-standardized hybrid algorithms (`X25519MLKEM768` / `mlkem768x25519-sha256`). Symmetric encryption at rest and in transit (AES-256-GCM, ChaCha20-Poly1305) is already considered quantum-resistant, and authentication signatures (TLS certificates, SSH/Git signing keys) are not vulnerable to offline retroactive decryption.
 
 This plan is split into two parts:
 
@@ -38,20 +38,20 @@ flowchart TD
 
 ## Part 1: Overview of Where Encryption Is Used
 
-| Layer | Component | Current Version / Config | Mechanism | Current PQC Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Ingress TLS** | [Traefik](../../Applications/cl01tl/traefik.md) | `v3.8.0` (no custom `TLSOption`) | Go `crypto/tls` TLS 1.3 (`X25519MLKEM768` default) | **Hybrid PQ Active** — verify & pin `minVersion: VersionTLS13` |
-| **Edge / DNS Proxy** | Cloudflare | Managed edge + origin TLS | `X25519MLKEM768` on edge and origin | **Hybrid PQ Active** |
-| **Certificates (PKI)** | [cert-manager](../../Applications/cl01tl/cert-manager.md) | `v1.21.3` (Let's Encrypt) | ECDSA / RSA leaf certificates | **No Action Needed** — auth signatures aren't vulnerable to HNDL |
-| **Pod-to-Pod Network** | [Cilium](../../Applications/cl01tl/cilium.md) | `1.20.5` (`encryption.type: wireguard`) | WireGuard (`ChaCha20-Poly1305` / `Curve25519`) | **WireGuard Target** — IPsec hit `hostNetwork` XFRM MTU drops on Talos; use WireGuard (`nodeEncryption: false`) until Cilium adds PQ WireGuard or `ztunnel` |
-| **Mesh VPN** | [Tailscale](../../Applications/cl01tl/tailscale-operator.md) | `v1.106.3` (`cl01tl`) / `v1.106.4` (local) | WireGuard + `ML-KEM-768` hybrid handshake (`v1.106+`) | **Hybrid PQ Active** — verify `hybrid-pq` handshakes via `tailscale status --verbose` and keep remaining host clients updated to `v1.106+` |
-| **Secrets Engine** | [OpenBao](../../Applications/cl01tl/openbao.md) | `2.7.3` (`tls_disable = 1`) | AES-256-GCM at rest; HTTP internally | **At-Rest PQ-Safe / In-Transit Unencrypted** — enable internal TLS |
-| **Node OS & etcd** | [Talos Linux](../../Applications/cl01tl/talos.md) | Talos `v1alpha1` | LUKS2 (`AES-XTS-256`), etcd AES-256, Go TLS API | **PQ-Safe** — symmetric at rest; keep Talos updated for Go PQ TLS |
-| **Backups** | [VolSync](../../Applications/cl01tl/volsync.md) & [Backrest](../../Applications/cl01tl/backrest.md) | Restic / Kopia | AES-256 / ChaCha20-Poly1305 | **PQ-Safe** — ensure 256-bit random repository passphrases |
-| **Remote Shell (KEX)** | OpenSSH (local workstation) | `OpenSSH_10.5p1` | `mlkem768x25519-sha256` default KEX | **Hybrid PQ Active** — verify remote hosts run OpenSSH 9.9+; upgrade to 10.6+ for standardized PQ keys |
-| **SSH User Keys** | Local `~/.ssh` keypairs | 3× `ecdsa-sha2-nistp521` (passphrase + macOS Keychain) | Asymmetric auth + `id_ecdsa_521_host-cert.pub` | **Hardened** — rotated off RSA-3072 / ECC-256; wait on OpenSSH 10.6+ / forge support for `mldsa44-ed25519` |
-| **File / Secret Encryption** | `age` (local workstation) | `v1.3.2` | Native `X25519` (default) or hybrid `ML-KEM-768 + X25519` (`-pq`) | **Opt-In Available** — generate new `age1pq1...` keys with `age-keygen -pq` |
-| **Git / SSH Signing** | GitHub & Gitea `ed25519` keys | Standard Ed25519 | Asymmetric signatures | **Wait on Ecosystem** — keep Ed25519 until GitHub/Gitea (`x/crypto/ssh`) accept `ssh-mldsa44-ed25519` |
+| Layer                        | Component                                                                                           | Current Version / Config                               | Mechanism                                                         | Current PQC Status                                                                                                                                          |
+| :--------------------------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------------------------- | :---------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ingress TLS**              | [Traefik](../../Applications/cl01tl/traefik.md)                                                     | `v3.8.0` (no custom `TLSOption`)                       | Go `crypto/tls` TLS 1.3 (`X25519MLKEM768` default)                | **Hybrid PQ Active** — verify & pin `minVersion: VersionTLS13`                                                                                              |
+| **Edge / DNS Proxy**         | Cloudflare                                                                                          | Managed edge + origin TLS                              | `X25519MLKEM768` on edge and origin                               | **Hybrid PQ Active**                                                                                                                                        |
+| **Certificates (PKI)**       | [cert-manager](../../Applications/cl01tl/cert-manager.md)                                           | `v1.21.3` (Let's Encrypt)                              | ECDSA / RSA leaf certificates                                     | **No Action Needed** — auth signatures aren't vulnerable to HNDL                                                                                            |
+| **Pod-to-Pod Network**       | [Cilium](../../Applications/cl01tl/cilium.md)                                                       | `1.20.5` (`encryption.type: wireguard`)                | WireGuard (`ChaCha20-Poly1305` / `Curve25519`)                    | **WireGuard Target** — IPsec hit `hostNetwork` XFRM MTU drops on Talos; use WireGuard (`nodeEncryption: false`) until Cilium adds PQ WireGuard or `ztunnel` |
+| **Mesh VPN**                 | [Tailscale](../../Applications/cl01tl/tailscale-operator.md)                                        | `v1.106.3` (`cl01tl`) / `v1.106.4` (local)             | WireGuard + `ML-KEM-768` hybrid handshake (`v1.106+`)             | **Hybrid PQ Active** — verify `hybrid-pq` handshakes via `tailscale status --verbose` and keep remaining host clients updated to `v1.106+`                  |
+| **Secrets Engine**           | [OpenBao](../../Applications/cl01tl/openbao.md)                                                     | `2.7.3` (`tls_disable = 1`)                            | AES-256-GCM at rest; HTTP internally                              | **At-Rest PQ-Safe / In-Transit Unencrypted** — enable internal TLS                                                                                          |
+| **Node OS & etcd**           | [Talos Linux](../../Applications/cl01tl/talos.md)                                                   | Talos `v1alpha1`                                       | LUKS2 (`AES-XTS-256`), etcd AES-256, Go TLS API                   | **PQ-Safe** — symmetric at rest; keep Talos updated for Go PQ TLS                                                                                           |
+| **Backups**                  | [VolSync](../../Applications/cl01tl/volsync.md) & [Backrest](../../Applications/cl01tl/backrest.md) | Restic / Kopia                                         | AES-256 / ChaCha20-Poly1305                                       | **PQ-Safe** — ensure 256-bit random repository passphrases                                                                                                  |
+| **Remote Shell (KEX)**       | OpenSSH (local workstation)                                                                         | `OpenSSH_10.5p1`                                       | `mlkem768x25519-sha256` default KEX                               | **Hybrid PQ Active** — verify remote hosts run OpenSSH 9.9+; upgrade to 10.6+ for standardized PQ keys                                                      |
+| **SSH User Keys**            | Local `~/.ssh` keypairs                                                                             | 3× `ecdsa-sha2-nistp521` (passphrase + macOS Keychain) | Asymmetric auth + `id_ecdsa_521_host-cert.pub`                    | **Hardened** — rotated off RSA-3072 / ECC-256; wait on OpenSSH 10.6+ / forge support for `mldsa44-ed25519`                                                  |
+| **File / Secret Encryption** | `age` (local workstation)                                                                           | `v1.3.2`                                               | Native `X25519` (default) or hybrid `ML-KEM-768 + X25519` (`-pq`) | **Opt-In Available** — generate new `age1pq1...` keys with `age-keygen -pq`                                                                                 |
+| **Git / SSH Signing**        | GitHub & Gitea `ed25519` keys                                                                       | Standard Ed25519                                       | Asymmetric signatures                                             | **Wait on Ecosystem** — keep Ed25519 until GitHub/Gitea (`x/crypto/ssh`) accept `ssh-mldsa44-ed25519`                                                       |
 
 > [!NOTE]
 > **Cilium WireGuard vs. Tailscale `v1.106+`:** Standard WireGuard fixes its handshake to classical Curve25519 ECDH, which is why Cilium's **IPsec** mode (symmetric `AES-256-GCM`) is used for quantum-resistant pod-to-pod traffic on `cl01tl`. Tailscale `v1.106+` layers an ephemeral `ML-KEM-768 + X25519` hybrid key agreement on top of WireGuard automatically whenever both peers run `v1.106+` (falling back to classical WireGuard for older peers).
@@ -75,12 +75,12 @@ Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but add
 
     ```yaml
     traefik:
-      tlsOptions:
-        default:
-          minVersion: VersionTLS13
-          curvePreferences:
-            - X25519MLKEM768
-            - CurveP384
+        tlsOptions:
+            default:
+                minVersion: VersionTLS13
+                curvePreferences:
+                    - X25519MLKEM768
+                    - CurveP384
     ```
 
     > [!WARNING]
@@ -99,10 +99,10 @@ Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but add
 
     ```yaml
     cilium:
-      encryption:
-        enabled: true
-        type: wireguard
-        nodeEncryption: false
+        encryption:
+            enabled: true
+            type: wireguard
+            nodeEncryption: false
     ```
 
 2. **Verify encryption status** after ArgoCD sync:
@@ -116,7 +116,7 @@ Traefik `v3.8.0` negotiates `X25519MLKEM768` automatically over TLS 1.3, but add
 3. **Official References:**
     - [Cilium Transparent Encryption Overview](https://docs.cilium.io/en/stable/security/network/encryption/)
     - [Cilium WireGuard Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-wireguard/)
-    - [Cilium IPsec Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-ipsec/) *(for comparison)*
+    - [Cilium IPsec Transparent Encryption](https://docs.cilium.io/en/stable/security/network/encryption-ipsec/) _(for comparison)_
 
 ---
 
@@ -157,24 +157,24 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 
 #### Current Workstation SSH Key Inventory
 
-| Key | Algorithm | Targets / Usage | At-Rest Encryption | Rotation Target |
-| :--- | :--- | :--- | :--- | :--- |
-| `id_ecdsa_521_github` | ECDSA P-521 (`nistp521`) | `github.com` | Passphrase + macOS Keychain | Keep `nistp521` until GitHub supports `ssh-mldsa44-ed25519` |
-| `id_ecdsa_521_gitea` | ECDSA P-521 (`nistp521`) | `gitea.alexlebens.dev` | Passphrase + macOS Keychain | Keep `nistp521` until Gitea / Go `x/crypto/ssh` supports `ssh-mldsa44-ed25519` |
-| `id_ecdsa_521_host` (+ `-cert.pub`) | ECDSA P-521 (`nistp521`) | `ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp` | Passphrase + macOS Keychain | Rotate to `mldsa44-ed25519` once hosts reach OpenSSH 10.6+ |
-| *(Archived in `~/.ssh/old-keys/`)* | RSA-3072 / Ed25519 | `id_rsa_host`, `id_rsa_vault` (OpenBao CA backup), `id_ed25519_*`, `id_gitea_periphery` | Retired | Replaced by `id_ecdsa_521_*` (no ECC ≤ 256-bit in active use) |
+| Key                                 | Algorithm                | Targets / Usage                                                                         | At-Rest Encryption          | Rotation Target                                                                |
+| :---------------------------------- | :----------------------- | :-------------------------------------------------------------------------------------- | :-------------------------- | :----------------------------------------------------------------------------- |
+| `id_ecdsa_521_github`               | ECDSA P-521 (`nistp521`) | `github.com`                                                                            | Passphrase + macOS Keychain | Keep `nistp521` until GitHub supports `ssh-mldsa44-ed25519`                    |
+| `id_ecdsa_521_gitea`                | ECDSA P-521 (`nistp521`) | `gitea.alexlebens.dev`                                                                  | Passphrase + macOS Keychain | Keep `nistp521` until Gitea / Go `x/crypto/ssh` supports `ssh-mldsa44-ed25519` |
+| `id_ecdsa_521_host` (+ `-cert.pub`) | ECDSA P-521 (`nistp521`) | `ps02sn`, `ps08rp`, `ps09rp`, `pd05wd`, `ps10rp`                                        | Passphrase + macOS Keychain | Rotate to `mldsa44-ed25519` once hosts reach OpenSSH 10.6+                     |
+| _(Archived in `~/.ssh/old-keys/`)_  | RSA-3072 / Ed25519       | `id_rsa_host`, `id_rsa_vault` (OpenBao CA backup), `id_ed25519_*`, `id_gitea_periphery` | Retired                     | Replaced by `id_ecdsa_521_*` (no ECC ≤ 256-bit in active use)                  |
 
 #### Homelab Host OpenSSH & PQ Readiness
 
-| Host | Remote OpenSSH Version | Active KEX (with macOS Override) | `mldsa44-ed25519` Ready? | Upgrade Path |
-| :--- | :--- | :--- | :--- | :--- |
-| `pikvm` | `OpenSSH_10.3` (Arch / PiKVM) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Run `pikvm-update` once Arch/PiKVM ships OpenSSH 10.6+ (likely first host ready) |
-| `pd05wd` | `OpenSSH_10.2p1` (Ubuntu) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Keep `apt` updated; upgrade to next Ubuntu release / OpenSSH 10.6+ when available |
-| `unifi` | `OpenSSH_10.0p2` (Debian 13) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Managed via UniFi OS firmware updates |
-| `ps08rp` | `OpenSSH_10.0p2` (Debian 13) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Upgraded to Debian 13 (Trixie); watch for Debian 14 / backports for OpenSSH `10.6+` |
-| `ps09rp` | `OpenSSH_10.0p2` (Debian 13) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Upgraded to Debian 13 (Trixie); watch for Debian 14 / backports for OpenSSH `10.6+` |
-| `ps10rp` | `OpenSSH_10.0p2` (Debian 13) | `mlkem768x25519-sha256` | **No** (needs 10.6+) | Upgraded to Debian 13 (Trixie); watch for Debian 14 / backports for OpenSSH `10.6+` |
-| `ps02sn` | `OpenSSH_8.2` (Synology DSM) | `curve25519-sha256` (classical) | **No** (needs 10.6+) | Blocked on Synology DSM OpenSSH updates; keep SSH restricted to LAN/Tailscale and use Ed25519 |
+| Host     | Remote OpenSSH Version        | Active KEX (with macOS Override) | `mldsa44-ed25519` Ready? | Upgrade Path                                                                                  |
+| :------- | :---------------------------- | :------------------------------- | :----------------------- | :-------------------------------------------------------------------------------------------- |
+| `pikvm`  | `OpenSSH_10.3` (Arch / PiKVM) | `mlkem768x25519-sha256`          | **No** (needs 10.6+)     | Run `pikvm-update` once Arch/PiKVM ships OpenSSH 10.6+ (likely first host ready)              |
+| `pd05wd` | `OpenSSH_10.2p1` (Ubuntu)     | `mlkem768x25519-sha256`          | **No** (needs 10.6+)     | Keep `apt` updated; upgrade to next Ubuntu release / OpenSSH 10.6+ when available             |
+| `unifi`  | `OpenSSH_10.0p2` (Debian 13)  | `mlkem768x25519-sha256`          | **No** (needs 10.6+)     | Managed via UniFi OS firmware updates                                                         |
+| `ps08rp` | `OpenSSH_10.0p2` (Debian 13)  | `mlkem768x25519-sha256`          | **No** (needs 10.6+)     | Upgraded to Debian 13 (Trixie); watch for Debian 14 / backports for OpenSSH `10.6+`           |
+| `ps09rp` | `OpenSSH_10.0p2` (Debian 13)  | `mlkem768x25519-sha256`          | **No** (needs 10.6+)     | Upgraded to Debian 13 (Trixie); watch for Debian 14 / backports for OpenSSH `10.6+`           |
+| `ps10rp` | `OpenSSH_10.0p2` (Debian 13)  | `mlkem768x25519-sha256`          | **No** (needs 10.6+)     | Upgraded to Debian 13 (Trixie); watch for Debian 14 / backports for OpenSSH `10.6+`           |
+| `ps02sn` | `OpenSSH_8.2` (Synology DSM)  | `curve25519-sha256` (classical)  | **No** (needs 10.6+)     | Blocked on Synology DSM OpenSSH updates; keep SSH restricted to LAN/Tailscale and use Ed25519 |
 
 1. **Override macOS's classical KEX preference in `~/.ssh/config`:**
 
@@ -225,7 +225,6 @@ OpenBao's storage backend already uses quantum-resistant AES-256-GCM, but its cl
 
     > [!IMPORTANT]
     > **Upgrade to OpenSSH 10.6+ before generating PQ user keys.** Local `OpenSSH_10.5p1` uses the experimental `ssh-mldsa44-ed25519@openssh.com` key format. OpenSSH 10.6 standardized this to `ssh-mldsa44-ed25519` (without the `@openssh.com` suffix), and keys created on 10.5 must be regenerated for 10.6+. Both client and server must run OpenSSH 10.6+.
-
     1. **Verify `ssh-mldsa44-ed25519` support** on the workstation (e.g., via `brew install openssh` if macOS still ships 10.5p1) and each target host:
 
         ```bash

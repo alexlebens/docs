@@ -88,24 +88,24 @@ Instruct the model to return a concise, structured markdown response:
 
 To stay aligned with [Workflows & Automation](../Configuration/workflows.md) and the planned [GitLab & Kargo Migration Plan](gitlab-kargo-migration.md), keep all logic inside a single Python script (e.g., `infrastructure/.gitea/scripts/renovate-breaking-check.py`) with a thin forge adapter for reading PR/MR metadata and upserting comments.
 
-| Aspect                    | Gitea Actions (Current)                                                                        | GitLab CI (Target)                                                                                  |
-| :------------------------ | :--------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
-| **Trigger**               | `on: pull_request: [opened, edited, synchronize]`                                              | `rules: - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^renovate\//'` |
-| **PR/MR Body Access**     | Available directly via `github.event.pull_request.body` or Gitea REST API                      | Fetched inside the job via GitLab REST API (`/api/v4/projects/:id/merge_requests/:iid`)             |
-| **Comment Upsert**        | Reuse `pr-gitea.py` or Gitea Issues Comments API (`/api/v1/repos/:owner/:repo/issues/:id/comments`) | GitLab MR Notes API (`/api/v4/projects/:id/merge_requests/:iid/notes`)                              |
-| **Secret Injection**      | Projected K8s ServiceAccount token → [OpenBao](../../Applications/cl01tl/openbao.md)           | GitLab native OIDC `id_tokens:` → [OpenBao](../../Applications/cl01tl/openbao.md) JWT auth            |
+| Aspect                | Gitea Actions (Current)                                                                             | GitLab CI (Target)                                                                                                     |
+| :-------------------- | :-------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| **Trigger**           | `on: pull_request: [opened, edited, synchronize]`                                                   | `rules: - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^renovate\//'` |
+| **PR/MR Body Access** | Available directly via `github.event.pull_request.body` or Gitea REST API                           | Fetched inside the job via GitLab REST API (`/api/v4/projects/:id/merge_requests/:iid`)                                |
+| **Comment Upsert**    | Reuse `pr-gitea.py` or Gitea Issues Comments API (`/api/v1/repos/:owner/:repo/issues/:id/comments`) | GitLab MR Notes API (`/api/v4/projects/:id/merge_requests/:iid/notes`)                                                 |
+| **Secret Injection**  | Projected K8s ServiceAccount token → [OpenBao](../../Applications/cl01tl/openbao.md)                | GitLab native OIDC `id_tokens:` → [OpenBao](../../Applications/cl01tl/openbao.md) JWT auth                             |
 
 ---
 
 ## Security & Edge-Case Mitigations
 
-| Risk / Edge Case                         | Mitigation                                                                                                                                                   |
-| :--------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Prompt injection via changelogs**      | Upstream release notes are untrusted input. Isolate the job with least privilege: read-only repo checkout, PR-comment-only token, and no cluster/vault write credentials. Wrap changelog text in explicit data delimiters in the prompt. |
-| **Rebase & edit spam**                   | Renovate frequently edits PRs on rebase or dashboard updates. Hashing `(release_notes + diff + config)` in the comment marker prevents redundant Bifrost calls. |
-| **Truncated or missing release notes**   | Renovate occasionally truncates long changelogs or omits notes on multi-version jumps. In Phase 2, fall back to querying GitHub Releases between `oldVersion..newVersion` when the PR body only contains a link. |
-| **Missed breaking changes**              | Relying solely on `"Breaking"` misses upstreams that use `Migration`, `Removed`, `⚠️`, or Conventional Commit `!:` syntax. Combine a keyword regex with major-version detection. |
-| **Token bloat / noisy context**          | Restrict context to the changed app directory (`values.yaml`, `Chart.yaml`, templates/compose) and enforce a character cap before sending to Bifrost.        |
+| Risk / Edge Case                       | Mitigation                                                                                                                                                                                                                               |
+| :------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Prompt injection via changelogs**    | Upstream release notes are untrusted input. Isolate the job with least privilege: read-only repo checkout, PR-comment-only token, and no cluster/vault write credentials. Wrap changelog text in explicit data delimiters in the prompt. |
+| **Rebase & edit spam**                 | Renovate frequently edits PRs on rebase or dashboard updates. Hashing `(release_notes + diff + config)` in the comment marker prevents redundant Bifrost calls.                                                                          |
+| **Truncated or missing release notes** | Renovate occasionally truncates long changelogs or omits notes on multi-version jumps. In Phase 2, fall back to querying GitHub Releases between `oldVersion..newVersion` when the PR body only contains a link.                         |
+| **Missed breaking changes**            | Relying solely on `"Breaking"` misses upstreams that use `Migration`, `Removed`, `⚠️`, or Conventional Commit `!:` syntax. Combine a keyword regex with major-version detection.                                                         |
+| **Token bloat / noisy context**        | Restrict context to the changed app directory (`values.yaml`, `Chart.yaml`, templates/compose) and enforce a character cap before sending to Bifrost.                                                                                    |
 
 ---
 

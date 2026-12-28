@@ -51,8 +51,8 @@ The NVME is used by the OS, Ephemeral storage, and fast [TopoLVM](../../Applicat
 
 #### Connectivity & Ports
 
-| Type       | Value                                                                      |
-| :--------- | :------------------------------------------------------------------------- |
-| Networking | Intel Wi-Fi 6 AX201, Bluetooth 5.2, Intel i225-LM 2.5GbE                   |
-| Display    | 2x HDMI 2.0b, 2x DisplayPort 1.4a via Type-C (up to 4 displays)            |
-| Ports      | 1x Thunderbolt 4, 1x Thunderbolt 3, 3x USB 3.2 Gen 2 Type-A, 1x USB 2.0    |
+| Type       | Value                                                                   |
+| :--------- | :---------------------------------------------------------------------- |
+| Networking | Intel Wi-Fi 6 AX201, Bluetooth 5.2, Intel i225-LM 2.5GbE                |
+| Display    | 2x HDMI 2.0b, 2x DisplayPort 1.4a via Type-C (up to 4 displays)         |
+| Ports      | 1x Thunderbolt 4, 1x Thunderbolt 3, 3x USB 3.2 Gen 2 Type-A, 1x USB 2.0 |

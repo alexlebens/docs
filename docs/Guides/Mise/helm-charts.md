@@ -44,13 +44,13 @@ mise run check-chart <chart-name> --step <repos|build|lint|ct|trivy|kubeconform|
 
 ### Multi-Chart Helm Tasks
 
-| Command | Description |
-| :--- | :--- |
-| `mise run helm:plugins` | Install required Helm plugins (`cm-push`, `unittest`) |
-| `mise run helm:repo` | Discover and register Helm repositories required by chart dependencies |
-| `mise run helm:dep` | Build or update Helm chart dependencies |
-| `mise run helm:lint` | Lint Helm charts and run `helm unittest` |
-| `mise run helm:build` | Update repositories, build dependencies, and lint Helm charts |
+| Command                 | Description                                                            |
+| :---------------------- | :--------------------------------------------------------------------- |
+| `mise run helm:plugins` | Install required Helm plugins (`cm-push`, `unittest`)                  |
+| `mise run helm:repo`    | Discover and register Helm repositories required by chart dependencies |
+| `mise run helm:dep`     | Build or update Helm chart dependencies                                |
+| `mise run helm:lint`    | Lint Helm charts and run `helm unittest`                               |
+| `mise run helm:build`   | Update repositories, build dependencies, and lint Helm charts          |
 
 ---
 

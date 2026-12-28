@@ -33,10 +33,10 @@ flowchart LR
 
 ## Reference Matrix
 
-| Workload | Node (Current) | USB Device | NFD Label (`nodeSelector`) | Extended Resource (`devic.es/*`) | Kernel / Schematic Requirement |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| [`nut-server`](../../Applications/cl02tl/nut-server.md) | `talos-3tr-xue` (`10.238.0.22`) | Eaton 5PX 1500RT G2 UPS (`0463:ffff`) | `eaton.feature.node.kubernetes.io/ups: "true"` | `devic.es/eaton-ups: "1"` | Built-in USB HID (`usbhid`) |
-| [`mediamtx`](../../Applications/cl02tl/mediamtx.md) | `talos-itp-e01` (`10.238.0.21`) | USB Microphone (`A28`, ALSA `/dev/snd`) | `usb.feature.node.kubernetes.io/audio: "true"` | `devic.es/capture: "1"` | `siderolabs/usb-audio-drivers` + `snd-usb-audio` |
+| Workload                                                | Node (Current)                  | USB Device                              | NFD Label (`nodeSelector`)                     | Extended Resource (`devic.es/*`) | Kernel / Schematic Requirement                   |
+| :------------------------------------------------------ | :------------------------------ | :-------------------------------------- | :--------------------------------------------- | :------------------------------- | :----------------------------------------------- |
+| [`nut-server`](../../Applications/cl02tl/nut-server.md) | `talos-3tr-xue` (`10.238.0.22`) | Eaton 5PX 1500RT G2 UPS (`0463:ffff`)   | `eaton.feature.node.kubernetes.io/ups: "true"` | `devic.es/eaton-ups: "1"`        | Built-in USB HID (`usbhid`)                      |
+| [`mediamtx`](../../Applications/cl02tl/mediamtx.md)     | `talos-itp-e01` (`10.238.0.21`) | USB Microphone (`A28`, ALSA `/dev/snd`) | `usb.feature.node.kubernetes.io/audio: "true"` | `devic.es/capture: "1"`          | `siderolabs/usb-audio-drivers` + `snd-usb-audio` |
 
 ---
 

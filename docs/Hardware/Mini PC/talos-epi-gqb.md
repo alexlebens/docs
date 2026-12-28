@@ -21,10 +21,10 @@ The NVMe drive is used by the OS, Ephemeral storage (`150 GiB`), and [TopoLVM](.
 
 ### Installed Components
 
-| Component        | Model                                   | Description                                         |
-| :--------------- | :-------------------------------------- | :-------------------------------------------------- |
-| **Memory**       | Samsung 32GB DDR4 (`M471A4G43MB1-CTD`)  | Single 32GB DDR4-2666 SO-DIMM                       |
-| **NVMe Storage** | TeamGroup 500GB NVMe (`TM8FPK500G`)     | M.2 NVMe SSD for OS, ephemeral, and TopoLVM storage |
+| Component        | Model                                  | Description                                         |
+| :--------------- | :------------------------------------- | :-------------------------------------------------- |
+| **Memory**       | Samsung 32GB DDR4 (`M471A4G43MB1-CTD`) | Single 32GB DDR4-2666 SO-DIMM                       |
+| **NVMe Storage** | TeamGroup 500GB NVMe (`TM8FPK500G`)    | M.2 NVMe SSD for OS, ephemeral, and TopoLVM storage |
 
 ## Vendor Information
 

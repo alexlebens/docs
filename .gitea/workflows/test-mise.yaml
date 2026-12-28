@@ -49,4 +49,3 @@ jobs:
           actions:
             '[{"action": "view", "label": "View Run", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository
             }}/actions/runs/${{ github.run_id }}", "clear": true}]'
-

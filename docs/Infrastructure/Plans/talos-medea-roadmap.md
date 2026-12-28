@@ -26,22 +26,22 @@ The previous plan moved the homelab to new Fedora CoreOS clusters (`cl02fd` and 
 - **PXE boot work carried over.** The out-of-band PXE work (`dnsmasq` + static HTTP on `ps02sn`, UniFi network boot) is OS-agnostic and carries over to Talos. See [cl02tl Raspberry Pi PXE Boot & Stateless Offload](cl02tl-rpi-pxe-boot.md).
 - **Medea OS is the planned future OS**, adopted only if the criteria below are met.
 
-| Cluster | Hardware | Arch | OS | Role |
-| :--- | :--- | :--- | :--- | :--- |
-| `cl01tl` | 5× Intel NUC (3 control planes + 2 workers; 2 NUCs not yet installed) | `amd64` | Talos Linux (installed to disk) | Production; **ArgoCD hub** |
-| `cl02tl` | 5× Raspberry Pi 4 (3 control planes + 2 workers) | `arm64` | Talos Linux (installed to SD/USB) | Stateless / out-of-band workloads; ArgoCD spoke |
+| Cluster  | Hardware                                                              | Arch    | OS                                | Role                                            |
+| :------- | :-------------------------------------------------------------------- | :------ | :-------------------------------- | :---------------------------------------------- |
+| `cl01tl` | 5× Intel NUC (3 control planes + 2 workers; 2 NUCs not yet installed) | `amd64` | Talos Linux (installed to disk)   | Production; **ArgoCD hub**                      |
+| `cl02tl` | 5× Raspberry Pi 4 (3 control planes + 2 workers)                      | `arm64` | Talos Linux (installed to SD/USB) | Stateless / out-of-band workloads; ArgoCD spoke |
 
 ## What Is Retained from the Fedora CoreOS Plan
 
-| Item | Status on Talos |
-| :--- | :--- |
-| Out-of-band PXE stack on `ps02sn` | **Kept**, simplified: `dnsmasq` + Caddy static HTTP in `hosts/ps02sn/pxe/` replaces Matchbox (Talos needs no Ignition; nodes boot into maintenance mode and receive config manually via `talosctl apply-config --insecure`) |
-| Pi 4 EDK2 UEFI firmware + `ipxe-arm64.efi` + `autoexec.ipxe` | **Kept** (already staged on `ps02sn`) |
-| Per-cluster UniFi networks via `tofu/unifi/` (`cl01tl` VLAN 4, `cl02tl` VLAN 5, and `cl03tl` VLAN 6) | **Kept**, renamed `cl01tl` / `cl02tl` / `cl03tl` |
-| Multi-cluster network plan (unique pod CIDR, Cilium cluster id, BGP ASN, LB pool) | **Kept**, renamed `cl02tl` |
-| Hub-and-spoke ArgoCD | **Kept**; the hub stays on `cl01tl` (no `cl03` cluster) |
-| `cl03fd`, `cl04fd`, TopoLVM, Rook-Ceph relocation, staged app cutover | **Dropped** |
-| Butane/Ignition, K3s, SOPS render pipeline, Zincati, `os/fcos-base/`, `fcos:render`, `check:fcos` | **Dropped**; Talos machine configs from `talos-config` replace them |
+| Item                                                                                                 | Status on Talos                                                                                                                                                                                                             |
+| :--------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Out-of-band PXE stack on `ps02sn`                                                                    | **Kept**, simplified: `dnsmasq` + Caddy static HTTP in `hosts/ps02sn/pxe/` replaces Matchbox (Talos needs no Ignition; nodes boot into maintenance mode and receive config manually via `talosctl apply-config --insecure`) |
+| Pi 4 EDK2 UEFI firmware + `ipxe-arm64.efi` + `autoexec.ipxe`                                         | **Kept** (already staged on `ps02sn`)                                                                                                                                                                                       |
+| Per-cluster UniFi networks via `tofu/unifi/` (`cl01tl` VLAN 4, `cl02tl` VLAN 5, and `cl03tl` VLAN 6) | **Kept**, renamed `cl01tl` / `cl02tl` / `cl03tl`                                                                                                                                                                            |
+| Multi-cluster network plan (unique pod CIDR, Cilium cluster id, BGP ASN, LB pool)                    | **Kept**, renamed `cl02tl`                                                                                                                                                                                                  |
+| Hub-and-spoke ArgoCD                                                                                 | **Kept**; the hub stays on `cl01tl` (no `cl03` cluster)                                                                                                                                                                     |
+| `cl03fd`, `cl04fd`, TopoLVM, Rook-Ceph relocation, staged app cutover                                | **Dropped**                                                                                                                                                                                                                 |
+| Butane/Ignition, K3s, SOPS render pipeline, Zincati, `os/fcos-base/`, `fcos:render`, `check:fcos`    | **Dropped**; Talos machine configs from `talos-config` replace them                                                                                                                                                         |
 
 ## Suffix & Naming Policy
 

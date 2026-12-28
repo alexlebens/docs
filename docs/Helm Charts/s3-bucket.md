@@ -122,13 +122,13 @@ s3-bucket:
 
 When `s3-bucket` is enabled, an `ExternalSecret` renders `<bucket-name>-secret`:
 
-| Key                                           | Description          | Example Value                  |
-| --------------------------------------------- | -------------------- | ------------------------------ |
-| `AWS_ACCESS_KEY_ID` / `access-key-id`         | S3 Access Key ID     | `GKba387d079a794f1a4b4d2444`   |
-| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************`             |
-| `AWS_REGION` / `region`                       | S3 Region Identifier | `garage` / `us-east-005`       |
-| `ENDPOINT` / `endpoint`                       | S3 Service Endpoint  | `https://b.s3.alexlebens.dev`  |
-| `PATH_STYLE` / `path-style`                   | Force Path-Style S3  | `true` / `false`               |
+| Key                                           | Description          | Example Value                 |
+| --------------------------------------------- | -------------------- | ----------------------------- |
+| `AWS_ACCESS_KEY_ID` / `access-key-id`         | S3 Access Key ID     | `GKba387d079a794f1a4b4d2444`  |
+| `AWS_SECRET_ACCESS_KEY` / `secret-access-key` | S3 Secret Access Key | `****************`            |
+| `AWS_REGION` / `region`                       | S3 Region Identifier | `garage` / `us-east-005`      |
+| `ENDPOINT` / `endpoint`                       | S3 Service Endpoint  | `https://b.s3.alexlebens.dev` |
+| `PATH_STYLE` / `path-style`                   | Force Path-Style S3  | `true` / `false`              |
 
 ---
 

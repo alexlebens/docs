@@ -25,18 +25,18 @@ Cilium peers directly over Border Gateway Protocol (BGP) with the upstream physi
 
 BGP peering is established between each Kubernetes worker node and the UniFi UDM-Pro over standard TCP port 179:
 
-| Parameter            | Configuration      | Description                                          |
-| :------------------- | :----------------- | :--------------------------------------------------- |
-| **Local ASN**        | `64513`            | Autonomous System Number for Cilium worker nodes     |
-| **Peer ASN**         | `64512`            | Autonomous System Number for Ubiquiti UDM-Pro        |
+| Parameter            | Configuration      | Description                                             |
+| :------------------- | :----------------- | :------------------------------------------------------ |
+| **Local ASN**        | `64513`            | Autonomous System Number for Cilium worker nodes        |
+| **Peer ASN**         | `64512`            | Autonomous System Number for Ubiquiti UDM-Pro           |
 | **Peer Address**     | `10.236.0.1`       | Gateway IP of the UDM-Pro on the `cl01tl` VLAN 4 subnet |
-| **Transport Port**   | `179/TCP`          | Standard BGP peering port                            |
-| **Address Family**   | `ipv4` / `unicast` | IPv4 unicast routing table                           |
-| **Hold Time**        | `90s`              | Time before tearing down peering if keepalives cease |
-| **Keepalive Time**   | `30s`              | Frequency of BGP keepalive heartbeat packets         |
-| **Connect Retry**    | `120s`             | Retry interval if a connection attempt drops         |
-| **Graceful Restart** | Enabled (`120s`)   | Preserves forwarding state during agent restarts     |
-| **Node Scope**       | BGP peer nodes     | Selected via `bgp-peer=true` label                   |
+| **Transport Port**   | `179/TCP`          | Standard BGP peering port                               |
+| **Address Family**   | `ipv4` / `unicast` | IPv4 unicast routing table                              |
+| **Hold Time**        | `90s`              | Time before tearing down peering if keepalives cease    |
+| **Keepalive Time**   | `30s`              | Frequency of BGP keepalive heartbeat packets            |
+| **Connect Retry**    | `120s`             | Retry interval if a connection attempt drops            |
+| **Graceful Restart** | Enabled (`120s`)   | Preserves forwarding state during agent restarts        |
+| **Node Scope**       | BGP peer nodes     | Selected via `bgp-peer=true` label                      |
 
 > [!NOTE]
 > `cl01tl` runs on VLAN 4 (`10.236.0.0/24`) with `routingMode: native`, `autoDirectNodeRoutes: true`, and `directRoutingSkipUnreachable: true`. All 5 NUC nodes carry `bgp-peer=true, bgp-vlan=4` and peer with `10.236.0.1` via FRR dynamic `bgp listen range 10.236.0.0/24`.

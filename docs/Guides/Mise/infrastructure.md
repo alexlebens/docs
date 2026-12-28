@@ -50,30 +50,30 @@ mise run render <chart-name-or-path>
 
 ### Cluster-Wide Helm Tasks
 
-| Command | Description |
-| :--- | :--- |
-| `mise run helm:repo` | Discover and register Helm repositories required by chart dependencies |
-| `mise run helm:dep` | Build or update Helm chart dependencies |
-| `mise run helm:lint` | Lint Helm charts in the target cluster |
-| `mise run helm:build` | Update repositories, build dependencies, and lint Helm charts |
-| `mise run helm:render` | Render Helm chart templates to individual manifest files |
+| Command                | Description                                                            |
+| :--------------------- | :--------------------------------------------------------------------- |
+| `mise run helm:repo`   | Discover and register Helm repositories required by chart dependencies |
+| `mise run helm:dep`    | Build or update Helm chart dependencies                                |
+| `mise run helm:lint`   | Lint Helm charts in the target cluster                                 |
+| `mise run helm:build`  | Update repositories, build dependencies, and lint Helm charts          |
+| `mise run helm:render` | Render Helm chart templates to individual manifest files               |
 
 ---
 
 ## 3. Kubernetes & Application Diagnostics
 
-| Command | Description |
-| :--- | :--- |
-| `mise run kube:status` | Inspect namespace pod health, running images, and resource allocation |
-| `mise run kube:get-images` | List unique container images in a namespace (or all namespaces) |
-| `mise run kube:resource-capacity` | Display pod CPU/memory requests and utilization in a namespace |
-| `mise run kube:api-versions` | Fetch cluster API versions, kinds, and fingerprint for Helm |
-| `mise run kube:crd-hash` | Calculate SHA256 hash of cluster OpenAPI v3 schema index |
-| `mise run kube:generate-schemas` | Extract cluster CRD definitions and generate JSON schemas for `kubeconform` |
-| `mise run app:cnpg-reset` | Interactively inspect and reset failing CloudNativePG pods and PVCs |
-| `mise run app:cnpg-remediator` | Trigger an on-demand CNPG remediator CronJob run and stream logs |
-| `mise run app:rebalance-backups` | Rebalance and stagger VolSync, Postgres, and S3 backup schedules |
-| `mise run app:tofu-adopt-garage-bucket` | Adopt pre-existing Garage S3 buckets into OpenTofu remote state |
+| Command                                 | Description                                                                 |
+| :-------------------------------------- | :-------------------------------------------------------------------------- |
+| `mise run kube:status`                  | Inspect namespace pod health, running images, and resource allocation       |
+| `mise run kube:get-images`              | List unique container images in a namespace (or all namespaces)             |
+| `mise run kube:resource-capacity`       | Display pod CPU/memory requests and utilization in a namespace              |
+| `mise run kube:api-versions`            | Fetch cluster API versions, kinds, and fingerprint for Helm                 |
+| `mise run kube:crd-hash`                | Calculate SHA256 hash of cluster OpenAPI v3 schema index                    |
+| `mise run kube:generate-schemas`        | Extract cluster CRD definitions and generate JSON schemas for `kubeconform` |
+| `mise run app:cnpg-reset`               | Interactively inspect and reset failing CloudNativePG pods and PVCs         |
+| `mise run app:cnpg-remediator`          | Trigger an on-demand CNPG remediator CronJob run and stream logs            |
+| `mise run app:rebalance-backups`        | Rebalance and stagger VolSync, Postgres, and S3 backup schedules            |
+| `mise run app:tofu-adopt-garage-bucket` | Adopt pre-existing Garage S3 buckets into OpenTofu remote state             |
 
 ---
 
@@ -113,17 +113,17 @@ mise run test:watch
 
 ### Linting & Security Checks
 
-| Command | Description |
-| :--- | :--- |
-| `mise run check:bash` | Lint Bash tasks and libraries with `shellcheck` |
-| `mise run check:python` | Lint and format-check Python tasks, libraries, and tests with `ruff` |
-| `mise run check:prettier` | Check formatting of repository files with `prettier --check .` |
-| `mise run check:workflows` | Validate Gitea Actions workflows with `arbitre` |
-| `mise run check:docker` | Validate, lint (`dclint`), and Trivy-scan a Docker Compose directory |
-| `mise run check:tofu` | Format-check, validate, and Trivy-scan OpenTofu configurations |
-| `mise run check:kubeconform` | Validate rendered Helm manifests using `kubeconform` |
-| `mise run check:kubectl` | Perform server-side Kubernetes API dry-run validation |
-| `mise run check:trivy` | Scan rendered Helm manifests with `trivy` |
+| Command                      | Description                                                          |
+| :--------------------------- | :------------------------------------------------------------------- |
+| `mise run check:bash`        | Lint Bash tasks and libraries with `shellcheck`                      |
+| `mise run check:python`      | Lint and format-check Python tasks, libraries, and tests with `ruff` |
+| `mise run check:prettier`    | Check formatting of repository files with `prettier --check .`       |
+| `mise run check:workflows`   | Validate Gitea Actions workflows with `arbitre`                      |
+| `mise run check:docker`      | Validate, lint (`dclint`), and Trivy-scan a Docker Compose directory |
+| `mise run check:tofu`        | Format-check, validate, and Trivy-scan OpenTofu configurations       |
+| `mise run check:kubeconform` | Validate rendered Helm manifests using `kubeconform`                 |
+| `mise run check:kubectl`     | Perform server-side Kubernetes API dry-run validation                |
+| `mise run check:trivy`       | Scan rendered Helm manifests with `trivy`                            |
 
 > [!NOTE]
 > Tasks prefixed with `gitea:` (`gitea:argocd-diff`, `gitea:detect-*`, `gitea:harbor-warm`, `gitea:pr`, `gitea:prepare-manifest-pr`, `gitea:release-models`) are designed for Gitea Actions CI workflows.

@@ -22,34 +22,34 @@ Decoupling Gateway API CRDs from controller bundles like `traefik-crds` prevents
 
 ## Values
 
-| Key       | Type     | Default      | Description                                                               |
-| :-------- | :------- | :----------- | :------------------------------------------------------------------------ |
+| Key       | Type     | Default      | Description                                                                 |
+| :-------- | :------- | :----------- | :-------------------------------------------------------------------------- |
 | `enabled` | `bool`   | `true`       | Enable rendering of Gateway API CRDs and `safe-upgrades` admission policies |
-| `channel` | `string` | `"standard"` | Release channel to install (`"standard"` or `"experimental"`)             |
+| `channel` | `string` | `"standard"` | Release channel to install (`"standard"` or `"experimental"`)               |
 
 ## Usage Example
 
 ```yaml
 dependencies:
-  - name: gateway-api
-    repository: oci://harbor.alexlebens.dev/helm-charts
-    version: 1.0.0
+    - name: gateway-api
+      repository: oci://harbor.alexlebens.dev/helm-charts
+      version: 1.0.0
 ```
 
 ```yaml
 gateway-api:
-  enabled: true
-  channel: standard
+    enabled: true
+    channel: standard
 ```
 
 When deploying alongside `traefik`, disable Gateway API CRD management in `traefik-crds`:
 
 ```yaml
 traefik-crds:
-  enabled: true
-  traefik: false
-  gatewayAPI: false
-  gatewayAPIExperimental: false
+    enabled: true
+    traefik: false
+    gatewayAPI: false
+    gatewayAPIExperimental: false
 ```
 
 ## Sources

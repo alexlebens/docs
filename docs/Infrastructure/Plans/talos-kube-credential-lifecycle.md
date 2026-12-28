@@ -53,14 +53,14 @@ flowchart TD
 
 Verified live against `cl01tl` and `cl02tl` control planes:
 
-| Cluster  | CA                                 | Algorithm                     | Valid From   | Expires          |
-| :------- | :--------------------------------- | :---------------------------- | :----------- | :--------------- |
-| `cl01tl` | Talos API (`O=talos`)              | `Ed25519`                     | ~Mar 2025    | ~Feb 2035 (10yr) |
-| `cl01tl` | Kubernetes (`O=kubernetes`)        | `ECDSA P-256` (`prime256v1`)  | Mar 2, 2025  | Feb 28, 2035     |
-| `cl01tl` | etcd                               | `ECDSA P-256` (`prime256v1`)  | ~Mar 2025    | ~Feb 2035 (10yr) |
-| `cl02tl` | Talos API (`O=talos`)              | `Ed25519`                     | ~Dec 2026    | ~Dec 2036 (10yr) |
-| `cl02tl` | Kubernetes (`O=kubernetes`)        | `ECDSA P-256` (`prime256v1`)  | Dec 13, 2026 | Dec 10, 2036     |
-| `cl02tl` | etcd                               | `ECDSA P-256` (`prime256v1`)  | ~Dec 2026    | ~Dec 2036 (10yr) |
+| Cluster  | CA                          | Algorithm                    | Valid From   | Expires          |
+| :------- | :-------------------------- | :--------------------------- | :----------- | :--------------- |
+| `cl01tl` | Talos API (`O=talos`)       | `Ed25519`                    | ~Mar 2025    | ~Feb 2035 (10yr) |
+| `cl01tl` | Kubernetes (`O=kubernetes`) | `ECDSA P-256` (`prime256v1`) | Mar 2, 2025  | Feb 28, 2035     |
+| `cl01tl` | etcd                        | `ECDSA P-256` (`prime256v1`) | ~Mar 2025    | ~Feb 2035 (10yr) |
+| `cl02tl` | Talos API (`O=talos`)       | `Ed25519`                    | ~Dec 2026    | ~Dec 2036 (10yr) |
+| `cl02tl` | Kubernetes (`O=kubernetes`) | `ECDSA P-256` (`prime256v1`) | Dec 13, 2026 | Dec 10, 2036     |
+| `cl02tl` | etcd                        | `ECDSA P-256` (`prime256v1`) | ~Dec 2026    | ~Dec 2036 (10yr) |
 
 **Auto-rotated server certificates (no action required):**
 
@@ -75,24 +75,24 @@ Verified live against `cl01tl` and `cl02tl` control planes:
 
 ### `talosconfig` Inventory
 
-| Consumer / Location | Context / Role | Auth Mechanism | TTL / Rotation | Target Action |
-| :-- | :-- | :-- | :-- | :-- |
-| Host `~/.talos/config` | `cl01tl`, `cl02tl` (`os:admin`) | Static mTLS cert (`talos:creds:talosconfig`) | **1 year** (annual refresh) | Automate with `talos:creds:refresh` |
-| Dev container `~/.talos/config` | `reader@cl01tl`, `reader@cl02tl` (`os:reader`) | Static mTLS cert | **1 year** (annual refresh) | Automate with `talos:creds:refresh` |
-| OpenBao `/cl01tl/talos/talosconfig` (`config` key) | `cl01tl` `etcd-defrag` CronJobs (`SecretProviderClass/talos-etcd-defrag-config`) | Static mTLS cert | **1 year** (annual refresh) | Automate with `talos:creds:refresh` (`bao kv put`) |
-| OpenBao `/cl02tl/talos/talosconfig` (`config` key) | `cl02tl` `etcd-defrag` CronJobs (`ExternalSecret/talos-etcd-defrag-config`) | Static mTLS cert (created Dec 2026) | **1 year** (annual refresh) | Automate with `talos:creds:refresh` (`bao kv put`) |
-| OpenBao `/cl01tl/talos/talosconfig` (`read-config` key) | LibreChat `talos-mcp` (`ExternalSecret/librechat-talosconfig`, `os:reader`) | Static mTLS cert | **1 year** (annual refresh) | **Transition to `talos.dev/v1alpha1` `ServiceAccount`** |
-| In-cluster `talos-backup-secrets` (`talos` ns on `cl01tl` & `cl02tl`) | `etcd-backup` CronJobs (`os:etcd:backup`) | `talos.dev/v1alpha1` `ServiceAccount` | **Auto-rotated by Talos** | Keep as-is (reference pattern) |
+| Consumer / Location                                                   | Context / Role                                                                   | Auth Mechanism                               | TTL / Rotation              | Target Action                                           |
+| :-------------------------------------------------------------------- | :------------------------------------------------------------------------------- | :------------------------------------------- | :-------------------------- | :------------------------------------------------------ |
+| Host `~/.talos/config`                                                | `cl01tl`, `cl02tl` (`os:admin`)                                                  | Static mTLS cert (`talos:creds:talosconfig`) | **1 year** (annual refresh) | Automate with `talos:creds:refresh`                     |
+| Dev container `~/.talos/config`                                       | `reader@cl01tl`, `reader@cl02tl` (`os:reader`)                                   | Static mTLS cert                             | **1 year** (annual refresh) | Automate with `talos:creds:refresh`                     |
+| OpenBao `/cl01tl/talos/talosconfig` (`config` key)                    | `cl01tl` `etcd-defrag` CronJobs (`SecretProviderClass/talos-etcd-defrag-config`) | Static mTLS cert                             | **1 year** (annual refresh) | Automate with `talos:creds:refresh` (`bao kv put`)      |
+| OpenBao `/cl02tl/talos/talosconfig` (`config` key)                    | `cl02tl` `etcd-defrag` CronJobs (`ExternalSecret/talos-etcd-defrag-config`)      | Static mTLS cert (created Dec 2026)          | **1 year** (annual refresh) | Automate with `talos:creds:refresh` (`bao kv put`)      |
+| OpenBao `/cl01tl/talos/talosconfig` (`read-config` key)               | LibreChat `talos-mcp` (`ExternalSecret/librechat-talosconfig`, `os:reader`)      | Static mTLS cert                             | **1 year** (annual refresh) | **Transition to `talos.dev/v1alpha1` `ServiceAccount`** |
+| In-cluster `talos-backup-secrets` (`talos` ns on `cl01tl` & `cl02tl`) | `etcd-backup` CronJobs (`os:etcd:backup`)                                        | `talos.dev/v1alpha1` `ServiceAccount`        | **Auto-rotated by Talos**   | Keep as-is (reference pattern)                          |
 
 ### `kubeconfig` Inventory
 
-| Consumer / Location | Context / Identity | Auth Mechanism | TTL / Rotation | Target Action |
-| :-- | :-- | :-- | :-- | :-- |
-| Host `~/.kube/config` | `admin@cl01tl`, `admin@cl02tl` (`system:masters`) | Static mTLS cert (`talos:creds:kubeconfig`) | **1 year** (annual refresh) | **Transition daily use to `kubelogin` OIDC**; keep `admin@*` as break-glass via `talos:creds:refresh` |
-| Dev container `~/.kube/config` | `agent-readonly@cl01tl`, `agent-readonly@cl02tl` (`ClusterRole/agent-readonly` in `talos` ns, `automountServiceAccountToken: false`) | Bounded `TokenRequest` JWT | Bounded (audit exact `exp`) | Refresh via `talos:creds:refresh` |
-| Gitea Actions `KUBECONFIG_BUILDX` (`release-runner-image.yaml`) | `buildx-runner` (`Role/buildx-runner` in `gitea` ns) | `Secret/buildx-runner-token` (`kubernetes.io/service-account-token`) | **Non-expiring** (unless CA/key rotates) | Keep as-is |
-| Gitea Actions `KUBECONFIG` / `KUBECONFIG_CL01TL`, `KUBECONFIG_CL02TL`, `KUBECONFIG_CL03TL` (`test-chart.yaml`, `render-manifests.yaml`, `sync-kargo-api-versions.yaml`) | Read-only CRD schema & API version sync | **Audit required** (SA token vs. admin cert) | TBD after audit | **Transition to least-privilege read-only SA token** if using an admin cert |
-| Hub ArgoCD spoke credential (`cl02tl`) | `argocd-manager` | `Secret/argocd-manager-token` (`kubernetes.io/service-account-token`) | **Non-expiring** (unless CA/key rotates) | Keep as-is |
+| Consumer / Location                                                                                                                                                     | Context / Identity                                                                                                                   | Auth Mechanism                                                        | TTL / Rotation                           | Target Action                                                                                         |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------- | :--------------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| Host `~/.kube/config`                                                                                                                                                   | `admin@cl01tl`, `admin@cl02tl` (`system:masters`)                                                                                    | Static mTLS cert (`talos:creds:kubeconfig`)                           | **1 year** (annual refresh)              | **Transition daily use to `kubelogin` OIDC**; keep `admin@*` as break-glass via `talos:creds:refresh` |
+| Dev container `~/.kube/config`                                                                                                                                          | `agent-readonly@cl01tl`, `agent-readonly@cl02tl` (`ClusterRole/agent-readonly` in `talos` ns, `automountServiceAccountToken: false`) | Bounded `TokenRequest` JWT                                            | Bounded (audit exact `exp`)              | Refresh via `talos:creds:refresh`                                                                     |
+| Gitea Actions `KUBECONFIG_BUILDX` (`release-runner-image.yaml`)                                                                                                         | `buildx-runner` (`Role/buildx-runner` in `gitea` ns)                                                                                 | `Secret/buildx-runner-token` (`kubernetes.io/service-account-token`)  | **Non-expiring** (unless CA/key rotates) | Keep as-is                                                                                            |
+| Gitea Actions `KUBECONFIG` / `KUBECONFIG_CL01TL`, `KUBECONFIG_CL02TL`, `KUBECONFIG_CL03TL` (`test-chart.yaml`, `render-manifests.yaml`, `sync-kargo-api-versions.yaml`) | Read-only CRD schema & API version sync                                                                                              | **Audit required** (SA token vs. admin cert)                          | TBD after audit                          | **Transition to least-privilege read-only SA token** if using an admin cert                           |
+| Hub ArgoCD spoke credential (`cl02tl`)                                                                                                                                  | `argocd-manager`                                                                                                                     | `Secret/argocd-manager-token` (`kubernetes.io/service-account-token`) | **Non-expiring** (unless CA/key rotates) | Keep as-is                                                                                            |
 
 > [!IMPORTANT]
 > `cl01tl` was bootstrapped in March 2025, so any static 1-year client certificates issued or refreshed around January 2026 will expire soon. `cl02tl` was bootstrapped in December 2026, so its 1-year client certificates remain valid until December 2027.
@@ -165,11 +165,11 @@ Add two host-side tasks under `infrastructure/.mise/tasks/talos/creds/` alongsid
 
 **Alternatives considered and rejected:**
 
-| Approach | Reason Rejected |
-| :-- | :-- |
-| **Sidero Omni** | BSL-licensed commercial product; rejected in [Talos Platform Roadmap & Medea OS](talos-medea-roadmap.md). |
-| **OpenBao PKI Engine** | Talos owns its own root CA inside `secrets.sops.yaml`; importing Talos CA private keys into OpenBao splits the source of truth and expands blast radius. |
-| **OpenTofu (`siderolabs/talos` + `hashicorp/vault`)** | Forces feeding `secrets.sops.yaml` into OpenTofu state, duplicating secret storage already managed cleanly by `mise` + SOPS + `bao`. |
+| Approach                                              | Reason Rejected                                                                                                                                          |
+| :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sidero Omni**                                       | BSL-licensed commercial product; rejected in [Talos Platform Roadmap & Medea OS](talos-medea-roadmap.md).                                                |
+| **OpenBao PKI Engine**                                | Talos owns its own root CA inside `secrets.sops.yaml`; importing Talos CA private keys into OpenBao splits the source of truth and expands blast radius. |
+| **OpenTofu (`siderolabs/talos` + `hashicorp/vault`)** | Forces feeding `secrets.sops.yaml` into OpenTofu state, duplicating secret storage already managed cleanly by `mise` + SOPS + `bao`.                     |
 
 > [!TIP]
 > Add a **recurring annual Kaneo task** (or a lightweight Prometheus/Alertmanager check exporting OpenBao/host cert expiry) scheduled 30 days ahead of renewal so `talos:creds:status` is never forgotten.

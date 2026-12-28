@@ -90,13 +90,13 @@ mise run test
 
 ### Individual Check Tasks
 
-| Command | Description |
-| :--- | :--- |
-| `mise run check:format` | Verify formatting with Prettier (`bun run format:check`) |
-| `mise run check:lint` | Run ESLint across `src/` (`bun run lint`) |
-| `mise run check:astro` | Typecheck Astro and TypeScript components (`bun run check`) |
-| `mise run build` | Build production site (`bun run build`) |
-| `mise run check:links` | Check built HTML in `dist/client/` with `lychee --offline` |
-| `mise run check:workflows` | Validate Gitea Actions workflows with `arbitre` |
-| `mise run check:trivy` | Scan repository filesystem with `trivy` |
-| `mise run test` | Run `bats .mise/tests/bash/` |
+| Command                    | Description                                                 |
+| :------------------------- | :---------------------------------------------------------- |
+| `mise run check:format`    | Verify formatting with Prettier (`bun run format:check`)    |
+| `mise run check:lint`      | Run ESLint across `src/` (`bun run lint`)                   |
+| `mise run check:astro`     | Typecheck Astro and TypeScript components (`bun run check`) |
+| `mise run build`           | Build production site (`bun run build`)                     |
+| `mise run check:links`     | Check built HTML in `dist/client/` with `lychee --offline`  |
+| `mise run check:workflows` | Validate Gitea Actions workflows with `arbitre`             |
+| `mise run check:trivy`     | Scan repository filesystem with `trivy`                     |
+| `mise run test`            | Run `bats .mise/tests/bash/`                                |

@@ -102,12 +102,12 @@ mise run test
 
 ### Individual Check Tasks
 
-| Command | Description |
-| :--- | :--- |
-| `mise run check:docs` | Validate application doc parity, `Chart.yaml` home URLs, and relative links |
-| `mise run build` | Build static site with `uv run zensical build --strict` |
-| `mise run check:links` | Check built HTML in `site/` for broken links (`lychee --offline`) |
-| `mise run check:python` | Lint and format-check `.mise/` Python scripts with `ruff` |
-| `mise run check:workflows` | Validate `.gitea/workflows/` YAML files with `arbitre` |
-| `mise run check:trivy` | Scan repository filesystem with `trivy` |
-| `mise run test` | Run `bats .mise/tests/bash/` |
+| Command                    | Description                                                                 |
+| :------------------------- | :-------------------------------------------------------------------------- |
+| `mise run check:docs`      | Validate application doc parity, `Chart.yaml` home URLs, and relative links |
+| `mise run build`           | Build static site with `uv run zensical build --strict`                     |
+| `mise run check:links`     | Check built HTML in `site/` for broken links (`lychee --offline`)           |
+| `mise run check:python`    | Lint and format-check `.mise/` Python scripts with `ruff`                   |
+| `mise run check:workflows` | Validate `.gitea/workflows/` YAML files with `arbitre`                      |
+| `mise run check:trivy`     | Scan repository filesystem with `trivy`                                     |
+| `mise run test`            | Run `bats .mise/tests/bash/`                                                |

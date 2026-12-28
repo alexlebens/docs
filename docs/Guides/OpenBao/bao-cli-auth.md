@@ -30,13 +30,13 @@ This guide documents a non-browser macOS CLI authentication workflow for both Op
 
 ### macOS Keychain Service Names
 
-| Keychain Service Name                  | Managed By         | Purpose                                             |
-| :------------------------------------- | :----------------- | :-------------------------------------------------- |
-| `bao-token:<BAO_ADDR>`                 | `bao-token-helper` | Cached OpenBao token, scoped per endpoint URL       |
-| `bao-approle-<cluster>-role-id`        | Manual setup       | Admin CLI AppRole `role_id` used by `bao-login`     |
-| `bao-approle-<cluster>-secret-id`      | Manual setup       | Admin CLI AppRole `secret_id` used by `bao-login`   |
-| `bao-approle-<cluster>-ssh-role-id`    | Manual setup       | Scoped SSH-signer AppRole `role_id` used by `boar`  |
-| `bao-approle-<cluster>-ssh-secret-id`  | Manual setup       | Scoped SSH-signer AppRole `secret_id` used by `boar`|
+| Keychain Service Name                 | Managed By         | Purpose                                              |
+| :------------------------------------ | :----------------- | :--------------------------------------------------- |
+| `bao-token:<BAO_ADDR>`                | `bao-token-helper` | Cached OpenBao token, scoped per endpoint URL        |
+| `bao-approle-<cluster>-role-id`       | Manual setup       | Admin CLI AppRole `role_id` used by `bao-login`      |
+| `bao-approle-<cluster>-secret-id`     | Manual setup       | Admin CLI AppRole `secret_id` used by `bao-login`    |
+| `bao-approle-<cluster>-ssh-role-id`   | Manual setup       | Scoped SSH-signer AppRole `role_id` used by `boar`   |
+| `bao-approle-<cluster>-ssh-secret-id` | Manual setup       | Scoped SSH-signer AppRole `secret_id` used by `boar` |
 
 ---
 

@@ -67,21 +67,21 @@ Designed for non-interactive services such as monitoring probers (e.g., Blackbox
 
 ### Core Client Settings
 
-| Parameter                  | Type    | Default                 | Description                                                                                   |
-| :------------------------- | :------ | :---------------------- | :-------------------------------------------------------------------------------------------- |
-| `mode`                     | string  | `"oauth"`               | Architecture pattern: `"oauth"`, `"oidc"`, or `"m2m"`.                                        |
-| `client.displayName`       | string  | `""`                    | User-friendly title displayed in Pocket ID dashboard. Defaults to Title Case of release name. |
-| `client.notes`             | string  | `""`                    | Notes shown on the client in Pocket ID (`spec.notes` in `pocket-id-operator` v1.0.0+).       |
-| `client.description`       | string  | `""`                    | Deprecated alias for `client.notes` (kept as fallback for existing values).                   |
-| `client.clientID`          | string  | `""`                    | Client UUID. If empty, deterministically generated from release name and namespace.           |
-| `client.launchUrl`         | string  | `""`                    | App homepage URL. Defaults to `https://<namespace>.<domain>`.                                 |
-| `client.callbackUrls`      | list    | `[]`                    | List of allowed redirect URIs. Auto-generated in `oauth` mode; required in `oidc` mode.       |
-| `client.isPublic`          | boolean | `false`                 | Mark as a public client (PKCE without a client secret; omits `clientSecretRef` and `ExternalSecret`). |
-| `client.pkceEnabled`       | boolean | `true`                  | Enforce Proof Key for Code Exchange (PKCE).                                                   |
-| `client.skipConsent`              | boolean | `true`                  | Skip user consent approval prompt upon login.                                                       |
-| `client.requiresReauthentication` | boolean | `false`                 | Require users to re-authenticate with their passkey even with an active Pocket ID session.          |
-| `client.allowedUserGroups` | list    | `[{"name":"user",...}]` | Pocket ID groups authorized to access this client (omitted in `m2m` mode).                    |
-| `client.apiAccess`         | list    | `[]`                    | API access grants (`client_credentials` or delegated access on a `PocketIDAPI` or built-in API). |
+| Parameter                         | Type    | Default                 | Description                                                                                           |
+| :-------------------------------- | :------ | :---------------------- | :---------------------------------------------------------------------------------------------------- |
+| `mode`                            | string  | `"oauth"`               | Architecture pattern: `"oauth"`, `"oidc"`, or `"m2m"`.                                                |
+| `client.displayName`              | string  | `""`                    | User-friendly title displayed in Pocket ID dashboard. Defaults to Title Case of release name.         |
+| `client.notes`                    | string  | `""`                    | Notes shown on the client in Pocket ID (`spec.notes` in `pocket-id-operator` v1.0.0+).                |
+| `client.description`              | string  | `""`                    | Deprecated alias for `client.notes` (kept as fallback for existing values).                           |
+| `client.clientID`                 | string  | `""`                    | Client UUID. If empty, deterministically generated from release name and namespace.                   |
+| `client.launchUrl`                | string  | `""`                    | App homepage URL. Defaults to `https://<namespace>.<domain>`.                                         |
+| `client.callbackUrls`             | list    | `[]`                    | List of allowed redirect URIs. Auto-generated in `oauth` mode; required in `oidc` mode.               |
+| `client.isPublic`                 | boolean | `false`                 | Mark as a public client (PKCE without a client secret; omits `clientSecretRef` and `ExternalSecret`). |
+| `client.pkceEnabled`              | boolean | `true`                  | Enforce Proof Key for Code Exchange (PKCE).                                                           |
+| `client.skipConsent`              | boolean | `true`                  | Skip user consent approval prompt upon login.                                                         |
+| `client.requiresReauthentication` | boolean | `false`                 | Require users to re-authenticate with their passkey even with an active Pocket ID session.            |
+| `client.allowedUserGroups`        | list    | `[{"name":"user",...}]` | Pocket ID groups authorized to access this client (omitted in `m2m` mode).                            |
+| `client.apiAccess`                | list    | `[]`                    | API access grants (`client_credentials` or delegated access on a `PocketIDAPI` or built-in API).      |
 
 ### Logo & Dashboard Branding
 

@@ -111,50 +111,50 @@ Every tier (`a`, `b`, `c`, `d`) supports the following common operational and tu
 
 Enabled by default (`d.enabled: true`):
 
-| Parameter                          | Type    | Default                             | Description                                                   |
-| :--------------------------------- | :------ | :---------------------------------- | :------------------------------------------------------------ |
-| `d.schedule`                       | string  | `"0 9 * * 0"`                       | Runs weekly on Sunday at 9:00 AM.                             |
-| `d.restic.copyMethod`              | string  | `"Snapshot"`                        | Snapshot method (`Snapshot`, `Direct`, `Clone`).              |
-| `d.restic.storageClassName`        | string  | `"ceph-block"`                      | StorageClass used for temporary mover pods.                   |
-| `d.restic.volumeSnapshotClassName` | string  | `"ceph-blockpool-snapshot"`         | CSI snapshot class.                                           |
-| `d.restic.retain.weekly`           | integer | `6`                                 | Keep 6 weekly snapshots.                                      |
-| `d.restic.pruneIntervalDays`       | integer | `34`                        | Reclaim storage by purging unreferenced blocks every 34 days.                                      |
-| `d.externalSecret.enabled`         | boolean | `true`                      | Fetch credentials (`/s3/d/keys/volsync-backups`) and config (`/s3/d/config`) from OpenBao.      |
+| Parameter                          | Type    | Default                     | Description                                                                                |
+| :--------------------------------- | :------ | :-------------------------- | :----------------------------------------------------------------------------------------- |
+| `d.schedule`                       | string  | `"0 9 * * 0"`               | Runs weekly on Sunday at 9:00 AM.                                                          |
+| `d.restic.copyMethod`              | string  | `"Snapshot"`                | Snapshot method (`Snapshot`, `Direct`, `Clone`).                                           |
+| `d.restic.storageClassName`        | string  | `"ceph-block"`              | StorageClass used for temporary mover pods.                                                |
+| `d.restic.volumeSnapshotClassName` | string  | `"ceph-blockpool-snapshot"` | CSI snapshot class.                                                                        |
+| `d.restic.retain.weekly`           | integer | `6`                         | Keep 6 weekly snapshots.                                                                   |
+| `d.restic.pruneIntervalDays`       | integer | `34`                        | Reclaim storage by purging unreferenced blocks every 34 days.                              |
+| `d.externalSecret.enabled`         | boolean | `true`                      | Fetch credentials (`/s3/d/keys/volsync-backups`) and config (`/s3/d/config`) from OpenBao. |
 
 #### 2. `a` (Tier A: Synology NAS Garage S3)
 
 Designed for fast local restores:
 
-| Parameter                         | Type    | Default                                 | Description                     |
-| :-------------------------------- | :------ | :-------------------------------------- | :------------------------------ |
-| `a.enabled`                       | boolean | `false`                                 | Enable daily local S3 backup.   |
-| `a.schedule`                      | string  | `"0 8 * * *"`                           | Runs daily at 8:00 AM.          |
-| `a.restic.retain.daily`           | integer | `7`                                     | Retain 7 daily snapshots.       |
-| `a.restic.retain.weekly`  | integer | `4`     | Retain 4 weekly snapshots.                                                                    |
-| `a.externalSecret.enabled` | boolean | `true`  | Fetch credentials (`/s3/a/keys/volsync-backups`) and config (`/s3/a/config`) from OpenBao.    |
+| Parameter                  | Type    | Default       | Description                                                                                |
+| :------------------------- | :------ | :------------ | :----------------------------------------------------------------------------------------- |
+| `a.enabled`                | boolean | `false`       | Enable daily local S3 backup.                                                              |
+| `a.schedule`               | string  | `"0 8 * * *"` | Runs daily at 8:00 AM.                                                                     |
+| `a.restic.retain.daily`    | integer | `7`           | Retain 7 daily snapshots.                                                                  |
+| `a.restic.retain.weekly`   | integer | `4`           | Retain 4 weekly snapshots.                                                                 |
+| `a.externalSecret.enabled` | boolean | `true`        | Fetch credentials (`/s3/a/keys/volsync-backups`) and config (`/s3/a/config`) from OpenBao. |
 
 #### 3. `b` (Tier B: In-Cluster Talos Garage S3)
 
 Designed for fast in-cluster recovery:
 
-| Parameter                         | Type    | Default                                 | Description                       |
-| :-------------------------------- | :------ | :-------------------------------------- | :-------------------------------- |
-| `b.enabled`                       | boolean | `false`                                 | Enable in-cluster S3 backup.      |
-| `b.schedule`                      | string  | `"0 7 * * *"`                           | Runs daily at 7:00 AM.            |
-| `b.restic.retain.daily`   | integer | `7`     | Retain 7 daily snapshots.                                                                     |
-| `b.externalSecret.enabled` | boolean | `true`  | Fetch credentials (`/s3/b/keys/volsync-backups`) and config (`/s3/b/config`) from OpenBao.    |
+| Parameter                  | Type    | Default       | Description                                                                                |
+| :------------------------- | :------ | :------------ | :----------------------------------------------------------------------------------------- |
+| `b.enabled`                | boolean | `false`       | Enable in-cluster S3 backup.                                                               |
+| `b.schedule`               | string  | `"0 7 * * *"` | Runs daily at 7:00 AM.                                                                     |
+| `b.restic.retain.daily`    | integer | `7`           | Retain 7 daily snapshots.                                                                  |
+| `b.externalSecret.enabled` | boolean | `true`        | Fetch credentials (`/s3/b/keys/volsync-backups`) and config (`/s3/b/config`) from OpenBao. |
 
 #### 4. `c` (Tier C: Remote Raspberry Pi Garage S3)
 
 Designed for cross-site replication to another homelab node:
 
-| Parameter                         | Type    | Default                                 | Description                        |
-| :-------------------------------- | :------ | :-------------------------------------- | :--------------------------------- |
-| `c.enabled`                       | boolean | `false`                                 | Enable remote node backup.         |
-| `c.schedule`                      | string  | `"0 10 * * 0"`                          | Runs weekly on Sunday at 10:00 AM. |
-| `c.restic.retain.weekly`          | integer | `4`                                     | Retain 4 weekly snapshots.         |
-| `c.restic.retain.weekly`  | integer | `4`     | Retain 4 weekly snapshots.                                                                    |
-| `c.externalSecret.enabled` | boolean | `true`  | Fetch credentials (`/s3/c/keys/volsync-backups`) and config (`/s3/c/config`) from OpenBao.    |
+| Parameter                  | Type    | Default        | Description                                                                                |
+| :------------------------- | :------ | :------------- | :----------------------------------------------------------------------------------------- |
+| `c.enabled`                | boolean | `false`        | Enable remote node backup.                                                                 |
+| `c.schedule`               | string  | `"0 10 * * 0"` | Runs weekly on Sunday at 10:00 AM.                                                         |
+| `c.restic.retain.weekly`   | integer | `4`            | Retain 4 weekly snapshots.                                                                 |
+| `c.restic.retain.weekly`   | integer | `4`            | Retain 4 weekly snapshots.                                                                 |
+| `c.externalSecret.enabled` | boolean | `true`         | Fetch credentials (`/s3/c/keys/volsync-backups`) and config (`/s3/c/config`) from OpenBao. |
 
 ---
 
@@ -236,15 +236,15 @@ a:
         manual: restore-2026-11-08 # change the token to run another restore
 ```
 
-| Parameter                       | Default       | Description                                                          |
-| :------------------------------ | :------------ | :------------------------------------------------------------------- |
-| `<tier>.restore.enabled`        | `false`       | Render the `ReplicationDestination` for this tier.                   |
-| `<tier>.restore.manual`         | `""`          | Required trigger token; change it to re-run the restore.             |
-| `restore.destinationPVC`        | `pvcTarget`   | PVC to restore into.                                                 |
-| `restore.copyMethod`            | `Direct`      | `Direct` or `Snapshot`.                                              |
-| `restore.restoreAsOf`           | `""`          | Restore the latest snapshot at or before this RFC-3339 timestamp.    |
-| `restore.previous`              | `""`          | Skip this many snapshots back.                                       |
-| `restore.storageClassName`      | `ceph-block`  | Storage class for the destination volume.                            |
+| Parameter                  | Default      | Description                                                       |
+| :------------------------- | :----------- | :---------------------------------------------------------------- |
+| `<tier>.restore.enabled`   | `false`      | Render the `ReplicationDestination` for this tier.                |
+| `<tier>.restore.manual`    | `""`         | Required trigger token; change it to re-run the restore.          |
+| `restore.destinationPVC`   | `pvcTarget`  | PVC to restore into.                                              |
+| `restore.copyMethod`       | `Direct`     | `Direct` or `Snapshot`.                                           |
+| `restore.restoreAsOf`      | `""`         | Restore the latest snapshot at or before this RFC-3339 timestamp. |
+| `restore.previous`         | `""`         | Skip this many snapshots back.                                    |
+| `restore.storageClassName` | `ceph-block` | Storage class for the destination volume.                         |
 
 Any `restore.*` key can also be set under `<tier>.restore`. Disable (or pause) the matching backup source while restoring into a live PVC.
 
@@ -264,19 +264,19 @@ a:
         readDataSubset: 10%
 ```
 
-| Parameter                   | Default                      | Description                                                              |
-| :-------------------------- | :--------------------------- | :----------------------------------------------------------------------- |
-| `repair.image.repository`   | `docker.io/restic/restic`    | Image running restic.                                                    |
-| `repair.image.tag`          | `0.19.1`                     | Image tag.                                                               |
-| `repair.unlock`             | `true`                       | Run `restic unlock`.                                                     |
-| `repair.repairIndex`        | `true`                       | Run `restic repair index`.                                               |
-| `repair.repairSnapshots`    | `false`                      | Run `restic repair snapshots --forget` (rewrites damaged snapshots).     |
-| `repair.check`              | `true`                       | Run `restic check` afterwards.                                           |
-| `repair.readDataSubset`     | `""`                         | `--read-data-subset` value for the check (e.g. `10%`).                   |
-| `repair.podSecurityContext` | non-root `65532`, `RuntimeDefault` seccomp | Pod security context for the repair Job. |
+| Parameter                   | Default                                                | Description                                                                    |
+| :-------------------------- | :----------------------------------------------------- | :----------------------------------------------------------------------------- |
+| `repair.image.repository`   | `docker.io/restic/restic`                              | Image running restic.                                                          |
+| `repair.image.tag`          | `0.19.1`                                               | Image tag.                                                                     |
+| `repair.unlock`             | `true`                                                 | Run `restic unlock`.                                                           |
+| `repair.repairIndex`        | `true`                                                 | Run `restic repair index`.                                                     |
+| `repair.repairSnapshots`    | `false`                                                | Run `restic repair snapshots --forget` (rewrites damaged snapshots).           |
+| `repair.check`              | `true`                                                 | Run `restic check` afterwards.                                                 |
+| `repair.readDataSubset`     | `""`                                                   | `--read-data-subset` value for the check (e.g. `10%`).                         |
+| `repair.podSecurityContext` | non-root `65532`, `RuntimeDefault` seccomp             | Pod security context for the repair Job.                                       |
 | `repair.securityContext`    | no privilege escalation, read-only root FS, drop `ALL` | Container security context; restic uses an `emptyDir` at `/tmp` for its cache. |
-| `repair.resources`          | requests `50m` CPU / `128Mi` memory | Repair Job resource requests. |
-| `repair.extraArgs`          | `[]`                         | Extra args appended to each restic command.                              |
+| `repair.resources`          | requests `50m` CPU / `128Mi` memory                    | Repair Job resource requests.                                                  |
+| `repair.extraArgs`          | `[]`                                                   | Extra args appended to each restic command.                                    |
 
 Shared `repair.*` keys can be overridden per tier under `<tier>.repair`.
 

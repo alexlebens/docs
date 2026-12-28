@@ -35,12 +35,14 @@ While Synology provides the **Container Manager** package for running Docker con
 Synology DSM disables user home directories by default, causing broken symlinks at `/var/services/homes/<username>` and failing `ssh-copy-id`. Additionally, Synology's OpenSSH server strictly enforces directory permissions.
 
 #### Enable User Home Service
+
 1. Open the DSM web interface &rarr; **Control Panel** &rarr; **User & Group**.
 2. Navigate to the **Advanced** tab.
 3. Scroll down to **User Home** and check **Enable user home service**.
 4. Select your primary storage volume (`volume1`) and click **Apply**.
 
 #### Set Strict Permissions
+
 Run the following on `ps02sn` (or via root terminal) to ensure SSH key authentication works reliably:
 
 ```bash
@@ -66,11 +68,12 @@ Synology base DSM does not include `git` in the default system binaries.
 1. Open DSM **Package Center**.
 2. Search for **Git Server** (official Synology package) and click **Install**.
 3. Symlink the binary to `/usr/local/bin` to ensure availability across user sessions:
-   ```bash
-   sudo ln -sf /var/packages/Git/target/bin/git /usr/local/bin/git
-   ```
+    ```bash
+    sudo ln -sf /var/packages/Git/target/bin/git /usr/local/bin/git
+    ```
 
 #### Non-Interactive SSH PATH
+
 Non-interactive SSH executions (`ssh user@host bash -s`) do not source `/etc/profile`, resulting in a stripped `PATH` (`/usr/bin:/bin:/usr/sbin:/sbin`). Remote deployment scripts must explicitly export:
 
 ```bash
@@ -84,6 +87,7 @@ export PATH="/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin:${PATH
 By default, `/var/run/docker.sock` is owned by `root:root` with mode `660`. Non-root users (`alexlebens`) cannot query the Docker socket without elevation.
 
 #### Add User to Docker Group
+
 ```bash
 # Create the docker group with alexlebens as a member
 sudo synogroup --add docker alexlebens 2>/dev/null || sudo synogroup --member docker alexlebens
@@ -94,6 +98,7 @@ sudo chmod 660 /var/run/docker.sock
 ```
 
 #### Persist Permissions Across DSM Reboots
+
 > [!IMPORTANT]
 > When Synology DSM reboots or Container Manager updates, DSM recreates `/var/run/docker.sock` with `root:root` ownership, revoking non-root access.
 
@@ -108,9 +113,9 @@ To ensure permissions persist across system reboots:
         - **Event**: `Boot-up`
     - **Task Settings**:
         - **User-defined script**:
-          ```bash
-          chown root:docker /var/run/docker.sock && chmod 660 /var/run/docker.sock
-          ```
+            ```bash
+            chown root:docker /var/run/docker.sock && chmod 660 /var/run/docker.sock
+            ```
 4. Click **OK** to save.
 
 ---
@@ -121,13 +126,14 @@ Synology Container Manager ships with an outdated version of Docker Compose (`v2
 
 ```yaml
 env_file:
-  - path: .env
-    required: false   # Fails with: env_file.0 must be a string in Compose <= v2.23
+    - path: .env
+      required: false # Fails with: env_file.0 must be a string in Compose <= v2.23
 ```
 
 Because modern repositories use `required: false` to allow local `.env` secrets to remain gitignored during static linting (`docker compose config`), Docker Compose must be upgraded to **v2.24+**.
 
 #### Install Modern Compose Binary (v2.29+)
+
 On `ps02sn`, install the official x86_64 binary into `/usr/local/bin` and the user's Docker CLI plugin directory:
 
 ```bash
@@ -150,12 +156,13 @@ docker compose version
 
 To maintain clean GitOps separation, application definitions are separated from runtime application data:
 
-| Directory | Purpose | Managed By |
-|---|---|---|
-| `/volume1/docker/infrastructure` | Cloned git repository containing Compose definitions | Gitea Actions (`git pull`) |
+| Directory                          | Purpose                                                | Managed By                 |
+| ---------------------------------- | ------------------------------------------------------ | -------------------------- |
+| `/volume1/docker/infrastructure`   | Cloned git repository containing Compose definitions   | Gitea Actions (`git pull`) |
 | `/volume1/docker/komodo-periphery` | Persistent application data volume (`keys/`, `repos/`) | Komodo Periphery container |
 
 #### Cloning the Repository
+
 ```bash
 cd /volume1/docker
 git clone https://gitea.alexlebens.dev/alexlebens/infrastructure.git
@@ -163,7 +170,9 @@ chown -R alexlebens:users /volume1/docker/infrastructure
 ```
 
 #### Secrets Management
+
 Local environment files (e.g. `.env`) contain sensitive host tokens and are gitignored:
+
 ```bash
 # Copy local secrets into the active repo location
 cp /volume1/docker/komodo-periphery/.env /volume1/docker/infrastructure/hosts/ps02sn/komodo-periphery/.env
@@ -180,9 +189,9 @@ By default, Synology DSM sends an email alert whenever a container stops or rest
 2. Select the **Rules** tab.
 3. In the search box, filter by **`Container`**.
 4. Locate the **Container Manager** (or **Docker**) events:
-    - *Container stopped unexpectedly*
-    - *Container stopped*
-    - *Container restarted*
+    - _Container stopped unexpectedly_
+    - _Container stopped_
+    - _Container restarted_
 5. **Uncheck** the **Email** column for these events.
 6. Click **Apply**.
 

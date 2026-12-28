@@ -30,13 +30,13 @@ flowchart TD
 
 ### Hardware & Storage Reference Matrix
 
-| Component | Identifier / Path | Model / Spec | Role & Notes |
-| :--- | :--- | :--- | :--- |
-| **PCIe Root Port** | `00:00.0` (`14e4:2711`) | Broadcom BCM2711 PCIe Bridge (`5.0 GT/s x1`) | Bridges SoC to internal SATA controller |
-| **SATA Controller** | `01:00.0` (`1b21:0611`) | ASMedia ASM1061 (`ahci`, 32 NCQ slots) | 2-port 6.0 Gbps AHCI controller |
-| **Bay 1 SSD** | `ata1.00` (`/dev/sda`) | `SAMSUNG MZ7LM1T9HMJP-00003` (rev `0F3Q`) | Btrfs RAID1 `devid 3` (`1.75 TiB`); requires `noncqtrim` |
-| **Bay 2 SSD** | `ata2.00` (`/dev/sdb`) | `CT2000MX500SSD1` (rev `043`) | Btrfs RAID1 `devid 2` (`1.82 TiB`); quirked `NO_NCQ_TRIM` in kernel |
-| **OS Root** | `/dev/mmcblk0p2` | MicroSD (`ext4`, `6.6G`) | Root filesystem and `/var/log/journal` |
+| Component           | Identifier / Path       | Model / Spec                                 | Role & Notes                                                        |
+| :------------------ | :---------------------- | :------------------------------------------- | :------------------------------------------------------------------ |
+| **PCIe Root Port**  | `00:00.0` (`14e4:2711`) | Broadcom BCM2711 PCIe Bridge (`5.0 GT/s x1`) | Bridges SoC to internal SATA controller                             |
+| **SATA Controller** | `01:00.0` (`1b21:0611`) | ASMedia ASM1061 (`ahci`, 32 NCQ slots)       | 2-port 6.0 Gbps AHCI controller                                     |
+| **Bay 1 SSD**       | `ata1.00` (`/dev/sda`)  | `SAMSUNG MZ7LM1T9HMJP-00003` (rev `0F3Q`)    | Btrfs RAID1 `devid 3` (`1.75 TiB`); requires `noncqtrim`            |
+| **Bay 2 SSD**       | `ata2.00` (`/dev/sdb`)  | `CT2000MX500SSD1` (rev `043`)                | Btrfs RAID1 `devid 2` (`1.82 TiB`); quirked `NO_NCQ_TRIM` in kernel |
+| **OS Root**         | `/dev/mmcblk0p2`        | MicroSD (`ext4`, `6.6G`)                     | Root filesystem and `/var/log/journal`                              |
 
 ---
 
