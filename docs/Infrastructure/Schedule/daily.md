@@ -17,8 +17,10 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Postgres Backups | `0 0 0 * * *` |
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `0 0 * * *` |
+    | 00:00 | [gitlab](../../Applications/cl01tl/gitlab.md) | Gitlab Tasks | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
+    | 00:15 | [gitlab](../../Applications/cl01tl/gitlab.md) | S3 Bucket Backups | `15 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 02:30 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `30 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
@@ -54,6 +56,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:50 | [lidarr](../../Applications/cl01tl/lidarr.md) | Postgres Backups | `0 50 5 * * *` |
     | 05:55 | [lychee](../../Applications/cl01tl/lychee.md) | Postgres Backups | `0 55 5 * * *` |
     | 06:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
+    | 06:00 | [gitlab](../../Applications/cl01tl/gitlab.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:00 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [mealie](../../Applications/cl01tl/mealie.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [memos](../../Applications/cl01tl/memos.md) | Postgres Backups | `0 10 6 * * *` |
@@ -238,6 +241,7 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:45 | [kaneo](../../Applications/cl01tl/kaneo.md) | Postgres Backups | `0 45 5 * * *` |
     | 05:50 | [lidarr](../../Applications/cl01tl/lidarr.md) | Postgres Backups | `0 50 5 * * *` |
     | 05:55 | [lychee](../../Applications/cl01tl/lychee.md) | Postgres Backups | `0 55 5 * * *` |
+    | 06:00 | [gitlab](../../Applications/cl01tl/gitlab.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:00 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [mealie](../../Applications/cl01tl/mealie.md) | Postgres Backups | `0 5 6 * * *` |
     | 06:10 | [memos](../../Applications/cl01tl/memos.md) | Postgres Backups | `0 10 6 * * *` |
@@ -271,8 +275,10 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     |---|---|---|---|
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
+    | 00:00 | [gitlab](../../Applications/cl01tl/gitlab.md) | Gitlab Tasks | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
+    | 00:15 | [gitlab](../../Applications/cl01tl/gitlab.md) | S3 Bucket Backups | `15 0 * * *` |
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 02:30 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `30 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |

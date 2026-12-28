@@ -8,6 +8,7 @@ icon: simple/gitlab
 <h1 align="center">GitLab</h1>
 
 <div align="center">
+  <a href="https://gitlab.alexlebens.dev/explore/projects" class="md-button md-button--app">Gitlab</a>
 </div>
 
 </br>
@@ -54,6 +55,16 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 ## Deployed Resources
 
 ## Schedules & Backups
+
+| Job Type          | Schedule      |
+| ----------------- | ------------- |
+| Gitlab Tasks      | `0 0 * * *`   |
+| Postgres Backups  | `0 0 6 * * *` |
+| S3 Bucket Backups | `15 0 * * *`  |
+| S3 Bucket Backups | `15 0 * * 0`  |
+| S3 Bucket Backups | `20 0 * * 0`  |
+
+_View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 
 ## Sources
 

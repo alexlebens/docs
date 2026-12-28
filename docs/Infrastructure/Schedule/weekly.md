@@ -17,7 +17,9 @@ _Automated maintenance and backup tasks scheduled on specific days of the week._
     | 00:00 | [n8n-sandbox](../../Applications/cl01tl/n8n-sandbox.md) | N8n-sandbox Tasks | `0 0 * * 0` |
     | 00:10 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:10 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `10 0 * * 0` |
+    | 00:15 | [gitlab](../../Applications/cl01tl/gitlab.md) | S3 Bucket Backups | `15 0 * * 0` |
     | 00:20 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
+    | 00:20 | [gitlab](../../Applications/cl01tl/gitlab.md) | S3 Bucket Backups | `20 0 * * 0` |
     | 00:20 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `20 0 * * 0` |
     | 00:30 | [cloudnative-pg](../../Applications/cl01tl/cloudnative-pg.md) | Postgres Backups | `*/10 * * * *` |
     | 00:30 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `30 0 * * 0` |
