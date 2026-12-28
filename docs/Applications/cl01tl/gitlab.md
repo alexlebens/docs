@@ -22,8 +22,20 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 ### Key Features
 
 - **Official Helm Chart, Slimmed Down:** Uses the `gitlab/gitlab` chart (CE edition) with the bundled PostgreSQL, Redis,
-  MinIO, Registry, NGINX, cert-manager, Envoy Gateway, Prometheus, and Runner disabled. Container images are served by
+  MinIO, Registry, NGINX, cert-manager, Envoy Gateway, and Prometheus disabled. Container images are served by
   [Harbor](./harbor.md) and routing by the existing Traefik Gateway.
+- **GitLab Runner (Kubernetes Executor):** Runs a 2-replica HA `gitlab-runner` in the `gitlab` namespace with
+  PodDisruptionBudget, topology spread across nodes, least-privilege RBAC, and `ServiceMonitor` metrics. Connects
+  internally to `http://gitlab-webservice-default.gitlab:8181` (bypassing Cloudflare/Anubis), uses
+  `harbor.alexlebens.dev/ci-images/runner:latest` as the default job image, stores distributed CI cache in Garage S3
+  (`gitlab-assets/runner-cache`, excluded from S3 backups), and syncs its `glrt-` authentication token from OpenBao
+  (`/cl01tl/gitlab/runner`).
+- **Kubernetes Agent Server (KAS):** Runs a 2-replica HA `gitlab-kas` with `ServiceMonitor` metrics, exposed internally
+  via Traefik Gateway `HTTPRoute` (`gitlab-kas`) at `kas.alexlebens.dev` (`/` for `wss://` agent connections on port
+  `8150` and `/k8s-proxy` for the Kubernetes API proxy on port `8154`).
+- **Harbor Integration:** GitLab's bundled Container Registry remains disabled. [Harbor](./harbor.md)
+  (`harbor.alexlebens.dev`) is integrated via GitLab's native instance-level Harbor integration using a Harbor system
+  robot account, exposing **Operate → Harbor Registry** and injecting `$HARBOR_*` variables into CI pipelines.
 - **Memory-Lean High Availability:** `webservice`, `sidekiq`, and `gitlab-shell` run 2 replicas each with hard
   `podAntiAffinity` and PodDisruptionBudgets. A single Gitaly (no Praefect) stores repositories on a `ceph-block`
   volume, using the `ha-pre-evict` label and 30s `tolerationSeconds` for fast reschedule.
@@ -52,7 +64,7 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 
 ### Open Items
 
-- GitLab Runner and the Gitea importer are covered in later migration phases.
+- Deploy `gitlab-agent` (`agentk`) once a GitLab project repository with `.gitlab/agents/cl01tl/config.yaml` is imported.
 - Re-enable `db` in `toolbox.backups.cron` once `gitlab-toolbox-ce` ships `pg_dump` 19.
 
 ## Deployed Resources
