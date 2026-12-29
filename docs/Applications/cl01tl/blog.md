@@ -34,8 +34,8 @@ Personal portfolio, photography gallery, and technical blog built with [Astro](h
 - **Media & Gallery:** Sharp image processing pipeline paired with **PhotoSwipe** for full-screen photo reels and responsive image delivery.
 - **Runtime & Deployment:** Containerized with a multi-stage `Dockerfile` using the lightweight Alpine Bun runtime, listening on port `4321` behind Traefik gateway and a companion Cloudflare Tunnel.
 - **CI/CD:** Managed via **GitLab CI** (`.gitlab-ci.yml`) on the Kubernetes runner, with versioning handled by
-  `semantic-release` and production images built with rootless BuildKit and published to Harbor
-  (`harbor.alexlebens.dev/images/blog`).
+  `semantic-release` and production images built with the shared `buildkitd` service in `gitlab` and published to
+  Harbor (`harbor.alexlebens.dev/images/blog`).
 - **Privacy Analytics:** Client-side privacy-first web analytics delivered directly to self-hosted [Rybbit](./rybbit.md).
 
 ## Deployed Resources

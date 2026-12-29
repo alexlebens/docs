@@ -33,6 +33,10 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 - **Kubernetes Agent Server (KAS):** Runs a 2-replica HA `gitlab-kas` with `ServiceMonitor` metrics, exposed internally
   via Traefik Gateway `HTTPRoute` (`gitlab-kas`) at `kas.alexlebens.dev` (`/` for `wss://` agent connections on port
   `8150` and `/k8s-proxy` for the Kubernetes API proxy on port `8154`).
+- **Shared BuildKit Daemon (`buildkitd`):** Runs a single `moby/buildkit` deployment inside the `gitlab` namespace
+  (`tcp://buildkitd.gitlab:1234`) with a `12Gi` ephemeral cache (10 GB GC) and the Harbor Docker Hub proxy mirror
+  (`harbor.alexlebens.dev/proxy-hub.docker`), shared by all GitLab CI image builds (`blog`, `docs`, etc.) so CI runner
+  job pods remain unprivileged on Talos Linux.
 - **Harbor Integration:** GitLab's bundled Container Registry remains disabled. [Harbor](./harbor.md)
   (`harbor.alexlebens.dev`) is integrated via GitLab's native instance-level Harbor integration using a Harbor system
   robot account, exposing **Operate → Harbor Registry** and injecting `$HARBOR_*` variables into CI pipelines.
