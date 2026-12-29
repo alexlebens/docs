@@ -13,7 +13,7 @@ icon: simple/helm
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts" class="md-button md-button--primary">View on Gitea</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts" class="md-button md-button--primary">View on GitLab</a>
   <a href="https://alexlebens.github.io/helm-charts/" class="md-button">Chart Repository</a>
 </div>
 
@@ -25,7 +25,7 @@ This repository hosts a curated collection of custom Helm charts used across my 
 
 All charts in this repository follow these operational standards:
 
-- **Automated CI/CD:** Charts are validated with `helm lint`, schema-checked with `kubeconform`, security-scanned with `trivy`, tested, packaged, and released automatically via Gitea Actions workflows.
+- **Automated CI/CD:** Charts are validated with `helm lint`, schema-checked with `kubeconform`, security-scanned with `trivy`, tested, packaged, and released automatically via GitLab CI/CD pipelines.
 - **Dependency Automation:** Fully monitored and kept up-to-date with Renovate for both upstream container image tags and base chart dependencies.
 - **GitOps Readiness:** Built specifically to integrate cleanly with ArgoCD, supporting declarative configurations without unexpected drift.
 - **Rootless & Hardened Defaults:** Pods run as non-root users (`runAsNonRoot: true`, `readOnlyRootFilesystem: true`, capabilities dropped) by default wherever supported.
@@ -34,38 +34,46 @@ All charts in this repository follow these operational standards:
 
 ## Getting Started
 
-### 1. Add the Repository
+Charts are published to three registries:
 
-To use these charts in your local Helm environment or CI/CD pipelines, add the public Helm repository:
+| Registry                         | Role               | URL                                                                     |
+| :------------------------------- | :----------------- | :---------------------------------------------------------------------- |
+| **Harbor OCI**                   | Primary            | `oci://harbor.alexlebens.dev/helm-charts`                               |
+| **GitLab Helm Package Registry** | Backup             | `https://gitlab.alexlebens.dev/api/v4/projects/26/packages/helm/stable` |
+| **GitHub Pages / Releases**      | Public / DR Backup | `https://alexlebens.github.io/helm-charts/`                             |
+
+### 1. Harbor OCI (Primary)
+
+```bash
+helm install <release> oci://harbor.alexlebens.dev/helm-charts/<chart> --version <version>
+```
+
+### 2. GitLab Helm Package Registry (Backup)
+
+```bash
+helm repo add alexlebens-gitlab https://gitlab.alexlebens.dev/api/v4/projects/26/packages/helm/stable
+helm repo update
+helm search repo alexlebens-gitlab
+```
+
+### 3. GitHub Pages (Public / DR Backup)
+
+To use the public GitHub Pages mirror:
 
 ```bash
 helm repo add alexlebens https://alexlebens.github.io/helm-charts/
-```
-
-### 2. Update Repository Indexes
-
-Keep your local index updated with the latest chart releases:
-
-```bash
 helm repo update
-```
-
-### 3. Search Available Charts
-
-List all available charts and their packaged versions:
-
-```bash
 helm search repo alexlebens
 ```
 
 ### 4. GitOps / ArgoCD Usage
 
-In an ArgoCD `Application` or `ApplicationSet`, reference the repository using Helm source specifications:
+In an ArgoCD `Application` or `ApplicationSet`, reference the primary Harbor OCI registry using Helm source specifications:
 
 ```yaml
 spec:
     source:
-        repoURL: https://alexlebens.github.io/helm-charts/
+        repoURL: oci://harbor.alexlebens.dev/helm-charts
         targetRevision: 9.0.0 # Pin to specific chart release
         chart: postgres-cluster
         helm:
@@ -122,7 +130,8 @@ Observability is treated as a first-class citizen:
 
 ## Sources & Links
 
-- **Repository:** [gitea.alexlebens.dev/alexlebens/helm-charts](https://gitea.alexlebens.dev/alexlebens/helm-charts)
+- **Repository:** [gitlab.alexlebens.dev/homelab/helm-charts](https://gitlab.alexlebens.dev/homelab/helm-charts)
+- **GitLab Helm Registry (Backup):** [project 26 packages](https://gitlab.alexlebens.dev/api/v4/projects/26/packages/helm/stable)
 - **GitHub Mirror / Pages:** [alexlebens.github.io/helm-charts](https://alexlebens.github.io/helm-charts/)
 - **Infrastructure GitOps Configs:** [gitea.alexlebens.dev/alexlebens/infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure)
 - **License:** Apache License 2.0

@@ -12,7 +12,7 @@ icon: material/account-key
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client" class="md-button md-button--primary">Chart Source</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/pocket-id-client" class="md-button md-button--primary">Chart Source</a>
   <a href="https://pocket-id.org" class="md-button">Pocket ID</a>
   <a href="../Applications/cl01tl/pocket-id-operator.md" class="md-button">Pocket ID Operator Doc</a>
 </div>
@@ -189,7 +189,7 @@ The chart ships `helm-unittest` suites in `charts/pocket-id-client/tests/` and a
 
 ## Sources & References
 
-- **Chart Repository:** [charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
+- **Chart Repository:** [charts/pocket-id-client](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/pocket-id-client)
 - **Pocket ID:** [pocket-id.org](https://pocket-id.org)
 - **Pocket ID Operator:** [github.com/pocket-id/pocket-id-operator](https://github.com/pocket-id/pocket-id-operator)
 - **Selfh.st Icons:** [github.com/selfhst/icons](https://github.com/selfhst/icons)

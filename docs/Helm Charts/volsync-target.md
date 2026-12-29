@@ -12,7 +12,7 @@ icon: material/database-sync
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target" class="md-button md-button--primary">Chart Source</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/volsync-target" class="md-button md-button--primary">Chart Source</a>
   <a href="https://volsync.readthedocs.io" class="md-button">VolSync Docs</a>
   <a href="../Applications/cl01tl/volsync.md" class="md-button">VolSync Operator Doc</a>
 </div>
@@ -290,7 +290,7 @@ The chart ships `helm-unittest` suites in `charts/volsync-target/tests/` and a `
 
 ## Sources & References
 
-- **Chart Repository:** [charts/volsync-target](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/volsync-target)
+- **Chart Repository:** [charts/volsync-target](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/volsync-target)
 - **VolSync Project:** [volsync.readthedocs.io](https://volsync.readthedocs.io)
 - **VolSync Source Code:** [github.com/backube/volsync](https://github.com/backube/volsync)
 - **Restic Backup:** [restic.net](https://restic.net)

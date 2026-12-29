@@ -12,7 +12,7 @@ icon: material/code-braces
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers" class="md-button md-button--primary">Chart Source</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers" class="md-button md-button--primary">Chart Source</a>
   <a href="https://helm.sh/docs/topics/library_charts/" class="md-button">Helm Library Charts</a>
 </div>
 
@@ -272,5 +272,5 @@ The chart ships `helm-unittest` suites in `charts/common-helpers/tests/` and a `
 
 ## Sources & References
 
-- **Chart Repository:** [charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+- **Chart Repository:** [charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)
 - **Helm Documentation:** [Helm Library Charts Documentation](https://helm.sh/docs/topics/library_charts/)

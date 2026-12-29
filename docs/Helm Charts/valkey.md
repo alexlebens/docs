@@ -12,7 +12,7 @@ icon: simple/redis
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey" class="md-button md-button--primary">Chart Source</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/valkey" class="md-button md-button--primary">Chart Source</a>
   <a href="https://valkey.io/" class="md-button">Valkey Project</a>
   <a href="https://github.com/valkey-io/valkey-helm" class="md-button">Upstream Helm Chart</a>
 </div>
@@ -188,7 +188,7 @@ The chart ships `helm-unittest` suites in `charts/valkey/tests/` and a `values.s
 
 ## Sources & References
 
-- **Chart Repository:** [charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
+- **Chart Repository:** [charts/valkey](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/valkey)
 - **Valkey Official Site:** [valkey.io](https://valkey.io)
 - **Valkey Source Code:** [github.com/valkey-io/valkey](https://github.com/valkey-io/valkey)
 - **Redis Exporter:** [github.com/oliver006/redis_exporter](https://github.com/oliver006/redis_exporter)

@@ -13,7 +13,7 @@ icon: simple/postgresql
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster" class="md-button md-button--primary">Chart Source</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/postgres-cluster" class="md-button md-button--primary">Chart Source</a>
   <a href="https://cloudnative-pg.io/" class="md-button">CloudNativePG Project</a>
   <a href="../Applications/cl01tl/cloudnative-pg.md" class="md-button">CNPG Operator Doc</a>
 </div>
@@ -401,7 +401,7 @@ mise run check-chart postgres-cluster
 
 ## Sources & References
 
-- **Chart Repository:** [charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
+- **Chart Repository:** [charts/postgres-cluster](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/postgres-cluster)
 - **CloudNativePG Docs:** [cloudnative-pg.io/documentation](https://cloudnative-pg.io/documentation/current/)
 - **Image Catalogs & Major Upgrades:** [Image Catalogs](https://cloudnative-pg.io/documentation/current/image_catalog/) & [ImageVolume Extensions](https://cloudnative-pg.io/documentation/current/imagevolume_extensions/)
 - **Barman Cloud Plugin:** [cloudnative-pg.io/plugin-barman-cloud](https://cloudnative-pg.io/plugin-barman-cloud/docs/)

@@ -12,7 +12,7 @@ icon: simple/rclone
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket" class="md-button md-button--primary">Chart Source</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket" class="md-button md-button--primary">Chart Source</a>
   <a href="../Infrastructure/Configuration/object-storage.md" class="md-button">Object Storage Architecture</a>
   <a href="../Applications/cl01tl/garage-b.md" class="md-button">Garage Cluster B</a>
 </div>
@@ -140,6 +140,6 @@ The chart ships `helm-unittest` suites in `charts/s3-bucket/tests/` and a `ci/ba
 
 ## Sources & Links
 
-- **Repository:** [gitea.alexlebens.dev/alexlebens/helm-charts](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
+- **Repository:** [gitea.alexlebens.dev/alexlebens/helm-charts](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket)
 - **OCI Registry:** `oci://harbor.alexlebens.dev/helm-charts/s3-bucket`
 - **Underlying Sync Tool:** [Rclone](https://rclone.org/)

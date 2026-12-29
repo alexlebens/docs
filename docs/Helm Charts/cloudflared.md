@@ -12,7 +12,7 @@ icon: simple/cloudflare
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared" class="md-button md-button--primary">Chart Source</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/cloudflared" class="md-button md-button--primary">Chart Source</a>
   <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/" class="md-button">Cloudflare Docs</a>
 </div>
 
@@ -187,7 +187,7 @@ The chart ships `helm-unittest` suites in `charts/cloudflared/tests/` and a `val
 
 ## Sources & References
 
-- **Chart Repository:** [charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
+- **Chart Repository:** [charts/cloudflared](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/cloudflared)
 - **Upstream Binary:** [github.com/cloudflare/cloudflared](https://github.com/cloudflare/cloudflared)
 - **Container Image:** [hub.docker.com/r/cloudflare/cloudflared](https://hub.docker.com/r/cloudflare/cloudflared)
 - **Base Library:** [bjw-s common chart](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common)
