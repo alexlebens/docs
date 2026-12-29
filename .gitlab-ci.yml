@@ -1,3 +1,8 @@
+include:
+  - project: 'homelab/ci-templates'
+    ref: 'main'
+    file: '/templates/ntfy.yml'
+
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -11,6 +16,7 @@ variables:
   MISE_DATA_DIR: '$CI_PROJECT_DIR/.cache/mise'
   MISE_CACHE_DIR: '$CI_PROJECT_DIR/.cache/mise-cache'
   BUN_INSTALL_CACHE_DIR: '$CI_PROJECT_DIR/.cache/bun'
+  NTFY_APP_NAME: 'Blog'
 
 stages:
   - test
@@ -172,3 +178,6 @@ renovate:
     RENOVATE_HOST_RULES: '[{"matchHost":"dhi.io","hostType":"docker","username":"${RENOVATE_DHI_USER}","password":"${RENOVATE_DHI_TOKEN}"}]'
   script:
     - renovate
+
+notify-release:
+  extends: .ntfy-release
