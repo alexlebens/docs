@@ -2,6 +2,71 @@
 
 <!-- version list -->
 
+## v1.91.0 (2026-12-29)
+
+### Chores
+
+- **deps**: Lock file maintenance
+  ([`4e3024d`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/4e3024da1a7c90fbd4bc21e00a99190d67ff17d2))
+
+### Continuous Integration
+
+- Add ntfy notifications via ci-templates
+  ([`beae725`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/beae725abdff003845d8c53edb543dba6a609aeb))
+
+- Migrate docs workflows and releases from Gitea to GitLab
+  ([`009e9ef`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/009e9efe8239536a56c19dac54b7a56660103846))
+
+### Documentation
+
+- Auto-sync documentation infrastructure
+  ([`2214c6e`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/2214c6e814726ff205ec97529e46e3d4e608e0d3))
+
+- Auto-sync documentation infrastructure
+  ([`b176fd5`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/b176fd576747d261e7a0e872c9888e595ac64bc7))
+
+- Document valkey Sentinel HA preset and add GitLab page
+  ([`3a15e7f`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/3a15e7fbcfd84d4323130492e3741347e217d836))
+
+- **blog**: Update CI/CD and source url to GitLab
+  ([`82447b0`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/82447b0e26d822df74085606879c8ee8f3b59a76))
+
+- **gitlab**: Document backup retention policy
+  ([`0a9d6e1`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/0a9d6e1dfb842d81f8c490d61628dcc225987e45))
+
+- **gitlab**: Document runner, KAS, and Harbor integration
+  ([`932e2c3`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/932e2c3bda753643e6a6b3899484089c869d4f86))
+
+- **gitlab**: Document Tailscale SSH and backup flow
+  ([`cfbaa2f`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/cfbaa2f3ad9f4dfdb53e485873859f888cacfd09))
+
+- **gitlab**: Document valkey-renovate instance
+  ([`34081e4`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/34081e46d937155e89fc4fbf07152bdac3011af5))
+
+- **gitlab**: Note db backup skip and postgres 19 image pin
+  ([`8c5085c`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/8c5085cfdb734c46cdcbb43286c756d9809cfc8f))
+
+- **gitlab**: Note gitlab-sshd and post-quantum ssh key support
+  ([`0dc2aa9`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/0dc2aa9bc9e668fc1239a3507bdd2ed345ce07df))
+
+- **gitlab,blog**: Document shared buildkitd service
+  ([`cfc9559`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/cfc955911a75995c12f0c0d13f178d9dc71ea3bd))
+
+- **pocket-id-client,common-helpers,blackbox**: Document m2m mode and oauth2 probing
+  ([`fd53f68`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/fd53f6868c6ee593d7a159f3fe1f75d28767d544))
+
+### Features
+
+- Prettier
+  ([`111e765`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/111e7655dfea8203e2a043d909ec635db406284b))
+
+- Sync docs
+  ([`06bbbfb`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/06bbbfbcc790799c075731ca45d640bc6a6c7fa6))
+
+- Update agents
+  ([`0b78cd6`](https://gitlab.alexlebens.dev/homelab/docs/-/commit/0b78cd6d8693017108f9ec728bbabc6531245a34))
+
+
 ## v1.90.2 (2026-12-27)
 
 ### Bug Fixes
