@@ -13,12 +13,15 @@ workflow:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
 variables:
+  FF_USE_FASTZIP: 'true'
+  CACHE_COMPRESSION_LEVEL: 'fastest'
   MISE_DATA_DIR: '$CI_PROJECT_DIR/.cache/mise'
-  MISE_CACHE_DIR: '$CI_PROJECT_DIR/.cache/mise-cache'
+  MISE_CACHE_DIR: '/tmp/mise-cache'
   BUN_INSTALL_CACHE_DIR: '$CI_PROJECT_DIR/.cache/bun'
   NTFY_APP_NAME: 'Blog'
 
 stages:
+  - prepare
   - test
   - release
   - build
@@ -30,7 +33,25 @@ stages:
       - mise.toml
   paths:
     - .cache/mise
-    - .cache/mise-cache
+  policy: pull
+
+warm-cache:
+  stage: prepare
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - 'mise.toml'
+        - '.gitlab-ci.yml'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+      changes:
+        - 'mise.toml'
+        - '.gitlab-ci.yml'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $WARM_CACHE == "true"'
+  cache:
+    - <<: *mise-cache
+      policy: pull-push
+  script:
+    - mise install
 
 .test-rules: &test-rules
   rules:
