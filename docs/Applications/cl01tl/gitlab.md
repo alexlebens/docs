@@ -42,7 +42,9 @@ Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrate
 - **Dedicated Database & Cache:** CloudNativePG PostgreSQL cluster (3 instances, `switchoverDelay: 30`, explicitly
   image-pinned to PostgreSQL 19 `ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie` instead of tracking
   `ClusterImageCatalog` so major upgrades stay manually coordinated with `gitlab-toolbox-ce`'s bundled `pg_dump`) and an
-  HA Valkey cluster (`3` Valkey + `3` Sentinels + `2` HAProxy) connected via `gitlab-valkey-haproxy.gitlab:6379`.
+  HA Valkey cluster (`3` Valkey + `3` Sentinels + `2` HAProxy) connected via `gitlab-valkey-haproxy.gitlab:6379`. A
+  dedicated standalone `gitlab-valkey-renovate` instance (`gitlab-valkey-renovate.gitlab:6379`, `maxmemory 1gb`,
+  `volatile-lru`) provides isolated caching for Renovate CI pipelines.
 - **Object Storage:** Artifacts, LFS, uploads, packages, external diffs, Terraform state, CI secure files, dependency
   proxy, backups, and temp uploads use distinct prefixes inside the `gitlab-assets` bucket on [`garage-b`](./garage-b.md),
   with scheduled Tier A, Tier C, and Tier D backups excluding `tmp/**`.
