@@ -33,7 +33,9 @@ Personal portfolio, photography gallery, and technical blog built with [Astro](h
 - **Content Pipeline:** Local MDX collections with automated reading time estimation, Shiki syntax highlighting, and dynamic RSS/sitemap feeds.
 - **Media & Gallery:** Sharp image processing pipeline paired with **PhotoSwipe** for full-screen photo reels and responsive image delivery.
 - **Runtime & Deployment:** Containerized with a multi-stage `Dockerfile` using the lightweight Alpine Bun runtime, listening on port `4321` behind Traefik gateway and a companion Cloudflare Tunnel.
-- **CI/CD:** Pushes to the `main` branch trigger **Gitea Actions** workflows (`test-build.yaml`), with versioning managed via `semantic-release` and production images published to Harbor (`harbor.alexlebens.dev/images/blog`).
+- **CI/CD:** Managed via **GitLab CI** (`.gitlab-ci.yml`) on the Kubernetes runner, with versioning handled by
+  `semantic-release` and production images built with rootless BuildKit and published to Harbor
+  (`harbor.alexlebens.dev/images/blog`).
 - **Privacy Analytics:** Client-side privacy-first web analytics delivered directly to self-hosted [Rybbit](./rybbit.md).
 
 ## Deployed Resources
@@ -55,7 +57,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Version:** `3.60.0`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blog)
 - **App Sources:**
-    - [gitea.alexlebens.dev/alexlebens/blog](https://gitea.alexlebens.dev/alexlebens/blog)
+    - [gitlab.alexlebens.dev/homelab/blog](https://gitlab.alexlebens.dev/homelab/blog)
     - [github.com/withastro/astro](https://github.com/withastro/astro)
     - [harbor.alexlebens.dev/harbor/projects/11/repositories/blog](https://harbor.alexlebens.dev/harbor/projects/11/repositories/blog)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
