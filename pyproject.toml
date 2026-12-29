@@ -26,10 +26,9 @@ patch_tags = ["fix", "perf", "chore", "docs"]
 match = "main"
 
 [tool.semantic_release.remote]
-domain = "gitea.alexlebens.dev"
-type = "gitea"
+domain = "gitlab.alexlebens.dev"
+type = "gitlab"
 ignore_token_for_push = true
-insecure = true
 
 [tool.pyright]
 extraPaths = [".mise/lib", ".mise/tasks"]

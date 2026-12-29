@@ -18,8 +18,8 @@ Copyright &copy; 2026 Alex Lebens
 """
 
 # Read more: https://zensical.org/docs/setup/repository/#repository
-repo_name = "alexlebens/docs"
-repo_url = "https://gitea.alexlebens.dev/alexlebens/docs"
+repo_name = "homelab/docs"
+repo_url = "https://gitlab.alexlebens.dev/homelab/docs"
 
 # Read more: https://zensical.org/docs/setup/navigation/
 # nav = [{ "Home" = "index.md" }]
@@ -153,6 +153,10 @@ primary = "blue"
 accent = "blue"
 
 # Read more: https://zensical.org/docs/setup/footer/#social-links
+[[project.extra.social]]
+icon = "simple/gitlab"
+link = "https://gitlab.alexlebens.dev/homelab"
+
 [[project.extra.social]]
 icon = "simple/gitea"
 link = "https://gitea.alexlebens.dev/alexlebens"

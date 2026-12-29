@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+#MISE description="Sync docs and schedules from infrastructure repository and push changes"
+set -euo pipefail
+
+INFRA_TMP="$(mktemp -d)"
+trap 'rm -rf "${INFRA_TMP}"' EXIT
+
+git clone --depth 1 https://gitea.alexlebens.dev/alexlebens/infrastructure.git "${INFRA_TMP}"
+
+export INFRA_DIR="${INFRA_TMP}"
+export DOCS_DIR="${PWD}"
+export DOCS_URL="${DOCS_URL:-https://docs.alexlebens.dev}"
+export GITEA_URL="${GITEA_URL:-https://gitea.alexlebens.dev}"
+
+mise run check:docs
+mise run build
+mise run sync:docs
+mise run build
+mise run sync:schedules
+mise run build
+
+export GIT_AUTHOR_NAME="gitlab-bot"
+export GIT_AUTHOR_EMAIL="gitlab-bot@alexlebens.dev"
+export GIT_COMMITTER_NAME="gitlab-bot"
+export GIT_COMMITTER_EMAIL="gitlab-bot@alexlebens.dev"
+
+git remote set-url origin "http://oauth2:${GITLAB_TOKEN}@gitlab-webservice-default.gitlab:8181/${CI_PROJECT_PATH}.git"
+git checkout -B "${CI_COMMIT_REF_NAME}" "${CI_COMMIT_SHA}"
+
+git add docs/
+if [ -d "archive" ]; then
+  git add -A archive/
+fi
+
+if git diff --cached --quiet; then
+  echo "No changes to commit"
+else
+  git commit -m "docs: auto-sync documentation infrastructure"
+  git push origin "${CI_COMMIT_REF_NAME}"
+fi

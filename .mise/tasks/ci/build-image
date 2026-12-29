@@ -1,0 +1,29 @@
+#!/bin/sh
+#MISE description="Build and push the docs container image with rootless BuildKit"
+set -eu
+
+if [ "${NEW_RELEASE_PUBLISHED:-false}" != "true" ]; then
+  echo "No new release published; skipping image build."
+  exit 0
+fi
+
+mkdir -p "${HOME}/.docker"
+HARBOR_AUTH="$(printf '%s:%s' "${HARBOR_USERNAME}" "${HARBOR_PASSWORD}" | base64 | tr -d '\n')"
+printf '{"auths":{"%s":{"auth":"%s"}}}\n' \
+  "${HARBOR_HOST}" "${HARBOR_AUTH}" >"${HOME}/.docker/config.json"
+
+MAJOR="${NEW_RELEASE_VERSION%%.*}"
+MAJOR_MINOR="${NEW_RELEASE_VERSION%.*}"
+IMAGE_REPO="${HARBOR_HOST}/images/docs"
+
+buildctl --addr "${BUILDKIT_HOST:-tcp://buildkitd.gitlab:1234}" build \
+  --frontend dockerfile.v0 \
+  --local context=. \
+  --local dockerfile=. \
+  --opt platform=linux/amd64 \
+  --opt "build-arg:APP_VERSION=${NEW_RELEASE_VERSION}" \
+  --opt "build-arg:COMMIT_SHA=${CI_COMMIT_SHA}" \
+  --opt "build-arg:IS_RELEASE=true" \
+  --import-cache "type=registry,ref=${IMAGE_REPO}:buildcache" \
+  --export-cache "type=registry,ref=${IMAGE_REPO}:buildcache,mode=max" \
+  --output "type=image,\"name=${IMAGE_REPO}:${NEW_RELEASE_VERSION},${IMAGE_REPO}:${MAJOR_MINOR},${IMAGE_REPO}:${MAJOR},${IMAGE_REPO}:latest,${IMAGE_REPO}:${CI_COMMIT_REF_SLUG},${IMAGE_REPO}:${CI_COMMIT_SHA}\",push=true"

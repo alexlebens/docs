@@ -20,7 +20,7 @@ This repository contains my personal documentation site, built using [Zensical](
 
 To work with this project locally, you will need the following installed:
 
-- **[mise](https://mise.jdx.dev/)**: Manages tool versions (`python`, `uv`, `lychee`, `ruff`, `shellcheck`, `arbitre`, `bats`, `trivy`) and runs project tasks.
+- **[mise](https://mise.jdx.dev/)**: Manages tool versions (`python`, `uv`, `lychee`, `ruff`, `shellcheck`, `bats`, `trivy`) and runs project tasks.
 - **[uv](https://github.com/astral-sh/uv)**: Used for fast Python dependency management and virtual environments.
 
 ## Local Development & Tasks
@@ -48,18 +48,17 @@ To work with this project locally, you will need the following installed:
     - `mise run check:docs` — Validate app doc parity, `Chart.yaml` home links, and relative links
     - `mise run check:links` — Check built static site for broken links using `lychee`
     - `mise run check:python` — Lint and format-check Python scripts with `ruff`
-    - `mise run check:workflows` — Validate Gitea Actions workflows with `arbitre`
     - `mise run check:trivy` — Scan repository filesystem with `trivy`
     - `mise run check:all` — Run the full validation suite
     - `mise run test` — Run BATS test suite for `.mise` tasks and libraries
 
 ## Deployment & CI/CD
 
-This project leverages **Gitea Actions** for continuous integration and delivery:
+This project leverages **GitLab CI** (`.gitlab-ci.yml`) for continuous integration and delivery:
 
-- **Automated Builds & Checks (`test-build.yaml`, `test-mise.yaml`, `test-python-scripts.yaml`, `test-workflows.yaml`)**: Pull requests and pushes to `main` validate the site build, links, scripts, and security scans.
-- **Automated Sync (`scripts.yaml`)**: Scheduled workflow syncs docs and schedules with the upstream `infrastructure` repository.
-- **Releases (`release-image.yaml`)**: Managed automatically via `semantic-release`. Docker images are automatically built and published to Harbor and Gitea Container Registry on new releases.
+- **Automated Builds & Checks (`test-build`, `test-mise`, `test-python-scripts`, `test-renovate`, `security-trivy`)**: Merge requests and pushes to `main` validate the site build, links, scripts, Renovate config, and security scans.
+- **Automated Sync (`sync-docs`)**: Scheduled pipeline syncs docs and schedules with the upstream `infrastructure` repository.
+- **Releases (`semantic-release`, `build-and-push`)**: Managed automatically via `python-semantic-release`. Container images are built with the shared `buildkitd` service and published to Harbor on new releases.
 
 ## License
 

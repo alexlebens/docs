@@ -1,0 +1,215 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: "$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS"
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+
+variables:
+  MISE_DATA_DIR: "$CI_PROJECT_DIR/.cache/mise"
+  MISE_CACHE_DIR: "$CI_PROJECT_DIR/.cache/mise-cache"
+  UV_CACHE_DIR: "$CI_PROJECT_DIR/.cache/uv"
+
+stages:
+  - sync
+  - test
+  - release
+  - build
+  - renovate
+
+.mise-cache: &mise-cache
+  key:
+    files:
+      - mise.toml
+  paths:
+    - .cache/mise
+    - .cache/mise-cache
+
+.uv-cache: &uv-cache
+  key:
+    files:
+      - uv.lock
+  paths:
+    - .cache/uv
+    - .venv
+
+.test-rules: &test-rules
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "renovate"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "sync"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_SYNC != "true"'
+    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+      changes:
+        compare_to: "refs/heads/main"
+        paths:
+          - "**/*"
+
+sync-docs:
+  stage: sync
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "sync" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_SYNC == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  cache:
+    - *mise-cache
+    - *uv-cache
+  script:
+    - mise install
+    - mise x -- uv sync --frozen
+    - ./.mise/tasks/ci/sync
+
+test-build:
+  stage: test
+  <<: *test-rules
+  cache:
+    - *mise-cache
+    - *uv-cache
+  script:
+    - mise install
+    - mise x -- uv sync --frozen
+    - mise run build
+    - mise run check:links
+
+security-trivy:
+  stage: test
+  <<: *test-rules
+  cache:
+    - *mise-cache
+  script:
+    - mise install
+    - mise run check:trivy
+
+test-python-scripts:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - ".mise/lib/*.py"
+        - ".mise/tasks/sync/*"
+        - ".mise/tasks/check/docs"
+        - ".mise/tasks/check/python"
+        - ".pre-commit-config.yaml"
+        - ".gitlab-ci.yml"
+    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+      changes:
+        - ".mise/lib/*.py"
+        - ".mise/tasks/sync/*"
+        - ".mise/tasks/check/docs"
+        - ".mise/tasks/check/python"
+        - ".pre-commit-config.yaml"
+        - ".gitlab-ci.yml"
+  cache:
+    - *mise-cache
+  script:
+    - mise install
+    - mise run check:python
+
+test-mise:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - ".mise/**"
+        - "mise.toml"
+        - ".gitlab-ci.yml"
+    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+      changes:
+        - ".mise/**"
+        - "mise.toml"
+        - ".gitlab-ci.yml"
+  cache:
+    - *mise-cache
+  before_script:
+    - git clone --depth 1 https://github.com/bats-core/bats-support.git .mise/tests/bash/test_helper/bats-support
+    - git clone --depth 1 https://github.com/bats-core/bats-assert.git .mise/tests/bash/test_helper/bats-assert
+  script:
+    - mise install
+    - mise run test
+
+test-renovate:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - "renovate.json"
+        - ".pre-commit-config.yaml"
+        - ".gitlab-ci.yml"
+    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+      changes:
+        - "renovate.json"
+        - ".pre-commit-config.yaml"
+        - ".gitlab-ci.yml"
+  image:
+    name: ghcr.io/renovatebot/renovate:45
+    entrypoint: [""]
+  script:
+    - renovate-config-validator --strict renovate.json
+
+semantic-release:
+  stage: release
+  needs:
+    - test-build
+    - security-trivy
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_RELEASE == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  cache:
+    - *mise-cache
+    - *uv-cache
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - mise install
+    - mise x -- uv sync --frozen
+    - ./.mise/tasks/ci/release
+  artifacts:
+    reports:
+      dotenv: release.env
+    expire_in: 1 hour
+
+build-and-push:
+  stage: build
+  needs:
+    - job: semantic-release
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_RELEASE == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  image:
+    name: harbor.alexlebens.dev/proxy-hub.docker/moby/buildkit:v0.35.2
+    entrypoint: [""]
+  variables:
+    BUILDKIT_HOST: "tcp://buildkitd.gitlab:1234"
+  script:
+    - ./.mise/tasks/ci/build-image
+
+renovate:
+  stage: renovate
+  resource_group: renovate
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "renovate"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+  image:
+    name: ghcr.io/renovatebot/renovate:45
+    entrypoint: [""]
+  variables:
+    RENOVATE_PLATFORM: "gitlab"
+    RENOVATE_ENDPOINT: "http://gitlab-webservice-default.gitlab:8181/api/v4"
+    RENOVATE_REPOSITORIES: "${CI_PROJECT_PATH}"
+    RENOVATE_GIT_AUTHOR: "Renovate Bot <renovate-bot@alexlebens.dev>"
+    RENOVATE_INTERNAL_HOST_ACCESS: "allow"
+    RENOVATE_REGISTRY_ALIASES: '{"dhi.io": "dhi.io"}'
+    RENOVATE_HOST_RULES: '[{"matchHost":"dhi.io","hostType":"docker","username":"${RENOVATE_DHI_USER}","password":"${RENOVATE_DHI_TOKEN}"}]'
+  script:
+    - renovate

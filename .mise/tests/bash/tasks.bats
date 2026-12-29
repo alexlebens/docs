@@ -59,9 +59,3 @@ setup() {
   assert_output --partial "Usage: mise run check:python"
 }
 
-@test "check:workflows: --help prints usage" {
-  run "${MISE_TASKS_DIR}/check/workflows" --help
-  assert_success
-  assert_output --partial "Usage: mise run check:workflows"
-}
-

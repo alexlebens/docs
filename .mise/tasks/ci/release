@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+#MISE description="Run python-semantic-release and emit release.env dotenv artifact"
+set -euo pipefail
+
+export GIT_AUTHOR_NAME="semantic-release"
+export GIT_AUTHOR_EMAIL="semantic-release@alexlebens.dev"
+export GIT_COMMITTER_NAME="semantic-release"
+export GIT_COMMITTER_EMAIL="semantic-release@alexlebens.dev"
+
+git remote set-url origin "http://oauth2:${GITLAB_TOKEN}@gitlab-webservice-default.gitlab:8181/${CI_PROJECT_PATH}.git"
+git checkout -B "${CI_COMMIT_REF_NAME}" "${CI_COMMIT_SHA}"
+
+mise x -- uv run semantic-release version
+NEW_TAG="$(git tag --points-at HEAD)"
+
+if [ -n "${NEW_TAG}" ]; then
+  VERSION="${NEW_TAG#v}"
+  mise x -- uv run semantic-release publish
+  {
+    echo "NEW_RELEASE_PUBLISHED=true"
+    echo "NEW_RELEASE_VERSION=${VERSION}"
+  } >release.env
+else
+  {
+    echo "NEW_RELEASE_PUBLISHED=false"
+    echo "NEW_RELEASE_VERSION="
+  } >release.env
+fi
+
+cat release.env

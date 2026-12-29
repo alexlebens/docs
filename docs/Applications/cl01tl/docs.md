@@ -34,6 +34,9 @@ Personal documentation site hosting architecture notes, infrastructure manifests
 - **Static Generation & Engine:** Built using Zensical with custom Material markdown extensions, alerts, mermaid diagrams, and interactive components.
 - **Runtime & Deployment:** Deployed with 3 rolling replicas behind Traefik Gateway (`docs.alexlebens.dev`) and Cloudflare Tunnel (`cloudflared`).
 - **Security & Hardening:** Enforces `seccompProfile: { type: RuntimeDefault }`, non-root execution (`runAsNonRoot: true`, UID/GID `1000`), dropped Linux capabilities (`drop: [ALL]`), and a read-only root filesystem.
+- **CI/CD:** Managed via **GitLab CI** (`.gitlab-ci.yml`) on the Kubernetes runner, with versioning handled by
+  `python-semantic-release` and production images built with the shared `buildkitd` service in `gitlab` and published to
+  Harbor (`harbor.alexlebens.dev/images/docs`).
 - **Monitoring & Observability:** Synthetic health probes monitored by Blackbox exporter (`common-helpers`) both internally (`http://docs.docs:80`) and externally (`https://docs.alexlebens.dev`), plus client-side analytics sent to [Rybbit](./rybbit.md).
 
 ## Deployed Resources
@@ -55,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **Version:** `1.90.2`
 - **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/docs)
 - **App Sources:**
-    - [gitea.alexlebens.dev/alexlebens/docs](https://gitea.alexlebens.dev/alexlebens/docs)
+    - [gitlab.alexlebens.dev/homelab/docs](https://gitlab.alexlebens.dev/homelab/docs)
     - [zensical.org/](https://zensical.org/)
     - [harbor.alexlebens.dev/harbor/projects/11/repositories/docs](https://harbor.alexlebens.dev/harbor/projects/11/repositories/docs)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)

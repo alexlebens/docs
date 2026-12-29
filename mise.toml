@@ -9,7 +9,6 @@ GITEA_URL = "{{ env.GITEA_URL | default(value='https://gitea.alexlebens.dev') }}
 [tools]
 bats = "1.14.0"
 caddy = "2.11.9"
-arbitre = "3.1.0"
 lychee = "0.24.2"
 prettier = "3.10.3"
 python = "3.15.3"
@@ -63,13 +62,9 @@ run = ".mise/tasks/check/trivy"
 description = "Lint and format-check Python scripts and libraries with Ruff"
 run = ".mise/tasks/check/python"
 
-[tasks."check:workflows"]
-description = "Validate Gitea Actions workflow YAML files with arbitre"
-run = ".mise/tasks/check/workflows"
-
 [tasks."check:all"]
-description = "Run full validation suite (docs parity, python lint, workflows, build, links, trivy)"
-depends = ["check:docs", "check:python", "check:workflows", "build", "check:links", "check:trivy"]
+description = "Run full validation suite (docs parity, python lint, build, links, trivy)"
+depends = ["check:docs", "check:python", "build", "check:links", "check:trivy"]
 
 # -- Testing
 [tasks.test]

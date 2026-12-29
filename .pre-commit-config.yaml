@@ -12,7 +12,7 @@ repos:
         name: shellcheck
         entry: mise exec -- shellcheck
         language: system
-        files: ^\.mise/(lib/.*\.sh|tasks/check/(links|trivy|python|workflows))$
+        files: ^\.mise/(lib/.*\.sh|tasks/(check/(links|trivy|python)|ci/(sync|release|build-image)))$
       - id: ruff
         name: ruff
         entry: mise exec -- ruff check --force-exclude --fix
@@ -23,16 +23,6 @@ repos:
         entry: mise exec -- ruff format --force-exclude
         language: system
         files: ^\.mise/(lib/.*\.py|tasks/(sync/.*|check/docs))$
-      - id: arbitre
-        name: arbitre
-        entry: mise exec -- arbitre --profile correctness
-        language: system
-        files: ^\.gitea/workflows/.*\.ya?ml$
-        args:
-          - --config-file
-          - .github/actionlint.yaml
-          - --ignore
-          - 'undefined variable "gitea"'
       - id: prettier
         name: prettier
         entry: mise exec -- prettier --write --ignore-unknown --ignore-path .prettierignore

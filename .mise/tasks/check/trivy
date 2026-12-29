@@ -41,6 +41,6 @@ if [ ! -e "${TARGET_DIR}" ]; then
 fi
 
 log_step "Running Trivy filesystem scan on ${TARGET_DIR}"
-trivy fs "${TARGET_DIR}" --severity "${SEVERITY}" --ignore-unfixed --exit-code 1
+trivy fs "${TARGET_DIR}" --severity "${SEVERITY}" --ignore-unfixed --skip-dirs "${TARGET_DIR}/.cache" --exit-code 1
 log_success "Trivy security scan passed!"
 
