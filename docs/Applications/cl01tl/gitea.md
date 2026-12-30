@@ -23,7 +23,7 @@ icon: simple/gitea
 
 !!! warning "Deprecated: superseded by GitLab"
 
-    Gitea has been superseded by [GitLab](gitlab.md) (`https://gitlab.alexlebens.dev`, group `homelab`) as the homelab forge. It is retained temporarily for rollback only. ArgoCD, Kargo, Pipedash, and Homepage no longer integrate with it, and its Homepage tile is disabled. The sections below describe the legacy configuration.
+    Gitea has been superseded by [GitLab](gitlab.md) (`https://gitlab.alexlebens.dev`, group `homelab`) as the homelab forge. All Gitea workloads (`gitea`, `gitea-runner`, `anubis`, `gitea-mcp`, `cloudflared`, `valkey-*`, `meilisearch`) are scaled down to 0, CronJobs and scheduled Postgres backups are suspended, and `gitea-postgres-cluster` is hibernated (`cnpg.io/hibernation: "on"`). PVCs, the Garage S3 bucket `gitea-assets`, and VolSync/Barman backups are retained temporarily for rollback. ArgoCD, Kargo, Pipedash, and Homepage no longer integrate with it, and its Homepage tile is disabled. The sections below describe the legacy configuration.
 
 !!! note "Tracking With Rybbit"
 
