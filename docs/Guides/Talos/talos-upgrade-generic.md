@@ -50,7 +50,7 @@ Check the status of the Garage cluster to ensure there is no data loss of the lo
 
 ## Upgrade
 
-Reference the [config repo](https://gitea.alexlebens.dev/alexlebens/talos-config/src/branch/main) for the exact commands, links to the factory page, and update the image versions. Each type has its own image string.
+Reference the [config repo](https://gitlab.alexlebens.dev/homelab/talos-config/-/tree/main) for the exact commands, links to the factory page, and update the image versions. Each type has its own image string.
 
 As an example to upgrade a NUC node:
 

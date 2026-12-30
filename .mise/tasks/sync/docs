@@ -70,21 +70,21 @@ def discover_clusters(cluster_filter=None) -> list[str]:
 def is_internal_url(url: str) -> bool:
     low = url.lower()
     return (
-        "gitea-http.gitea" in low
+        "gitlab-webservice-default.gitlab" in low
         or ".svc.cluster.local" in low
-        or ":3000" in low
+        or ":8181" in low
         or "127.0.0.1" in low
         or "localhost" in low
     )
 
 
-def get_gitea_url() -> str:
-    for env_var in ["GITEA_PUBLIC_URL", "GITEA_URL", "GITEA_SERVER_URL", "GITHUB_SERVER_URL"]:
+def get_gitlab_url() -> str:
+    for env_var in ["GITLAB_PUBLIC_URL", "GITLAB_URL", "CI_SERVER_URL"]:
         val = os.environ.get(env_var)
         if val and not is_internal_url(val):
             return val.rstrip("/")
 
-    host = os.environ.get("GITEA_HOST") or os.environ.get("GIT_HOST")
+    host = os.environ.get("GITLAB_HOST") or os.environ.get("GIT_HOST")
     if host and not is_internal_url(host):
         return host if host.startswith("http") else f"https://{host.strip('/')}"
 
@@ -100,7 +100,7 @@ def get_gitea_url() -> str:
         except Exception:
             pass
 
-    return "https://gitea.alexlebens.dev"
+    return "https://gitlab.alexlebens.dev"
 
 
 def parse_yaml(file_path):
@@ -120,12 +120,12 @@ def extract_info(app_name, app_dir, cluster):
     chart_data = parse_yaml(chart_yaml)
     values_data = parse_yaml(values_yaml)
 
-    gitea_url = get_gitea_url()
-    owner = os.environ.get("REPO_OWNER", "alexlebens")
+    gitlab_url = get_gitlab_url()
+    owner = os.environ.get("REPO_OWNER", "homelab")
     infra_repo = os.environ.get("INFRA_REPO", "infrastructure")
     branch = os.environ.get("INFRA_BRANCH", "main")
     chart_link = (
-        f"{gitea_url}/{owner}/{infra_repo}/src/branch/{branch}/clusters/{cluster}/helm/{app_name}"
+        f"{gitlab_url}/{owner}/{infra_repo}/-/tree/{branch}/clusters/{cluster}/helm/{app_name}"
     )
 
     info = {

@@ -78,7 +78,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `<pinned-image-tag>`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/<app>)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/<app>)
 - **App Sources:**
     - [github.com/<upstream>/<repo>](https://github.com/<upstream>/<repo>)
     - [hub.docker.com/r/<repo>](https://hub.docker.com/r/<repo>)

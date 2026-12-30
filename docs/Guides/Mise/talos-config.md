@@ -8,7 +8,7 @@ icon: simple/talos
 
 </br>
 
-[Repository](https://gitea.alexlebens.dev/alexlebens/talos-config){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
+[Repository](https://gitlab.alexlebens.dev/homelab/talos-config){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
 
 Reference for using [mise](https://mise.jdx.dev/) in the `talos-config` repository, covering machine configuration generation, validation, node-level diffs and upgrades, and cluster-wide operations.
 

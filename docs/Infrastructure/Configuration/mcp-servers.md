@@ -20,7 +20,7 @@ icon: material/connection
 
 ```mermaid
 flowchart LR
-    LC["LibreChat (librechat-main)"] -->|"streamable-http / sse (allowedAddresses)"| HTTP["In-Cluster & Ingress MCPs<br/>(AFFiNE, ArgoCD, Dawarich, Gitea, Grafana,<br/>Home Assistant, Kaneo, n8n-documents, Outline,<br/>Reactive Resume, Rybbit, SparkyFitness,<br/>Trek, Google Workspace)"]
+    LC["LibreChat (librechat-main)"] -->|"streamable-http / sse (allowedAddresses)"| HTTP["In-Cluster & Ingress MCPs<br/>(AFFiNE, ArgoCD, Dawarich, Grafana,<br/>Home Assistant, Kaneo, n8n-documents, Outline,<br/>Reactive Resume, Rybbit, SparkyFitness,<br/>Trek, Google Workspace)"]
     LC -->|"stdio (isolated /tmp/* + 300s initTimeout)"| STDIO["Local npx / uvx MCPs<br/>(Actual Budget, *arr Stack, Excalidraw, Frigate,<br/>Garage S3, Harbor, Immich, Jellyfin, Karakeep,<br/>Kiwix, Komodo, Mealie, Memos, n8n, Navidrome,<br/>ntfy, Paperless-ngx, Seerr, Talos, Thanos)"]
     OB["OpenBao (ClusterSecretStore)"] -->|"ExternalSecret: librechat-secrets & librechat-talosconfig"| LC
 ```
@@ -32,7 +32,7 @@ flowchart LR
 
 ## Configured MCP Servers
 
-The following **40** MCP servers are configured in `clusters/cl01tl/helm/librechat/config/librechat.yaml`, with credentials synced from OpenBao via `ExternalSecret` (`librechat-secrets` and `librechat-talosconfig`):
+The following **39** MCP servers are configured in `clusters/cl01tl/helm/librechat/config/librechat.yaml`, with credentials synced from OpenBao via `ExternalSecret` (`librechat-secrets` and `librechat-talosconfig`):
 
 | Server            | Transport         | Endpoint / Package                                                            | OpenBao Secret Path & Property                                             |
 | :---------------- | :---------------- | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
@@ -49,7 +49,6 @@ The following **40** MCP servers are configured in `clusters/cl01tl/helm/librech
 | `frigate`         | `stdio`           | `uvx --from .../frigate-mcp` → `http://frigate.frigate:80`                    | _None (unauthenticated internal service)_                                  |
 | `garage-a`        | `stdio`           | `npx -y aws-s3-mcp` → `ps02sn` Garage S3 (`ENDPOINT`, `AWS_FORCE_PATH_STYLE`) | `/ps02sn/garage/keys/read` (read-only), `/ps02sn/garage/config`            |
 | `garage-b`        | `stdio`           | `npx -y aws-s3-mcp` → `cl01tl` Garage S3 (`ENDPOINT`, `AWS_FORCE_PATH_STYLE`) | `/cl01tl/garage/keys/read` (read-only), `/cl01tl/garage/config`            |
-| `gitea`           | `streamable-http` | `http://gitea-mcp.gitea:8080/mcp`                                             | `/cl01tl/gitea/users/alexlebens` (`librechat-cl01tl`)                      |
 | `grafana`         | `streamable-http` | `http://grafana-mcp.grafana-operator:8000/mcp` (`grafana/mcp-grafana`)        | `/cl01tl/grafana/config` (`admin-user`, `admin-password` in `grafana-mcp`) |
 | `harbor`          | `stdio`           | `npx -y mcp-harbor` → `http://harbor-core.harbor:80`                          | `/cl01tl/harbor/config` (`admin-password`)                                 |
 | `gmail`           | `streamable-http` | `https://gmailmcp.googleapis.com/mcp/v1` (OAuth)                              | `/google/workspace/mcp` (`google-workspace-mcp-client-{id,secret}`)        |

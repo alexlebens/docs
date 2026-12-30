@@ -5,12 +5,12 @@ set -euo pipefail
 INFRA_TMP="$(mktemp -d)"
 trap 'rm -rf "${INFRA_TMP}"' EXIT
 
-git clone --depth 1 https://gitea.alexlebens.dev/alexlebens/infrastructure.git "${INFRA_TMP}"
+git clone --depth 1 "${GITLAB_URL:-https://gitlab.alexlebens.dev}/homelab/infrastructure.git" "${INFRA_TMP}"
 
 export INFRA_DIR="${INFRA_TMP}"
 export DOCS_DIR="${PWD}"
 export DOCS_URL="${DOCS_URL:-https://docs.alexlebens.dev}"
-export GITEA_URL="${GITEA_URL:-https://gitea.alexlebens.dev}"
+export GITLAB_URL="${GITLAB_URL:-https://gitlab.alexlebens.dev}"
 
 mise run check:docs
 mise run build

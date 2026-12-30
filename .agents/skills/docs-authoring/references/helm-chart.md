@@ -19,7 +19,7 @@ icon: <simple/<icon> or material/<icon>>
 </figure>
 
 <div align="center">
-  <a href="https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/<chart-name>" class="md-button md-button--primary">Chart Source</a>
+  <a href="https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/<chart-name>" class="md-button md-button--primary">Chart Source</a>
   <a href="../Infrastructure/Configuration/<related-doc>.md" class="md-button"><Related Architecture></a>
 </div>
 
@@ -76,7 +76,7 @@ Configure values in `values.yaml`:
 
 ## Sources & Links
 
-- **Repository:** [gitea.alexlebens.dev/alexlebens/helm-charts](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/<chart-name>)
+- **Repository:** [gitlab.alexlebens.dev/homelab/helm-charts](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/<chart-name>)
 - **OCI Registry:** `oci://harbor.alexlebens.dev/helm-charts/<chart-name>`
 
 ```

@@ -128,7 +128,7 @@ features = [
 logo = "images/favicon.svg"
 
 [project.theme.icon]
-repo = "simple/gitea"
+repo = "simple/gitlab"
 
 [project.theme.font]
 text = "Rubik"
@@ -156,10 +156,6 @@ accent = "blue"
 [[project.extra.social]]
 icon = "simple/gitlab"
 link = "https://gitlab.alexlebens.dev/homelab"
-
-[[project.extra.social]]
-icon = "simple/gitea"
-link = "https://gitea.alexlebens.dev/alexlebens"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"

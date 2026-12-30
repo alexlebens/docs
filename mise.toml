@@ -4,7 +4,7 @@ DOCS_DIR = "{{ config_root }}"
 INFRA_DIR = "{{ env.INFRA_DIR | default(value=config_root ~ '/../infrastructure') }}"
 MANIFESTS_DIR = "{{ env.MANIFESTS_DIR | default(value=config_root ~ '/../infrastructure-manifests') }}"
 DOCS_URL = "{{ env.DOCS_URL | default(value='https://docs.alexlebens.dev') }}"
-GITEA_URL = "{{ env.GITEA_URL | default(value='https://gitea.alexlebens.dev') }}"
+GITLAB_URL = "{{ env.GITLAB_URL | default(value='https://gitlab.alexlebens.dev') }}"
 
 [tools]
 bats = "1.14.0"
