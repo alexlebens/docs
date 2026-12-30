@@ -57,7 +57,7 @@ Terraform state backend. Gitea remains deployed only for temporary rollback.
 - **Connectivity & Exposure:** Internal access via Traefik Gateway `HTTPRoute` (`gitlab.alexlebens.dev`), private
   remote access via Tailscale Ingress (`gitlab-cl01tl`), public web access via `cloudflared` + Anubis PoW proxy
   (backed by Valkey DB 1), and Git over SSH via `gitlab-sshd` (supporting post-quantum `ssh-mldsa44-ed25519` keys) on a
-  Cilium LoadBalancer + Tailscale (`tailscale.com/expose: "true"`) at `ssh.gitlab.alexlebens.dev` (`10.234.0.37`).
+  Cilium LoadBalancer + Tailscale (`tailscale.com/expose: "true"`) at `ssh.gitlab.alexlebens.dev:2222` (`10.234.0.37:2222`).
 - **Backups:** `toolbox.backups.cron` runs `backup-utility` daily at `0 0 * * *` (using a `10Gi` `local-storage`
   generic ephemeral volume) with `--skip` for `db` (while `gitlab-toolbox-ce` ships `pg_dump` 18 against PostgreSQL 19;
   CloudNativePG handles PostgreSQL backups) and S3 object prefixes, bundling Gitaly into `gitlab-assets/backups`, and
