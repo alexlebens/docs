@@ -21,6 +21,7 @@ Thanos provides highly available, long-term metric storage offloading for Promet
 ### Key Features
 
 - **Thanos Sidecar:** Ships 2-hour TSDB blocks from Prometheus to the `prometheus-data` S3 bucket.
+- **Thanos Receive:** Ingests Prometheus remote-write metrics from external clusters (such as `cl02tl`), retains 2d locally on `50Gi` Ceph block storage, and uploads 2-hour TSDB blocks to the `prometheus-data` S3 bucket.
 - **Thanos Store Gateway:** Queries historical TSDB blocks directly from S3 object storage.
 - **Thanos Querier:** Exposes a unified PromQL endpoint, fanning out queries to Prometheus (for recent data) and Store Gateway (for historical data).
 - **Thanos Query Frontend:** Caching and query-splitting proxy sitting in front of the Querier; accelerates Grafana dashboard range queries with 24h parallel splitting and snappy-compressed in-memory caching.
