@@ -150,12 +150,12 @@ test-mise:
       when: never
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       changes:
-        - ".mise/**"
+        - ".mise/**/*"
         - "mise.toml"
         - ".gitlab-ci.yml"
     - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
       changes:
-        - ".mise/**"
+        - ".mise/**/*"
         - "mise.toml"
         - ".gitlab-ci.yml"
   cache:
