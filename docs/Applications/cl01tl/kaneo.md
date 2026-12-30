@@ -18,6 +18,10 @@ icon: material/application
 
 </br>
 
+!!! warning "Deprecated: superseded by GitLab"
+
+    Kaneo has been superseded by [GitLab](gitlab.md) Work Items and boards. Its workloads (`kaneo`, `valkey`) are scaled down to 0, scheduled Postgres backups are suspended, `kaneo-postgres-cluster` is hibernated (`cnpg.io/hibernation: "on"`), and its Homepage tile is disabled. PVCs, the `kaneo-assets` Garage S3 bucket, and backups are retained temporarily for rollback. The sections below describe the legacy configuration.
+
 ## Notes
 
 Kaneo is an open-source project management and issue tracking solution designed as a modern Kanban board for homelab task and project tracking.
