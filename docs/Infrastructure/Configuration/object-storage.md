@@ -62,9 +62,9 @@ Storage targets and backup destinations support **both single-letter shorthands 
 
 ---
 
-### GitOps Control Plane (OpenTofu & Gitea Actions)
+### GitOps Control Plane (OpenTofu & GitLab CI)
 
-Bucket provisioning, S3 API permissions, CORS rules, and static website hosting are declared in code and managed through OpenTofu running in Gitea Actions.
+Bucket provisioning, S3 API permissions, CORS rules, and static website hosting are declared in code and managed through OpenTofu running in GitLab CI.
 
 #### 1. Automatic Discovery
 
@@ -87,30 +87,33 @@ s3-bucket:
             schedule: '0 2 * * *'
 ```
 
-#### 2. Gitea State Backend
+#### 2. GitLab State Backend
 
-OpenTofu state is securely hosted directly in Gitea's built-in HTTP Terraform state backend:
+OpenTofu state is hosted in GitLab's built-in HTTP Terraform state backend on the `infrastructure` project (`homelab/infrastructure`, project ID `44`):
 
 ```hcl
 terraform {
   backend "http" {
-    address  = "https://gitea.alexlebens.dev/api/packages/alexlebens/terraform/state/s3-buckets"
-    username = "alexlebens"
+    address        = "https://gitlab.alexlebens.dev/api/v4/projects/44/terraform/state/s3-buckets"
+    lock_address   = "https://gitlab.alexlebens.dev/api/v4/projects/44/terraform/state/s3-buckets/lock"
+    unlock_address = "https://gitlab.alexlebens.dev/api/v4/projects/44/terraform/state/s3-buckets/lock"
   }
 }
 ```
 
+In CI the backend authenticates with `TF_HTTP_USERNAME=gitlab-ci-token` and `TF_HTTP_PASSWORD=$CI_JOB_TOKEN`.
+
 #### 3. Continuous Delivery Workflows
 
-- **Pull Requests (`tofu-buckets-plan.yaml`)**: Runs `tofu plan -lock=false` and automatically posts an advisory markdown diff comment to the PR with collapsible details and status badges.
-- **Merge to Main (`tofu-buckets-apply.yaml`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
+- **Merge Requests (`tofu-buckets-plan`)**: Runs `mise run tofu:plan --dir tofu/buckets` in the merge request pipeline to show the planned bucket changes.
+- **Merge to Main (`tofu-buckets-apply`)**: Executes `tofu apply -auto-approve` upon merging to provision buckets, configure CORS/website settings, and synchronize credentials into OpenBao.
 
 #### 4. Dynamic OpenBao Bootstrap & Zero CI Secrets
 
-OpenTofu does not rely on static credentials or static repository secrets in Gitea. Instead, CI authenticates to OpenBao via `mise run tofu:fetch-secrets` (`.mise/tasks/tofu/fetch-secrets`) and OpenTofu reads its own secrets directly through the `vault` provider:
+OpenTofu does not rely on static credentials or static project secrets in GitLab. Instead, CI authenticates to OpenBao via `mise run tofu:fetch-secrets` (`.mise/tasks/tofu/fetch-secrets`) and OpenTofu reads its own secrets directly through the `vault` provider:
 
 1. **ServiceAccount Token Authentication**:
-   The Gitea runner authenticates to OpenBao via `auth/kubernetes/login` using its in-cluster projected ServiceAccount token (`/var/run/secrets/kubernetes.io/serviceaccount/token`) and the `gitea-runner` role, exporting `TF_VAR_openbao_token`. The OpenBao endpoint comes from the Gitea Actions variable `vars.BAO_URL` (`OPENBAO_ADDR` / `TF_VAR_openbao_address`).
+   The GitLab CI job requests an ID token (`OPENBAO_ID_TOKEN`, audience `https://bao.alexlebens.dev`) and authenticates to OpenBao via JWT auth with the `gitlab-infrastructure` role. If no ID token is available, the script falls back to Kubernetes auth with the runner's projected ServiceAccount token and the `gitlab-runner` role. It exports `TF_VAR_openbao_token`. The OpenBao endpoint comes from the `BAO_URL` CI/CD variable (`OPENBAO_ADDR` / `TF_VAR_openbao_address`).
 2. **In-Tofu Secret Reads (`tofu/buckets/secrets.tf`)**:
     - `<id>/garage/token` (`admin`) &rarr; Garage admin API tokens for Tiers A–C (`ps02sn`, `cl01tl`, `ps10rp`)
     - `cs01bb/s3/keys/admin` (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) &rarr; ephemeral Backblaze B2 credentials
@@ -118,10 +121,9 @@ OpenTofu does not rely on static credentials or static repository secrets in Git
 3. **Endpoints as Code (`tofu/buckets/locals.tf`)**:
    All tier endpoints and Garage admin API addresses are declared in `local.s3_tiers` and published to OpenBao under `s3/<tier>/config` so consumers (apps via ESO, `rclone`, other OpenTofu stacks) only need the tier letter.
 
-#### 5. Fail-Fast Pipeline & Plugin Caching
+#### 5. Plugin Caching
 
-- **Fail-Fast Ordering**: Secrets are retrieved immediately after the checkout step, ensuring that invalid auth or network issues fail within seconds before any tool installations or setups run.
-- **Plugin Directory Caching**: The runner image sets `TF_PLUGIN_CACHE_DIR="/root/.cache/opentofu"` backed by the persistent `/cache/tofu` runner cache volume, and workflows ensure the directory exists (`mkdir -p "${TF_PLUGIN_CACHE_DIR}"`) before running `tofu init` so cached providers are reused across CI runs without re-downloading.
+- **Plugin Directory Caching**: The CI variables set `TF_PLUGIN_CACHE_DIR="$CI_PROJECT_DIR/.cache/tofu-plugins"`, which is persisted by the GitLab CI cache. Jobs ensure the directory exists (`mkdir -p "${TF_PLUGIN_CACHE_DIR}"`) before running `tofu init` so cached providers are reused across pipelines without re-downloading.
 
 ---
 

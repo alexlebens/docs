@@ -15,9 +15,11 @@ icon: simple/gitlab
 
 ## Notes
 
-GitLab CE is the planned replacement for [Gitea](./gitea.md), see the
-[GitLab & Kargo Migration Plan](../../Infrastructure/Plans/gitlab-kargo-migration.md). It is deployed side-by-side with
-Gitea (Phase 2) until repositories, CI pipelines, and OpenTofu state are migrated.
+GitLab CE is the homelab forge (`https://gitlab.alexlebens.dev`, group `homelab`, e.g. `homelab/infrastructure`),
+replacing [Gitea](./gitea.md). See the
+[GitLab & Kargo Migration Plan](../../Infrastructure/Plans/gitlab-kargo-migration.md). CI/CD for `infrastructure`,
+`helm-charts`, `docs`, and `blog` runs on GitLab CI (`.gitlab-ci.yml`), and OpenTofu state is stored in the GitLab
+Terraform state backend. Gitea remains deployed only for temporary rollback.
 
 ### Key Features
 

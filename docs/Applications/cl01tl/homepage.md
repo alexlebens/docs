@@ -31,6 +31,7 @@ Configuration of services should always be handled dynamically via Kubernetes an
 - **Annotation-Driven Service Discovery:** Services and application tiles should be configured via Kubernetes annotations (`gethomepage.dev/enabled`, `name`, `group`, `icon`, `siteMonitor`, `widget.*`) directly on `HTTPRoute` or `Service` manifests for automated discovery.
 - **Centralized Service Portal:** Categorizes homelab services (Media, Automation, Platform, Storage) with live HTTP health indicators and custom service icons.
 - **API & Widget Integrations:** Displays real-time cluster metrics, storage utilization, download queues, and weather widgets powered by secure upstream API tokens.
+- **GitLab Tile & Widget:** The [GitLab](gitlab.md) `HTTPRoute` annotations render the tile (weight `50`) with a GitLab widget showing issues, merges, projects, and events. The widget token and user ID (`HOMEPAGE_VAR_GITLAB_API_TOKEN` / `HOMEPAGE_VAR_GITLAB_USER_ID`) are synced from OpenBao `/cl01tl/gitlab/users/homepage-bot`. The legacy [Gitea](gitea.md) tile is disabled (`gethomepage.dev/enabled: "false"`).
 - **Declarative ConfigMaps:** Global dashboard layout—including bookmarks, settings, widgets, and custom CSS styling—is managed via declarative ConfigMaps in GitOps.
 - **Single-Replica Deployment:** Configured with `deploymentStrategy: Recreate` and single replica to prevent session and caching race conditions.
 - **Routing & Connectivity:** Exposed via Traefik Gateway HTTPRoute on `home.alexlebens.dev` with synthetic availability monitoring via Prometheus Blackbox probes.

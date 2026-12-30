@@ -8,7 +8,7 @@ icon: simple/astro
 
 </br>
 
-[Repository](https://gitea.alexlebens.dev/alexlebens/blog){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
+[Repository](https://gitlab.alexlebens.dev/homelab/blog){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
 
 Reference for using [mise](https://mise.jdx.dev/) in the `blog` repository, covering tool setup, running the local Astro development server, formatting, and running the validation and test suite.
 
@@ -76,7 +76,7 @@ Before pushing changes or opening a pull request, run the full validation suite:
 mise run check:all
 ```
 
-`check:all` executes `check:format`, `check:lint`, `check:astro`, `build`, `check:links`, `check:workflows`, and `check:trivy` in sequence.
+`check:all` executes `check:format`, `check:lint`, `check:astro`, `build`, `check:links`, and `check:trivy` in sequence.
 
 ### Link Checking & Bats Tests
 
@@ -90,13 +90,12 @@ mise run test
 
 ### Individual Check Tasks
 
-| Command                    | Description                                                 |
-| :------------------------- | :---------------------------------------------------------- |
-| `mise run check:format`    | Verify formatting with Prettier (`bun run format:check`)    |
-| `mise run check:lint`      | Run ESLint across `src/` (`bun run lint`)                   |
-| `mise run check:astro`     | Typecheck Astro and TypeScript components (`bun run check`) |
-| `mise run build`           | Build production site (`bun run build`)                     |
-| `mise run check:links`     | Check built HTML in `dist/client/` with `lychee --offline`  |
-| `mise run check:workflows` | Validate Gitea Actions workflows with `arbitre`             |
-| `mise run check:trivy`     | Scan repository filesystem with `trivy`                     |
-| `mise run test`            | Run `bats .mise/tests/bash/`                                |
+| Command                 | Description                                                 |
+| :---------------------- | :---------------------------------------------------------- |
+| `mise run check:format` | Verify formatting with Prettier (`bun run format:check`)    |
+| `mise run check:lint`   | Run ESLint across `src/` (`bun run lint`)                   |
+| `mise run check:astro`  | Typecheck Astro and TypeScript components (`bun run check`) |
+| `mise run build`        | Build production site (`bun run build`)                     |
+| `mise run check:links`  | Check built HTML in `dist/client/` with `lychee --offline`  |
+| `mise run check:trivy`  | Scan repository filesystem with `trivy`                     |
+| `mise run test`         | Run `bats .mise/tests/bash/`                                |

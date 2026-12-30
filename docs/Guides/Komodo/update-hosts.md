@@ -7,19 +7,16 @@ icon: lucide/server
 [Komodo's Documentation](https://komo.do/docs/setup/connect-servers){ .md-button .md-button--primary }
 &nbsp;&nbsp;&nbsp;[Application Docs](../../Applications/cl01tl/komodo){ .md-button }
 
-=== "Automated (Gitea Actions)"
+=== "Automated (GitLab CI)"
 
-    Periphery agent updates are automated via the [`update-komodo-periphery`](https://gitea.alexlebens.dev/alexlebens/infrastructure/actions?workflow=update-komodo-periphery.yaml) workflow in the `infrastructure` repository.
+    Periphery agent updates are automated via the [`update-komodo-periphery`](https://gitlab.alexlebens.dev/homelab/infrastructure/-/blob/main/.gitlab-ci.yml) job in the `infrastructure` project's GitLab CI pipeline (`homelab/infrastructure`).
 
-    - **Automated Trigger**: Automatically runs on merge to `main` and uses [`.mise/tasks/gitea/detect-periphery`](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/.mise/tasks/gitea/detect-periphery) to scope updates only to the affected hosts:
-        - `hosts/*/komodo-periphery/**` → dynamically triggers only the modified Docker Compose host(s) (including Tailscale sidecar updates)
-        - `clusters/cl01tl/helm/komodo/**` → triggers systemd-managed hosts (`ps08rp` and `ps09rp`)
-    - **Manual Dispatch**: Can be triggered manually via `workflow_dispatch` on the Actions page with a selectable `target_host` (`all`, `pd05wd`, `ps02sn`, `ps10rp`, `ps08rp`, or `ps09rp`).
-    - **Host Jobs**:
-        - **SSH Authentication**: Each host job generates an ephemeral `ecdsa-sha2-nistp521` keypair at runtime and signs it via OpenBao's SSH CA (`ssh-client-signer`) using [`.mise/tasks/gitea/ssh-cert`](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/.mise/tasks/gitea/ssh-cert) (authenticating via the runner's Kubernetes ServiceAccount JWT), eliminating static long-lived SSH keys in Gitea Actions.
-        - **Docker Compose (`pd05wd`, `ps02sn`, `ps10rp`)**: Executed via [`.mise/tasks/host/deploy-compose`](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/.mise/tasks/host/deploy-compose). SSHs into the host (port `22222` for WSL on `pd05wd`), waits for any in-flight `docker compose` stack deployments to finish, pulls git updates, and runs `docker compose down` and `docker compose up -d` with status checks. (See the [Synology Docker & GitOps Setup Guide](../../Infrastructure/Configuration/synology-docker.md) for DSM host configuration on `ps02sn` and the [Headless WSL 2 Docker Guide](../../Infrastructure/Configuration/pd05wd-headless-docker.md) for `pd05wd`).
-        - **Systemd (`ps08rp`, `ps09rp`)**: Executed via [`.mise/tasks/host/update-periphery`](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/.mise/tasks/host/update-periphery). SSHs into the host, waits for any in-flight `docker compose` stack deployments to finish, configures a `KillMode=process` systemd drop-in override, and runs the official idempotent `setup-periphery.py` script with health verification.
-    - **Notifications**: Sends an [ntfy](https://ntfy.alexlebens.dev) status alert at the conclusion of each host's job (success or failure).
+    - **Automated Trigger**: Runs on a push to `main` that changes `hosts/*/komodo-periphery/**`, `clusters/cl01tl/helm/komodo/**`, `.mise/tasks/host/**`, `.mise/lib/remote-*.sh`, `.mise/tasks/ci/detect-periphery`, or `.gitlab-ci.yml`. The `detect-periphery` job (`mise run ci:detect-periphery`) scopes the update to the affected Docker Compose host(s) (`COMPOSE_HOSTS`).
+    - **Manual Run**: Start a `web` pipeline on `main` (**Build → Pipelines → New pipeline**) with the variable `RUN_UPDATE_PERIPHERY=true`; this targets all Compose hosts (`ps10rp`, `ps02sn`, `pd05wd`).
+    - **Host Deployment**:
+        - **SSH Authentication**: The job requests a GitLab ID token (`OPENBAO_ID_TOKEN`) and runs `mise run ci:ssh-cert` (`.mise/tasks/ci/ssh-cert`), which authenticates to OpenBao (JWT auth, or Kubernetes ServiceAccount auth as a fallback) and signs an ephemeral keypair via OpenBao's SSH CA, eliminating static long-lived SSH keys in CI.
+        - **Docker Compose (`pd05wd`, `ps02sn`, `ps10rp`)**: Executed via [`.mise/tasks/host/deploy-compose`](https://gitlab.alexlebens.dev/homelab/infrastructure/-/blob/main/.mise/tasks/host/deploy-compose). SSHs into the host (port `22222` for WSL on `pd05wd`), waits for any in-flight `docker compose` stack deployments to finish, pulls git updates, and runs `docker compose down` and `docker compose up -d` with status checks. (See the [Synology Docker & GitOps Setup Guide](../../Infrastructure/Configuration/synology-docker.md) for DSM host configuration on `ps02sn` and the [Headless WSL 2 Docker Guide](../../Infrastructure/Configuration/pd05wd-headless-docker.md) for `pd05wd`).
+    - **Systemd hosts (`ps08rp`, `ps09rp`)**: The CI job only loops over the Compose hosts; update these manually using the "Systemd Managed Hosts" tab.
 
 === "Systemd Managed Hosts"
 

@@ -8,7 +8,7 @@ icon: simple/helm
 
 </br>
 
-[Repository](https://gitea.alexlebens.dev/alexlebens/helm-charts){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
+[Repository](https://gitlab.alexlebens.dev/homelab/helm-charts){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
 
 Reference for using [mise](https://mise.jdx.dev/) in the `helm-charts` repository, covering chart validation (`chart-testing`, `helm lint`, `kubeconform`, `trivy`), `helm-docs` generation, and Bats testing.
 
@@ -81,9 +81,7 @@ mise run check:kubeconform
 # Scan rendered Helm chart manifests with Trivy
 mise run check:trivy
 
-# Validate Gitea Actions workflows with arbitre
-mise run check:workflows
 ```
 
 > [!NOTE]
-> Tasks prefixed with `gitea:` (`gitea:detect-charts`, `gitea:release-chart`) are intended for Gitea Actions CI/CD workflows.
+> Tasks prefixed with `ci:` (`ci:detect-charts`, `ci:release-chart`) are intended for GitLab CI/CD pipelines (`.gitlab-ci.yml`). The former `gitea:` task prefix no longer exists.

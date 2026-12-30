@@ -23,16 +23,16 @@ icon: simple/docker
 
 Manages deployments of single nodes hosts with docker compose stacks.
 
-Manual setup, but follows Git ops with webhook triggered updates from Gitea.
+Manual setup, but follows Git ops with webhook triggered updates from [GitLab](gitlab.md).
 
-Compose files are placed in [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/hosts) under the hosts dir.
+Compose files are placed in [infrastructure](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/hosts) under the hosts dir.
 
 Strongly considering removing this. It requires MongoDB, but currently passed through a shim called FerretDB is use PostgreSQL. Very heavy for what I need. Would replace with podman and cron on each host instead.
 
 ### Key Features
 
 - **Docker Compose Management:** Builds and deploys compose stacks across edge servers with automatic updates.
-- **GitOps Webhooks:** Automates deployments triggered via Gitea push webhooks.
+- **GitOps Webhooks:** Automates deployments triggered via GitLab push webhooks.
 - **Authentication:** Protected behind Pocket ID (OIDC SSO) native integration.
 
 ## Deployed Resources

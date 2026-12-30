@@ -25,7 +25,7 @@ Kaneo is an open-source project management and issue tracking solution designed 
 ### Key Features
 
 - **Kanban Board:** Interactive project management with columns, tasks, priorities, and workflow organization.
-- **Gitea Integration:** Webhook and API integration to synchronize and merge issue tracking between Kaneo and Gitea.
+- **GitLab Cross-Referencing:** Kaneo tasks reference [GitLab](gitlab.md) work items and merge requests by identifier; Kaneo is being phased out in favor of GitLab work items and boards.
 - **Authentication:** Protected behind Pocket ID (OIDC SSO) with automatic user authentication.
 - **Dedicated Database & Caching:** CloudNativePG PostgreSQL 18 cluster with Valkey cache backend.
 - **Multi-Tier S3 Object Storage:** Project assets and board attachments are stored on dedicated in-cluster Tier B Garage S3 (`kaneo-assets` on [`garage-b`](garage-b.md)) with automated daily cross-tier replication to Tier A (Synology NAS), Tier C (Raspberry Pi), and Tier D offsite (Backblaze B2).

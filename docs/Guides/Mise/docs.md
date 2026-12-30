@@ -8,7 +8,7 @@ icon: material/book-open-variant
 
 </br>
 
-[Repository](https://gitea.alexlebens.dev/alexlebens/docs){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
+[Repository](https://gitlab.alexlebens.dev/homelab/docs){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
 
 Reference for using [mise](https://mise.jdx.dev/) in the `docs` repository, covering tool setup, running the local Zensical development server, synchronizing automated documentation, and running the validation and test suite.
 
@@ -90,10 +90,10 @@ mise run check:links
 
 ### Full Validation & Test Suite
 
-When modifying `.mise/` scripts, Python libraries, or Gitea Actions workflows, run the full check suite and Bats tests:
+When modifying `.mise/` scripts, Python libraries, or `.gitlab-ci.yml`, run the full check suite and Bats tests:
 
 ```bash
-# Run all checks (docs parity, ruff, arbitre, build, lychee, trivy)
+# Run all checks (docs parity, ruff, build, lychee, trivy)
 mise run check:all
 
 # Run Bats test suite for .mise tasks and libraries
@@ -102,12 +102,11 @@ mise run test
 
 ### Individual Check Tasks
 
-| Command                    | Description                                                                 |
-| :------------------------- | :-------------------------------------------------------------------------- |
-| `mise run check:docs`      | Validate application doc parity, `Chart.yaml` home URLs, and relative links |
-| `mise run build`           | Build static site with `uv run zensical build --strict`                     |
-| `mise run check:links`     | Check built HTML in `site/` for broken links (`lychee --offline`)           |
-| `mise run check:python`    | Lint and format-check `.mise/` Python scripts with `ruff`                   |
-| `mise run check:workflows` | Validate `.gitea/workflows/` YAML files with `arbitre`                      |
-| `mise run check:trivy`     | Scan repository filesystem with `trivy`                                     |
-| `mise run test`            | Run `bats .mise/tests/bash/`                                                |
+| Command                 | Description                                                                 |
+| :---------------------- | :-------------------------------------------------------------------------- |
+| `mise run check:docs`   | Validate application doc parity, `Chart.yaml` home URLs, and relative links |
+| `mise run build`        | Build static site with `uv run zensical build --strict`                     |
+| `mise run check:links`  | Check built HTML in `site/` for broken links (`lychee --offline`)           |
+| `mise run check:python` | Lint and format-check `.mise/` Python scripts with `ruff`                   |
+| `mise run check:trivy`  | Scan repository filesystem with `trivy`                                     |
+| `mise run test`         | Run `bats .mise/tests/bash/`                                                |

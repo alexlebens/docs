@@ -25,7 +25,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 
 ### GitOps Architecture
 
-- **Deployment Pipeline**: Helm charts in the `infrastructure` repository (`main` branch) are rendered into raw Kubernetes manifests by [Gitea Actions](./gitea/) on the `manifests` branch.
+- **Deployment Pipeline**: Helm charts in the `infrastructure` repository (`main` branch) are rendered into raw Kubernetes manifests on the `manifests` branch by [Kargo](./kargo/) promotions (see [GitLab](./gitlab/) for the forge and CI).
 - **Application Discovery**: A root `application-set-cl01tl` automatically monitors `clusters/cl01tl/manifests/*`, dynamically generating Argo CD Applications for each directory.
 - **Core Bootstrapping**: Core cluster services (`stack-cl01tl`, `cilium`, `coredns`, and `metrics-server`) are managed as static `Application` manifests with automated sync, retry backoff, and pruning.
 - **Reconciliation Throttling**: Periodic refreshes run on a `3600s` interval with `900s` jitter, while controller concurrency is capped (`5` status processors, `3` operation processors, `5` kubectl parallelism, and `5` Kubernetes client retries) to prevent API server saturation during mass reconciliation.
@@ -35,7 +35,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 
 - **Single Sign-On**: Integrated with [Pocket ID](./pocket-id-operator/) via Dex (`auth.alexlebens.dev`) using OIDC, automatically granting `admin` access to the `platform-admin` user group; the built-in local `admin` account is disabled (`admin.enabled: false`).
 - **Service Accounts**: Configured with dedicated API tokens for automated workflows:
-    - [Gitea](./gitea/): Uses `role:ci-diff` to inspect and sync application diffs during CI pipelines.
+    - [GitLab](./gitlab/): Uses `role:ci-diff` to inspect and sync application diffs during GitLab CI pipelines (the former `gitea` account, role binding, and `repo-gitea-https` repository secret have been removed).
     - [Homepage](./homepage/): Uses `role:readonly` to power cluster status and deployment metrics on the dashboard.
     - [LibreChat](./librechat/): Connects via the companion `argocd-mcp` (Model Context Protocol) service using dedicated API and MCP auth tokens.
     - [Pipedash](./pipedash/): Uses `role:ci-diff` and `role:readonly` to monitor application sync statuses, inspect resource trees, and trigger syncs from the unified CI/CD dashboard.

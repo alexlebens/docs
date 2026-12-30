@@ -8,7 +8,7 @@ icon: simple/kubernetes
 
 </br>
 
-[Repository](https://gitea.alexlebens.dev/alexlebens/infrastructure){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
+[Repository](https://gitlab.alexlebens.dev/homelab/infrastructure){ .md-button .md-button--primary }&nbsp;&nbsp;&nbsp;[Mise Docs](https://mise.jdx.dev/){ .md-button }
 
 Reference for using [mise](https://mise.jdx.dev/) in the `infrastructure` repository, covering Helm chart scaffolding and validation, Kubernetes cluster diagnostics, OpenTofu plans, host deployments, and testing.
 
@@ -118,7 +118,7 @@ mise run test:watch
 | `mise run check:bash`        | Lint Bash tasks and libraries with `shellcheck`                      |
 | `mise run check:python`      | Lint and format-check Python tasks, libraries, and tests with `ruff` |
 | `mise run check:prettier`    | Check formatting of repository files with `prettier --check .`       |
-| `mise run check:workflows`   | Validate Gitea Actions workflows with `arbitre`                      |
+| `mise run check:workflows`   | Validate `.gitlab-ci.yml` YAML syntax with `yq`                      |
 | `mise run check:docker`      | Validate, lint (`dclint`), and Trivy-scan a Docker Compose directory |
 | `mise run check:tofu`        | Format-check, validate, and Trivy-scan OpenTofu configurations       |
 | `mise run check:kubeconform` | Validate rendered Helm manifests using `kubeconform`                 |
@@ -126,4 +126,4 @@ mise run test:watch
 | `mise run check:trivy`       | Scan rendered Helm manifests with `trivy`                            |
 
 > [!NOTE]
-> Tasks prefixed with `gitea:` (`gitea:argocd-diff`, `gitea:detect-*`, `gitea:harbor-warm`, `gitea:pr`, `gitea:prepare-manifest-pr`, `gitea:release-models`) are designed for Gitea Actions CI workflows.
+> Tasks prefixed with `ci:` (`ci:argocd-diff`, `ci:detect-*`, `ci:harbor-warm`, `ci:mr`, `ci:prepare-manifest-pr`, `ci:release-models`, `ci:sync-kargo-projects`, `ci:test-chart`) are designed for GitLab CI pipelines (`.gitlab-ci.yml`). The former `gitea:` task prefix no longer exists.

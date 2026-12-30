@@ -21,6 +21,10 @@ icon: simple/gitea
 
 </br>
 
+!!! warning "Deprecated: superseded by GitLab"
+
+    Gitea has been superseded by [GitLab](gitlab.md) (`https://gitlab.alexlebens.dev`, group `homelab`) as the homelab forge. It is retained temporarily for rollback only. ArgoCD, Kargo, Pipedash, and Homepage no longer integrate with it, and its Homepage tile is disabled. The sections below describe the legacy configuration.
+
 !!! note "Tracking With Rybbit"
 
     This collects analytics and sent to Rybbit at [rybbit.alexlebens.dev](https://rybbit.alexlebens.dev/)

@@ -23,7 +23,7 @@ icon: simple/harbor
 
 Harbor serves as the primary artifact registry and pull-through caching proxy for the homelab.
 
-[Talos](./talos.md) is configured to direct container pulls to Docker Hub, GitHub Container Registry, and upstream registries through Harbor first, caching layers locally to avoid upstream rate limits. Any custom images built via Gitea Actions CI/CD workflows are also pushed and stored here for cluster deployment.
+[Talos](./talos.md) is configured to direct container pulls to Docker Hub, GitHub Container Registry, and upstream registries through Harbor first, caching layers locally to avoid upstream rate limits. Any custom images built via GitLab CI/CD pipelines are also pushed and stored here for cluster deployment.
 
 Storage is backed by [Garage](./garage-b.md), which is NVMe backed.
 
@@ -40,7 +40,7 @@ Storage is backed by [Garage](./garage-b.md), which is NVMe backed.
 
 ### Project Management (OpenTofu)
 
-Harbor projects (visibility, storage quota, vulnerability scanning, SBOM generation, and proxy-cache registry binding) are declared in `tofu/harbor/locals.tf` in the infrastructure repository and managed with the `goharbor/harbor` provider. State is stored in the Gitea Terraform registry under `harbor`.
+Harbor projects (visibility, storage quota, vulnerability scanning, SBOM generation, and proxy-cache registry binding) are declared in `tofu/harbor/locals.tf` in the infrastructure repository and managed with the `goharbor/harbor` provider. State is stored in the GitLab Terraform state backend (`homelab/infrastructure` project) under `harbor`.
 
 - Registry endpoints/credentials are not managed by OpenTofu; registries are referenced by name. Retention policies are managed only for projects with a `retention` block (currently `ci-images`, `images`, `models`: keep the N most recently pushed artifacts); the proxy-cache projects' retention rules remain configured in Harbor.
 - Authentication uses a dedicated Harbor system robot account whose credentials (`username`, `password`) live in OpenBao at `/cl01tl/harbor/tofu`. The `tofu-harbor-plan` (PR) and `tofu-harbor-apply` (merge to `main`) workflows authenticate to OpenBao via `mise run tofu:fetch-secrets` (`TF_VAR_openbao_token`), and OpenTofu reads `/cl01tl/harbor/tofu` directly using an ephemeral `vault_kv_secret_v2` resource.
