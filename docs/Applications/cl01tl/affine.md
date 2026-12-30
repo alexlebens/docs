@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.27.5`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/affine)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/affine)
 - **App Sources:**
     - [affine.pro](https://affine.pro)
     - [github.com/toeverything/AFFiNE](https://github.com/toeverything/AFFiNE)

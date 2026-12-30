@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v3.5.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pocket-id-operator)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/pocket-id-operator)
 - **App Sources:**
     - [github.com/pocket-id/pocket-id](https://github.com/pocket-id/pocket-id)
     - [github.com/aclerici38/pocket-id-operator](https://github.com/aclerici38/pocket-id-operator)

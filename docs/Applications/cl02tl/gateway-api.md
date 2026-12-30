@@ -35,7 +35,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `Unknown`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/gateway-api)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/gateway-api)
 - **App Sources:**
     - [github.com/kubernetes-sigs/gateway-api](https://github.com/kubernetes-sigs/gateway-api)
     - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/gateway-api](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/gateway-api)

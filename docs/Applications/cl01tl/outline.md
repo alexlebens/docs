@@ -54,7 +54,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.14.1`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/outline)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/outline)
 - **App Sources:**
     - [github.com/outline/outline](https://github.com/outline/outline)
     - [hub.docker.com/r/outlinewiki/outline](https://hub.docker.com/r/outlinewiki/outline)

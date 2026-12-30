@@ -45,7 +45,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.24.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/psmdb-operator)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/psmdb-operator)
 - **App Sources:**
     - [github.com/percona/percona-server-mongodb-operator](https://github.com/percona/percona-server-mongodb-operator)
     - [github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator)

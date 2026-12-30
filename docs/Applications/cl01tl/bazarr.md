@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.6.3-ls377`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/bazarr)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/bazarr)
 - **App Sources:**
     - [github.com/morpheus65535/bazarr](https://github.com/morpheus65535/bazarr)
     - [github.com/linuxserver/docker-bazarr](https://github.com/linuxserver/docker-bazarr)

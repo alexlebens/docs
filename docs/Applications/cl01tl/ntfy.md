@@ -56,8 +56,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v2.39.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/ntfy)
+- **Version:** `v2.40.0`
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/ntfy)
 - **App Sources:**
     - [github.com/binwiederhier/ntfy](https://github.com/binwiederhier/ntfy)
     - [hub.docker.com/r/binwiederhier/ntfy](https://hub.docker.com/r/binwiederhier/ntfy)

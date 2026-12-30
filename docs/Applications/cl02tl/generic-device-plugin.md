@@ -41,7 +41,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.3.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/generic-device-plugin)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/generic-device-plugin)
 - **App Sources:**
     - [github.com/squat/generic-device-plugin](https://github.com/squat/generic-device-plugin)
     - [github.com/squat/generic-device-plugin/pkgs/container/generic-device-plugin](https://github.com/squat/generic-device-plugin/pkgs/container/generic-device-plugin)

@@ -59,7 +59,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v6.1.4`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/reactive-resume)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/reactive-resume)
 - **App Sources:**
     - [github.com/reactive-resume/reactive-resume](https://github.com/reactive-resume/reactive-resume)
     - [hub.docker.com/r/amruthpillai/reactive-resume](https://hub.docker.com/r/amruthpillai/reactive-resume)

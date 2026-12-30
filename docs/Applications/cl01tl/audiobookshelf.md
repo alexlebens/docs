@@ -75,7 +75,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `3.0.1`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/audiobookshelf)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/audiobookshelf)
 - **App Sources:**
     - [github.com/advplyr/audiobookshelf](https://github.com/advplyr/audiobookshelf)
     - [github.com/caronc/apprise](https://github.com/caronc/apprise)

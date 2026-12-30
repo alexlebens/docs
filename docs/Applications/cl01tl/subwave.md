@@ -51,8 +51,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.40.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/subwave)
+- **Version:** `1.41.0`
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/subwave)
 - **App Sources:**
     - [github.com/perminder-klair/subwave](https://github.com/perminder-klair/subwave)
     - [github.com/perminder-klair/subwave/pkgs/container/subwave-aio](https://github.com/perminder-klair/subwave/pkgs/container/subwave-aio)

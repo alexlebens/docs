@@ -55,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `3.61.1`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/blog)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/blog)
 - **App Sources:**
     - [gitlab.alexlebens.dev/homelab/blog](https://gitlab.alexlebens.dev/homelab/blog)
     - [github.com/withastro/astro](https://github.com/withastro/astro)

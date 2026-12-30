@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.23.2`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/streamystats)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/streamystats)
 - **App Sources:**
     - [github.com/fredrikburmester/streamystats](https://github.com/fredrikburmester/streamystats)
     - [github.com/tensorchord/VectorChord](https://github.com/tensorchord/VectorChord)

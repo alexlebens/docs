@@ -42,7 +42,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.30.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/blackbox)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/blackbox)
 - **App Sources:**
     - [github.com/prometheus/blackbox_exporter](https://github.com/prometheus/blackbox_exporter)
     - [quay.io/repository/prometheus/blackbox-exporter](https://quay.io/repository/prometheus/blackbox-exporter)

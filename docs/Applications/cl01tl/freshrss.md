@@ -71,7 +71,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `1.31.1`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/freshrss)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/freshrss)
 - **App Sources:**
     - [github.com/FreshRSS/FreshRSS](https://github.com/FreshRSS/FreshRSS)
     - [hub.docker.com/r/freshrss/freshrss](https://hub.docker.com/r/freshrss/freshrss)

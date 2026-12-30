@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.47.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/headlamp)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/headlamp)
 - **App Sources:**
     - [github.com/headlamp-k8s/headlamp](https://github.com/headlamp-k8s/headlamp)
     - [github.com/headlamp-k8s/headlamp/tree/main/charts/headlamp](https://github.com/headlamp-k8s/headlamp/tree/main/charts/headlamp)

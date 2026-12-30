@@ -54,7 +54,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.16.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/pipedash)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/pipedash)
 - **App Sources:**
     - [github.com/hcavarsan/pipedash](https://github.com/hcavarsan/pipedash)
     - [github.com/hcavarsan/pipedash/pkgs/container/pipedash-web](https://github.com/hcavarsan/pipedash/pkgs/container/pipedash-web)

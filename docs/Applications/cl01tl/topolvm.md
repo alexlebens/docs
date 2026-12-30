@@ -45,7 +45,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `0.43.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/topolvm)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/topolvm)
 - **App Sources:**
     - [github.com/topolvm/topolvm](https://github.com/topolvm/topolvm)
     - [github.com/topolvm/topolvm/tree/main/charts/topolvm](https://github.com/topolvm/topolvm/tree/main/charts/topolvm)

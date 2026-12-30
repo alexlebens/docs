@@ -63,7 +63,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.10.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/rybbit)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/rybbit)
 - **App Sources:**
     - [github.com/rybbit-io/rybbit](https://github.com/rybbit-io/rybbit)
     - [github.com/rybbit-io/rybbit/pkgs/container/rybbit-backend](https://github.com/rybbit-io/rybbit/pkgs/container/rybbit-backend)

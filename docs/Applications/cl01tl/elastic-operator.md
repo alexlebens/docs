@@ -40,7 +40,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v3.6.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/elastic-operator)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/elastic-operator)
 - **App Sources:**
     - [github.com/elastic/cloud-on-k8s](https://github.com/elastic/cloud-on-k8s)
     - [github.com/elastic/cloud-on-k8s/tree/main/deploy/eck-operator](https://github.com/elastic/cloud-on-k8s/tree/main/deploy/eck-operator)

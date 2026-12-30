@@ -58,7 +58,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `4.0.0-nightly`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/lidarr)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/lidarr)
 - **App Sources:**
     - [github.com/Lidarr/Lidarr](https://github.com/Lidarr/Lidarr)
     - [github.com/linuxserver/docker-lidarr](https://github.com/linuxserver/docker-lidarr)

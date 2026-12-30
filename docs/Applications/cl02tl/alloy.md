@@ -44,7 +44,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.23.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/alloy)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/alloy)
 - **App Sources:**
     - [github.com/grafana/alloy](https://github.com/grafana/alloy)
     - [hub.docker.com/r/grafana/alloy](https://hub.docker.com/r/grafana/alloy)

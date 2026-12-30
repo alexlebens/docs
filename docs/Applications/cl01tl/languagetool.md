@@ -51,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `6.8`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/languagetool)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/languagetool)
 - **App Sources:**
     - [github.com/languagetool-org/languagetool](https://github.com/languagetool-org/languagetool)
     - [github.com/Erikvl87/docker-languagetool](https://github.com/Erikvl87/docker-languagetool)

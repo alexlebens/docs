@@ -50,7 +50,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v0.1.0-beta.3-10-gb9fd478`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/talos)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/talos)
 - **App Sources:**
     - [github.com/siderolabs/talos](https://github.com/siderolabs/talos)
     - [github.com/siderolabs/talos-backup](https://github.com/siderolabs/talos-backup)

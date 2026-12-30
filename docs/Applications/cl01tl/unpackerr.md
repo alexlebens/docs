@@ -52,7 +52,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v1.1.1`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/unpackerr)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/unpackerr)
 - **App Sources:**
     - [github.com/Unpackerr/unpackerr](https://github.com/Unpackerr/unpackerr)
     - [hub.docker.com/r/golift/unpackerr](https://hub.docker.com/r/golift/unpackerr)

@@ -46,7 +46,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `2.8.5-r1`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/nut-server)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/nut-server)
 - **App Sources:**
     - [github.com/networkupstools/nut](https://github.com/networkupstools/nut)
     - [github.com/instantlinux/docker-tools/tree/main/images/nut-upsd](https://github.com/instantlinux/docker-tools/tree/main/images/nut-upsd)

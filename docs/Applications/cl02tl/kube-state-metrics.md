@@ -39,7 +39,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 ## Sources
 
 - **Version:** `v2.21.0`
-- **Chart Source:** [Link](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl02tl/helm/kube-state-metrics)
+- **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/kube-state-metrics)
 - **App Sources:**
     - [github.com/kubernetes/kube-state-metrics](https://github.com/kubernetes/kube-state-metrics)
     - [registry.k8s.io/kube-state-metrics/kube-state-metrics](https://registry.k8s.io/kube-state-metrics/kube-state-metrics)
