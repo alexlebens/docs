@@ -36,7 +36,7 @@ In the cluster, LibreChat routes all model requests through [AI Gateway](./ai-ga
 
 ### Model Context Protocol (MCP) Servers
 
-LibreChat connects to **40** configured MCP servers across in-cluster services (`streamable-http` / `sse`), isolated `stdio` wrappers (`npx` / `uvx`), and external OAuth APIs (Google Workspace, Trek), with credentials synced from OpenBao via `librechat-secrets` and `librechat-talosconfig`.
+LibreChat connects to **41** configured MCP servers across in-cluster services (`streamable-http` / `sse`), isolated `stdio` wrappers (`npx` / `uvx`), and external OAuth APIs (GitLab, Google Workspace, Trek), with credentials synced from OpenBao via `librechat-secrets` and `librechat-talosconfig`.
 
 - See [LibreChat MCP Servers](../../Infrastructure/Configuration/mcp-servers.md) for the complete list of deployed servers, OpenBao secret mappings, and `stdio` cache/timeout configuration.
 
