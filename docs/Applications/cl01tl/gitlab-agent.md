@@ -21,8 +21,8 @@ icon: simple/gitlab
 ### Key Features
 
 - **Outbound KAS Tunnel:** Connects to `wss://kas.alexlebens.dev` using a token synced from OpenBao (`/cl01tl/gitlab-agent/token`, property `token`) via `ExternalSecret/gitlab-agent-token`.
-- **Impersonation-Only RBAC:** Built-in chart RBAC (`rbac.create`) and operational container scanning are disabled. `agentk` holds zero cluster-wide permissions — only a namespaced `Role/gitlab-agent-impersonate-ci-dryrun` in `gitlab-agent` allowing `impersonate` on `serviceaccounts/ci-dryrun`.
-- **Dry-Run Enforcement:** The chart owns `ServiceAccount/ci-dryrun`, `ClusterRoleBinding/ci-dryrun`, and `ValidatingAdmissionPolicy/ci-dryrun-only`, which blocks `CREATE`, `UPDATE`, `DELETE`, and `CONNECT` requests from `system:serviceaccount:gitlab-agent:ci-dryrun` unless `request.dryRun` is `true`, preventing real mutations and `pods/exec`, `pods/attach`, `pods/portforward`, or `services/proxy`.
+- **Dry-Run RBAC:** Built-in chart RBAC (`rbac.create`) and operational container scanning are disabled. `ClusterRoleBinding/ci-dryrun` binds `ServiceAccount/gitlab-agent` directly to `cluster-admin` so `homelab/infrastructure` CI pipelines can run server-side `kubectl` dry-runs across all chart resource kinds.
+- **Dry-Run Enforcement:** `ValidatingAdmissionPolicy/ci-dryrun-only` blocks `CREATE`, `UPDATE`, `DELETE`, and `CONNECT` requests from `system:serviceaccount:gitlab-agent:gitlab-agent` unless `request.dryRun` is `true` (exempting only `agent-*` leader-election `leases` in `gitlab-agent`), preventing real mutations and `pods/exec`, `pods/attach`, `pods/portforward`, or `services/proxy`.
 - **Security & Hardening:** Runs as non-root UID/GID `65532` with `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`, `RuntimeDefault` seccomp profile, and all capabilities dropped.
 - **Metrics:** `serviceMonitor.enabled` is `true` for Prometheus scraping on `cl01tl`.
 
