@@ -7,6 +7,12 @@ icon: simple/gitlab
 
 <h1 align="center">GitLab</h1>
 
+<figure markdown="span">
+  ![GitLab](/images/logos/gitlab.webp#only-light){ width="300" loading=lazy .no-image-shadow }
+  ![GitLab](/images/logos/gitlab-dark.webp#only-dark){ width="300" loading=lazy .no-image-shadow }
+  <figcaption>A complete DevOps platform providing Git hosting, issue tracking, and CI/CD.</figcaption>
+</figure>
+
 <div align="center">
   <a href="https://gitlab.alexlebens.dev/explore/projects" class="md-button md-button--app">Gitlab</a>
 </div>
