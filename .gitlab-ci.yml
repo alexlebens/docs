@@ -1,7 +1,7 @@
 include:
-  - project: 'homelab/ci-templates'
-    ref: '812525dc3ca937dafd53aa1d5bf3d71b83b5c4a0' # main
-    file: '/templates/ntfy.yml'
+  - component: $CI_SERVER_FQDN/homelab/ci-templates/ntfy@1.0.0
+    inputs:
+      app_name: 'Blog'
 
 workflow:
   rules:
@@ -18,7 +18,6 @@ variables:
   MISE_DATA_DIR: '$CI_PROJECT_DIR/.cache/mise'
   MISE_CACHE_DIR: '/tmp/mise-cache'
   BUN_INSTALL_CACHE_DIR: '$CI_PROJECT_DIR/.cache/bun'
-  NTFY_APP_NAME: 'Blog'
 
 stages:
   - prepare
