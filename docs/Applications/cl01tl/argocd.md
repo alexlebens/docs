@@ -29,6 +29,7 @@ The core declarative GitOps engine for the Kubernetes cluster, driving all appli
 - **Application Discovery**: A root `application-set-cl01tl` automatically monitors `clusters/cl01tl/manifests/*`, dynamically generating Argo CD Applications for each directory.
 - **Core Bootstrapping**: Core cluster services (`stack-cl01tl`, `cilium`, `coredns`, and `metrics-server`) are managed as static `Application` manifests with automated sync, retry backoff, and pruning.
 - **Reconciliation Throttling**: Periodic refreshes run on a `3600s` interval with `900s` jitter, while controller concurrency is capped (`5` status processors, `3` operation processors, `5` kubectl parallelism, and `5` Kubernetes client retries) to prevent API server saturation during mass reconciliation.
+- **GitLab Webhook**: A Push Events webhook from GitLab (`https://argocd.alexlebens.dev/api/webhook`) triggers immediate refresh of `kargo-projects` and manual-sync apps, authenticated via `webhook.gitlab.secret` merged into `argocd-secret` by `ExternalSecret/argocd-gitlab-webhook-secret`.
 - **Operational Dashboard**: Also used alongside [Headlamp](./headlamp/) for day-to-day cluster workload visibility, live log streaming, and pod restarts.
 
 ### Authentication & RBAC
