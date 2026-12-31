@@ -4,6 +4,8 @@ include:
       app_name: 'Blog'
 
 workflow:
+  auto_cancel:
+    on_new_commit: interruptible
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
@@ -67,6 +69,7 @@ warm-cache:
 
 test-build:
   stage: test
+  interruptible: true
   <<: *test-rules
   cache:
     - *mise-cache
@@ -89,6 +92,7 @@ test-build:
 
 security-trivy:
   stage: test
+  interruptible: true
   <<: *test-rules
   cache:
     - *mise-cache
@@ -98,6 +102,7 @@ security-trivy:
 
 test-mise:
   stage: test
+  interruptible: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
@@ -122,6 +127,7 @@ test-mise:
 
 test-renovate:
   stage: test
+  interruptible: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
