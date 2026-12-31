@@ -28,7 +28,6 @@ Automated tooling and scheduled tasks for maintaining the underlying immutable T
 - **Automated Defragmentation:** Executes staggered weekly `talosctl etcd defrag` CronJobs on Sundays (`01:10`, `01:20`, `01:30` `America/Chicago`) across `talos-cm7-qxj`, `talos-vn5-68c`, and `talos-lwc-dyj` using `talosconfig` synced from [OpenBao](../cl01tl/openbao.md) (`/cl02tl/talos/talosconfig`) via External Secrets Operator.
 - **OpenBao Secrets:** Reuses the existing `talos-backups` S3 credentials and config directly from `/s3/{a,c,d}/keys/talos-backups` and `/s3/{a,c,d}/config`, while reading the age public key from `/cl02tl/talos/etcd-backup` and `talosconfig` from `/cl02tl/talos/talosconfig`.
 - **Read-Only Agent RBAC:** Provisions the `agent-readonly` `ServiceAccount` and `ClusterRole` for sandboxed diagnostics (`get`/`list`/`watch` across workloads and CRDs without access to `secrets` or `pods/exec`).
-- **CI Dry-Run RBAC:** Provisions the `ci-dryrun` `ServiceAccount`, non-expiring `ci-dryrun-token` `Secret`, and `cluster-admin` binding restricted by `ValidatingAdmissionPolicy/ci-dryrun-only` so GitLab CI can run server-side `kubectl` dry-runs without permitting persistent mutations.
 
 ## Schedules & Backups
 
