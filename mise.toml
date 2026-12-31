@@ -9,7 +9,7 @@ GITLAB_URL = "{{ env.GITLAB_URL | default(value='https://gitlab.alexlebens.dev')
 [tools]
 bats = "1.14.0"
 caddy = "2.11.9"
-lychee = "0.24.2"
+lychee = "0.25.0"
 prettier = "3.10.3"
 python = "3.15.3"
 ruff = "0.17.8"
