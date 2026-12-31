@@ -56,7 +56,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `1.10.1`
+- **Version:** `1.11.0`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/thingport)
 - **App Sources:**
     - [github.com/TautvydasDerzinskas/Thingport](https://github.com/TautvydasDerzinskas/Thingport)

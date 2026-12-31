@@ -40,7 +40,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v19.6.0`
+- **Version:** `v19.7.0`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl02tl/helm/gitlab-agent)
 - **App Sources:**
     - [gitlab.com/gitlab-org/charts/gitlab-agent](https://gitlab.com/gitlab-org/charts/gitlab-agent)

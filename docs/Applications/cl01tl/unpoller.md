@@ -43,7 +43,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v5.15.1`
+- **Version:** `v5.15.2`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/unpoller)
 - **App Sources:**
     - [github.com/unpoller/unpoller](https://github.com/unpoller/unpoller)

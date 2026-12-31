@@ -55,7 +55,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v1.14.0`
+- **Version:** `v1.15.0`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/houndarr)
 - **App Sources:**
     - [github.com/av1155/houndarr](https://github.com/av1155/houndarr)
