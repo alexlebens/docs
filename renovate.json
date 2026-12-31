@@ -2,10 +2,11 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "mergeConfidence:all-badges", ":rebaseStalePrs"],
   "timezone": "America/Chicago",
-  "labels": [],
+  "labels": ["Renovate"],
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
   "pinDigests": true,
+  "platformAutomerge": true,
   "rangeStrategy": "pin",
   "lockFileMaintenance": {
     "enabled": true
