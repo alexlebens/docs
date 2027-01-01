@@ -19,7 +19,7 @@ icon: material/robot-outline
 
 Renovate automates container, Helm chart, and tool version bumps across the homelab, but reviewing release notes for breaking changes against active `values.yaml`, templates, and host compose configs is still manual.
 
-This plan outlines a lightweight, forge-agnostic CI workflow (starting in [Gitea](../../Applications/cl01tl/gitea.md) Actions and portable to GitLab CI per the [GitLab & Kargo Migration Plan](gitlab-kargo-migration.md)) that:
+This plan outlines a lightweight, forge-agnostic CI workflow (starting in Gitea Actions and portable to GitLab CI per the [GitLab & Kargo Migration Plan](gitlab-kargo-migration.md)) that:
 
 1. Triggers automatically when a Renovate PR/MR contains breaking-change indicators in its release notes or is a major version bump.
 2. Collects the upstream changelog alongside only the affected application's current configuration.

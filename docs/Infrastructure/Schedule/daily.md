@@ -13,10 +13,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     ### Overnight (00:00 – 06:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Postgres Backups | `0 0 0 * * *` |
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 00:00 | [gitlab](../../Applications/cl01tl/gitlab.md) | Gitlab Tasks | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
@@ -24,12 +20,10 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 02:30 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `30 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
-    | 03:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
     | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `10 3 * * *` |
-    | 03:15 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `15 3 * * *` |
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
     | 03:30 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Synology NAS) | `30 3 * * *` |
@@ -52,10 +46,8 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:30 | [harbor](../../Applications/cl01tl/harbor.md) | Postgres Backups | `0 30 5 * * *` |
     | 05:35 | [homebox](../../Applications/cl01tl/homebox.md) | Postgres Backups | `0 35 5 * * *` |
     | 05:40 | [immich](../../Applications/cl01tl/immich.md) | Postgres Backups | `0 40 5 * * *` |
-    | 05:45 | [kaneo](../../Applications/cl01tl/kaneo.md) | Postgres Backups | `0 45 5 * * *` |
     | 05:50 | [lidarr](../../Applications/cl01tl/lidarr.md) | Postgres Backups | `0 50 5 * * *` |
     | 05:55 | [lychee](../../Applications/cl01tl/lychee.md) | Postgres Backups | `0 55 5 * * *` |
-    | 06:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 06:00 | [gitlab](../../Applications/cl01tl/gitlab.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:00 | [matrix-synapse](../../Applications/cl01tl/matrix-synapse.md) | Postgres Backups | `0 0 6 * * *` |
     | 06:05 | [mealie](../../Applications/cl01tl/mealie.md) | Postgres Backups | `0 5 6 * * *` |
@@ -145,7 +137,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     ### Afternoon & Evening (12:00 – 23:59)
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 12:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
     | 12:00 | [sparkyfitness](../../Applications/cl01tl/sparkyfitness.md) | VolSync Backups | `0 12 * * *` |
     | 12:05 | [subwave](../../Applications/cl01tl/subwave.md) | VolSync Backups | `5 12 * * *` |
     | 12:10 | [tdarr](../../Applications/cl01tl/tdarr.md) | VolSync Backups | `10 12 * * *` |
@@ -154,13 +145,11 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 12:25 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `25 12 * * *` |
     | 12:30 | [trek](../../Applications/cl01tl/trek.md) | VolSync Backups | `30 12 * * *` |
     | 12:35 | [vaultwarden](../../Applications/cl01tl/vaultwarden.md) | VolSync Backups | `35 12 * * *` |
-    | 18:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
 
 === "VolSync Backups"
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | VolSync Backups | `0 0 * * *` |
     | 07:30 | [actual](../../Applications/cl01tl/actual.md) | VolSync Backups | `30 7 * * *` |
     | 07:35 | [ai-gateway](../../Applications/cl01tl/ai-gateway.md) | VolSync Backups | `35 7 * * *` |
     | 07:40 | [audiobookshelf](../../Applications/cl01tl/audiobookshelf.md) | VolSync Backups | `40 7 * * *` |
@@ -228,7 +217,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Postgres Backups | `0 0 0 * * *` |
     | 05:00 | [affine](../../Applications/cl01tl/affine.md) | Postgres Backups | `0 0 5 * * *` |
     | 05:05 | [blocky](../../Applications/cl01tl/blocky.md) | Postgres Backups | `0 5 5 * * *` |
     | 05:10 | [dawarich](../../Applications/cl01tl/dawarich.md) | Postgres Backups | `0 10 5 * * *` |
@@ -238,7 +226,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 05:30 | [harbor](../../Applications/cl01tl/harbor.md) | Postgres Backups | `0 30 5 * * *` |
     | 05:35 | [homebox](../../Applications/cl01tl/homebox.md) | Postgres Backups | `0 35 5 * * *` |
     | 05:40 | [immich](../../Applications/cl01tl/immich.md) | Postgres Backups | `0 40 5 * * *` |
-    | 05:45 | [kaneo](../../Applications/cl01tl/kaneo.md) | Postgres Backups | `0 45 5 * * *` |
     | 05:50 | [lidarr](../../Applications/cl01tl/lidarr.md) | Postgres Backups | `0 50 5 * * *` |
     | 05:55 | [lychee](../../Applications/cl01tl/lychee.md) | Postgres Backups | `0 55 5 * * *` |
     | 06:00 | [gitlab](../../Applications/cl01tl/gitlab.md) | Postgres Backups | `0 0 6 * * *` |
@@ -273,8 +260,6 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
 
     | Time | Application | Job Type | Schedule |
     |---|---|---|---|
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
-    | 00:00 | [gitea](../../Applications/cl01tl/gitea.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [gitlab](../../Applications/cl01tl/gitlab.md) | Gitlab Tasks | `0 0 * * *` |
     | 00:00 | [komodo](../../Applications/cl01tl/komodo.md) | S3 Bucket Backups | `0 0 * * *` |
     | 00:00 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Bucket Backups | `0 0 * * *` |
@@ -282,12 +267,10 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 02:00 | [talos](../../Applications/cl01tl/talos.md) | Talos Tasks | `0 2 * * *` |
     | 02:30 | [talos](../../Applications/cl02tl/talos.md) | Talos Tasks | `30 2 * * *` |
     | 03:00 | [affine](../../Applications/cl01tl/affine.md) | S3 Bucket Backups | `0 3 * * *` |
-    | 03:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 3 * * *` |
     | 03:00 | [stack](../../Applications/cl01tl/stack.md) | Stack Tasks | `0 3 * * *` |
     | 03:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 3 * * *` |
     | 03:05 | [donetick](../../Applications/cl01tl/donetick.md) | S3 Bucket Backups | `5 3 * * *` |
     | 03:10 | [homebox](../../Applications/cl01tl/homebox.md) | S3 Bucket Backups | `10 3 * * *` |
-    | 03:15 | [kaneo](../../Applications/cl01tl/kaneo.md) | S3 Backups (Synology NAS) | `15 3 * * *` |
     | 03:20 | [karakeep](../../Applications/cl01tl/karakeep.md) | S3 Backups (Synology NAS) | `20 3 * * *` |
     | 03:25 | [librechat](../../Applications/cl01tl/librechat.md) | S3 Backups (Synology NAS) | `25 3 * * *` |
     | 03:30 | [memos](../../Applications/cl01tl/memos.md) | S3 Backups (Synology NAS) | `30 3 * * *` |
@@ -301,6 +284,3 @@ _Summary of all automated tasks and backups scheduled to run daily across the cl
     | 04:00 | [talos](../../Applications/cl01tl/talos.md) | S3 Bucket Backups | `0 4 * * *` |
     | 04:15 | [openbao](../../Applications/cl02tl/openbao.md) | Openbao Tasks | `15 4 * * *` |
     | 04:30 | [talos](../../Applications/cl02tl/talos.md) | S3 Bucket Backups | `30 4 * * *` |
-    | 06:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
-    | 12:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |
-    | 18:00 | [gitea](../../Applications/cl01tl/gitea.md) | Gitea Tasks | `0 */6 * * *` |

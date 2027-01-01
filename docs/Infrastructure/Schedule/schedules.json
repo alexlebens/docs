@@ -7,42 +7,6 @@
   },
   {
     "timestamp": "2025-01-05T00:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-05T00:00:00Z",
-    "app": "gitea",
-    "function": "Postgres Backups",
-    "cron": "0 0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-05T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-05T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * 0"
-  },
-  {
-    "timestamp": "2025-01-05T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * 0"
-  },
-  {
-    "timestamp": "2025-01-05T00:00:00Z",
-    "app": "gitea",
-    "function": "VolSync Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-05T00:00:00Z",
     "app": "gitlab",
     "function": "Gitlab Tasks",
     "cron": "0 0 * * *"
@@ -283,12 +247,6 @@
   },
   {
     "timestamp": "2025-01-05T03:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-05T03:00:00Z",
     "app": "stack",
     "function": "Stack Tasks",
     "cron": "0 3 * * *"
@@ -316,12 +274,6 @@
     "app": "homebox",
     "function": "S3 Bucket Backups",
     "cron": "10 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-05T03:15:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "15 3 * * *"
   },
   {
     "timestamp": "2025-01-05T03:20:00Z",
@@ -552,12 +504,6 @@
     "cron": "0 40 5 * * *"
   },
   {
-    "timestamp": "2025-01-05T05:45:00Z",
-    "app": "kaneo",
-    "function": "Postgres Backups",
-    "cron": "0 45 5 * * *"
-  },
-  {
     "timestamp": "2025-01-05T05:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -580,12 +526,6 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2025-01-05T06:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
   },
   {
     "timestamp": "2025-01-05T06:00:00Z",
@@ -1393,12 +1333,6 @@
   },
   {
     "timestamp": "2025-01-05T12:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-05T12:00:00Z",
     "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
@@ -1662,12 +1596,6 @@
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2025-01-05T18:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
     "timestamp": "2025-01-05T18:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -1885,30 +1813,6 @@
   },
   {
     "timestamp": "2025-01-06T00:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-06T00:00:00Z",
-    "app": "gitea",
-    "function": "Postgres Backups",
-    "cron": "0 0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-06T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-06T00:00:00Z",
-    "app": "gitea",
-    "function": "VolSync Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-06T00:00:00Z",
     "app": "gitlab",
     "function": "Gitlab Tasks",
     "cron": "0 0 * * *"
@@ -2089,12 +1993,6 @@
   },
   {
     "timestamp": "2025-01-06T03:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-06T03:00:00Z",
     "app": "stack",
     "function": "Stack Tasks",
     "cron": "0 3 * * *"
@@ -2122,12 +2020,6 @@
     "app": "homebox",
     "function": "S3 Bucket Backups",
     "cron": "10 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-06T03:15:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "15 3 * * *"
   },
   {
     "timestamp": "2025-01-06T03:20:00Z",
@@ -2352,12 +2244,6 @@
     "cron": "0 40 5 * * *"
   },
   {
-    "timestamp": "2025-01-06T05:45:00Z",
-    "app": "kaneo",
-    "function": "Postgres Backups",
-    "cron": "0 45 5 * * *"
-  },
-  {
     "timestamp": "2025-01-06T05:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -2380,12 +2266,6 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2025-01-06T06:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
   },
   {
     "timestamp": "2025-01-06T06:00:00Z",
@@ -3199,12 +3079,6 @@
   },
   {
     "timestamp": "2025-01-06T12:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-06T12:00:00Z",
     "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
@@ -3468,12 +3342,6 @@
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2025-01-06T18:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
     "timestamp": "2025-01-06T18:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -3691,30 +3559,6 @@
   },
   {
     "timestamp": "2025-01-07T00:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-07T00:00:00Z",
-    "app": "gitea",
-    "function": "Postgres Backups",
-    "cron": "0 0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-07T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-07T00:00:00Z",
-    "app": "gitea",
-    "function": "VolSync Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-07T00:00:00Z",
     "app": "gitlab",
     "function": "Gitlab Tasks",
     "cron": "0 0 * * *"
@@ -3889,12 +3733,6 @@
   },
   {
     "timestamp": "2025-01-07T03:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-07T03:00:00Z",
     "app": "stack",
     "function": "Stack Tasks",
     "cron": "0 3 * * *"
@@ -3922,12 +3760,6 @@
     "app": "homebox",
     "function": "S3 Bucket Backups",
     "cron": "10 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-07T03:15:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "15 3 * * *"
   },
   {
     "timestamp": "2025-01-07T03:20:00Z",
@@ -4152,12 +3984,6 @@
     "cron": "0 40 5 * * *"
   },
   {
-    "timestamp": "2025-01-07T05:45:00Z",
-    "app": "kaneo",
-    "function": "Postgres Backups",
-    "cron": "0 45 5 * * *"
-  },
-  {
     "timestamp": "2025-01-07T05:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -4180,12 +4006,6 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2025-01-07T06:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
   },
   {
     "timestamp": "2025-01-07T06:00:00Z",
@@ -4999,12 +4819,6 @@
   },
   {
     "timestamp": "2025-01-07T12:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-07T12:00:00Z",
     "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
@@ -5268,12 +5082,6 @@
     "cron": "*/10 * * * *"
   },
   {
-    "timestamp": "2025-01-07T18:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
     "timestamp": "2025-01-07T18:10:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -5491,30 +5299,6 @@
   },
   {
     "timestamp": "2025-01-08T00:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-08T00:00:00Z",
-    "app": "gitea",
-    "function": "Postgres Backups",
-    "cron": "0 0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-08T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-08T00:00:00Z",
-    "app": "gitea",
-    "function": "VolSync Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-08T00:00:00Z",
     "app": "gitlab",
     "function": "Gitlab Tasks",
     "cron": "0 0 * * *"
@@ -5689,12 +5473,6 @@
   },
   {
     "timestamp": "2025-01-08T03:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-08T03:00:00Z",
     "app": "stack",
     "function": "Stack Tasks",
     "cron": "0 3 * * *"
@@ -5722,12 +5500,6 @@
     "app": "homebox",
     "function": "S3 Bucket Backups",
     "cron": "10 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-08T03:15:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "15 3 * * *"
   },
   {
     "timestamp": "2025-01-08T03:20:00Z",
@@ -5952,12 +5724,6 @@
     "cron": "0 40 5 * * *"
   },
   {
-    "timestamp": "2025-01-08T05:45:00Z",
-    "app": "kaneo",
-    "function": "Postgres Backups",
-    "cron": "0 45 5 * * *"
-  },
-  {
     "timestamp": "2025-01-08T05:50:00Z",
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
@@ -5980,12 +5746,6 @@
     "app": "cloudnative-pg",
     "function": "Postgres Backups",
     "cron": "*/10 * * * *"
-  },
-  {
-    "timestamp": "2025-01-08T06:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
   },
   {
     "timestamp": "2025-01-08T06:00:00Z",
@@ -6769,12 +6529,6 @@
   },
   {
     "timestamp": "2025-01-08T12:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-08T12:00:00Z",
     "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
@@ -6822,36 +6576,6 @@
     "cron": "35 12 * * *"
   },
   {
-    "timestamp": "2025-01-08T18:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T00:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T00:00:00Z",
-    "app": "gitea",
-    "function": "Postgres Backups",
-    "cron": "0 0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T00:00:00Z",
-    "app": "gitea",
-    "function": "VolSync Backups",
-    "cron": "0 0 * * *"
-  },
-  {
     "timestamp": "2025-01-09T00:00:00Z",
     "app": "gitlab",
     "function": "Gitlab Tasks",
@@ -6877,12 +6601,6 @@
   },
   {
     "timestamp": "2025-01-09T02:00:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Backblaze B2)",
-    "cron": "0 2 * * 4"
-  },
-  {
-    "timestamp": "2025-01-09T02:00:00Z",
     "app": "talos",
     "function": "Talos Tasks",
     "cron": "0 2 * * *"
@@ -6892,12 +6610,6 @@
     "app": "outline",
     "function": "S3 Bucket Backups",
     "cron": "5 2 * * 4"
-  },
-  {
-    "timestamp": "2025-01-09T02:30:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Raspberry Pi)",
-    "cron": "30 2 * * 4"
   },
   {
     "timestamp": "2025-01-09T02:30:00Z",
@@ -6915,12 +6627,6 @@
     "timestamp": "2025-01-09T03:00:00Z",
     "app": "affine",
     "function": "S3 Bucket Backups",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T03:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
     "cron": "0 3 * * *"
   },
   {
@@ -6946,12 +6652,6 @@
     "app": "homebox",
     "function": "S3 Bucket Backups",
     "cron": "10 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T03:15:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "15 3 * * *"
   },
   {
     "timestamp": "2025-01-09T03:20:00Z",
@@ -7086,12 +6786,6 @@
     "cron": "0 40 5 * * *"
   },
   {
-    "timestamp": "2025-01-09T05:45:00Z",
-    "app": "kaneo",
-    "function": "Postgres Backups",
-    "cron": "0 45 5 * * *"
-  },
-  {
     "timestamp": "2025-01-09T05:50:00Z",
     "app": "lidarr",
     "function": "Postgres Backups",
@@ -7102,12 +6796,6 @@
     "app": "lychee",
     "function": "Postgres Backups",
     "cron": "0 55 5 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T06:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
   },
   {
     "timestamp": "2025-01-09T06:00:00Z",
@@ -7705,12 +7393,6 @@
   },
   {
     "timestamp": "2025-01-09T12:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T12:00:00Z",
     "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
@@ -7756,36 +7438,6 @@
     "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
-  },
-  {
-    "timestamp": "2025-01-09T18:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T00:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T00:00:00Z",
-    "app": "gitea",
-    "function": "Postgres Backups",
-    "cron": "0 0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T00:00:00Z",
-    "app": "gitea",
-    "function": "VolSync Backups",
-    "cron": "0 0 * * *"
   },
   {
     "timestamp": "2025-01-10T00:00:00Z",
@@ -7855,12 +7507,6 @@
   },
   {
     "timestamp": "2025-01-10T03:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T03:00:00Z",
     "app": "stack",
     "function": "Stack Tasks",
     "cron": "0 3 * * *"
@@ -7882,12 +7528,6 @@
     "app": "homebox",
     "function": "S3 Bucket Backups",
     "cron": "10 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T03:15:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "15 3 * * *"
   },
   {
     "timestamp": "2025-01-10T03:20:00Z",
@@ -8022,12 +7662,6 @@
     "cron": "0 40 5 * * *"
   },
   {
-    "timestamp": "2025-01-10T05:45:00Z",
-    "app": "kaneo",
-    "function": "Postgres Backups",
-    "cron": "0 45 5 * * *"
-  },
-  {
     "timestamp": "2025-01-10T05:50:00Z",
     "app": "lidarr",
     "function": "Postgres Backups",
@@ -8038,12 +7672,6 @@
     "app": "lychee",
     "function": "Postgres Backups",
     "cron": "0 55 5 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T06:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
   },
   {
     "timestamp": "2025-01-10T06:00:00Z",
@@ -8641,12 +8269,6 @@
   },
   {
     "timestamp": "2025-01-10T12:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T12:00:00Z",
     "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
@@ -8692,36 +8314,6 @@
     "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
-  },
-  {
-    "timestamp": "2025-01-10T18:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T00:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T00:00:00Z",
-    "app": "gitea",
-    "function": "Postgres Backups",
-    "cron": "0 0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T00:00:00Z",
-    "app": "gitea",
-    "function": "S3 Bucket Backups",
-    "cron": "0 0 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T00:00:00Z",
-    "app": "gitea",
-    "function": "VolSync Backups",
-    "cron": "0 0 * * *"
   },
   {
     "timestamp": "2025-01-11T00:00:00Z",
@@ -8785,12 +8377,6 @@
   },
   {
     "timestamp": "2025-01-11T03:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T03:00:00Z",
     "app": "stack",
     "function": "Stack Tasks",
     "cron": "0 3 * * *"
@@ -8812,12 +8398,6 @@
     "app": "homebox",
     "function": "S3 Bucket Backups",
     "cron": "10 3 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T03:15:00Z",
-    "app": "kaneo",
-    "function": "S3 Backups (Synology NAS)",
-    "cron": "15 3 * * *"
   },
   {
     "timestamp": "2025-01-11T03:20:00Z",
@@ -8952,12 +8532,6 @@
     "cron": "0 40 5 * * *"
   },
   {
-    "timestamp": "2025-01-11T05:45:00Z",
-    "app": "kaneo",
-    "function": "Postgres Backups",
-    "cron": "0 45 5 * * *"
-  },
-  {
     "timestamp": "2025-01-11T05:50:00Z",
     "app": "lidarr",
     "function": "Postgres Backups",
@@ -8968,12 +8542,6 @@
     "app": "lychee",
     "function": "Postgres Backups",
     "cron": "0 55 5 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T06:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
   },
   {
     "timestamp": "2025-01-11T06:00:00Z",
@@ -9559,12 +9127,6 @@
   },
   {
     "timestamp": "2025-01-11T12:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T12:00:00Z",
     "app": "sparkyfitness",
     "function": "VolSync Backups",
     "cron": "0 12 * * *"
@@ -9610,11 +9172,5 @@
     "app": "vaultwarden",
     "function": "VolSync Backups",
     "cron": "35 12 * * *"
-  },
-  {
-    "timestamp": "2025-01-11T18:00:00Z",
-    "app": "gitea",
-    "function": "Gitea Tasks",
-    "cron": "0 */6 * * *"
   }
 ]

@@ -22,10 +22,10 @@ icon: simple/gitlab
 ## Notes
 
 GitLab CE is the homelab forge (`https://gitlab.alexlebens.dev`, group `homelab`, e.g. `homelab/infrastructure`),
-replacing [Gitea](./gitea.md). See the
+replacing Gitea. See the
 [GitLab & Kargo Migration Plan](../../Infrastructure/Plans/gitlab-kargo-migration.md). CI/CD for `infrastructure`,
 `helm-charts`, `docs`, and `blog` runs on GitLab CI (`.gitlab-ci.yml`), and OpenTofu state is stored in the GitLab
-Terraform state backend. Gitea remains deployed only for temporary rollback.
+Terraform state backend.
 
 ### Key Features
 

@@ -69,7 +69,6 @@ When a service requests a LoadBalancer IP from this pool, Cilium assigns the add
 | `10.234.0.31` | `traefik`             | `80/TCP`, `443/TCP`, `443/UDP`     | Traefik Ingress Controller                                   |
 | `10.234.0.32` | `blocky-dns-external` | `53/TCP+UDP`, `853/TCP`, `443/TCP` | DNS & DoT/DoH resolver                                       |
 | `10.234.0.33` | `plex`                | `32400/TCP`                        | Plex Media Server direct stream                              |
-| `10.234.0.35` | `cilium-ssh-gateway`  | `22/TCP`                           | Gitea Git over SSH                                           |
 
 ---
 
@@ -116,7 +115,7 @@ To establish peering with Cilium, BGP must be enabled and configured on the UniF
     - Enable **Multi-Path (ECMP)** (`maximum-paths 8`) in UniFi to ensure routes from all peers are installed concurrently.
 
 3. **Verify Routes in UniFi:**
-    - In the UniFi Network UI under **Routing Tables**, verify the advertised prefixes (`10.234.0.30/32` through `10.234.0.35/32` and worker PodCIDRs `10.244.0.0/16`) appear as dynamic BGP routes with multiple next-hops.
+    - In the UniFi Network UI under **Routing Tables**, verify the advertised prefixes (`10.234.0.30/32` through `10.234.0.33/32` and worker PodCIDRs `10.244.0.0/16`) appear as dynamic BGP routes with multiple next-hops.
 
 ---
 

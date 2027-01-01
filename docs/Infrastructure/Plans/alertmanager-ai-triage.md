@@ -19,7 +19,7 @@ icon: simple/prometheus
 
 When alerts fire in [kube-prometheus-stack](../../Applications/cl01tl/kube-prometheus-stack.md), initial triage typically involves repeating the same read-only steps: checking Kubernetes events, inspecting pod status/restart reasons, tailing container logs in [Loki](../../Applications/cl01tl/loki.md), and checking related metrics.
 
-This plan defines a read-only AI investigation pipeline that receives Alertmanager webhooks, gathers live cluster and observability evidence via **HolmesGPT** (recommended) backed by **Bifrost**, and opens or updates a deduplicated triage issue in [Gitea](../../Applications/cl01tl/gitea.md) (which can sync to [Kaneo](../../Applications/cl01tl/kaneo.md)).
+This plan defines a read-only AI investigation pipeline that receives Alertmanager webhooks, gathers live cluster and observability evidence via **HolmesGPT** (recommended) backed by **Bifrost**, and opens or updates a deduplicated triage issue in Gitea (which can sync to Kaneo).
 
 ```mermaid
 flowchart LR

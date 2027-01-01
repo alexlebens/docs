@@ -13,7 +13,7 @@ icon: material/source-branch
 </br>
 
 > [!NOTE]
-> CI/CD moved from Gitea Actions to **GitLab CI** (`.gitlab-ci.yml`). The legacy [`gitea`](../../Applications/cl01tl/gitea.md) instance is retained temporarily for rollback only.
+> CI/CD moved from Gitea Actions to **GitLab CI** (`.gitlab-ci.yml`). The legacy `gitea` instance has been decommissioned.
 
 ### Overview
 
