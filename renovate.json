@@ -14,6 +14,8 @@
   "baseBranchPatterns": ["main"],
   "ignorePaths": [".mise/tests/bash/test_helper/**"],
   "separateMinorPatch": true,
+  "minimumReleaseAge": "1 day",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "packageRules": [
     {
       "description": "Do not pin digest for renovate image, track floating major tag",
