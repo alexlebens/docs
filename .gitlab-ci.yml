@@ -14,36 +14,12 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "web"'
     - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
 
-variables:
-  FF_USE_FASTZIP: "true"
-  CACHE_COMPRESSION_LEVEL: "fastest"
-  MISE_DATA_DIR: "$CI_PROJECT_DIR/.cache/mise"
-  MISE_CACHE_DIR: "/tmp/mise-cache"
-  UV_CACHE_DIR: "$CI_PROJECT_DIR/.cache/uv"
-
 stages:
   - sync
   - test
   - release
   - build
   - renovate
-
-.mise-cache: &mise-cache
-  key:
-    files:
-      - mise.toml
-  paths:
-    - .cache/mise
-  policy: pull
-
-.uv-cache: &uv-cache
-  key:
-    files:
-      - uv.lock
-  paths:
-    - .cache/uv
-    - .venv
-  policy: pull
 
 .test-rules: &test-rules
   rules:
@@ -60,37 +36,11 @@ stages:
         paths:
           - "**/*"
 
-warm-cache:
-  stage: sync
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      changes:
-        - "mise.toml"
-        - "uv.lock"
-        - ".gitlab-ci.yml"
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
-      changes:
-        - "mise.toml"
-        - "uv.lock"
-        - ".gitlab-ci.yml"
-    - if: '$CI_PIPELINE_SOURCE == "web" && $WARM_CACHE == "true"'
-  cache:
-    - <<: *mise-cache
-      policy: pull-push
-    - <<: *uv-cache
-      policy: pull-push
-  script:
-    - mise install
-    - mise x -- uv sync --frozen
-
 sync-docs:
   stage: sync
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "sync" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_SYNC == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-  cache:
-    - *mise-cache
-    - *uv-cache
   script:
     - mise install
     - mise x -- uv sync --frozen
@@ -100,9 +50,6 @@ test-build:
   stage: test
   interruptible: true
   <<: *test-rules
-  cache:
-    - *mise-cache
-    - *uv-cache
   script:
     - mise install
     - mise x -- uv sync --frozen
@@ -113,8 +60,6 @@ security-trivy:
   stage: test
   interruptible: true
   <<: *test-rules
-  cache:
-    - *mise-cache
   script:
     - mise install
     - mise run check:trivy
@@ -141,8 +86,6 @@ test-python-scripts:
         - ".mise/tasks/check/python"
         - ".pre-commit-config.yaml"
         - ".gitlab-ci.yml"
-  cache:
-    - *mise-cache
   script:
     - mise install
     - mise run check:python
@@ -163,11 +106,6 @@ test-mise:
         - ".mise/**/*"
         - "mise.toml"
         - ".gitlab-ci.yml"
-  cache:
-    - *mise-cache
-  before_script:
-    - git clone --depth 1 https://github.com/bats-core/bats-support.git .mise/tests/bash/test_helper/bats-support
-    - git clone --depth 1 https://github.com/bats-core/bats-assert.git .mise/tests/bash/test_helper/bats-assert
   script:
     - mise install
     - mise run test
@@ -202,9 +140,6 @@ semantic-release:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_RELEASE == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-  cache:
-    - *mise-cache
-    - *uv-cache
   variables:
     GIT_DEPTH: "0"
   script:

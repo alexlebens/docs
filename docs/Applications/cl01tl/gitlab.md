@@ -36,9 +36,8 @@ Terraform state backend. Gitea remains deployed only for temporary rollback.
   PodDisruptionBudget, topology spread across nodes, least-privilege RBAC, and `ServiceMonitor` metrics. Connects
   internally to `http://gitlab-webservice-default.gitlab:8181` (bypassing Cloudflare/Anubis), uses
   `harbor.alexlebens.dev/ci-images/runner:latest` (built weekly from `homelab/ci-images` on Ubuntu 26.04 with
-  pre-bundled `mise` tools, `helm-unittest`, `bats` helpers, and Trivy DB) as the default job image, stores distributed
-  CI cache in Garage S3
-  (`gitlab-assets/runner-cache`, excluded from S3 backups), and syncs its `glrt-` authentication token from OpenBao
+  pre-bundled `mise` tools, `helm-unittest`, `bats` helpers, and Trivy DB — eliminating S3 CI caching) as the default
+  job image, and syncs its `glrt-` authentication token from OpenBao
   (`/cl01tl/gitlab/runner`).
 - **Kubernetes Agent Server (KAS):** Runs a 2-replica HA `gitlab-kas` with `ServiceMonitor` metrics, exposed internally
   via Traefik Gateway `HTTPRoute` (`gitlab-kas`) at `kas.alexlebens.dev` (`/` for `wss://` agent connections on port
