@@ -57,7 +57,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `4.0.13`
+- **Version:** `4.0.14`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/posterizarr)
 - **App Sources:**
     - [github.com/fscorrupt/posterizarr](https://github.com/fscorrupt/posterizarr)

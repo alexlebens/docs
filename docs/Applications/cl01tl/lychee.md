@@ -60,7 +60,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v8.0.0`
+- **Version:** `v8.0.1`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/lychee)
 - **App Sources:**
     - [github.com/LycheeOrg/Lychee](https://github.com/LycheeOrg/Lychee)

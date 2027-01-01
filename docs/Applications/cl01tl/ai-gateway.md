@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v2.9.2`
+- **Version:** `v2.10.0`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/ai-gateway)
 - **App Sources:**
     - [github.com/maximhq/bifrost](https://github.com/maximhq/bifrost)

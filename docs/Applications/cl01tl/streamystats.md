@@ -51,7 +51,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `v2.23.9`
+- **Version:** `v2.23.10`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/streamystats)
 - **App Sources:**
     - [github.com/fredrikburmester/streamystats](https://github.com/fredrikburmester/streamystats)
