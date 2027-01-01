@@ -19,7 +19,7 @@ And this is what lead me to switch over to Valkey from Redis in my homelab.
 
 One of the delays from immediately switching over was another notable point of contention in the cloud-native community, and that was the restrictions of public Bitnami charts. These were fairly popular, stable, and consistent and offered an easy way to deploy common supporting apps. Fortunately Valkey now supports [their own chart](https://github.com/valkey-io/valkey-helm) and this is what I am now using. They are also in development of an operator, which once that becomes stable I may quickly switch over to that.
 
-In my situation I like to use a [preconfigured chart](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey) that is set with default values I will use across all my services. How this works is that I take the Valkey official chart as a dependency of this chart. While this creates a few layers of nesting dependencies, it's very linear and uncomplicated, so I don't expect many issues.
+In my situation I like to use a [preconfigured chart](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/valkey) that is set with default values I will use across all my services. How this works is that I take the Valkey official chart as a dependency of this chart. While this creates a few layers of nesting dependencies, it's very linear and uncomplicated, so I don't expect many issues.
 
 ```yaml
 apiVersion: v2
@@ -45,7 +45,7 @@ icon: https://dyltqmyl993wv.cloudfront.net/assets/stacks/valkey/img/valkey-stack
 appVersion: 9.0.3
 ```
 
-I set the values to the common settings that I want for the cluster. What I've set here is mostly just the resources, adding replicas, and metrics with rules. My specific settings can be found in my values file [here](https://gitea.alexlebens.dev/alexlebens/helm-charts/raw/branch/main/charts/valkey/values.yaml).
+I set the values to the common settings that I want for the cluster. What I've set here is mostly just the resources, adding replicas, and metrics with rules. My specific settings can be found in my values file [here](https://gitlab.alexlebens.dev/homelab/helm-charts/-/raw/main/charts/valkey/values.yaml).
 
 ## Deployment
 

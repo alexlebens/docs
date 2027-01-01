@@ -18,7 +18,7 @@ interface Props {
 const { url, title, description, logoLight, logoDark, highlights, visitSource } = Astro.props;
 
 const visitText = visitSource ? 'Visit Source' : 'Visit Page';
-const visitClass = visitSource ? 'card-hover-text-gitea' : 'card-hover-text-title';
+const visitClass = visitSource ? 'card-hover-text-gitlab' : 'card-hover-text-title';
 ---
 
 <BaseCard
@@ -50,7 +50,7 @@ const visitClass = visitSource ? 'card-hover-text-gitea' : 'card-hover-text-titl
     )}
     <div class="mt-4 ml-6 flex sm:mt-8">
       <div class={`card-text-title ${visitClass} text-md flex min-h-11 w-fit items-center font-semibold`}>
-        {visitSource && <Icon name="simple-icons:gitea" />}
+        {visitSource && <Icon name="simple-icons:gitlab" />}
         <span class="ml-2 overflow-hidden">{visitText}</span>
         <Icon
           name="lucide:chevron-right"

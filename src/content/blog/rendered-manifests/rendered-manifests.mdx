@@ -13,7 +13,7 @@ imageAlt: A layout of open books with some vertical and others horizontal.
 
 When I first started running a Kubernetes homelab I used a pattern using Helm alongside ArgoCD to deploy applications. This was first borne out of some of my frustrations at the time with my workflow to manage docker compose deployments on my mini PCs. I can't say going straight to Kubernetes for that reason alone is a good idea, but I liked the concept and wanted to try and learn.
 
-So my first approach was coupled with [ApplicationSet](https://argo-cd.readthedocs.io/en/stable/user-guide/application-set/) generators in ArgoCD. I used a folder structure in my [infrastructure](https://gitea.alexlebens.dev/alexlebens/infrastructure) repo to organize my apps into their own namespace, like this:
+So my first approach was coupled with [ApplicationSet](https://argo-cd.readthedocs.io/en/stable/user-guide/application-set/) generators in ArgoCD. I used a folder structure in my [infrastructure](https://gitlab.alexlebens.dev/homelab/infrastructure) repo to organize my apps into their own namespace, like this:
 
 `/clusters/<cluster name>/<application type>/<application name>`
 
@@ -23,7 +23,7 @@ In each folder for the application was a Helm Chart and the ApplicationSet gener
 
 However it was not _as_ straight forward to migrate to rendering the Helm Charts ahead of ArgoCD consuming them. This took a bit of planning to do, specifically to work out how to structure ApplicationSets, the repository directory structure, where to place the templates, and perhaps most unknown to me how exactly to render them appropriately.
 
-I first started by working backwards from the ApplicationSets. I knew that not all my applications I wanted to be controlled in this way, so I made sure to have exceptions, particularly for any deployments in the kube-system namespace such as [Cilium](https://cilium.io/). I also took this time to consolidate away from having separate types, since never really used it in any meaningful way. That left me with [this](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/stack/templates/application-set.yaml):
+I first started by working backwards from the ApplicationSets. I knew that not all my applications I wanted to be controlled in this way, so I made sure to have exceptions, particularly for any deployments in the kube-system namespace such as [Cilium](https://cilium.io/). I also took this time to consolidate away from having separate types, since never really used it in any meaningful way. That left me with [this](https://gitlab.alexlebens.dev/homelab/infrastructure/-/blob/main/clusters/cl01tl/helm/stack/templates/application-set.yaml):
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1

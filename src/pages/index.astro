@@ -6,7 +6,7 @@ import HeroSection from '@components/sections/HeroSection.astro';
 import FeatureSection from '@components/sections/FeatureSection.astro';
 import WeatherSection from '@components/sections/WeatherSection.astro';
 import RecentPostsSection from '@components/sections/RecentPostsSection.astro';
-import GiteaSection from '@components/sections/GiteaSection.astro';
+import GitlabSection from '@components/sections/GitlabSection.astro';
 
 import { Global, getSEO, Weather } from '@src/config';
 import aboutData from '@content/data/headers.json';
@@ -63,9 +63,9 @@ const recentPosts = posts.slice(0, 3);
     </div>
   </WeatherSection>
 
-  <GiteaSection
-    title="Follow me on Gitea"
-    description="I love open source and have my code available on my Gitea server."
-    url="https://gitea.alexlebens.dev"
+  <GitlabSection
+    title="Follow me on GitLab"
+    description="I love open source and have my code available on my GitLab server."
+    url="https://gitlab.alexlebens.dev"
   />
 </BaseLayout>

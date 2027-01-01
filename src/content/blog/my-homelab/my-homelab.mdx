@@ -21,7 +21,7 @@ Over the years I've had a homelab I've explored most of the trends for managing 
 
 In the past I also used to have separate repos for each host, sometimes for application groups, sometimes for different domains, but now I use a mono repo for all my homelab and selfhosting infrastructure code. I host it on my Gitea instance where it also mirrors to my Github account.
 
-[Infrastructure Repository](https://gitea.alexlebens.dev/alexlebens/infrastructure 'Gitea - alexlebens/infrastructure')
+[Infrastructure Repository](https://gitlab.alexlebens.dev/homelab/infrastructure 'GitLab - homelab/infrastructure')
 
 I have the main directory split first into clusters and hosts at the top level for logical domains. For each domain I use a common naming scheme: the first two characters are a type code, followed by 2 digit unique id, and 2 characters of description (often times the OS). For example, my main cluster uses cl01tl which means "cluster, 01, [Talos Linux](https://www.talos.dev/ 'www.talos.dev')". In that cluster the entire folder is organized for my ApplicationSet and Application generator in ArgoCD, which I'll explain more about in a bit. For hosts its quite similar, I group by application with a docker compose file at the root.
 
@@ -29,7 +29,7 @@ I have the main directory split first into clusters and hosts at the top level f
 
 When I first made the migration to Kubernetes it took a bit of time to settle on an idea of how to deploy applications, which lead to ArgoCD. And once I began to get familiar with it I took some more time testing out various ways to find what felt natural to me. I've always liked this period of discovery and I try to avoid looking up guides or read too deeply into documentation while I am at it. Its probably why I've never finished a game of Civilization. But I settled on this pattern where I generate ApplicationSets and Applications on a folder structure.
 
-This has made it near frictionless to deploy and tear down applications. Just create or delete a folder and ArgoCD will reconcile that change. Inside each application folder is a helm chart, where I often pull vendor charts or use [bjw-s-labs](https://github.com/bjw-s-labs/helm-charts 'Github - bjw-s-labs/helm-charts') app-template as a generic chart. This lets my add specific resources to customize my specific needs such as an External Secret to pull secrets from Vault or my [postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster 'Gitea - alexlebens/helm-charts') chart which gives me quick and easy access to a database managed by the [Cloudnative-PG](https://github.com/cloudnative-pg/cloudnative-pg 'Github - cloudnative-pg/cloudnative-pg') operator. 
+This has made it near frictionless to deploy and tear down applications. Just create or delete a folder and ArgoCD will reconcile that change. Inside each application folder is a helm chart, where I often pull vendor charts or use [bjw-s-labs](https://github.com/bjw-s-labs/helm-charts 'Github - bjw-s-labs/helm-charts') app-template as a generic chart. This lets my add specific resources to customize my specific needs such as an External Secret to pull secrets from Vault or my [postgres-cluster](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/postgres-cluster 'GitLab - homelab/helm-charts') chart which gives me quick and easy access to a database managed by the [Cloudnative-PG](https://github.com/cloudnative-pg/cloudnative-pg 'Github - cloudnative-pg/cloudnative-pg') operator. 
 
 ### Renovate
 

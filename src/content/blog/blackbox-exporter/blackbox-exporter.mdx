@@ -29,7 +29,7 @@ The way the Blackbox exporter works is in two parts. First it needs configuratio
 
 ### Dependent Chart
 
-Like the rest of my apps I take this external chart as a dependency, as can be [viewed here](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack/Chart.yaml). In my pattern I use ArgoCD and have a ApplicationSet generator that creates an Application for each Helm chart that defines a namespace. I group namespaces by application, in the case here I have it as kube-prometheus-stack. Since Blackbox is tightly coupled to Prometheus I add it to the same namespace and subsequently the namespace's chart.
+Like the rest of my apps I take this external chart as a dependency, as can be [viewed here](https://gitlab.alexlebens.dev/homelab/infrastructure/-/blob/main/clusters/cl01tl/helm/kube-prometheus-stack/Chart.yaml). In my pattern I use ArgoCD and have a ApplicationSet generator that creates an Application for each Helm chart that defines a namespace. I group namespaces by application, in the case here I have it as kube-prometheus-stack. Since Blackbox is tightly coupled to Prometheus I add it to the same namespace and subsequently the namespace's chart.
 
 ### Values
 

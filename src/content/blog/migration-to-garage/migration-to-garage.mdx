@@ -30,11 +30,11 @@ To have an easy to use web UI for Garage I will be using [this](https://github.c
 
 ## Installation
 
-I started by adapting the [documentation on deploying a cluster](https://garagehq.deuxfleurs.fr/documentation/cookbook/real-world/) for my instance that will run inside the Kubernetes cluster. I utilized the [app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template) chart by bjw-s-labs as a way to adapt docker run/compose deployments into a Helm Chart. This resulted in this [Chart](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/garage) that is integrated into my deployment pattern. It created 3 deployments with accompanying services, routes, config maps, persistence, etc. I have one deployment deploying an Ubuntu "debug" container that gives me shell access to garage when I need to run commands.
+I started by adapting the [documentation on deploying a cluster](https://garagehq.deuxfleurs.fr/documentation/cookbook/real-world/) for my instance that will run inside the Kubernetes cluster. I utilized the [app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template) chart by bjw-s-labs as a way to adapt docker run/compose deployments into a Helm Chart. This resulted in this [Chart](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/garage) that is integrated into my deployment pattern. It created 3 deployments with accompanying services, routes, config maps, persistence, etc. I have one deployment deploying an Ubuntu "debug" container that gives me shell access to garage when I need to run commands.
 
 Shortly after I installed this on my cluster I found a new project has been recently started for a [Garage Operator](https://github.com/rajsinghtech/garage-operator). In the future I may migrate to this project instead of using Helm Charts. I likely would have used it had it been available at the start as I prefer the operator pattern to Helm.
 
-On my smaller NAS I used [this set of configuration files](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/hosts/ps10rp/garage) which I deployed using [Komodo](https://komo.do/). Here I only exposed the Garage endpoints with Tailscale for secure remote access.
+On my smaller NAS I used [this set of configuration files](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/hosts/ps10rp/garage) which I deployed using [Komodo](https://komo.do/). Here I only exposed the Garage endpoints with Tailscale for secure remote access.
 
 ## Operations
 

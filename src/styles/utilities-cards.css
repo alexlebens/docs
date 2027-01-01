@@ -50,8 +50,8 @@
   @apply group-hover:text-primary-hover transition-all duration-300;
 }
 
-@utility card-hover-text-gitea {
-  @apply group-hover:text-brand-gitea-primary transition-all duration-300;
+@utility card-hover-text-gitlab {
+  @apply group-hover:text-brand-gitlab-primary transition-all duration-300;
 }
 
 @utility card-text-description {

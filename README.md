@@ -12,7 +12,7 @@ This repository contains the source code for my personal blog and portfolio, bui
 
 - **Blazing Fast Performance**: Built using Astro to ship highly optimized, static HTML pages.
 - **Modern Development**: Leverages `bun` for ultra-fast dependency management and build times.
-- **Automated Deployments**: Fully containerized and integrated with Gitea Actions to automatically build, test, and release Docker images on every update.
+- **Automated Deployments**: Fully containerized and integrated with GitLab CI to automatically build, test, and release Docker images on every update.
 - **Clean Aesthetic**: Beautifully themed, drawing inspiration from modern web templates.
 
 ## Prerequisites
@@ -26,7 +26,7 @@ To work with this project locally, ensure you have the following installed:
 1. **Clone the repository:**
 
    ```bash
-   git clone https://gitea.alexlebens.dev/alexlebens/blog
+   git clone https://gitlab.alexlebens.dev/homelab/blog
    cd blog
    ```
 
@@ -55,10 +55,10 @@ This bundles your site into static files, outputting them into the `dist/` direc
 
 ## Deployment & CI/CD
 
-This project leverages **Gitea Actions** for continuous integration and delivery:
+This project leverages **GitLab CI** for continuous integration and delivery:
 
-- **Automated Tests & Builds**: Pushes to the `main` branch trigger workflows (`test-build.yaml`) that rigorously verify and build the site.
-- **Releases**: Managed automatically via `semantic-release`. A multi-stage `Dockerfile` is used to build and package the static files into a lightweight web server, which is then published to Harbor and Gitea Container Registry.
+- **Automated Tests & Builds**: Pushes to the `main` branch trigger pipelines (`.gitlab-ci.yml`) that rigorously verify and build the site.
+- **Releases**: Managed automatically via `semantic-release`. A multi-stage `Dockerfile` is used to build and package the static files into a lightweight web server, which is then published to Harbor.
 - **Dependency Updates**: Monitored and automatically updated via Renovate.
 
 ## Acknowledgements
@@ -70,4 +70,4 @@ A special thanks to the creators of the templates and assets that inspired this 
 
 ## License
 
-This project is open-source and released under the MIT License. Please read the [LICENSE](https://gitea.alexlebens.dev/alexlebens/blog/src/LICENSE.md) file for more details.
+This project is open-source and released under the MIT License. Please read the [LICENSE](https://gitlab.alexlebens.dev/homelab/blog/-/blob/main/LICENSE) file for more details.

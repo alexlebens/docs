@@ -2,7 +2,7 @@
   {
     "name": "Personal Website",
     "description": "A personal website to showcase my blog, projects, and skills.",
-    "source": "https://gitea.alexlebens.dev/alexlebens/blog",
+    "source": "https://gitlab.alexlebens.dev/homelab/blog",
     "highlights": [
       "Build with Astro and TailwindCSS",
       "Hosted on my Kubernetes homelab",
@@ -24,14 +24,14 @@
   {
     "name": "Helm Charts",
     "description": "A series of helm charts I made to support my homelab.",
-    "source": "https://gitea.alexlebens.dev/alexlebens/helm-charts",
+    "source": "https://gitlab.alexlebens.dev/homelab/helm-charts",
     "highlights": ["Cloudflared proxy", "Valkey cluster", "Volsync and Rclone backups"],
     "isActive": true
   },
   {
     "name": "Infrastructure",
     "description": "All my configuration for my homelab and selfhosted servers.",
-    "source": "https://gitea.alexlebens.dev/alexlebens/infrastructure",
+    "source": "https://gitlab.alexlebens.dev/homelab/infrastructure",
     "highlights": ["Mono-repo", "Rendered manifest for Helm Charts", "Fully Gitops orientated"],
     "isActive": false
   }

@@ -30,6 +30,6 @@
   @apply bg-background-card dark:border-pine-700/20 border border-neutral-100 transition-all duration-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/90;
 }
 
-@utility button-bg-gitea {
-  @apply bg-brand-gitea-primary hover:bg-brand-gitea-secondary dark:bg-brand-gitea-secondary dark:hover:bg-brand-gitea-primary transition-all duration-300;
+@utility button-bg-gitlab {
+  @apply bg-brand-gitlab-primary hover:bg-brand-gitlab-secondary dark:bg-brand-gitlab-secondary dark:hover:bg-brand-gitlab-primary transition-all duration-300;
 }

@@ -19,7 +19,7 @@ But because of how tightly coupled Vault secrets are in my infrastructure this i
 
 ## Installation
 
-To start, since this is a fork, I just [copied my deployment chart](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao) from Vault and swapped out components for the OpenBao equivalent. Snapshots and unseal are handled slightly differently, and the chart values are also slightly different but based on Vault's chart. I wrote my own scripts for a CronJob to do the snapshots and backup, fortunately OpenBao [maintains their own scripts and images](https://github.com/openbao/openbao-snapshot-agent) for this process. Another plus for this migration.
+To start, since this is a fork, I just [copied my deployment chart](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/openbao) from Vault and swapped out components for the OpenBao equivalent. Snapshots and unseal are handled slightly differently, and the chart values are also slightly different but based on Vault's chart. I wrote my own scripts for a CronJob to do the snapshots and backup, fortunately OpenBao [maintains their own scripts and images](https://github.com/openbao/openbao-snapshot-agent) for this process. Another plus for this migration.
 
 ### Chart Values
 
@@ -104,7 +104,7 @@ ha:
 
 Optional, but I recommend using this alongside External Secrets. This allows mounting secrets as a file into a pod instead of exporting into Kubernetes Secrets and using them as environmental values. Quite a bit more secure as Secrets in Kubernetes aren't encrypted at all.
 
-A prerequisite is to install the [Secrets Store CSI Driver](https://secrets-store-csi-driver.sigs.k8s.io/getting-started/installation), and like my other apps I use my [deployment chart pattern](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/secrets-store-csi-driver) to do so.
+A prerequisite is to install the [Secrets Store CSI Driver](https://secrets-store-csi-driver.sigs.k8s.io/getting-started/installation), and like my other apps I use my [deployment chart pattern](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/secrets-store-csi-driver) to do so.
 
 Then enable the feature.
 

@@ -60,7 +60,7 @@ const NavigationLinks: NavigationLink[] = [
 
 const FooterLinks: NavigationLink[] = [
   { name: 'RSS', url: '/rss.xml' },
-  { name: 'Gitea', url: 'https://gitea.alexlebens.dev' },
+  { name: 'GitLab', url: 'https://gitlab.alexlebens.dev' },
   { name: 'Docs', url: 'https://docs.alexlebens.dev' },
 ];
 
