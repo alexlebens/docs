@@ -48,4 +48,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [explore.ggcr.dev/?repo=registry.k8s.io%2Fexternal-dns%2Fexternal-dns](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fexternal-dns%2Fexternal-dns)
     - [github.com/kashalls/external-dns-unifi-webhook](https://github.com/kashalls/external-dns-unifi-webhook)
     - [github.com/kubernetes-sigs/external-dns/tree/master/charts/external-dns](https://github.com/kubernetes-sigs/external-dns/tree/master/charts/external-dns)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

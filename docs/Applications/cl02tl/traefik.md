@@ -46,4 +46,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/traefik/traefik](https://github.com/traefik/traefik)
     - [github.com/traefik/traefik-helm-chart/tree/master/traefik](https://github.com/traefik/traefik-helm-chart/tree/master/traefik)
     - [github.com/traefik/traefik-helm-chart/tree/master/traefik-crds](https://github.com/traefik/traefik-helm-chart/tree/master/traefik-crds)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

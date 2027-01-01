@@ -62,5 +62,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [zensical.org/](https://zensical.org/)
     - [harbor.alexlebens.dev/harbor/projects/11/repositories/docs](https://harbor.alexlebens.dev/harbor/projects/11/repositories/docs)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/cloudflared)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/cloudflared](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/cloudflared)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

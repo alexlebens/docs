@@ -57,5 +57,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/grafana/alloy](https://github.com/grafana/alloy)
     - [github.com/grafana-community/helm-charts/tree/main/charts/loki](https://github.com/grafana-community/helm-charts/tree/main/charts/loki)
     - [github.com/grafana/alloy/tree/main/operations/helm/charts/alloy](https://github.com/grafana/alloy/tree/main/operations/helm/charts/alloy)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

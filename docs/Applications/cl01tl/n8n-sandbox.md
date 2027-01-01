@@ -51,4 +51,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [hub.docker.com/r/n8nio/n8n-sandbox-service-runner-dind](https://hub.docker.com/r/n8nio/n8n-sandbox-service-runner-dind)
     - [hub.docker.com/r/n8nio/n8n-sandbox-service-sandbox](https://hub.docker.com/r/n8nio/n8n-sandbox-service-sandbox)
     - [github.com/n8n-io/n8n-sandbox-service/tree/main/charts/n8n-sandbox-service](https://github.com/n8n-io/n8n-sandbox-service/tree/main/charts/n8n-sandbox-service)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

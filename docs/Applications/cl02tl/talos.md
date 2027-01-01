@@ -59,4 +59,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/siderolabs/talos-backup/pkgs/container/talos-backup](https://github.com/siderolabs/talos-backup/pkgs/container/talos-backup)
     - [hub.docker.com/r/d3fk/s3cmd](https://hub.docker.com/r/d3fk/s3cmd)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

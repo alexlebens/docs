@@ -54,4 +54,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/MiguelNdeCarvalho/speedtest-exporter](https://github.com/MiguelNdeCarvalho/speedtest-exporter)
     - [github.com/miguelndecarvalho/speedtest-exporter/pkgs/container/speedtest-exporter](https://github.com/miguelndecarvalho/speedtest-exporter/pkgs/container/speedtest-exporter)
     - [gitlab.com/alexander-chernov/helm/speedtest-exporter](https://gitlab.com/alexander-chernov/helm/speedtest-exporter)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

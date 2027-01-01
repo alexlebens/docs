@@ -70,4 +70,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/kubernetes-sigs/descheduler](https://github.com/kubernetes-sigs/descheduler)
     - [explore.ggcr.dev/?repo=registry.k8s.io%2Fdescheduler%2Fdescheduler](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fdescheduler%2Fdescheduler)
     - [github.com/kubernetes-sigs/descheduler/tree/master/charts/descheduler](https://github.com/kubernetes-sigs/descheduler/tree/master/charts/descheduler)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

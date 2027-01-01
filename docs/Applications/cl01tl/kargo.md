@@ -80,5 +80,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **App Sources:**
     - [github.com/akuity/kargo](https://github.com/akuity/kargo)
     - [github.com/akuity/kargo/tree/main/charts/kargo](https://github.com/akuity/kargo/tree/main/charts/kargo)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/pocket-id-client](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/pocket-id-client)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

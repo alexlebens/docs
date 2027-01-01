@@ -46,4 +46,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/external-secrets/external-secrets](https://github.com/external-secrets/external-secrets)
     - [github.com/external-secrets/external-secrets/pkgs/container/external-secrets](https://github.com/external-secrets/external-secrets/pkgs/container/external-secrets)
     - [github.com/external-secrets/external-secrets/tree/main/deploy/charts/external-secrets](https://github.com/external-secrets/external-secrets/tree/main/deploy/charts/external-secrets)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

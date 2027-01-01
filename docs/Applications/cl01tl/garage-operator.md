@@ -66,4 +66,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [hub.docker.com/r/dxflrs/garage](https://hub.docker.com/r/dxflrs/garage)
     - [github.com/rajsinghtech/garage-operator/pkgs/container/garage-operator](https://github.com/rajsinghtech/garage-operator/pkgs/container/garage-operator)
     - [github.com/rajsinghtech/charts/tree/main/charts/garage-operator](https://github.com/rajsinghtech/charts/tree/main/charts/garage-operator)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

@@ -49,4 +49,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/kubernetes-sigs/metrics-server](https://github.com/kubernetes-sigs/metrics-server)
     - [explore.ggcr.dev/?repo=registry.k8s.io%2Fmetrics-server%2Fmetrics-server](https://explore.ggcr.dev/?repo=registry.k8s.io%2Fmetrics-server%2Fmetrics-server)
     - [github.com/kubernetes-sigs/metrics-server/tree/master/charts/metrics-server](https://github.com/kubernetes-sigs/metrics-server/tree/master/charts/metrics-server)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

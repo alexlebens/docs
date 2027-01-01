@@ -23,7 +23,7 @@ icon: material/file-account
 
 Reactive Resume is a self-hosted, privacy-respecting resume builder designed to simplify creating, versioning, and exporting modern resumes in PDF format.
 
-The platform stores application documents and metadata within a dedicated [CloudNativePG](./cloudnative-pg.md) PostgreSQL database, uses [Valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey) for session and high-speed data caching, and persists rendered PDF exports and profile assets directly to [Garage](./garage-b.md) S3 object storage.
+The platform stores application documents and metadata within a dedicated [CloudNativePG](./cloudnative-pg.md) PostgreSQL database, uses [Valkey](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/valkey) for session and high-speed data caching, and persists rendered PDF exports and profile assets directly to [Garage](./garage-b.md) S3 object storage.
 
 ### Key Features
 
@@ -64,8 +64,8 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/reactive-resume/reactive-resume](https://github.com/reactive-resume/reactive-resume)
     - [hub.docker.com/r/amruthpillai/reactive-resume](https://hub.docker.com/r/amruthpillai/reactive-resume)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/pocket-id-client)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/valkey)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/postgres-cluster)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/pocket-id-client](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/pocket-id-client)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/valkey](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/valkey)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/postgres-cluster](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/postgres-cluster)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

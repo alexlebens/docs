@@ -54,4 +54,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [hub.docker.com/r/alpine/git](https://hub.docker.com/r/alpine/git)
     - [hub.docker.com/_/php](https://hub.docker.com/_/php)
     - [github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template/values.yaml](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template/values.yaml)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

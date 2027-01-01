@@ -44,4 +44,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/kubernetes/kube-state-metrics](https://github.com/kubernetes/kube-state-metrics)
     - [registry.k8s.io/kube-state-metrics/kube-state-metrics](https://registry.k8s.io/kube-state-metrics/kube-state-metrics)
     - [github.com/prometheus-community/helm-charts/tree/main/charts/kube-state-metrics](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-state-metrics)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

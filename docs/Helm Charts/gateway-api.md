@@ -56,5 +56,5 @@ traefik-crds:
 
 - **Chart Version:** `1.0.0`
 - **App Version:** `v1.7.0`
-- **Chart Source:** [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/gateway-api](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/gateway-api)
+- **Chart Source:** [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/gateway-api](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/gateway-api)
 - **Upstream:** [github.com/kubernetes-sigs/gateway-api](https://github.com/kubernetes-sigs/gateway-api)

@@ -49,4 +49,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 - **App Sources:**
     - [github.com/percona/percona-server-mongodb-operator](https://github.com/percona/percona-server-mongodb-operator)
     - [github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket)

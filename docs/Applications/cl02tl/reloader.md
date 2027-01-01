@@ -48,4 +48,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/stakater/Reloader](https://github.com/stakater/Reloader)
     - [hub.docker.com/r/stakater/reloader](https://hub.docker.com/r/stakater/reloader)
     - [github.com/stakater/Reloader/tree/master/deployments/kubernetes/chart/reloader](https://github.com/stakater/Reloader/tree/master/deployments/kubernetes/chart/reloader)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

@@ -64,5 +64,5 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [quay.io/repository/openbao/openbao?tab=tags](https://quay.io/repository/openbao/openbao?tab=tags)
     - [github.com/openbao/openbao-snapshot-agent/pkgs/container/openbao-snapshot-agent](https://github.com/openbao/openbao-snapshot-agent/pkgs/container/openbao-snapshot-agent)
     - [github.com/openbao/openbao-helm/tree/main/charts/openbao](https://github.com/openbao/openbao-helm/tree/main/charts/openbao)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/s3-bucket)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/s3-bucket)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)

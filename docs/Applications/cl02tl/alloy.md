@@ -49,4 +49,4 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
     - [github.com/grafana/alloy](https://github.com/grafana/alloy)
     - [hub.docker.com/r/grafana/alloy](https://hub.docker.com/r/grafana/alloy)
     - [github.com/grafana/helm-charts/tree/main/charts/alloy](https://github.com/grafana/helm-charts/tree/main/charts/alloy)
-    - [gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers](https://gitea.alexlebens.dev/alexlebens/helm-charts/src/branch/main/charts/common-helpers)
+    - [gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers](https://gitlab.alexlebens.dev/homelab/helm-charts/-/tree/main/charts/common-helpers)
