@@ -1,3 +1,18 @@
+# [3.62.0](https://gitlab.alexlebens.dev/homelab/blog/compare/3.61.1...3.62.0) (2027-01-01)
+
+### Bug Fixes
+
+* **ci:** use /**/* globs in rules:changes ([4ba15e4](https://gitlab.alexlebens.dev/homelab/blog/commit/4ba15e455e1dae1e616ba4377d55948ff544a9b8))
+* **deps:** update dependency marked to v18.4.4 ([a968db0](https://gitlab.alexlebens.dev/homelab/blog/commit/a968db013ccfa8c712aeae6ca8dd058b60fd57e1))
+
+### Features
+
+* migrate gitea branding, theme, and links to gitlab ([d7341f4](https://gitlab.alexlebens.dev/homelab/blog/commit/d7341f456409cfc9a5fe1f3569991a9db48547be))
+
+### Performance Improvements
+
+* **ci:** optimize gitlab cache policy with warm-cache ([5f74142](https://gitlab.alexlebens.dev/homelab/blog/commit/5f741428f77e18692c86d75f24b983c4beeeaa9b))
+
 ## [3.61.1](https://gitlab.alexlebens.dev/homelab/blog/compare/3.61.0...3.61.1) (2026-12-29)
 
 # [3.61.0](https://gitlab.alexlebens.dev/homelab/blog/compare/3.60.0...3.61.0) (2026-12-29)
