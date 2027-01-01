@@ -72,6 +72,7 @@ mise run render <chart-name-or-path>
 | `mise run kube:generate-schemas`        | Extract cluster CRD definitions and generate JSON schemas for `kubeconform` |
 | `mise run app:cnpg-reset`               | Interactively inspect and reset failing CloudNativePG pods and PVCs         |
 | `mise run app:cnpg-remediator`          | Trigger an on-demand CNPG remediator CronJob run and stream logs            |
+| `mise run app:openbao-unseal`           | Encrypt/decrypt age-protected Shamir keys and unseal OpenBao pods           |
 | `mise run app:rebalance-backups`        | Rebalance and stagger VolSync, Postgres, and S3 backup schedules            |
 | `mise run app:tofu-adopt-garage-bucket` | Adopt pre-existing Garage S3 buckets into OpenTofu remote state             |
 
