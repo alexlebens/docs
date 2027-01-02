@@ -42,7 +42,7 @@ To prevent accidental application outages or cluster storage disruption during r
 - **Stateful Workload Protection (`ignorePvcPods: true`)**: Pods with attached PersistentVolumeClaims (such as database instances or storage-backed services) are strictly ignored and never evicted by the descheduler.
 - **Local Storage Isolation (`evictLocalStoragePods: false`)**: Pods using `emptyDir` or local storage mounts are preserved to prevent ephemeral data loss.
 - **DaemonSet Exemption (`evictDaemonSetPods: false`)**: Node daemonsets (Cilium, Rook-Ceph, Promtail, node exporters) are immune from eviction.
-- **Reboot & Rolling Upgrade Tolerance**: During node maintenance, rollouts, or Talos upgrades, transient pod eviction limits accommodate spike loads until all worker nodes return to a ready and balanced state.
+- **Reboot & Rolling Upgrade Tolerance (`maxNoOfPodsToEvictPerNode: 5`)**: Caps evictions at 5 pods per node per cycle to prevent eviction storms and Cilium endpoint rate-limiting during node maintenance, rollouts, or Talos upgrades.
 
 ### Security & Hardening
 
