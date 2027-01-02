@@ -48,7 +48,7 @@ Paperless-ngx is an open-source document management system deployed on the `cl01
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 45 6 * * *` |
+| Postgres Backups | `0 50 6 * * *` |
 | VolSync Backups  | `10 10 * * *`  |
 | VolSync Backups  | `15 10 * * *`  |
 | VolSync Backups  | `20 10 * * *`  |

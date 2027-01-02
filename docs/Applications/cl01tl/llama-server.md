@@ -45,7 +45,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `server-b13728`
+- **Version:** `server-b13897`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/llama-server)
 - **App Sources:**
     - [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)

@@ -44,7 +44,7 @@ Pipedash is a self-hosted unified CI/CD pipeline dashboard built in Rust that ag
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 50 6 * * *` |
+| Postgres Backups | `0 55 6 * * *` |
 | VolSync Backups  | `30 10 * * *`  |
 | VolSync Backups  | `55 10 * * 1`  |
 | VolSync Backups  | `55 9 * * 1`   |

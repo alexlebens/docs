@@ -51,7 +51,7 @@ Within the media processing stack, this standard HD/1080p Radarr instance coordi
 
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
-| Postgres Backups | `0 0 7 * * *` |
+| Postgres Backups | `0 5 7 * * *` |
 | VolSync Backups  | `0 10 * * 1`  |
 | VolSync Backups  | `0 11 * * 1`  |
 | VolSync Backups  | `5 11 * * *`  |

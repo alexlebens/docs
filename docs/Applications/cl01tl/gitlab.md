@@ -86,13 +86,13 @@ Terraform state backend.
 
 ## Schedules & Backups
 
-| Job Type          | Schedule      |
-| ----------------- | ------------- |
-| Gitlab Tasks      | `0 0 * * *`   |
-| Postgres Backups  | `0 0 6 * * *` |
-| S3 Bucket Backups | `15 0 * * *`  |
-| S3 Bucket Backups | `15 0 * * 0`  |
-| S3 Bucket Backups | `20 0 * * 0`  |
+| Job Type          | Schedule       |
+| ----------------- | -------------- |
+| Gitlab Tasks      | `0 0 * * *`    |
+| Postgres Backups  | `0 25 5 * * *` |
+| S3 Bucket Backups | `0 2 * * 3`    |
+| S3 Bucket Backups | `10 3 * * *`   |
+| S3 Bucket Backups | `30 2 * * 3`   |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

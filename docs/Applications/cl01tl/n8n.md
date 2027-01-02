@@ -43,8 +43,8 @@ n8n is an extensible, fair-code workflow automation tool deployed to orchestrate
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 15 6 * * *` |
 | Postgres Backups | `0 20 6 * * *` |
+| Postgres Backups | `0 25 6 * * *` |
 | VolSync Backups  | `0 10 * * *`   |
 | VolSync Backups  | `50 10 * * 2`  |
 | VolSync Backups  | `50 9 * * 2`   |
@@ -53,7 +53,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `3.8.4`
+- **Version:** `3.8.5`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/n8n)
 - **App Sources:**
     - [github.com/n8n-io/n8n](https://github.com/n8n-io/n8n)

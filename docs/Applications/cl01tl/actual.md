@@ -54,7 +54,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `26.12.0`
+- **Version:** `27.1.0`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/actual)
 - **App Sources:**
     - [github.com/actualbudget/actual](https://github.com/actualbudget/actual)

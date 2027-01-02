@@ -48,7 +48,7 @@ Navidrome is an open-source, lightweight web-based music server and audio stream
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 25 6 * * *` |
+| Postgres Backups | `0 30 6 * * *` |
 | VolSync Backups  | `5 10 * * *`   |
 | VolSync Backups  | `50 10 * * 3`  |
 | VolSync Backups  | `50 9 * * 3`   |

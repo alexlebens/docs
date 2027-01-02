@@ -53,7 +53,7 @@ The system is deployed with a decoupled microservice architecture:
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 25 7 * * *` |
+| Postgres Backups | `0 30 7 * * *` |
 | VolSync Backups  | `0 10 * * 5`   |
 | VolSync Backups  | `0 11 * * 5`   |
 | VolSync Backups  | `25 11 * * *`  |

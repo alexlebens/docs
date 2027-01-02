@@ -47,7 +47,7 @@ Vaultwarden is an alternative, lightweight Bitwarden-compatible password and sec
 
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
-| Postgres Backups | `0 0 8 * * *` |
+| Postgres Backups | `0 5 8 * * *` |
 | VolSync Backups  | `10 10 * * 5` |
 | VolSync Backups  | `10 11 * * 5` |
 | VolSync Backups  | `35 12 * * *` |

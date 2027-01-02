@@ -50,7 +50,7 @@ Within the media stack, this standard HD/1080p Sonarr instance communicates with
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 30 7 * * *` |
+| Postgres Backups | `0 35 7 * * *` |
 | VolSync Backups  | `45 11 * * *`  |
 | VolSync Backups  | `5 10 * * 2`   |
 | VolSync Backups  | `5 11 * * 2`   |

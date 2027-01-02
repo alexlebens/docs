@@ -44,9 +44,9 @@ It synchronizes seamlessly with [Jellyfin](./jellyfin.md) to record viewing sess
 
 ## Schedules & Backups
 
-| Job Type         | Schedule      |
-| ---------------- | ------------- |
-| Postgres Backups | `0 5 8 * * *` |
+| Job Type         | Schedule       |
+| ---------------- | -------------- |
+| Postgres Backups | `0 10 8 * * *` |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
 

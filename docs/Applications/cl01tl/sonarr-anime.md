@@ -52,7 +52,7 @@ The instance shares download infrastructure with [qBittorrent](./qbittorrent.md)
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 40 7 * * *` |
+| Postgres Backups | `0 45 7 * * *` |
 | VolSync Backups  | `5 10 * * 4`   |
 | VolSync Backups  | `5 11 * * 4`   |
 | VolSync Backups  | `55 11 * * *`  |

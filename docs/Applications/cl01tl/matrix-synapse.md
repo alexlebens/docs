@@ -48,7 +48,7 @@ Matrix Synapse provides a federated, decentralized real-time communication serve
 
 | Job Type         | Schedule      |
 | ---------------- | ------------- |
-| Postgres Backups | `0 0 6 * * *` |
+| Postgres Backups | `0 5 6 * * *` |
 | VolSync Backups  | `30 9 * * *`  |
 | VolSync Backups  | `35 9 * * *`  |
 | VolSync Backups  | `40 9 * * *`  |

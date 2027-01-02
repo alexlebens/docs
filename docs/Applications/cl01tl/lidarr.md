@@ -48,7 +48,7 @@ Within the homelab media stack, Lidarr integrates with [qBittorrent](./qbittorre
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 50 5 * * *` |
+| Postgres Backups | `0 55 5 * * *` |
 | VolSync Backups  | `25 9 * * *`   |
 | VolSync Backups  | `45 10 * * 2`  |
 | VolSync Backups  | `45 9 * * 2`   |

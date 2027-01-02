@@ -54,7 +54,7 @@ _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedu
 
 ## Sources
 
-- **Version:** `3.61.1`
+- **Version:** `3.62.0`
 - **Chart Source:** [Link](https://gitlab.alexlebens.dev/homelab/infrastructure/-/tree/main/clusters/cl01tl/helm/blog)
 - **App Sources:**
     - [gitlab.alexlebens.dev/homelab/blog](https://gitlab.alexlebens.dev/homelab/blog)

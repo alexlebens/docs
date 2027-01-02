@@ -48,7 +48,7 @@ I don't actively rely on it as my primary daily tracker over Google Health, but 
 
 | Job Type         | Schedule       |
 | ---------------- | -------------- |
-| Postgres Backups | `0 45 7 * * *` |
+| Postgres Backups | `0 50 7 * * *` |
 | VolSync Backups  | `0 12 * * *`   |
 | VolSync Backups  | `5 10 * * 5`   |
 | VolSync Backups  | `5 11 * * 5`   |

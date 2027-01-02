@@ -55,8 +55,8 @@ LibreChat connects to **41** configured MCP servers across in-cluster services (
 
 | Job Type                  | Schedule     |
 | ------------------------- | ------------ |
-| S3 Backups (Raspberry Pi) | `30 2 * * 6` |
-| S3 Backups (Synology NAS) | `25 3 * * *` |
+| S3 Backups (Raspberry Pi) | `35 2 * * 0` |
+| S3 Backups (Synology NAS) | `30 3 * * *` |
 | S3 Bucket Backups         | `0 0 * * *`  |
 
 _View all homelab schedules on the [Daily Schedules](../../Infrastructure/Schedule/daily.md) and [Weekly Schedules](../../Infrastructure/Schedule/weekly.md) pages._
